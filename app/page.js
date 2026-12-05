@@ -3,11 +3,15 @@
 import { useState, useRef, useEffect } from "react";
 import { formatMessage } from "../lib/format";
 import * as XLSXStyle from "xlsx-js-style";
-import { computeDCF, computeSensitivity as computeDCFSensitivity } from "../lib/dcf";
-import { computeLBO, computeSensitivity as computeLBOSensitivity } from "../lib/lbo";
-import { computeUnitEconomics, computeSensitivity as computeUESensitivity } from "../lib/unitEconomics";
-import { computeCapTable, computePayoutTable } from "../lib/capTable";
+import { computeDCF, computeSensitivity as computeDCFSensitivity, validateAssumptions as validateDCFAssumptions } from "../lib/dcf";
+import { computeLBO, computeSensitivity as computeLBOSensitivity, validateAssumptions as validateLBOAssumptions } from "../lib/lbo";
+import { computeUnitEconomics, computeSensitivity as computeUESensitivity, validateAssumptions as validateUEAssumptions } from "../lib/unitEconomics";
+import { computeCapTable, computePayoutTable, validateAssumptions as validateCapTableAssumptions } from "../lib/capTable";
 import { buildDCFWorkbook, buildLBOWorkbook, buildUnitEconomicsWorkbook, buildCapTableWorkbook } from "../lib/excelExport";
+import { getSupabaseBrowserClient } from "../lib/supabase/client";
+import { signInWithGoogle, displayName, avatarUrl } from "../lib/supabase/auth";
+import SiteFooter from "./SiteFooter";
+import { resolveFields, sameFields } from "../lib/fields";
 
 // ── Templates ───────────────────────────────────────────────────
 
@@ -668,6 +672,40 @@ function capTableSummaryText(a, computed) {
   return lines.join("\n");
 }
 
+// ── Saved conversations ─────────────────────────────────────────
+
+// A stored message row → the in-memory shape the UI and model panel use.
+const VALIDATORS = {
+  dcf: validateDCFAssumptions,
+  lbo: validateLBOAssumptions,
+  unitEconomics: validateUEAssumptions,
+  capTable: validateCapTableAssumptions,
+};
+
+function messageFromRow(row) {
+  const msg = { id: row.id, role: row.role, content: row.content };
+  const md = row.model_data;
+  if (md && STRUCTURED_KINDS.includes(md.kind)) {
+    try {
+      msg.assumptions = VALIDATORS[md.kind](md.assumptions);
+      msg.kind = md.kind;
+    } catch {
+      // Unreadable model data: show the message text without a panel.
+    }
+  }
+  return msg;
+}
+
+function relativeDate(iso) {
+  const d = new Date(iso);
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()) {
+    return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  }
+  if (now - d < 7 * 86400000) return d.toLocaleDateString("en-US", { weekday: "short" });
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
 function exportCapTableToExcel(assumptions, computed, payoutTable) {
   const { wb } = buildCapTableWorkbook(assumptions, computed, payoutTable);
   XLSXStyle.writeFile(wb, `FinModel_CapTable_${assumptions.companyName.replace(/\s+/g, "_")}.xlsx`);
@@ -694,6 +732,20 @@ export default function Home() {
   const [ueMsgIdx, setUeMsgIdx] = useState(null);
   const [capFields, setCapFields] = useState(null);
   const [capMsgIdx, setCapMsgIdx] = useState(null);
+  const [user, setUser] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [conversations, setConversations] = useState([]);
+  const [conversationsLoading, setConversationsLoading] = useState(false);
+  const [conversationId, setConversationId] = useState(null);
+  const [openingId, setOpeningId] = useState(null);
+  const [renamingId, setRenamingId] = useState(null);
+  const [renameText, setRenameText] = useState("");
+  // Bumped whenever the visible conversation changes, so the model panel
+  // re-initializes even if the new conversation's model sits at the same index.
+  const [workspaceNonce, setWorkspaceNonce] = useState(0);
+  // Friendly, non-error notices (e.g. daily limit reached).
+  const [notice, setNotice] = useState(null);
+  const [usage, setUsage] = useState(null);
 
   const bottomRef = useRef(null);
   const msgRefs = useRef({});
@@ -702,17 +754,166 @@ export default function Home() {
   const lboPanelRef = useRef(null);
   const uePanelRef = useRef(null);
   const capPanelRef = useRef(null);
+  // Tracks which conversation is on screen, so a reply that arrives after the
+  // user switched conversations doesn't land in the wrong one.
+  const chatSessionRef = useRef(0);
+  // Model panel saving: last-saved assumptions JSON per message id, and the
+  // debounced save waiting to run (if any).
+  const panelBaselineRef = useRef({});
+  const pendingPanelSaveRef = useRef(null);
+
+  // Last valid value of every panel field, per panel ("dcf", "lbo", "ue", "cap").
+  const lastValidFieldsRef = useRef({});
+  const resolvePanelFields = (panel, fields) => {
+    if (!fields) return null;
+    const resolved = resolveFields(fields, lastValidFieldsRef.current[panel]);
+    lastValidFieldsRef.current[panel] = resolved;
+    return resolved;
+  };
+  // When the user leaves a field that is empty or not a number, show its
+  // last valid value again.
+  const restoreLastValid = (panel, setFields) => {
+    setFields((f) => {
+      if (!f) return f;
+      const resolved = resolveFields(f, lastValidFieldsRef.current[panel]);
+      return sameFields(resolved, f) ? f : resolved;
+    });
+  };
+
+  const flushPanelSave = () => {
+    const pending = pendingPanelSaveRef.current;
+    if (!pending) return;
+    clearTimeout(pending.timer);
+    pending.save();
+  };
+
+  // ── Auth ──
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("auth_error")) {
+      setError("Sign-in didn't complete. Please try again.");
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    const supabase = getSupabaseBrowserClient();
+    supabase.auth.getUser().then(({ data }) => {
+      setUser(data.user ?? null);
+      setAuthReady(true);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  // ── Conversation history ──
+  const loadConversations = async () => {
+    setConversationsLoading(true);
+    const { data, error: loadErr } = await getSupabaseBrowserClient()
+      .from("conversations")
+      .select("id, title, mode, updated_at")
+      .order("updated_at", { ascending: false })
+      .limit(200);
+    setConversationsLoading(false);
+    if (!loadErr) setConversations(data);
+  };
+
+  useEffect(() => {
+    if (user) {
+      loadConversations();
+    } else {
+      setConversations([]);
+      setConversationId(null);
+    }
+  }, [user?.id]);
+
+  const resetWorkspace = () => {
+    flushPanelSave();
+    panelBaselineRef.current = {};
+    lastValidFieldsRef.current = {};
+    chatSessionRef.current += 1;
+    setNotice(null);
+    setWorkspaceNonce((n) => n + 1);
+    setDcfMsgIdx(null);
+    setLboMsgIdx(null);
+    setUeMsgIdx(null);
+    setCapMsgIdx(null);
+    setError(null);
+    setLoading(false);
+  };
+
+  const newChat = () => {
+    resetWorkspace();
+    setMessages([]);
+    setConversationId(null);
+    setSidebarOpen(false);
+    setMobileTab("chat");
+  };
+
+  const openConversation = async (conv) => {
+    if (openingId) return;
+    setOpeningId(conv.id);
+    const { data, error: loadErr } = await getSupabaseBrowserClient()
+      .from("messages")
+      .select("id, role, content, model_data")
+      .eq("conversation_id", conv.id)
+      .order("id", { ascending: true });
+    setOpeningId(null);
+    if (loadErr) {
+      setError("Could not open that conversation. Please try again.");
+      return;
+    }
+    resetWorkspace();
+    setMessages(data.map(messageFromRow));
+    setConversationId(conv.id);
+    setSimpleMode(conv.mode === "simple");
+    setSidebarOpen(false);
+    setMobileTab("chat");
+  };
+
+  const startRename = (conv) => {
+    setRenamingId(conv.id);
+    setRenameText(conv.title);
+  };
+
+  const commitRename = async () => {
+    const id = renamingId;
+    if (!id) return;
+    const title = renameText.trim().slice(0, 200);
+    setRenamingId(null);
+    const current = conversations.find((c) => c.id === id);
+    if (!current || !title || title === current.title) return;
+    setConversations((list) => list.map((c) => (c.id === id ? { ...c, title } : c)));
+    const { error: renameErr } = await getSupabaseBrowserClient()
+      .from("conversations")
+      .update({ title })
+      .eq("id", id);
+    if (renameErr) {
+      setConversations((list) => list.map((c) => (c.id === id ? { ...c, title: current.title } : c)));
+      setError("Could not rename that conversation.");
+    }
+  };
+
+  const deleteConversation = async (conv) => {
+    if (!window.confirm(`Delete "${conv.title}"? This can't be undone.`)) return;
+    // Deleted on the server so the conversation's stored files go with it.
+    const res = await fetch(`/api/conversations/${encodeURIComponent(conv.id)}`, { method: "DELETE" });
+    if (!res.ok && res.status !== 404) {
+      setError("Could not delete that conversation.");
+      return;
+    }
+    setConversations((list) => list.filter((c) => c.id !== conv.id));
+    if (conv.id === conversationId) newChat();
+  };
+
+  const signOut = async () => {
+    await getSupabaseBrowserClient().auth.signOut();
+    newChat();
+    setUser(null);
+  };
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
-
-  const modelHistory = messages.reduce((acc, m, i) => {
-    if (m.role === "user" && messages[i + 1]?.role === "assistant") {
-      acc.push({ title: m.content.split("\n")[0].slice(0, 55), idx: i + 1 });
-    }
-    return acc;
-  }, []);
 
   // Latest assistant message that contains a model — a deterministic DCF
   // (kind: "dcf"), a deterministic LBO (kind: "lbo"), or a legacy
@@ -761,9 +962,11 @@ export default function Home() {
       setCapFields(fieldsFromCapTableAssumptions(latestModel.assumptions));
       setCapMsgIdx(latestModel.idx);
     }
-  }, [latestModel?.idx, latestModel?.type]);
+  }, [latestModel?.idx, latestModel?.type, workspaceNonce]);
 
-  const liveDcfAssumptions = dcfFields ? assumptionsFromFields(dcfFields) : null;
+  // Empty or half-typed fields fall back to their last valid value (never 0).
+  const resolvedDcfFields = resolvePanelFields("dcf", dcfFields);
+  const liveDcfAssumptions = resolvedDcfFields ? assumptionsFromFields(resolvedDcfFields) : null;
   const liveDcfComputed = liveDcfAssumptions ? computeDCF(liveDcfAssumptions) : null;
   const liveDcfSensitivity = liveDcfAssumptions ? computeDCFSensitivity(liveDcfAssumptions) : null;
 
@@ -778,7 +981,8 @@ export default function Home() {
     });
   };
 
-  const liveLboAssumptions = lboFields ? assumptionsFromLBOFields(lboFields) : null;
+  const resolvedLboFields = resolvePanelFields("lbo", lboFields);
+  const liveLboAssumptions = resolvedLboFields ? assumptionsFromLBOFields(resolvedLboFields) : null;
   const liveLboComputed = liveLboAssumptions ? computeLBO(liveLboAssumptions) : null;
   const liveLboSensitivity = liveLboAssumptions ? computeLBOSensitivity(liveLboAssumptions) : null;
 
@@ -793,7 +997,8 @@ export default function Home() {
     });
   };
 
-  const liveUeAssumptions = ueFields ? assumptionsFromUEFields(ueFields) : null;
+  const resolvedUeFields = resolvePanelFields("ue", ueFields);
+  const liveUeAssumptions = resolvedUeFields ? assumptionsFromUEFields(resolvedUeFields) : null;
   const liveUeComputed = liveUeAssumptions ? computeUnitEconomics(liveUeAssumptions) : null;
   const liveUeSensitivity = liveUeAssumptions ? computeUESensitivity(liveUeAssumptions) : null;
 
@@ -801,9 +1006,63 @@ export default function Home() {
     setUeFields((f) => ({ ...f, [key]: value }));
   };
 
-  const liveCapAssumptions = capFields ? assumptionsFromCapTableFields(capFields) : null;
+  const resolvedCapFields = resolvePanelFields("cap", capFields);
+  const liveCapAssumptions = resolvedCapFields ? assumptionsFromCapTableFields(resolvedCapFields) : null;
   const liveCapComputed = liveCapAssumptions ? computeCapTable(liveCapAssumptions) : null;
   const liveCapPayoutTable = liveCapComputed ? computePayoutTable(liveCapComputed) : null;
+
+  // ── Save model panel edits ──
+  // When the user changes assumptions in the panel, save them to that
+  // message's model_data (debounced), so reopening the chat shows the
+  // latest version.
+  const panelState = (() => {
+    if (!latestModel || !STRUCTURED_KINDS.includes(latestModel.type)) return null;
+    const byKind = {
+      dcf: [dcfMsgIdx, liveDcfAssumptions],
+      lbo: [lboMsgIdx, liveLboAssumptions],
+      unitEconomics: [ueMsgIdx, liveUeAssumptions],
+      capTable: [capMsgIdx, liveCapAssumptions],
+    };
+    const [msgIdx, assumptions] = byKind[latestModel.type];
+    // Fields not yet initialized for this message (e.g. right after switching).
+    if (msgIdx !== latestModel.idx || !assumptions) return null;
+    const messageId = messages[latestModel.idx]?.id;
+    if (!messageId) return null;
+    return { messageId, kind: latestModel.type, assumptions, json: JSON.stringify(assumptions) };
+  })();
+
+  useEffect(() => {
+    if (!panelState || !user) return;
+    const { messageId, kind, assumptions, json } = panelState;
+    // The first value seen for a message is what was loaded — nothing to save.
+    if (!(messageId in panelBaselineRef.current)) {
+      panelBaselineRef.current[messageId] = json;
+      return;
+    }
+    if (panelBaselineRef.current[messageId] === json) return;
+
+    const save = async () => {
+      pendingPanelSaveRef.current = null;
+      const { error: saveErr } = await getSupabaseBrowserClient()
+        .from("messages")
+        .update({ model_data: { kind, assumptions } })
+        .eq("id", messageId);
+      if (saveErr) {
+        setError("Couldn't save your model changes. They'll be retried on your next edit.");
+      } else {
+        panelBaselineRef.current[messageId] = json;
+      }
+    };
+    clearTimeout(pendingPanelSaveRef.current?.timer);
+    pendingPanelSaveRef.current = { timer: setTimeout(save, 700), save };
+  }, [panelState?.messageId, panelState?.json, user?.id]);
+
+  // Flush a pending save when leaving the page.
+  useEffect(() => {
+    const flush = () => flushPanelSave();
+    window.addEventListener("pagehide", flush);
+    return () => window.removeEventListener("pagehide", flush);
+  }, []);
 
   const updateCapField = (key, value) => {
     setCapFields((f) => ({ ...f, [key]: value }));
@@ -854,37 +1113,65 @@ export default function Home() {
   const sendMessage = async (text) => {
     const userMsg = text !== undefined ? text : input.trim();
     if (!userMsg || loading) return;
+    if (!user) {
+      signInWithGoogle();
+      return;
+    }
     setInput("");
     setError(null);
+    setNotice(null);
     if (textareaRef.current) textareaRef.current.style.height = "auto";
 
     const next = [...messages, { role: "user", content: userMsg }];
     setMessages(next);
     setLoading(true);
     setMobileTab("chat");
+    const session = chatSessionRef.current;
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next, simpleMode }),
+        body: JSON.stringify({ messages: next, simpleMode, conversationId }),
       });
       const data = await res.json();
+      if (res.status === 401) setUser(null);
+      if (data.usage) setUsage(data.usage);
+      if (data.limitReached) {
+        // Friendly notice, not an error. Put their message back so it isn't lost.
+        if (session === chatSessionRef.current) {
+          setMessages(messages);
+          setInput(userMsg);
+          setNotice(data.error);
+        }
+        return;
+      }
       if (!res.ok) throw new Error(data.error || "Request failed");
+
+      // Keep the history sidebar in sync (newest first), even if the user
+      // has since moved to a different conversation.
+      if (data.conversation) {
+        setConversations((list) => [data.conversation, ...list.filter((c) => c.id !== data.conversation.id)]);
+      }
+      if (session !== chatSessionRef.current) return;
+
+      if (data.conversation) setConversationId(data.conversation.id);
       if (STRUCTURED_KINDS.includes(data.kind)) {
         setMessages([...next, {
+          id: data.assistantMessageId,
           role: "assistant",
           kind: data.kind,
           assumptions: data.assumptions,
           content: data.interpretation,
         }]);
       } else {
-        setMessages([...next, { role: "assistant", content: data.reply }]);
+        setMessages([...next, { id: data.assistantMessageId, role: "assistant", content: data.reply }]);
       }
+      if (!data.saved) setError("This reply couldn't be saved to your history.");
     } catch (err) {
-      setError(err.message);
+      if (session === chatSessionRef.current) setError(err.message);
     } finally {
-      setLoading(false);
+      if (session === chatSessionRef.current) setLoading(false);
     }
   };
 
@@ -926,26 +1213,58 @@ export default function Home() {
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-head">
-          <span className="sidebar-title">Model history</span>
-          <button className="sidebar-close" onClick={() => setSidebarOpen(false)}>×</button>
+          <span className="sidebar-title">Conversations</span>
+          <div className="sidebar-head-actions">
+            {user && <button className="sidebar-new" onClick={newChat}>+ New chat</button>}
+            <button className="sidebar-close" onClick={() => setSidebarOpen(false)}>×</button>
+          </div>
         </div>
         <div className="sidebar-list">
-          {modelHistory.length === 0 ? (
-            <p className="sidebar-empty">No models yet. Ask a question to get started.</p>
+          {!user ? (
+            <div className="sidebar-empty">
+              <p>Sign in to save your conversations and reopen them later.</p>
+              <button className="signin-btn signin-btn--block" onClick={() => signInWithGoogle()}>Sign in with Google</button>
+            </div>
+          ) : conversationsLoading && conversations.length === 0 ? (
+            <p className="sidebar-empty">Loading…</p>
+          ) : conversations.length === 0 ? (
+            <p className="sidebar-empty">No saved conversations yet. Ask a question to get started.</p>
           ) : (
-            modelHistory.map((item, n) => (
-              <button
-                key={n}
-                className="sidebar-item"
-                onClick={() => {
-                  setSidebarOpen(false);
-                  setMobileTab("chat");
-                  msgRefs.current[item.idx]?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
+            conversations.map((conv) => (
+              <div
+                key={conv.id}
+                className={`sidebar-item ${conv.id === conversationId ? "active" : ""}`}
               >
-                <span className="sidebar-num">{String(n + 1).padStart(2, "0")}</span>
-                <span className="sidebar-label">{item.title}</span>
-              </button>
+                {renamingId === conv.id ? (
+                  <input
+                    className="sidebar-rename"
+                    value={renameText}
+                    autoFocus
+                    maxLength={200}
+                    onChange={(e) => setRenameText(e.target.value)}
+                    onBlur={commitRename}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") commitRename();
+                      if (e.key === "Escape") setRenamingId(null);
+                    }}
+                  />
+                ) : (
+                  <>
+                    <button className="sidebar-open" onClick={() => openConversation(conv)} title={conv.title}>
+                      <span className="sidebar-label">{openingId === conv.id ? "Opening…" : conv.title}</span>
+                      <span className="sidebar-date">{relativeDate(conv.updated_at)}</span>
+                    </button>
+                    <div className="sidebar-item-actions">
+                      <button className="sidebar-action" onClick={() => startRename(conv)} title="Rename" aria-label="Rename conversation">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" /></svg>
+                      </button>
+                      <button className="sidebar-action sidebar-action--danger" onClick={() => deleteConversation(conv)} title="Delete" aria-label="Delete conversation">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19a2 2 0 002 2h8a2 2 0 002-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" /></svg>
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
             ))
           )}
         </div>
@@ -976,6 +1295,21 @@ export default function Home() {
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" /></svg>
               History
             </button>
+            {authReady && (user ? (
+              <div className="user-chip">
+                <a className="user-chip-link" href="/account" title="Account">
+                  {avatarUrl(user) ? (
+                    <img className="user-avatar" src={avatarUrl(user)} alt="" referrerPolicy="no-referrer" />
+                  ) : (
+                    <span className="user-avatar user-avatar--fallback">{displayName(user).charAt(0).toUpperCase()}</span>
+                  )}
+                  <span className="user-name">{displayName(user)}</span>
+                </a>
+                <button className="signout-btn" onClick={signOut}>Sign out</button>
+              </div>
+            ) : (
+              <button className="signin-btn" onClick={() => signInWithGoogle()}>Sign in with Google</button>
+            ))}
           </div>
         </div>
 
@@ -997,6 +1331,12 @@ export default function Home() {
               {isEmpty ? (
                 <div className="chat-empty">
                   <div className="chat-empty-title">What do you want to model?</div>
+                  {authReady && !user && (
+                    <div className="chat-empty-signin">
+                      <p>Sign in to start modeling. Your conversations and models are saved to your account.</p>
+                      <button className="signin-btn" onClick={() => signInWithGoogle()}>Sign in with Google</button>
+                    </div>
+                  )}
                   <div className="chat-empty-examples">
                     {suggestions.map((s, i) => (
                       <button key={i} className="example-link" onClick={() => sendMessage(s)}>
@@ -1008,7 +1348,7 @@ export default function Home() {
               ) : (
                 <>
                   {messages.length > 2 && (
-                    <button className="clear-btn" onClick={() => setMessages([])}>Clear chat</button>
+                    <button className="clear-btn" onClick={newChat}>New chat</button>
                   )}
                   {messages.map((m, i) => {
                     const displayText = m.role === "assistant"
@@ -1079,19 +1419,24 @@ export default function Home() {
                     e.target.style.height = e.target.scrollHeight + "px";
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder="Describe a company or scenario to model..."
+                  placeholder={authReady && !user ? "Sign in to start modeling…" : "Describe a company or scenario to model..."}
+                  disabled={authReady && !user}
                   rows={1}
                 />
                 <button
                   className="send-btn"
                   onClick={() => sendMessage()}
-                  disabled={!input.trim() || loading}
+                  disabled={!user || !input.trim() || loading}
                 >
                   <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z" /></svg>
                 </button>
               </div>
+              {notice && <div className="notice-msg">{notice}</div>}
               {error && <div className="error-msg">{error}</div>}
-              <div className="composer-hint">Shift+Enter for new line · Enter to send</div>
+              <div className="composer-hint">
+                Shift+Enter for new line · Enter to send
+                {usage && ` · ${Math.max(0, usage.limit - usage.used)} of ${usage.limit} AI messages left today`}
+              </div>
             </div>
           </section>
 
@@ -1197,7 +1542,7 @@ export default function Home() {
               )}
 
               {latestModel?.type === "dcf" && dcfFields && liveDcfComputed && (
-                <div className="dcf-panel" ref={dcfPanelRef}>
+                <div className="dcf-panel" ref={dcfPanelRef} onBlur={() => restoreLastValid("dcf", setDcfFields)}>
                   <div className="dcf-block">
                     <div className="dcf-section-title">Assumptions</div>
                     <div className="dcf-assumptions-grid">
@@ -1388,7 +1733,7 @@ export default function Home() {
               )}
 
               {latestModel?.type === "lbo" && lboFields && liveLboComputed && (
-                <div className="dcf-panel" ref={lboPanelRef}>
+                <div className="dcf-panel" ref={lboPanelRef} onBlur={() => restoreLastValid("lbo", setLboFields)}>
                   <div className="dcf-block">
                     <div className="dcf-section-title">Assumptions</div>
                     <div className="dcf-assumptions-grid">
@@ -1660,7 +2005,7 @@ export default function Home() {
               )}
 
               {latestModel?.type === "unitEconomics" && ueFields && liveUeComputed && (
-                <div className="dcf-panel" ref={uePanelRef}>
+                <div className="dcf-panel" ref={uePanelRef} onBlur={() => restoreLastValid("ue", setUeFields)}>
                   <div className="dcf-block">
                     <div className="dcf-section-title">Assumptions</div>
                     <div className="dcf-assumptions-grid">
@@ -1800,7 +2145,7 @@ export default function Home() {
               )}
 
               {latestModel?.type === "capTable" && capFields && liveCapComputed && liveCapPayoutTable && (
-                <div className="dcf-panel" ref={capPanelRef}>
+                <div className="dcf-panel" ref={capPanelRef} onBlur={() => restoreLastValid("cap", setCapFields)}>
                   <div className="dcf-block">
                     <div className="dcf-section-title">Company</div>
                     <div className="dcf-assumptions-grid">
@@ -1981,6 +2326,7 @@ export default function Home() {
             </div>
           </section>
         </div>
+        <SiteFooter />
       </div>
 
       {/* Edit Assumptions Modal */}
