@@ -17,8 +17,9 @@ export default function PrivacyPage() {
           address, and profile picture.
         </li>
         <li>
-          <strong>Your conversations.</strong> The messages you send, the replies you receive, and the model
-          assumptions behind interactive models (including any edits you make in the model panel).
+          <strong>Your conversations.</strong> The messages you send, the replies you receive, the model
+          assumptions behind interactive models (including any edits you make in the model panel), and your
+          progress through Learn mode lessons, including practice answers you enter.
         </li>
         <li>
           <strong>Saved valuations.</strong> Any valuations you save, including the ticker, method, inputs, results,

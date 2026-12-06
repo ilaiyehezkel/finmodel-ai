@@ -1248,3 +1248,128 @@ a.history-btn { text-decoration: none; }
   .site-footer > span { display: none; }
   .site-footer { justify-content: center; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Build / Learn modes
+   ═══════════════════════════════════════════════════════════════ */
+
+.mode-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.mode-row { display: flex; align-items: center; gap: 6px; }
+.mode-desc { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
+.mode-help {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.1s, color 0.1s;
+}
+.mode-help:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Modes intro popup */
+.modes-intro { max-width: 520px; }
+.modes-intro-item { margin-bottom: 16px; }
+.modes-intro-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.modes-intro-tagline { font-size: 12.5px; color: var(--accent); margin: 2px 0 6px; }
+.modes-intro-item p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+/* ── Lesson controls under the latest step ───────────────────── */
+
+.lesson-controls {
+  margin: 4px 0 18px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lesson-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.lesson-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.1s, color 0.1s, opacity 0.1s;
+}
+.lesson-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+.lesson-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lesson-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.lesson-btn--primary:hover:not(:disabled) { opacity: 0.85; color: var(--accent-ink); }
+.lesson-hint { font-size: 11.5px; color: var(--text-3); }
+.lesson-note {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.lesson-practice { display: flex; gap: 8px; }
+.lesson-practice-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.lesson-practice-input:focus { outline: none; border-color: var(--accent); }
+
+/* ── Panel rows revealed step by step ────────────────────────── */
+
+.lesson-hidden { display: none !important; }
+.model-table tr.lesson-current td { background: var(--accent-soft); }
+.model-table tr.lesson-current td:first-child { box-shadow: inset 2px 0 0 var(--accent); color: var(--text); }
+.dcf-field.lesson-current > span { color: var(--accent); }
+.dcf-field.lesson-current .dcf-input { border-color: var(--accent); }
+.dcf-block.lesson-current-block { box-shadow: inset 2px 0 0 var(--accent); }
+
+/* ── Glossary terms (Learn mode) ─────────────────────────────── */
+
+.gloss {
+  position: relative;
+  border-bottom: 1px dotted var(--text-2);
+  cursor: help;
+  outline: none;
+}
+.gloss:hover::after,
+.gloss:focus::after {
+  content: attr(data-def);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 50;
+  width: max-content;
+  max-width: 260px;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+.gloss:focus { border-bottom-style: solid; border-bottom-color: var(--accent); }
+
+@media (max-width: 600px) {
+  .mode-desc { white-space: normal; max-width: 160px; }
+  .gloss:hover::after, .gloss:focus::after { max-width: 200px; }
+}

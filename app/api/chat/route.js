@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import { getSupabaseServerClient } from "../../../lib/supabase/server";
+import { postToClaude, callClaude } from "../../../lib/claude";
 import {
   consumeDailyMessage, LIMIT_REACHED_MESSAGE, DAILY_MESSAGE_LIMIT,
   consumeSafetyScreen, SAFETY_SCREEN_DAILY_LIMIT,
 } from "../../../lib/usage";
 import { SAFETY_PROMPT_SECTION, buildSafetyScreenRequest, parseClassifierVerdict } from "../../../lib/safety";
-import { isDCFRequest, isLBORequest, isUnitEconomicsRequest, isCapTableRequest } from "../../../lib/routing";
+import { routeFor } from "../../../lib/routing";
+import { buildLesson, renderStep, resolveStepIndex, allowedNumbers, isTemplateLesson, newLessonState } from "../../../lib/lessons";
+import {
+  AI_LESSON_PROMPT, aiLessonQuestionPrompt, lessonQuestionPrompt, parseStepHeader,
+  guardedReply, numbersFromUserText,
+} from "../../../lib/lessonAI";
 import { runChatPipeline } from "../../../lib/chatPipeline";
 import { validateAssumptions, computeDCF } from "../../../lib/dcf";
 import { validateAssumptions as validateLBOAssumptions, computeLBO } from "../../../lib/lbo";
@@ -68,8 +74,6 @@ const INTERP_SYSTEM_PROMPT = `You are a financial analyst writing the interpreta
 
 Use ONLY the numbers provided to you. Do not recalculate, round differently, estimate, or invent any figure that isn't given to you. Do not restate the raw assumptions. Be direct, with no fluff or disclaimers.`;
 
-const INTERP_SYSTEM_PROMPT_SIMPLE = INTERP_SYSTEM_PROMPT +
-  "\n\nIMPORTANT: Explain it in simple terms a teenager could understand. Avoid financial jargon, use a relatable analogy, and keep it conversational.";
 
 // Used only for LBO requests. Claude extracts raw assumptions from the
 // conversation — it never calculates anything; lib/lbo.js does all the math.
@@ -100,8 +104,6 @@ const LBO_INTERP_SYSTEM_PROMPT = `You are a financial analyst writing the interp
 
 Use ONLY the numbers provided to you. Do not recalculate, round differently, estimate, or invent any figure that isn't given to you. Do not restate the raw assumptions. Be direct, with no fluff or disclaimers.`;
 
-const LBO_INTERP_SYSTEM_PROMPT_SIMPLE = LBO_INTERP_SYSTEM_PROMPT +
-  "\n\nIMPORTANT: Explain it in simple terms a teenager could understand. Avoid financial jargon, use a relatable analogy, and keep it conversational.";
 
 // Used only for unit economics requests. Claude extracts raw assumptions
 // from the conversation — it never calculates anything; lib/unitEconomics.js
@@ -127,8 +129,6 @@ const UE_INTERP_SYSTEM_PROMPT = `You are a financial analyst writing the interpr
 
 Use ONLY the numbers provided to you. Do not recalculate, round differently, estimate, or invent any figure that isn't given to you. Do not restate the raw assumptions. If a "notes" field describing a unit conversion is present, mention it briefly. Be direct, with no fluff or disclaimers.`;
 
-const UE_INTERP_SYSTEM_PROMPT_SIMPLE = UE_INTERP_SYSTEM_PROMPT +
-  "\n\nIMPORTANT: Explain it in simple terms a teenager could understand. Avoid financial jargon, use a relatable analogy, and keep it conversational.";
 
 // Used only for cap table requests. Claude extracts raw assumptions from the
 // conversation — it never calculates anything; lib/capTable.js does all the math.
@@ -158,38 +158,6 @@ const CAPTABLE_INTERP_SYSTEM_PROMPT = `You are a financial analyst writing the i
 
 Use ONLY the numbers provided to you. Do not recalculate, round differently, estimate, or invent any figure that isn't given to you. Do not restate the raw assumptions. Be direct, with no fluff or disclaimers.`;
 
-const CAPTABLE_INTERP_SYSTEM_PROMPT_SIMPLE = CAPTABLE_INTERP_SYSTEM_PROMPT +
-  "\n\nIMPORTANT: Explain it in simple terms a teenager could understand. Avoid financial jargon, use a relatable analogy, and keep it conversational.";
-
-// Sends one Messages API request and returns the reply text.
-async function postToClaude(body) {
-  const response = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": process.env.ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify(body),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Claude API request failed (${response.status})`);
-  }
-
-  const data = await response.json();
-  return data.content?.find((block) => block.type === "text")?.text || "";
-}
-
-// Main model, used by every engine.
-function callClaude(system, messages, maxTokens) {
-  return postToClaude({
-    model: "claude-sonnet-4-6",
-    max_tokens: maxTokens,
-    system,
-    messages,
-  });
-}
 
 function extractJSON(text) {
   const match = text.match(/\{[\s\S]*\}/);
@@ -284,122 +252,111 @@ function summarizeCapTableForInterpretation(assumptions, computed) {
   };
 }
 
-// Runs the model pipeline. Returns { kind, assumptions, interpretation } for
-// deterministic models, or { reply } for everything else.
-async function generateResponse(messages, simpleMode) {
-  if (isDCFRequest(messages)) {
-    // 1. Claude extracts raw assumptions only — no math.
-    const assumptionsText = await callClaude(DCF_ASSUMPTIONS_PROMPT, messages, 700);
-    const assumptions = validateAssumptions(extractJSON(assumptionsText));
+// Assumption extraction and interpretation for each deterministic engine.
+// Claude only extracts raw assumptions; lib/*.js does every calculation.
+const ENGINES = {
+  dcf: {
+    extractPrompt: DCF_ASSUMPTIONS_PROMPT, extractTokens: 700, validate: validateAssumptions,
+    compute: computeDCF, summarize: summarizeForInterpretation, interpPrompt: INTERP_SYSTEM_PROMPT, label: "DCF",
+  },
+  lbo: {
+    extractPrompt: LBO_ASSUMPTIONS_PROMPT, extractTokens: 800, validate: validateLBOAssumptions,
+    compute: computeLBO, summarize: summarizeLBOForInterpretation, interpPrompt: LBO_INTERP_SYSTEM_PROMPT, label: "LBO",
+  },
+  unitEconomics: {
+    extractPrompt: UE_ASSUMPTIONS_PROMPT, extractTokens: 600, validate: validateUEAssumptions,
+    compute: computeUnitEconomics, summarize: summarizeUEForInterpretation, interpPrompt: UE_INTERP_SYSTEM_PROMPT, label: "unit economics",
+  },
+  capTable: {
+    extractPrompt: CAPTABLE_ASSUMPTIONS_PROMPT, extractTokens: 900, validate: validateCapTableAssumptions,
+    compute: computeCapTable, summarize: summarizeCapTableForInterpretation, interpPrompt: CAPTABLE_INTERP_SYSTEM_PROMPT, label: "cap table",
+  },
+};
 
-    // 2. lib/dcf.js performs every calculation deterministically.
-    const computed = computeDCF(assumptions);
+function validateForKind(kind, raw) {
+  return ENGINES[kind].validate(raw);
+}
+
+const LESSON_TITLES = { dcf: "DCF", lbo: "LBO", unitEconomics: "unit economics", capTable: "cap table" };
+
+const LESSON_QUESTION_FALLBACK =
+  "I can only use numbers from this model, and I couldn't answer that without inventing new ones. " +
+  "To see a different number's effect, change that assumption in the Model panel and I'll explain what moved. " +
+  "Or ask me what a term means, or press Next step when you're ready.";
+
+// Answers a message typed during an active lesson.
+async function answerLessonQuestion(messages, lesson, lessonAssumptions) {
+  const question = messages[messages.length - 1].content;
+  const history = messages.slice(Math.max(0, messages.length - 7), -1);
+
+  if (lesson.kind === "ai") {
+    const reply = await callClaude(aiLessonQuestionPrompt(lesson), messages, 600);
+    return { reply: reply || "No response generated.", aiLesson: parseStepHeader(reply) };
+  }
+
+  const { steps } = buildLesson(lesson.kind, lessonAssumptions);
+  const idx = resolveStepIndex(steps, lesson);
+  const soFar = steps.slice(0, idx + 1).map((_, i) => renderStep(lesson.kind, lessonAssumptions, i).text).join("\n\n---\n\n");
+  const allowed = [
+    ...allowedNumbers(lesson.kind, lessonAssumptions),
+    ...numbersFromUserText(question),
+    1, idx + 1, steps.length,
+  ];
+  const reply = await guardedReply({
+    system: lessonQuestionPrompt(LESSON_TITLES[lesson.kind], idx + 1, steps.length),
+    messages: [...history, { role: "user", content: `LESSON SO FAR:\n\n${soFar}\n\nMY MESSAGE: ${question}` }],
+    maxTokens: 400,
+    allowed,
+  });
+  return { reply: reply || LESSON_QUESTION_FALLBACK, lessonQuestion: true };
+}
+
+// Runs the model pipeline.
+//   Build mode, engine request:  { kind, assumptions, interpretation }
+//   Learn mode, engine request:  { kind, assumptions, lessonStart: true }
+//   Learn mode, anything else:   { reply, aiLesson } (an AI-written lesson step or a short answer)
+//   Active lesson:               a lesson answer ({ reply, ... })
+//   Build mode, anything else:   { reply }
+async function generateResponse(messages, { learn, lesson, lessonAssumptions }) {
+  if (lesson && !lesson.done) return answerLessonQuestion(messages, lesson, lessonAssumptions);
+
+  const kind = routeFor(messages);
+  if (kind !== "general") {
+    const engine = ENGINES[kind];
+    // 1. Claude extracts raw assumptions only — no math.
+    const assumptionsText = await callClaude(engine.extractPrompt, messages, engine.extractTokens);
+    const assumptions = engine.validate(extractJSON(assumptionsText));
+
+    // Learn mode: the lesson's first step is written from templates filled
+    // with engine values, so no further AI call is needed.
+    if (learn) return { kind, assumptions, lessonStart: true };
+
+    // 2. lib/*.js performs every calculation deterministically.
+    const computed = engine.compute(assumptions);
 
     // 3. Claude writes a short interpretation of the computed numbers only.
-    const summary = summarizeForInterpretation(assumptions, computed);
+    const summary = engine.summarize(assumptions, computed);
     const interpretation = await callClaude(
-      simpleMode ? INTERP_SYSTEM_PROMPT_SIMPLE : INTERP_SYSTEM_PROMPT,
+      engine.interpPrompt,
       [{
         role: "user",
-        content: `Here are the fully calculated DCF outputs. Write the interpretation using only these numbers:\n\n${JSON.stringify(summary, null, 2)}`,
+        content: `Here are the fully calculated ${engine.label} outputs. Write the interpretation using only these numbers:\n\n${JSON.stringify(summary, null, 2)}`,
       }],
       400
     );
-
     return {
-      kind: "dcf",
+      kind,
       assumptions,
       interpretation: interpretation.trim() || "Model calculated — see the panel for the full breakdown.",
     };
   }
 
-  if (isLBORequest(messages)) {
-    // 1. Claude extracts raw assumptions only — no math.
-    const assumptionsText = await callClaude(LBO_ASSUMPTIONS_PROMPT, messages, 800);
-    const assumptions = validateLBOAssumptions(extractJSON(assumptionsText));
-
-    // 2. lib/lbo.js performs every calculation deterministically.
-    const computed = computeLBO(assumptions);
-
-    // 3. Claude writes a short interpretation of the computed numbers only.
-    const summary = summarizeLBOForInterpretation(assumptions, computed);
-    const interpretation = await callClaude(
-      simpleMode ? LBO_INTERP_SYSTEM_PROMPT_SIMPLE : LBO_INTERP_SYSTEM_PROMPT,
-      [{
-        role: "user",
-        content: `Here are the fully calculated LBO outputs. Write the interpretation using only these numbers:\n\n${JSON.stringify(summary, null, 2)}`,
-      }],
-      400
-    );
-
-    return {
-      kind: "lbo",
-      assumptions,
-      interpretation: interpretation.trim() || "Model calculated — see the panel for the full breakdown.",
-    };
+  if (learn) {
+    const reply = await callClaude(AI_LESSON_PROMPT, messages, 600);
+    return { reply: reply || "No response generated.", aiLesson: parseStepHeader(reply) };
   }
 
-  if (isUnitEconomicsRequest(messages)) {
-    // 1. Claude extracts raw assumptions only — no math.
-    const assumptionsText = await callClaude(UE_ASSUMPTIONS_PROMPT, messages, 600);
-    const assumptions = validateUEAssumptions(extractJSON(assumptionsText));
-
-    // 2. lib/unitEconomics.js performs every calculation deterministically.
-    const computed = computeUnitEconomics(assumptions);
-
-    // 3. Claude writes a short interpretation of the computed numbers only.
-    const summary = summarizeUEForInterpretation(assumptions, computed);
-    const interpretation = await callClaude(
-      simpleMode ? UE_INTERP_SYSTEM_PROMPT_SIMPLE : UE_INTERP_SYSTEM_PROMPT,
-      [{
-        role: "user",
-        content: `Here are the fully calculated unit economics outputs. Write the interpretation using only these numbers:\n\n${JSON.stringify(summary, null, 2)}`,
-      }],
-      400
-    );
-
-    return {
-      kind: "unitEconomics",
-      assumptions,
-      interpretation: interpretation.trim() || "Model calculated — see the panel for the full breakdown.",
-    };
-  }
-
-  if (isCapTableRequest(messages)) {
-    // 1. Claude extracts raw assumptions only — no math.
-    const assumptionsText = await callClaude(CAPTABLE_ASSUMPTIONS_PROMPT, messages, 900);
-    const assumptions = validateCapTableAssumptions(extractJSON(assumptionsText));
-
-    // 2. lib/capTable.js performs every calculation deterministically.
-    const computed = computeCapTable(assumptions);
-
-    // 3. Claude writes a short interpretation of the computed numbers only.
-    const summary = summarizeCapTableForInterpretation(assumptions, computed);
-    const interpretation = await callClaude(
-      simpleMode ? CAPTABLE_INTERP_SYSTEM_PROMPT_SIMPLE : CAPTABLE_INTERP_SYSTEM_PROMPT,
-      [{
-        role: "user",
-        content: `Here are the fully calculated cap table outputs. Write the interpretation using only these numbers:\n\n${JSON.stringify(summary, null, 2)}`,
-      }],
-      400
-    );
-
-    return {
-      kind: "capTable",
-      assumptions,
-      interpretation: interpretation.trim() || "Model calculated — see the panel for the full breakdown.",
-    };
-  }
-
-  // ── Every other model type: unchanged single-call behavior ──
-  const reply = await callClaude(
-    simpleMode
-      ? SYSTEM_PROMPT + "\n\nIMPORTANT: Explain everything in simple terms a teenager can understand. Avoid financial jargon. Use relatable everyday analogies and concrete examples. Keep language conversational and clear."
-      : SYSTEM_PROMPT,
-    messages,
-    2000
-  );
-
+  const reply = await callClaude(SYSTEM_PROMPT, messages, 2000);
   return { reply: reply || "No response generated." };
 }
 
@@ -443,7 +400,8 @@ export async function POST(req) {
   if (!messages) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
-  const simpleMode = !!body.simpleMode;
+  // "Learn" in the UI; stored as mode "simple" so older conversations keep working.
+  const learn = !!body.simpleMode;
 
   if (!process.env.ANTHROPIC_API_KEY) {
     return NextResponse.json({ error: "Server is missing ANTHROPIC_API_KEY." }, { status: 500 });
@@ -455,13 +413,31 @@ export async function POST(req) {
   if (body.conversationId) {
     const { data } = await supabase
       .from("conversations")
-      .select("id, title, mode, updated_at")
+      .select("id, title, mode, updated_at, lesson_state")
       .eq("id", body.conversationId)
       .maybeSingle();
     if (!data) {
       return NextResponse.json({ error: "Conversation not found." }, { status: 404 });
     }
     conversation = data;
+  }
+
+  // An active lesson: typed messages are questions about it. Template lessons
+  // need the model's current assumptions (the panel's live values if sent,
+  // otherwise the saved ones).
+  const lesson = conversation?.lesson_state && !conversation.lesson_state.done ? conversation.lesson_state : null;
+  let lessonAssumptions = null;
+  if (lesson && isTemplateLesson(lesson.kind)) {
+    let raw = body.lessonAssumptions;
+    if (!raw) {
+      const { data: root } = await supabase
+        .from("messages")
+        .select("model_data")
+        .eq("id", lesson.rootMessageId)
+        .maybeSingle();
+      raw = root?.model_data?.assumptions;
+    }
+    lessonAssumptions = validateForKind(lesson.kind, raw);
   }
 
   const userText = messages[messages.length - 1].content;
@@ -475,7 +451,7 @@ export async function POST(req) {
     classify: async (msgs) => parseClassifierVerdict(await postToClaude(buildSafetyScreenRequest(msgs))),
     consumeSafetyScreen: () => consumeSafetyScreen(supabase, SAFETY_SCREEN_DAILY_LIMIT),
     consumeUsage: () => consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT),
-    generate: (msgs) => generateResponse(msgs, simpleMode),
+    generate: (msgs) => generateResponse(msgs, { learn, lesson, lessonAssumptions }),
   });
 
   if (outcome.status === "usage_error") {
@@ -492,14 +468,20 @@ export async function POST(req) {
   }
 
   const safetyResponse = outcome.status === "crisis";
-  const result = outcome.result;
+  const result = { ...outcome.result };
   const usage = outcome.usage;
+
+  // A new Learn mode lesson: its first step is template text from the engine.
+  if (result.lessonStart) {
+    result.interpretation = renderStep(result.kind, result.assumptions, 0).text;
+  }
 
   // Save the exchange. A save failure shouldn't throw away a good answer,
   // so we still return it and tell the client it wasn't saved.
   const isStructured = STRUCTURED_KINDS.includes(result.kind);
   let saved = false;
   let assistantMessageId = null;
+  let lessonState;
   try {
     if (!conversation) {
       const { data, error } = await supabase
@@ -508,9 +490,9 @@ export async function POST(req) {
           user_id: user.id,
           // Don't put a sensitive message in the sidebar title.
           title: safetyResponse ? "New conversation" : titleFrom(userText),
-          mode: simpleMode ? "simple" : "pro",
+          mode: learn ? "simple" : "pro",
         })
-        .select("id, title, mode, updated_at")
+        .select("id, title, mode, updated_at, lesson_state")
         .single();
       if (error) throw error;
       conversation = data;
@@ -530,16 +512,53 @@ export async function POST(req) {
       .select("id, role");
     if (error) throw error;
     assistantMessageId = rows?.find((r) => r.role === "assistant")?.id ?? null;
+
+    // Lesson progress, saved with the conversation.
+    lessonState = nextLessonState(lesson, result, assistantMessageId);
+    if (lessonState !== undefined) {
+      const { error: lsErr } = await supabase
+        .from("conversations")
+        .update({ lesson_state: lessonState })
+        .eq("id", conversation.id);
+      if (lsErr) throw lsErr;
+    }
     saved = true;
   } catch {
     saved = false;
   }
 
+  delete result.lessonStart;
+  delete result.aiLesson;
+  delete result.lessonQuestion;
   return NextResponse.json({
     ...result,
-    conversation: conversation ? { ...conversation, updated_at: new Date().toISOString() } : null,
+    conversation: conversation
+      ? { id: conversation.id, title: conversation.title, mode: conversation.mode, updated_at: new Date().toISOString() }
+      : null,
     assistantMessageId,
+    lessonState,
     saved,
     usage,
   });
+}
+
+// The conversation's lesson state after this reply, or undefined if unchanged.
+function nextLessonState(lesson, result, assistantMessageId) {
+  if (result.lessonStart && assistantMessageId) {
+    return newLessonState(result.kind, assistantMessageId, result.assumptions);
+  }
+  const header = result.aiLesson;
+  if (!header || !assistantMessageId) return undefined;
+  if (!lesson) {
+    // An AI-written lesson starts (Learn mode, model without an engine).
+    return {
+      v: 1, kind: "ai", rootMessageId: assistantMessageId, title: header.title,
+      stepIndex: header.step - 1, total: header.total, done: false, practice: null,
+    };
+  }
+  if (lesson.kind === "ai" && header.step - 1 > lesson.stepIndex) {
+    // The user asked to continue in their own words.
+    return { ...lesson, stepIndex: header.step - 1, total: header.total, title: header.title, practice: null };
+  }
+  return undefined;
 }

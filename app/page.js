@@ -11,6 +11,8 @@ import { buildDCFWorkbook, buildLBOWorkbook, buildUnitEconomicsWorkbook, buildCa
 import { getSupabaseBrowserClient } from "../lib/supabase/client";
 import { signInWithGoogle, displayName, avatarUrl } from "../lib/supabase/auth";
 import SiteFooter from "./SiteFooter";
+import { revealState, rowVisibility, changeNote, renderStep as renderLessonStep, isTemplateLesson } from "../lib/lessons";
+import { annotateGlossary } from "../lib/glossary";
 import { resolveFields, sameFields } from "../lib/fields";
 
 // ── Templates ───────────────────────────────────────────────────
@@ -86,17 +88,32 @@ const STRUCTURED_KINDS = ["dcf", "lbo", "unitEconomics", "capTable"];
 
 // ── Suggestions ─────────────────────────────────────────────────
 
-const PRO_SUGGESTIONS = [
+const BUILD_SUGGESTIONS = [
   "Build a DCF model for a SaaS company with $2M ARR growing 80% YoY",
   "Model a cap table for a startup raising a $3M seed at $12M pre-money",
   "Calculate LTV/CAC ratio given $50 monthly revenue, 85% retention, $200 CAC",
 ];
 
-const SIMPLE_SUGGESTIONS = [
-  "Walk me through a DCF model step by step",
-  "Explain what a cap table is and build me a simple one",
-  "What is LTV and CAC? Show me an example",
+const LEARN_SUGGESTIONS = [
+  "Teach me a DCF for a SaaS company with $2M ARR growing 80% a year",
+  "Teach me a cap table for a startup raising a $3M seed at $12M pre-money",
+  "Teach me unit economics with $50 monthly revenue, 85% retention and $200 CAC",
 ];
+
+// The two modes. Conversations store them as "pro" (Build) and "simple"
+// (Learn), so conversations saved before the rename keep working.
+const MODES = {
+  build: {
+    label: "Build",
+    tagline: "Get the full model instantly.",
+    intro: "Describe a company or scenario and get the complete model right away, with every table filled in. Change any assumption in the Model panel and everything recalculates.",
+  },
+  learn: {
+    label: "Learn",
+    tagline: "Build it step by step and understand every number.",
+    intro: "The model is built one step at a time, and each step explains which numbers are assumptions, which are calculated, and why they matter. Go at your own pace, ask questions whenever you like, or try calculating a number yourself.",
+  },
+};
 
 // ── Table utilities ─────────────────────────────────────────────
 
@@ -746,6 +763,12 @@ export default function Home() {
   // Friendly, non-error notices (e.g. daily limit reached).
   const [notice, setNotice] = useState(null);
   const [usage, setUsage] = useState(null);
+  // Learn mode lesson progress for the open conversation (saved with it).
+  const [lessonState, setLessonState] = useState(null);
+  const [lessonBusy, setLessonBusy] = useState(false);
+  const [practiceAnswer, setPracticeAnswer] = useState("");
+  // First-visit popup explaining Build and Learn.
+  const [showModesIntro, setShowModesIntro] = useState(false);
 
   const bottomRef = useRef(null);
   const msgRefs = useRef({});
@@ -826,6 +849,34 @@ export default function Home() {
     }
   }, [user?.id]);
 
+  // Show the modes popup once per account: the dismissal is saved on the
+  // user's profile.
+  useEffect(() => {
+    if (!user) {
+      setShowModesIntro(false);
+      return;
+    }
+    let cancelled = false;
+    getSupabaseBrowserClient()
+      .from("profiles")
+      .select("modes_intro_seen_at")
+      .eq("id", user.id)
+      .maybeSingle()
+      .then(({ data, error: profileErr }) => {
+        if (!cancelled && !profileErr && data && !data.modes_intro_seen_at) setShowModesIntro(true);
+      });
+    return () => { cancelled = true; };
+  }, [user?.id]);
+
+  const dismissModesIntro = async () => {
+    setShowModesIntro(false);
+    if (!user) return;
+    await getSupabaseBrowserClient()
+      .from("profiles")
+      .update({ modes_intro_seen_at: new Date().toISOString() })
+      .eq("id", user.id);
+  };
+
   const resetWorkspace = () => {
     flushPanelSave();
     panelBaselineRef.current = {};
@@ -839,12 +890,15 @@ export default function Home() {
     setCapMsgIdx(null);
     setError(null);
     setLoading(false);
+    setLessonBusy(false);
+    setPracticeAnswer("");
   };
 
   const newChat = () => {
     resetWorkspace();
     setMessages([]);
     setConversationId(null);
+    setLessonState(null);
     setSidebarOpen(false);
     setMobileTab("chat");
   };
@@ -852,11 +906,15 @@ export default function Home() {
   const openConversation = async (conv) => {
     if (openingId) return;
     setOpeningId(conv.id);
-    const { data, error: loadErr } = await getSupabaseBrowserClient()
-      .from("messages")
-      .select("id, role, content, model_data")
-      .eq("conversation_id", conv.id)
-      .order("id", { ascending: true });
+    const supabase = getSupabaseBrowserClient();
+    const [{ data, error: loadErr }, { data: convRow }] = await Promise.all([
+      supabase
+        .from("messages")
+        .select("id, role, content, model_data")
+        .eq("conversation_id", conv.id)
+        .order("id", { ascending: true }),
+      supabase.from("conversations").select("lesson_state").eq("id", conv.id).maybeSingle(),
+    ]);
     setOpeningId(null);
     if (loadErr) {
       setError("Could not open that conversation. Please try again.");
@@ -865,6 +923,8 @@ export default function Home() {
     resetWorkspace();
     setMessages(data.map(messageFromRow));
     setConversationId(conv.id);
+    // Continue the lesson from the step it was on.
+    setLessonState(convRow?.lesson_state ?? null);
     setSimpleMode(conv.mode === "simple");
     setSidebarOpen(false);
     setMobileTab("chat");
@@ -1064,6 +1124,71 @@ export default function Home() {
     return () => window.removeEventListener("pagehide", flush);
   }, []);
 
+  // ── Learn mode lesson ──
+  const lessonActive = !!lessonState && !lessonState.done;
+  const templateLesson = lessonActive && isTemplateLesson(lessonState.kind);
+  // The lesson's model, with the panel's live (possibly edited) assumptions.
+  const lessonLive = templateLesson && panelState && panelState.kind === lessonState.kind &&
+    panelState.messageId === lessonState.rootMessageId
+    ? panelState.assumptions
+    : null;
+  // Which panel rows the lesson has reached (null = show everything).
+  const reveal = lessonLive ? revealState(lessonState.kind, lessonLive, lessonState) : null;
+  const lr = (key, base = "") => {
+    const v = rowVisibility(reveal, key);
+    const extra = v === "hidden" ? "lesson-hidden" : v === "current" ? "lesson-current" : "";
+    return [base, extra].filter(Boolean).join(" ") || undefined;
+  };
+  const lb = (keys) => {
+    const vis = keys.map((k) => rowVisibility(reveal, k));
+    if (vis.every((v) => v === "hidden")) return "dcf-block lesson-hidden";
+    return vis.includes("current") ? "dcf-block lesson-current-block" : "dcf-block";
+  };
+  // The current step (for its practice button and position).
+  const lessonStep = templateLesson && (lessonLive || lessonState.stepAssumptions)
+    ? renderLessonStep(lessonState.kind, lessonLive || lessonState.stepAssumptions, reveal ? reveal.index : lessonState.stepIndex || 0)
+    : null;
+  // If the user edits an assumption mid-lesson, explain what it changed.
+  const lessonNote = lessonLive && lessonState.stepAssumptions
+    ? changeNote(lessonState.kind, lessonState.stepAssumptions, lessonLive, lessonStep?.id)
+    : null;
+
+  const lessonAction = async (action, extra = {}) => {
+    if (!conversationId || lessonBusy || loading) return;
+    setLessonBusy(true);
+    setError(null);
+    setNotice(null);
+    flushPanelSave();
+    const session = chatSessionRef.current;
+    try {
+      const res = await fetch("/api/lesson", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ conversationId, action, assumptions: lessonLive || undefined, ...extra }),
+      });
+      const data = await res.json();
+      if (res.status === 401) setUser(null);
+      if (data.usage) setUsage(data.usage);
+      if (session !== chatSessionRef.current) return;
+      if (data.limitReached) {
+        setNotice(data.error);
+        return;
+      }
+      if (!res.ok) throw new Error(data.error || "Request failed");
+      setMessages((prev) => [...prev, ...data.messages.map((m) => ({ id: m.id, role: m.role, content: m.content }))]);
+      setLessonState(data.lessonState);
+      if (action === "check") setPracticeAnswer("");
+      setConversations((list) => {
+        const conv = list.find((c) => c.id === conversationId);
+        return conv ? [{ ...conv, updated_at: new Date().toISOString() }, ...list.filter((c) => c.id !== conversationId)] : list;
+      });
+    } catch (err) {
+      if (session === chatSessionRef.current) setError(err.message);
+    } finally {
+      if (session === chatSessionRef.current) setLessonBusy(false);
+    }
+  };
+
   const updateCapField = (key, value) => {
     setCapFields((f) => ({ ...f, [key]: value }));
   };
@@ -1112,7 +1237,7 @@ export default function Home() {
 
   const sendMessage = async (text) => {
     const userMsg = text !== undefined ? text : input.trim();
-    if (!userMsg || loading) return;
+    if (!userMsg || loading || lessonBusy) return;
     if (!user) {
       signInWithGoogle();
       return;
@@ -1132,7 +1257,9 @@ export default function Home() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next, simpleMode, conversationId }),
+        // During a lesson, typed messages are questions about it; the server
+        // answers using the panel's current assumptions.
+        body: JSON.stringify({ messages: next, simpleMode, conversationId, lessonAssumptions: lessonLive || undefined }),
       });
       const data = await res.json();
       if (res.status === 401) setUser(null);
@@ -1156,6 +1283,7 @@ export default function Home() {
       if (session !== chatSessionRef.current) return;
 
       if (data.conversation) setConversationId(data.conversation.id);
+      if ("lessonState" in data) setLessonState(data.lessonState);
       if (STRUCTURED_KINDS.includes(data.kind)) {
         setMessages([...next, {
           id: data.assistantMessageId,
@@ -1206,7 +1334,8 @@ export default function Home() {
   };
 
   const isEmpty = messages.length === 0;
-  const suggestions = simpleMode ? SIMPLE_SUGGESTIONS : PRO_SUGGESTIONS;
+  const suggestions = simpleMode ? LEARN_SUGGESTIONS : BUILD_SUGGESTIONS;
+  const mode = simpleMode ? MODES.learn : MODES.build;
 
   return (
     <>
@@ -1277,19 +1406,27 @@ export default function Home() {
         <div className="topbar">
           <span className="wordmark">FinModel</span>
           <div className="topbar-right">
-            <div className="mode-toggle">
-              <button
-                className={`mode-btn ${!simpleMode ? "active" : ""}`}
-                onClick={() => setSimpleMode(false)}
-              >
-                Pro
-              </button>
-              <button
-                className={`mode-btn ${simpleMode ? "active" : ""}`}
-                onClick={() => setSimpleMode(true)}
-              >
-                Simple
-              </button>
+            <div className="mode-wrap">
+              <div className="mode-row">
+                <div className="mode-toggle" role="group" aria-label="Mode">
+                  <button
+                    className={`mode-btn ${!simpleMode ? "active" : ""}`}
+                    onClick={() => setSimpleMode(false)}
+                    aria-pressed={!simpleMode}
+                  >
+                    {MODES.build.label}
+                  </button>
+                  <button
+                    className={`mode-btn ${simpleMode ? "active" : ""}`}
+                    onClick={() => setSimpleMode(true)}
+                    aria-pressed={simpleMode}
+                  >
+                    {MODES.learn.label}
+                  </button>
+                </div>
+                <button className="mode-help" onClick={() => setShowModesIntro(true)} aria-label="What do Build and Learn mean?" title="What do Build and Learn mean?">?</button>
+              </div>
+              <div className="mode-desc">{mode.tagline}</div>
             </div>
             <button className="history-btn" onClick={() => setSidebarOpen((o) => !o)}>
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" /></svg>
@@ -1354,6 +1491,8 @@ export default function Home() {
                     const displayText = m.role === "assistant"
                       ? (stripTables(m.content) || "Model updated — see the Model panel.")
                       : m.content;
+                    const html = formatMessage(displayText);
+                    const isLessonRoot = !!lessonState && m.id != null && m.id === lessonState.rootMessageId;
                     return (
                       <div
                         key={i}
@@ -1363,10 +1502,15 @@ export default function Home() {
                         <div className="message-label">{m.role === "user" ? "You" : "Analyst"}</div>
                         <div
                           className="message-content"
-                          dangerouslySetInnerHTML={{ __html: formatMessage(displayText) }}
+                          // Learn mode: finance terms get a dotted underline with a definition.
+                          dangerouslySetInnerHTML={{ __html: simpleMode && m.role === "assistant" ? annotateGlossary(html) : html }}
                         />
                         {STRUCTURED_KINDS.includes(m.kind) && (
-                          <p className="chat-model-note">The full interactive model is in the Model panel →</p>
+                          <p className="chat-model-note">
+                            {isLessonRoot && lessonActive
+                              ? "Watch the Model panel build up as you go →"
+                              : "The full interactive model is in the Model panel →"}
+                          </p>
                         )}
                         {m.role === "assistant" && (
                           <div className="msg-foot">
@@ -1378,11 +1522,58 @@ export default function Home() {
                       </div>
                     );
                   })}
-                  {loading && (
+                  {(loading || lessonBusy) && (
                     <div className="message assistant">
                       <div className="message-label">Analyst</div>
                       <div className="typing-indicator">
                         <span /><span /><span />
+                      </div>
+                    </div>
+                  )}
+                  {lessonActive && !loading && !lessonBusy && (
+                    <div className="lesson-controls">
+                      {lessonNote && <div className="lesson-note">{lessonNote}</div>}
+                      {templateLesson && lessonState.practice && (
+                        <form
+                          className="lesson-practice"
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            if (practiceAnswer.trim()) lessonAction("check", { answer: practiceAnswer });
+                          }}
+                        >
+                          <input
+                            className="lesson-practice-input"
+                            value={practiceAnswer}
+                            onChange={(e) => setPracticeAnswer(e.target.value)}
+                            placeholder="Your answer, e.g. 1.25M or 12.5%"
+                            inputMode="decimal"
+                            maxLength={40}
+                            aria-label="Your answer"
+                          />
+                          <button className="lesson-btn lesson-btn--primary" type="submit" disabled={!practiceAnswer.trim()}>
+                            Check
+                          </button>
+                        </form>
+                      )}
+                      <div className="lesson-buttons">
+                        <button className="lesson-btn lesson-btn--primary" onClick={() => lessonAction("next")}>Next step</button>
+                        <button className="lesson-btn" onClick={() => lessonAction("explain")}>Explain that differently</button>
+                        {(lessonState.kind === "ai" || lessonStep?.hasPractice) && (
+                          <button
+                            className="lesson-btn"
+                            onClick={() => lessonAction("practice")}
+                            disabled={templateLesson && !!lessonState.practice}
+                          >
+                            Try it yourself
+                          </button>
+                        )}
+                      </div>
+                      <div className="lesson-hint">
+                        {lessonStep
+                          ? `Step ${lessonStep.index + 1} of ${lessonStep.total}`
+                          : `Step ${(lessonState.stepIndex || 0) + 1} of ${lessonState.total}`}
+                        {" · "}Ask a question any time in the box below.
+                        {templateLesson && " Next step is free; only AI answers use your daily messages."}
                       </div>
                     </div>
                   )}
@@ -1419,14 +1610,22 @@ export default function Home() {
                     e.target.style.height = e.target.scrollHeight + "px";
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder={authReady && !user ? "Sign in to start modeling…" : "Describe a company or scenario to model..."}
+                  placeholder={
+                    authReady && !user
+                      ? "Sign in to start modeling…"
+                      : lessonActive
+                        ? "Ask a question about this step…"
+                        : simpleMode
+                          ? "What would you like to learn to model?"
+                          : "Describe a company or scenario to model..."
+                  }
                   disabled={authReady && !user}
                   rows={1}
                 />
                 <button
                   className="send-btn"
                   onClick={() => sendMessage()}
-                  disabled={!user || !input.trim() || loading}
+                  disabled={!user || !input.trim() || loading || lessonBusy}
                 >
                   <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z" /></svg>
                 </button>
@@ -1543,10 +1742,10 @@ export default function Home() {
 
               {latestModel?.type === "dcf" && dcfFields && liveDcfComputed && (
                 <div className="dcf-panel" ref={dcfPanelRef} onBlur={() => restoreLastValid("dcf", setDcfFields)}>
-                  <div className="dcf-block">
+                  <div className={lb(["in.companyName", "in.baseRevenue", "in.ebitdaMargin", "in.taxRate", "in.daPct", "in.capexPct", "in.nwcPct", "in.wacc", "in.terminalGrowth", "in.netDebt", "in.sharesOutstanding"])}>
                     <div className="dcf-section-title">Assumptions</div>
                     <div className="dcf-assumptions-grid">
-                      <label className="dcf-field dcf-field--wide">
+                      <label className={lr("in.companyName", "dcf-field dcf-field--wide")}>
                         <span>Company name</span>
                         <input
                           className="dcf-input dcf-input-text"
@@ -1566,7 +1765,7 @@ export default function Home() {
                         ["netDebt", "Net debt ($)"],
                         ["sharesOutstanding", "Shares outstanding"],
                       ].map(([key, label]) => (
-                        <label className="dcf-field" key={key}>
+                        <label className={lr("in." + key, "dcf-field")} key={key}>
                           <span>{label}</span>
                           <input
                             className="dcf-input"
@@ -1578,7 +1777,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["growth", "revenue", "ebitda", "da", "ebit", "taxes", "nopat", "capex", "nwc", "ufcf", "discountFactor", "pv"])}>
                     <div className="dcf-section-title">5-year projection</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -1589,7 +1788,7 @@ export default function Home() {
                           </tr>
                         </thead>
                         <tbody>
-                          <tr>
+                          <tr className={lr("growth", "")}>
                             <td>Revenue growth</td>
                             {dcfFields.growth.map((g, gi) => (
                               <td key={gi} className="cell-num dcf-cell-editable">
@@ -1601,47 +1800,47 @@ export default function Home() {
                               </td>
                             ))}
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("revenue", "row-section")}>
                             <td>Revenue</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.revenue)}</td>)}
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("ebitda", "row-section")}>
                             <td>EBITDA</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.ebitda)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("da", "")}>
                             <td>D&A</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.da)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("ebit", "")}>
                             <td>EBIT</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.ebit)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("taxes", "")}>
                             <td>Taxes</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.taxes)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("nopat", "")}>
                             <td>NOPAT</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.nopat)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("capex", "")}>
                             <td>CapEx</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.capex)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("nwc", "")}>
                             <td>Change in NWC</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.nwcChange)}</td>)}
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("ufcf", "row-total")}>
                             <td>Unlevered free cash flow</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.ufcf)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("discountFactor", "")}>
                             <td>Discount factor</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{y.discountFactor.toFixed(3)}</td>)}
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("pv", "row-total")}>
                             <td>Present value of FCF</td>
                             {liveDcfComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.pv)}</td>)}
                           </tr>
@@ -1650,16 +1849,16 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["sumPV", "terminalValue", "pvTerminal", "ev", "lessNetDebt", "equity", "shares", "price"])}>
                     <div className="dcf-section-title">Valuation</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
                         <tbody>
-                          <tr>
+                          <tr className={lr("sumPV", "")}>
                             <td>Sum of PV (Years 1–5)</td>
                             <td className="cell-num">{formatMoney(liveDcfComputed.sumPV)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("terminalValue", "")}>
                             <td>Terminal value</td>
                             <td className="cell-num">
                               {liveDcfComputed.terminalValid
@@ -1667,27 +1866,27 @@ export default function Home() {
                                 : <span className="dcf-error">WACC ≤ terminal growth</span>}
                             </td>
                           </tr>
-                          <tr>
+                          <tr className={lr("pvTerminal", "")}>
                             <td>PV of terminal value</td>
                             <td className="cell-num">{liveDcfComputed.terminalValid ? formatMoney(liveDcfComputed.pvTerminalValue) : "—"}</td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("ev", "row-total")}>
                             <td>Enterprise value</td>
                             <td className="cell-num">{liveDcfComputed.terminalValid ? formatMoney(liveDcfComputed.enterpriseValue) : "—"}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("lessNetDebt", "")}>
                             <td>Less: net debt</td>
                             <td className="cell-num">{formatMoney(-liveDcfAssumptions.netDebt)}</td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("equity", "row-total")}>
                             <td>Equity value</td>
                             <td className="cell-num">{liveDcfComputed.terminalValid ? formatMoney(liveDcfComputed.equityValue) : "—"}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("shares", "")}>
                             <td>Shares outstanding</td>
                             <td className="cell-num">{liveDcfAssumptions.sharesOutstanding.toLocaleString("en-US")}</td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("price", "row-total")}>
                             <td>Implied share price</td>
                             <td className="cell-num dcf-price-highlight">
                               {liveDcfComputed.terminalValid
@@ -1700,7 +1899,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["sensitivity"])}>
                     <div className="dcf-section-title">Sensitivity — implied share price</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -1734,10 +1933,10 @@ export default function Home() {
 
               {latestModel?.type === "lbo" && lboFields && liveLboComputed && (
                 <div className="dcf-panel" ref={lboPanelRef} onBlur={() => restoreLastValid("lbo", setLboFields)}>
-                  <div className="dcf-block">
+                  <div className={lb(["in.companyName", "in.entryRevenue", "in.ebitdaMargin", "in.daPct", "in.capexPct", "in.nwcPct", "in.taxRate", "in.entryMultiple", "in.exitMultiple", "in.holdingPeriod", "in.feePct", "in.minCash", "in.seniorMultiple", "in.seniorRate", "in.seniorAmortPct", "in.subMultiple", "in.subRate", "in.sweepPct"])}>
                     <div className="dcf-section-title">Assumptions</div>
                     <div className="dcf-assumptions-grid">
-                      <label className="dcf-field dcf-field--wide">
+                      <label className={lr("in.companyName", "dcf-field dcf-field--wide")}>
                         <span>Company name</span>
                         <input
                           className="dcf-input dcf-input-text"
@@ -1764,7 +1963,7 @@ export default function Home() {
                         ["subRate", "Sub debt interest rate (%)"],
                         ["sweepPct", "Cash sweep (% of excess FCF)"],
                       ].map(([key, label]) => (
-                        <label className="dcf-field" key={key}>
+                        <label className={lr("in." + key, "dcf-field")} key={key}>
                           <span>{label}</span>
                           <input
                             className="dcf-input"
@@ -1776,40 +1975,40 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["su.entryEbitda", "su.entryEV", "su.fees", "su.minCash", "su.uses", "su.senior", "su.sub", "su.equity"])}>
                     <div className="dcf-section-title">Sources & uses</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
                         <tbody>
-                          <tr>
+                          <tr className={lr("su.entryEbitda", "")}>
                             <td>Entry EBITDA</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.sourcesUses.entryEbitda)}</td>
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("su.entryEV", "row-section")}>
                             <td>Entry enterprise value</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.sourcesUses.entryEV)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("su.fees", "")}>
                             <td>Transaction fees</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.sourcesUses.transactionFees)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("su.minCash", "")}>
                             <td>Minimum cash</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.sourcesUses.minCash)}</td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("su.uses", "row-total")}>
                             <td>Total uses</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.sourcesUses.uses)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("su.senior", "")}>
                             <td>Senior debt</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.sourcesUses.seniorDebt)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("su.sub", "")}>
                             <td>Sub debt</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.sourcesUses.subDebt)}</td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("su.equity", "row-total")}>
                             <td>Sponsor equity (plug)</td>
                             <td className="cell-num">
                               {liveLboComputed.valid
@@ -1822,7 +2021,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["growth", "revenue", "ebitda", "da", "ebit", "interest", "taxes", "netIncome", "capex", "nwc", "fcf", "seniorBegin", "amort", "sweep", "seniorEnd", "subBalance", "cash", "netDebt", "leverage", "coverage"])}>
                     <div className="dcf-section-title">5-year projection & debt schedule</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -1833,7 +2032,7 @@ export default function Home() {
                           </tr>
                         </thead>
                         <tbody>
-                          <tr>
+                          <tr className={lr("growth", "")}>
                             <td>Revenue growth</td>
                             {lboFields.growth.map((g, gi) => (
                               <td key={gi} className="cell-num dcf-cell-editable">
@@ -1845,79 +2044,79 @@ export default function Home() {
                               </td>
                             ))}
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("revenue", "row-section")}>
                             <td>Revenue</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.revenue)}</td>)}
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("ebitda", "row-section")}>
                             <td>EBITDA</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.ebitda)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("da", "")}>
                             <td>D&A</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.da)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("ebit", "")}>
                             <td>EBIT</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.ebit)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("interest", "")}>
                             <td>Interest expense</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.interestExpense)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("taxes", "")}>
                             <td>Taxes</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.taxes)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("netIncome", "")}>
                             <td>Net income</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.netIncome)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("capex", "")}>
                             <td>CapEx</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.capex)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("nwc", "")}>
                             <td>Change in NWC</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.nwcChange)}</td>)}
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("fcf", "row-total")}>
                             <td>FCF for debt paydown</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.fcfForDebtPaydown)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("seniorBegin", "")}>
                             <td>Senior debt, beginning</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.seniorBeginBalance)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("amort", "")}>
                             <td>Mandatory amortization</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.mandatoryAmort)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("sweep", "")}>
                             <td>Cash sweep</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.cashSweep)}</td>)}
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("seniorEnd", "row-section")}>
                             <td>Senior debt, ending</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.seniorEndBalance)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("subBalance", "")}>
                             <td>Sub debt balance</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.subEndBalance)}</td>)}
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("cash", "row-section")}>
                             <td>Cash balance</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.cash)}</td>)}
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("netDebt", "row-total")}>
                             <td>Net debt</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMoney(y.netDebt)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("leverage", "")}>
                             <td>Total debt / EBITDA</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMultiple(y.debtToEbitda)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("coverage", "")}>
                             <td>EBITDA / interest</td>
                             {liveLboComputed.years.map((y) => <td key={y.year} className="cell-num">{formatMultiple(y.interestCoverage)}</td>)}
                           </tr>
@@ -1926,32 +2125,32 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["exit.exitEbitda", "exit.exitEV", "exit.exitNetDebt", "exit.exitEquity", "exit.proceeds", "exit.moic", "exit.irr"])}>
                     <div className="dcf-section-title">Exit & returns (Year {liveLboComputed.exit.year})</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
                         <tbody>
-                          <tr>
+                          <tr className={lr("exit.exitEbitda", "")}>
                             <td>Exit EBITDA</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.exit.exitEbitda)}</td>
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("exit.exitEV", "row-section")}>
                             <td>Exit enterprise value</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.exit.exitEV)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("exit.exitNetDebt", "")}>
                             <td>Exit net debt</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.exit.exitNetDebt)}</td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("exit.exitEquity", "row-total")}>
                             <td>Exit equity value</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.exit.exitEquityValue)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("exit.proceeds", "")}>
                             <td>Sponsor proceeds</td>
                             <td className="cell-num">{formatMoney(liveLboComputed.exit.sponsorProceeds)}</td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("exit.moic", "row-total")}>
                             <td>MOIC</td>
                             <td className="cell-num dcf-price-highlight">
                               {liveLboComputed.valid
@@ -1959,7 +2158,7 @@ export default function Home() {
                                 : <span className="dcf-error">n/a</span>}
                             </td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("exit.irr", "row-total")}>
                             <td>IRR</td>
                             <td className="cell-num dcf-price-highlight">
                               {liveLboComputed.valid && liveLboComputed.returns.irr !== null
@@ -1972,7 +2171,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["sensitivity"])}>
                     <div className="dcf-section-title">Sensitivity — sponsor IRR</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -2006,10 +2205,10 @@ export default function Home() {
 
               {latestModel?.type === "unitEconomics" && ueFields && liveUeComputed && (
                 <div className="dcf-panel" ref={uePanelRef} onBlur={() => restoreLastValid("ue", setUeFields)}>
-                  <div className="dcf-block">
+                  <div className={lb(["in.companyName", "in.arpu", "in.grossMargin", "in.monthlyChurn", "in.cac", "in.monthlyDiscountRate", "in.projectionMonths"])}>
                     <div className="dcf-section-title">Assumptions</div>
                     <div className="dcf-assumptions-grid">
-                      <label className="dcf-field dcf-field--wide">
+                      <label className={lr("in.companyName", "dcf-field dcf-field--wide")}>
                         <span>Company name</span>
                         <input
                           className="dcf-input dcf-input-text"
@@ -2025,7 +2224,7 @@ export default function Home() {
                         ["monthlyDiscountRate", "Monthly discount rate (%)"],
                         ["projectionMonths", "Projection months"],
                       ].map(([key, label]) => (
-                        <label className="dcf-field" key={key}>
+                        <label className={lr("in." + key, "dcf-field")} key={key}>
                           <span>{label}</span>
                           <input
                             className="dcf-input"
@@ -2038,36 +2237,36 @@ export default function Home() {
                     {ueFields.notes && <p className="dcf-note">AI note: {ueFields.notes}</p>}
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["gp", "lifetime", "simpleLtv", "discountedLtv", "ltvCac", "payback"])}>
                     <div className="dcf-section-title">Summary</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
                         <tbody>
-                          <tr>
+                          <tr className={lr("gp", "")}>
                             <td>Gross profit / customer / month</td>
                             <td className="cell-num">{formatMoney(liveUeComputed.grossProfitPerMonth)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("lifetime", "")}>
                             <td>Average customer lifetime</td>
                             <td className="cell-num">
                               {liveUeComputed.avgLifetimeMonths !== null ? `${liveUeComputed.avgLifetimeMonths.toFixed(1)} mo` : "n/a"}
                             </td>
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("simpleLtv", "row-section")}>
                             <td>Simple LTV</td>
                             <td className="cell-num">{formatMoney(liveUeComputed.simpleLTV)}</td>
                           </tr>
-                          <tr>
+                          <tr className={lr("discountedLtv", "")}>
                             <td>Discounted LTV</td>
                             <td className="cell-num">{formatMoney(liveUeComputed.discountedLTV)}</td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("ltvCac", "row-total")}>
                             <td>LTV / CAC</td>
                             <td className="cell-num dcf-price-highlight">
                               {liveUeComputed.ltvToCac !== null ? formatMultiple(liveUeComputed.ltvToCac) : <span className="dcf-error">n/a</span>}
                             </td>
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("payback", "row-total")}>
                             <td>CAC payback</td>
                             <td className="cell-num dcf-price-highlight">
                               {liveUeComputed.cacPaybackMonths !== null
@@ -2080,7 +2279,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["survival", "expectedGp", "cumulativeGp", "paybackReached"])}>
                     <div className="dcf-section-title">Monthly cohort (single customer)</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -2091,19 +2290,19 @@ export default function Home() {
                           </tr>
                         </thead>
                         <tbody>
-                          <tr>
+                          <tr className={lr("survival", "")}>
                             <td>Survival</td>
                             {liveUeComputed.months.map((m) => <td key={m.month} className="cell-num">{formatPct(m.survival, 1)}</td>)}
                           </tr>
-                          <tr className="row-section">
+                          <tr className={lr("expectedGp", "row-section")}>
                             <td>Expected gross profit</td>
                             {liveUeComputed.months.map((m) => <td key={m.month} className="cell-num">{formatMoney(m.expectedGrossProfit)}</td>)}
                           </tr>
-                          <tr className="row-total">
+                          <tr className={lr("cumulativeGp", "row-total")}>
                             <td>Cumulative gross profit</td>
                             {liveUeComputed.months.map((m) => <td key={m.month} className="cell-num">{formatMoney(m.cumulativeGrossProfit)}</td>)}
                           </tr>
-                          <tr>
+                          <tr className={lr("paybackReached", "")}>
                             <td>Payback reached</td>
                             {liveUeComputed.months.map((m) => <td key={m.month} className="cell-num">{m.paybackReached ? "Yes" : ""}</td>)}
                           </tr>
@@ -2112,7 +2311,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["sensitivity"])}>
                     <div className="dcf-section-title">Sensitivity — LTV / CAC</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -2146,7 +2345,7 @@ export default function Home() {
 
               {latestModel?.type === "capTable" && capFields && liveCapComputed && liveCapPayoutTable && (
                 <div className="dcf-panel" ref={capPanelRef} onBlur={() => restoreLastValid("cap", setCapFields)}>
-                  <div className="dcf-block">
+                  <div className={lb(["block.company"])}>
                     <div className="dcf-section-title">Company</div>
                     <div className="dcf-assumptions-grid">
                       <label className="dcf-field dcf-field--wide">
@@ -2168,7 +2367,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["block.founders"])}>
                     <div className="dcf-section-title">Founders</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -2201,7 +2400,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["block.rounds"])}>
                     <div className="dcf-section-title">Rounds</div>
                     {capFields.rounds.map((r, i) => (
                       <div className="dcf-round-block" key={i}>
@@ -2237,7 +2436,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["block.safes"])}>
                     <div className="dcf-section-title">SAFEs (convert in the first priced round)</div>
                     {capFields.safes.map((s, i) => (
                       <div className="dcf-round-block" key={i}>
@@ -2269,7 +2468,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["block.final"])}>
                     <div className="dcf-section-title">Final cap table</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -2287,7 +2486,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="dcf-block">
+                  <div className={lb(["block.payout"])}>
                     <div className="dcf-section-title">Exit payout table</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
@@ -2328,6 +2527,31 @@ export default function Home() {
         </div>
         <SiteFooter />
       </div>
+
+      {/* First-visit popup explaining the two modes */}
+      {showModesIntro && (
+        <div className="modal-overlay" onClick={dismissModesIntro}>
+          <div className="modal modes-intro" role="dialog" aria-modal="true" aria-labelledby="modes-intro-title" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <span id="modes-intro-title">Two ways to use FinModel</span>
+              <button className="modal-close" onClick={dismissModesIntro} aria-label="Close">×</button>
+            </div>
+            <div className="modal-body">
+              {[MODES.build, MODES.learn].map((m) => (
+                <div className="modes-intro-item" key={m.label}>
+                  <div className="modes-intro-name">{m.label}</div>
+                  <div className="modes-intro-tagline">{m.tagline}</div>
+                  <p>{m.intro}</p>
+                </div>
+              ))}
+              <p className="modal-hint">Switch any time with the Build / Learn toggle at the top.</p>
+            </div>
+            <div className="modal-foot">
+              <button className="modal-btn modal-btn--go" onClick={dismissModesIntro} autoFocus>Got it</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Edit Assumptions Modal */}
       {modal && (
