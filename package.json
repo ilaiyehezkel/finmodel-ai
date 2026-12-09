@@ -7,8 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test lib/*.test.js",
-    "verify:supabase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/verify-supabase.mjs"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/*.test.js lib/market/*.test.js",
+    "verify:supabase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/verify-supabase.mjs",
+    "pipeline:sample": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs sample",
+    "pipeline:sample:dry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs sample --dry-run",
+    "pipeline:spotcheck": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs spotcheck",
+    "pipeline:estimate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs estimate",
+    "pipeline:nightly": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs nightly",
+    "pipeline:weekly": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs weekly"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

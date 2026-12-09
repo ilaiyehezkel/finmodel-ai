@@ -1,0 +1,55 @@
+name: Market data
+
+# Nightly: Tuesday–Saturday at 07:30 UTC, after the SEC publishes the
+# previous business day's filing index. Refreshes companies that filed a
+# 10-K, 10-Q or 8-K, then every price, then sector stats.
+# Weekly: Sunday at 09:00 UTC. Full refresh from the SEC bulk companyfacts file.
+on:
+  schedule:
+    - cron: "30 7 * * 2-6"
+    - cron: "0 9 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Which run"
+        type: choice
+        options: [nightly, weekly, sample]
+        default: nightly
+
+# Never run two refreshes at once.
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run the pipeline
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          MODE_INPUT: ${{ inputs.mode }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          MODE="$MODE_INPUT"
+          if [ -z "$MODE" ]; then
+            if [ "$SCHEDULE" = "0 9 * * 0" ]; then MODE=weekly; else MODE=nightly; fi
+          fi
+          echo "Mode: $MODE"
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON pipeline/run.mjs "$MODE"

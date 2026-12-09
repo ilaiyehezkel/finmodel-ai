@@ -1,0 +1,162 @@
+# Market data: sources and formulas
+
+Every formula the market data pipeline uses. Code: `lib/market/` (extraction
+in `xbrl.js`, metrics in `metrics.js`, groups and percentiles in `sectors.js`,
+stale-data rules in `staleness.js`). Keep this file in sync with the code.
+
+## Universe
+
+A company is included when all of these hold:
+
+- Listed on the **NYSE or Nasdaq** in the SEC's `company_tickers_exchange.json`
+  (OTC and other venues are excluded). One row per company: the first plain
+  ticker (letters only) is the primary one.
+- Its latest annual report is a **10-K**, not a 20-F or 40-F (foreign filers
+  are excluded), and it filed a 10-K or 10-Q in the last 18 months.
+- It is not a **blank check company** (SIC 6770), **fund or ETF** (SIC 6221,
+  6722, 6726, or "ETF"/"ETN" in the name).
+
+`is_financial` = SIC 6000–6199 (banks and other lenders) or 6300–6411
+(insurers). Enterprise value, EV multiples and ROIC are left empty for these
+companies, because debt and cash are part of their operating business.
+
+## Fundamentals (SEC XBRL companyfacts)
+
+- **USD only** (EPS in USD per share, share counts in shares). Values in other
+  currencies are not converted; they're missing.
+- **Only 10-K and 10-Q values** (and their amendments and transition reports).
+- **Restatements:** when a period is reported more than once, the most
+  recently filed value is used.
+- **Tags:** each item has an ordered list of XBRL tags (`concepts.js`). For
+  each period the first tag with a value is used, and stored with the value.
+- **Missing stays missing:** nothing is estimated. A value is only calculated
+  from other reported values with the formulas below, and is then marked as
+  derived (the `derived` column says how).
+- **Source of every value:** filing accession number, form, filing date and
+  the period end of its row. For a calculated value, the newest filing among
+  its inputs.
+
+### Periods
+
+| Period | Rule |
+|---|---|
+| Fiscal year (FY) | A 12-month value from a 10-K (350–380 days, allowing for 52/53-week years). Labeled with the calendar year it ends in; years ending in the first week of January belong to the year before. The last 12 are kept. |
+| Q1 | The reported 3-month value |
+| Q2 | Reported 3-month value, else 6-month YTD − Q1 |
+| Q3 | Reported 3-month value, else 9-month YTD − 6-month YTD |
+| Q4 | Reported 3-month value, else FY − (Q1 + Q2 + Q3), else FY − 9-month YTD |
+| TTM | Last FY + current YTD − prior-year YTD of the same length; just the last FY if no quarter has been reported since |
+
+The last 8 quarters are kept. Weighted share counts aren't additive, so their
+quarters are only taken when reported. Diluted EPS isn't additive either:
+its Q1–Q3 are the reported 3-month figures, and an unreported Q4 is
+FY EPS − 9-month YTD EPS (an approximation, since share counts change during
+the year; marked as derived).
+
+**Trailing diluted EPS** (used for P/E): the reported full-year EPS when the
+latest quarter ends the fiscal year; otherwise the sum of the last four
+quarters' diluted EPS. Each quarter is stored with its filing, and a derived
+quarter lists its inputs.
+
+Every derived value stores how it was derived and each input
+(accession, value, period start and end) in the `derived` column.
+
+The TTM row has one period end: the latest TTM of revenue or net income. Other
+items are included only if their TTM ends on that same date; balance sheet
+items are taken at that date.
+
+### Items with more than one source
+
+| Item | Rule |
+|---|---|
+| Gross profit | Reported `GrossProfit`; otherwise revenue − cost of revenue (`CostOfRevenue`, `CostOfGoodsAndServicesSold`, `CostOfGoodsSold` or `CostOfServices`) for the same period |
+| D&A | First reported of the D&A tags; otherwise `Depreciation` + `AmortizationOfIntangibleAssets` |
+| Total debt | First option whose required lines are reported at that date: (1) `DebtLongtermAndShorttermCombinedAmount`; (2) `LongTermDebt` + short-term; (3) `LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities` + short-term; (4) `LongTermDebtNoncurrent` + `DebtCurrent`; (5) `LongTermDebtNoncurrent` + `LongTermDebtCurrent` + short-term; (6) `LongTermDebtAndCapitalLeaseObligations` + its current part + short-term; (7) `LongTermNotesPayable` + `NotesPayableCurrent` + short-term; (8) `NotesPayable`. "Short-term" = `ShortTermBorrowings`, or `CommercialPaper` when short-term borrowings aren't reported. An optional line that isn't reported adds nothing. |
+| Shares outstanding (for market cap) | The latest cover-page `dei:EntityCommonStockSharesOutstanding` (summed across share classes reported in the same filing), else the latest `CommonStockSharesOutstanding` |
+
+## Derived metrics (`company_metrics`)
+
+Income statement and cash flow figures are TTM unless noted. **Cash, total
+debt and equity come from the most recent balance sheet** (the latest 10-Q or
+10-K), not the fiscal year-end column; `balance_sheet_date` records the date.
+**Shares outstanding** is the latest cover-page figure; `shares_as_of`
+records its date. A metric is empty when an input is missing or the result is
+meaningless.
+
+| Metric | Formula | Empty when |
+|---|---|---|
+| EBITDA | operating income + D&A | either is missing |
+| Free cash flow | operating cash flow − capital expenditure | either is missing |
+| Gross margin | gross profit ÷ revenue | revenue ≤ 0 |
+| Operating margin | operating income ÷ revenue | revenue ≤ 0 |
+| Net margin | net income ÷ revenue | revenue ≤ 0 |
+| Effective tax rate | income tax ÷ (net income + income tax), limited to 0–100% | pre-tax income ≤ 0 |
+| ROIC | operating income × (1 − effective tax rate) ÷ (total debt + total equity − cash) | financial company; invested capital ≤ 0 |
+| Revenue growth | latest FY revenue ÷ prior FY revenue − 1 | the two years aren't consecutive; prior revenue ≤ 0 |
+| Market cap | price × latest shares outstanding | no shares outstanding |
+| Enterprise value | market cap + total debt − cash (latest balance sheet) | financial company; debt or cash missing |
+| P/E | price ÷ TTM diluted EPS | EPS ≤ 0 |
+| EV/EBITDA | enterprise value ÷ EBITDA | EV ≤ 0 or EBITDA ≤ 0 |
+| EV/Sales | enterprise value ÷ revenue | EV ≤ 0 or revenue ≤ 0 |
+
+## Prices
+
+Latest quote per company from Finnhub (`/quote`, the `c` price and `t` time),
+fetched at 55 calls per minute (the free tier allows 60). SEC share-class
+tickers like `BRK-B` are sent as `BRK.B`.
+
+## Sector and industry statistics (`sector_stats`)
+
+- Each SIC code maps to an industry and each industry to one of 11 sectors
+  (`sectors.js`).
+- For every industry and sector: the 25th percentile, median and 75th
+  percentile of P/E, EV/EBITDA, EV/Sales, gross, operating and net margin,
+  ROIC and revenue growth, with `n` = the number of companies included.
+- Percentiles use linear interpolation between ranks (Excel's
+  `PERCENTILE.INC`): position = (n − 1) × p.
+- P/E, EV/EBITDA and EV/Sales values of zero or below are excluded; missing
+  values are always excluded.
+- **Which group to compare against:** a company's industry when that
+  industry has at least 8 companies with valid data for the metric, otherwise
+  its sector (`resolveBenchmark`).
+
+## Stale data
+
+- **Price:** stale when the quote is more than 2 trading days old (weekdays,
+  excluding NYSE holidays).
+- **Filing overdue:** the next period end is 3 months after the latest 10-K or
+  10-Q period. It's due 90 days later if that's the fiscal year end (10-K),
+  otherwise 45 days later (10-Q): the SEC's longest deadlines. It's overdue
+  5 days after that.
+
+## Predecessor companies
+
+When a company reorganizes under a new holding company with a new CIK (e.g.
+Exxon Mobil Corp → ExxonMobil Holdings Corp in 2026), the predecessor's XBRL
+history is combined with the successor's (`successors.js`):
+
+1. **Manual links** in `pipeline/predecessors.json` always apply (and can block
+   a wrong automatic link with an empty list).
+2. **Automatic detection**, for companies with fewer than 12 fiscal years of
+   history: a successor filing since 2013 (8-K12B, 8-K12G3, 8-K15D5) cites
+   Exchange Act file numbers other than the company's own; EDGAR maps each
+   to a company (CIK). A cited company is linked only if its figures match
+   the successor's comparatives: for revenue, net income, total assets and
+   equity, at least 75% of the periods both report (ending before the
+   successor filing) agree within 0.5%, with at least 2 matches. If no cited
+   company matches, or more than one does, nothing is linked and the run logs
+   it for a manual decision.
+3. A detected predecessor only contributes periods ending before the
+   successor filing date, so it can only add older history.
+
+Combined facts follow the usual rule: for a period reported by both, the most
+recently filed value wins (normally the successor's restated comparative).
+Every value keeps the CIK of the company that filed it. `companies` records
+`predecessor_ciks` and whether the link was manual or detected.
+
+## Known limitations
+
+- Companies that report in a currency other than USD have no fundamentals.
+- Market cap for companies with several share classes multiplies one class's
+  price by the total share count.
+- Banks don't report gross profit or operating income, so those stay empty.

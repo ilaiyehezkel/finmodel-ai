@@ -1,0 +1,11 @@
+{
+  "_about": "Manual predecessor links. Each successor CIK's XBRL history is combined with its predecessors'. These links always take precedence over automatic detection; use an empty predecessor_ciks list to block a wrong automatic link.",
+  "links": [
+    {
+      "successor_cik": 2115436,
+      "ticker": "XOM",
+      "predecessor_ciks": [34088],
+      "note": "Exxon Mobil Corp (CIK 34088, file no. 001-02256) completed a redomiciliation reorganization into ExxonMobil Holdings Corp on 2026-07-01 (8-K12B, accession 0001193125-26-291990)."
+    }
+  ]
+}

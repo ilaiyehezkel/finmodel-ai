@@ -1,0 +1,674 @@
+#!/usr/bin/env node
+// FinModel AI market data pipeline.
+//
+//   node pipeline/run.mjs sample   [--tickers AAPL,MSFT] [--dry-run]
+//   node pipeline/run.mjs nightly  [--since 2026-12-01]
+//   node pipeline/run.mjs weekly   [--limit 100]
+//   node pipeline/run.mjs estimate
+//   node pipeline/run.mjs spotcheck [--tickers AAPL,MSFT]
+//
+// Locally, load the environment with `node --env-file=.env.local ...` (see
+// package.json). Needs NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY,
+// FINNHUB_API_KEY and SEC_USER_AGENT. This script never prints their values.
+
+import { parseArgs } from "node:util";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { rmSync } from "node:fs";
+import { createSecClient, parseDailyIndex, REFRESH_FORMS } from "../lib/market/sec.js";
+import { createFinnhubClient } from "../lib/market/finnhub.js";
+import { parseTickersExchange, pickListings, classifySubmission, recentFilings } from "../lib/market/universe.js";
+import { extractFinancials } from "../lib/market/xbrl.js";
+import { fundamentalMetrics, priceMetrics } from "../lib/market/metrics.js";
+import { computeGroupStats } from "../lib/market/sectors.js";
+import { isPriceStale, filingStatus } from "../lib/market/staleness.js";
+import { downloadBulkCompanyFacts, readCompanyFactsFromZip } from "../lib/market/bulk.js";
+import { createStore } from "../lib/market/store.js";
+import { estimateStorage } from "../lib/market/estimate.js";
+import { readFileSync } from "node:fs";
+import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings, olderPagesToCheck, pickVerifiedPredecessor } from "../lib/market/successors.js";
+
+// Manual predecessor links (always used; automatic detection fills the gaps).
+const MANUAL_LINKS = loadManualLinks(JSON.parse(readFileSync(new URL("./predecessors.json", import.meta.url), "utf8")));
+// Fiscal years of history the pipeline keeps; fewer means a predecessor may help.
+const HISTORY_YEARS = 12;
+
+import { SAMPLE_TICKERS, SPOT_CHECK } from "../lib/market/sample.js";
+
+const { positionals, values: opts } = parseArgs({
+  allowPositionals: true,
+  options: {
+    tickers: { type: "string" },
+    ciks: { type: "string" },
+    "dry-run": { type: "boolean", default: false },
+    limit: { type: "string" },
+    since: { type: "string" },
+  },
+});
+const mode = positionals[0];
+const dryRun = opts["dry-run"];
+
+const t0 = Date.now();
+const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(5)}s]`, ...a);
+const errors = [];
+const recordError = (step, ticker, err) => {
+  const message = String(err?.message || err).slice(0, 300);
+  errors.push({ step, ticker, message });
+  log(`  ! ${step} ${ticker ?? ""}: ${message}`);
+};
+
+function clients({ needStore = true, needFinnhub = true } = {}) {
+  const sec = createSecClient({ userAgent: process.env.SEC_USER_AGENT });
+  const finnhub = needFinnhub ? createFinnhubClient({ apiKey: process.env.FINNHUB_API_KEY }) : null;
+  const store = needStore && !dryRun
+    ? createStore({ url: process.env.NEXT_PUBLIC_SUPABASE_URL, secretKey: process.env.SUPABASE_SECRET_KEY })
+    : null;
+  return { sec, finnhub, store };
+}
+
+// ── Companies: classify, extract, derive ─────────────────────────
+
+function fundamentalsFrom(extracted, isFinancial) {
+  const fys = extracted.periods.filter((p) => p.type === "FY");
+  const shares = extracted.sharesOutstanding;
+  return {
+    ...fundamentalMetrics({
+      ttm: extracted.periods.find((p) => p.type === "TTM"),
+      fyLatest: fys[fys.length - 1],
+      fyPrior: fys[fys.length - 2],
+      balanceSheet: extracted.balanceSheet,
+      isFinancial,
+    }),
+    shares_outstanding: shares?.value ?? null,
+    shares_as_of: shares?.asOf ?? null,
+  };
+}
+
+// Predecessors to combine with: the manual mapping, else automatic
+// detection (only for companies with less than the full history window).
+async function predecessorsFor(sec, cik, sub, fiscalYears) {
+  const manual = MANUAL_LINKS.get(cik);
+  if (manual) return { ciks: manual.predecessorCiks, source: "manual", since: null };
+  if (fiscalYears >= HISTORY_YEARS) return { ciks: [], source: null };
+  if (!successorFilings(sub).length && !olderPagesToCheck(sub).length) return { ciks: [], source: null };
+  const d = await detectPredecessor(sec, cik, sub);
+  // Every company the successor filing cites is a candidate; verification
+  // against the successor's own figures decides (see processCompany).
+  const candidates = d.evidence?.predecessors?.map((p) => p.cik) || [];
+  return { ciks: candidates, source: candidates.length ? "detected" : null, since: d.evidence?.filed ?? null };
+}
+
+async function processCompany(sec, listing, getFacts) {
+  const sub = await sec.submissions(listing.cik);
+  if (!sub) throw new Error("no SEC submissions data");
+  const cls = classifySubmission(sub);
+  if (!cls.include) return { excluded: { ticker: listing.ticker, name: sub.name, reason: cls.reason } };
+  let cf = await getFacts(listing.cik);
+  let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
+
+  // Combine with predecessor companies' history (e.g. a new holding company).
+  const fiscalYears = extracted.periods.filter((p) => p.type === "FY").length;
+  const preds = await predecessorsFor(sec, listing.cik, sub, fiscalYears);
+  if (preds.ciks.length) {
+    const predFacts = [];
+    const fetched = [];
+    for (const pc of preds.ciks) {
+      const pcf = await getFacts(pc);
+      if (pcf) fetched.push({ cik: pc, cf: pcf });
+    }
+    if (preds.source === "manual") {
+      predFacts.push(...fetched);
+    } else {
+      // Detected: keep the one cited company whose figures match the
+      // successor's comparatives, and only its history before the successor filing.
+      const pick = pickVerifiedPredecessor(cf, fetched, preds.since);
+      if (pick.cik) {
+        predFacts.push({ ...fetched.find((f) => f.cik === pick.cik), before: preds.since });
+      } else {
+        recordError("predecessor", listing.ticker, `successor filing of ${preds.since} cites CIK ${preds.ciks.join(", ")}; none (or more than one) matches this company's figures, so nothing was combined. Add a manual link in pipeline/predecessors.json if needed.`);
+      }
+    }
+    preds.ciks = predFacts.map((p) => p.cik);
+    if (!preds.ciks.length) preds.source = null;
+    if (predFacts.length) {
+      cf = mergeCompanyFacts(cf || { cik: listing.cik, facts: {} }, predFacts);
+      extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd });
+    }
+  }
+
+  return {
+    company: {
+      ...listing, name: sub.name || listing.name, cls, extracted,
+      predecessors: preds,
+      noFacts: !cf,
+      fund: fundamentalsFrom(extracted, cls.isFinancial),
+      status: filingStatus({ lastPeriodEnd: cls.lastPeriodEnd, fiscalYearEnd: cls.fiscalYearEnd }),
+      filings: recentFilings(sub, REFRESH_FORMS).slice(0, 20),
+    },
+  };
+}
+
+async function saveCompanies(store, batch) {
+  // Recent filings first (they include the report date), then the filing
+  // behind each company's shares outstanding.
+  await store.ensureFilings(batch.flatMap((c) => c.filings.map((f) => ({ ...f, cik: c.cik }))));
+  const withShares = batch.filter((c) => c.extracted.sharesOutstanding);
+  await store.ensureTags(withShares.map((c) => c.extracted.sharesOutstanding.tag));
+  await store.ensureFilings(withShares.map((c) => {
+    const s = c.extracted.sharesOutstanding;
+    return { accession: s.accn, cik: s.cik ?? c.cik, form: s.form, filed: s.filed };
+  }));
+
+  await store.upsertCompanies(batch.map((c) => {
+    const s = c.extracted.sharesOutstanding;
+    return {
+      cik: c.cik, ticker: c.ticker, name: c.name, exchange: c.exchange,
+      sic: c.cls.sic, industry: c.cls.industry, sector: c.cls.sector,
+      fiscal_year_end: c.cls.fiscalYearEnd, is_financial: c.cls.isFinancial,
+      last_10k_filed: c.cls.last10kFiled, last_10q_filed: c.cls.last10qFiled, last_period_end: c.cls.lastPeriodEnd,
+      next_filing_due: c.status.dueBy, filing_overdue: c.status.overdue,
+      shares_outstanding: s?.value ?? null, shares_as_of: s?.asOf ?? null,
+      shares_src: s ? store.filingId(s.accn) : null, shares_tag: s ? store.tagId(s.tag) : null,
+      predecessor_ciks: c.predecessors?.ciks.length ? c.predecessors.ciks : null,
+      predecessor_source: c.predecessors?.source ?? null,
+      updated_at: new Date().toISOString(),
+    };
+  }));
+  await store.saveFinancials(batch.map((c) => ({ cik: c.cik, extracted: c.extracted })));
+  await store.upsertMetrics(batch.map((c) => ({ cik: c.cik, ...c.fund, updated_at: new Date().toISOString() })));
+}
+
+async function refreshCompanies({ sec, store }, listings, getFacts, label) {
+  const included = [];
+  const excluded = [];
+  let batch = [];
+  const flush = async () => {
+    if (!batch.length || !store) { batch = []; return; }
+    try { await saveCompanies(store, batch); } catch (err) { recordError("save", batch.map((c) => c.ticker).join(","), err); }
+    batch = [];
+  };
+  let i = 0;
+  for (const listing of listings) {
+    i++;
+    try {
+      const r = await processCompany(sec, listing, getFacts);
+      if (r.excluded) { excluded.push(r.excluded); continue; }
+      if (r.company.noFacts) recordError("companyfacts", listing.ticker, "no XBRL financial data from the SEC");
+      included.push(r.company);
+      batch.push(r.company);
+      if (batch.length >= 25) await flush();
+    } catch (err) {
+      recordError("company", listing.ticker, err);
+    }
+    if (i % 100 === 0) log(`${label}: ${i}/${listings.length} companies`);
+  }
+  await flush();
+  log(`${label}: ${included.length} included, ${excluded.length} excluded`);
+  return { included, excluded };
+}
+
+// ── Prices, metrics, stats, flags ────────────────────────────────
+
+async function refreshPrices({ finnhub, store }, companies, { fetchQuotes = true } = {}) {
+  // companies: [{ cik, ticker, is_financial, shares_outstanding, fund }]
+  let stored = new Map();
+  if (store && !fetchQuotes) {
+    stored = new Map((await store.readAll("prices", "cik, price, price_time")).map((p) => [p.cik, p]));
+  }
+  const prices = [];
+  const metrics = [];
+  let n = 0;
+  for (const c of companies) {
+    n++;
+    let quote = null;
+    if (fetchQuotes) {
+      try {
+        quote = await finnhub.quote(c.ticker);
+        if (!quote) recordError("price", c.ticker, "no price from Finnhub");
+      } catch (err) {
+        recordError("price", c.ticker, err);
+      }
+    } else {
+      const p = stored.get(c.cik);
+      quote = p ? { price: p.price, time: p.price_time } : null;
+    }
+    if (quote) {
+      prices.push({ cik: c.cik, price: quote.price, price_time: quote.time, fetched_at: new Date().toISOString(), is_stale: isPriceStale(quote.time) });
+    }
+    const pm = priceMetrics(c.fund, { price: quote?.price ?? null, sharesOutstanding: c.shares_outstanding, isFinancial: c.is_financial });
+    metrics.push({ cik: c.cik, price: quote?.price ?? null, price_time: quote?.time ?? null, ...pm, updated_at: new Date().toISOString() });
+    c.quote = quote;
+    c.priceMetrics = pm;
+    if (store && (prices.length >= 100 || n === companies.length)) {
+      try {
+        await store.upsertPrices(fetchQuotes ? prices.splice(0) : (prices.length = 0, []));
+        await store.upsertMetrics(metrics.splice(0));
+      } catch (err) {
+        recordError("save prices", null, err);
+      }
+    }
+    if (fetchQuotes && n % 250 === 0) log(`prices: ${n}/${companies.length}`);
+  }
+}
+
+async function companiesForPricing(store) {
+  const [companies, metrics] = await Promise.all([
+    store.readAll("companies", "cik, ticker, is_financial, shares_outstanding, industry, sector, fiscal_year_end, last_period_end, filing_overdue"),
+    store.readAll("company_metrics", "*"),
+  ]);
+  const byCik = new Map(metrics.map((m) => [m.cik, m]));
+  return companies.map((c) => ({ ...c, fund: byCik.get(c.cik) || {} }));
+}
+
+function statsRows(companies) {
+  return computeGroupStats(companies.map((c) => ({
+    industry: c.industry ?? c.cls?.industry,
+    sector: c.sector ?? c.cls?.sector,
+    ...c.fund,
+    ...(c.priceMetrics || {}),
+  })));
+}
+
+async function updateOverdueFlags(store, companies) {
+  let changed = 0;
+  for (const c of companies) {
+    const s = filingStatus({ lastPeriodEnd: c.last_period_end, fiscalYearEnd: c.fiscal_year_end });
+    if (s.overdue !== c.filing_overdue) {
+      const { error } = await store.sb.from("companies").update({ filing_overdue: s.overdue, next_filing_due: s.dueBy }).eq("cik", c.cik);
+      if (error) recordError("flags", c.ticker, error);
+      else changed++;
+    }
+  }
+  return changed;
+}
+
+// ── Modes ────────────────────────────────────────────────────────
+
+async function runSample() {
+  const { sec, finnhub, store } = clients();
+  const wanted = (opts.tickers ? opts.tickers.split(",") : SAMPLE_TICKERS).map((t) => t.trim().toUpperCase());
+  const runId = store ? await store.startRun("sample", { tickers: wanted }) : null;
+
+  log(`Sample run on ${wanted.length} tickers${dryRun ? " (dry run: nothing is written to Supabase)" : ""}`);
+  const rows = parseTickersExchange(await sec.tickersExchange());
+  const listings = pickListings(rows);
+  const byTicker = new Map([...listings.values()].map((l) => [l.ticker, l]));
+  const notListed = [];
+  const chosen = [];
+  for (const t of wanted) {
+    if (byTicker.has(t)) { chosen.push(byTicker.get(t)); continue; }
+    const raw = rows.find((r) => r.ticker === t);
+    notListed.push({ ticker: t, reason: raw ? `listed on ${raw.exchange || "no exchange"}, not NYSE/Nasdaq (or not its primary ticker)` : "not in the SEC ticker list" });
+  }
+
+  const { included, excluded } = await refreshCompanies({ sec, store }, chosen, (cik) => sec.companyFacts(cik), "sample");
+  for (const c of included) { c.shares_outstanding = c.extracted.sharesOutstanding?.value ?? null; c.is_financial = c.cls.isFinancial; }
+  log("Fetching prices…");
+  await refreshPrices({ finnhub, store }, included);
+  const stats = statsRows(included);
+  if (store) await store.replaceSectorStats(stats);
+
+  console.log("\nExcluded:");
+  for (const e of [...excluded, ...notListed]) console.log(`  ${e.ticker.padEnd(6)} ${e.reason}`);
+
+  if (store) {
+    await store.finishRun(runId, finalStatus(included.length));
+    // Read back from Supabase, so the check covers what was actually stored.
+    await runSpotCheck(SPOT_CHECK);
+  } else {
+    printSpotCheck(SPOT_CHECK.map((t) => included.find((c) => c.ticker === t)).filter(Boolean).map(spotFromMemory));
+  }
+  printCoverage(included);
+  console.log("\nStorage estimate for the full universe:");
+  printEstimate(estimateStorage({ companies: 5500, sample: included }));
+}
+
+async function runNightly() {
+  const { sec, finnhub, store } = clients();
+  const runId = await store.startRun("nightly");
+  const today = new Date();
+  const yesterday = isoDay(today, -1);
+  const last = opts.since || (await store.lastSuccessfulRun("nightly"))?.slice(0, 10);
+  // Each run covers the days since the last successful run (at most 7).
+  const dates = [];
+  for (let d = last ? last : yesterday; d <= yesterday && dates.length < 7; d = isoAdd(d, 1)) dates.push(d);
+  if (!dates.length) dates.push(yesterday);
+  log(`Nightly run: SEC daily index for ${dates.join(", ")}`);
+
+  const universe = await store.readAll("companies", "cik, ticker, name, exchange");
+  const byCik = new Map(universe.map((c) => [c.cik, c]));
+  const changed = new Map();
+  const newFilings = [];
+  for (const date of dates) {
+    try {
+      const rows = parseDailyIndex(await sec.dailyIndex(date));
+      for (const r of rows) {
+        if (!REFRESH_FORMS.has(r.form) || !byCik.has(r.cik)) continue;
+        changed.set(r.cik, byCik.get(r.cik));
+        if (r.accession) newFilings.push({ accession: r.accession, cik: r.cik, form: r.form, filed: r.filed });
+      }
+    } catch (err) {
+      recordError("daily index", date, err);
+    }
+  }
+  await store.ensureFilings(newFilings);
+  log(`${changed.size} companies filed a 10-K, 10-Q or 8-K`);
+
+  const { included } = await refreshCompanies({ sec, store }, [...changed.values()], (cik) => sec.companyFacts(cik), "refresh");
+
+  log("Refreshing prices for every company…");
+  const all = await companiesForPricing(store);
+  await refreshPrices({ finnhub, store }, all);
+  await store.replaceSectorStats(statsRows(all));
+  const flagged = await updateOverdueFlags(store, all);
+
+  await store.finishRun(runId, {
+    ...finalStatus(included.length),
+    details: { dates, filers: changed.size, priced: all.length, overdueFlagsChanged: flagged },
+  });
+}
+
+async function runWeekly() {
+  const { sec, store } = clients({ needFinnhub: false });
+  const runId = await store.startRun("weekly");
+  const zip = join(tmpdir(), `companyfacts-${Date.now()}.zip`);
+  try {
+    const listings = [...pickListings(parseTickersExchange(await sec.tickersExchange())).values()];
+    const limited = opts.limit ? listings.slice(0, Number(opts.limit)) : listings;
+    log(`Weekly run: ${limited.length} NYSE/Nasdaq listings. Downloading SEC bulk companyfacts…`);
+    await downloadBulkCompanyFacts(sec, zip);
+    log("Download complete.");
+
+    const { included } = await refreshCompanies({ sec, store }, limited, async (cik) => readCompanyFactsFromZip(zip, cik), "weekly");
+
+    // Remove companies that left the universe (delisted, now foreign, etc.),
+    // but only after a healthy full run.
+    if (!opts.limit && included.length > 1000) {
+      const keep = new Set(included.map((c) => c.cik));
+      const existing = await store.readAll("companies", "cik");
+      const gone = existing.map((c) => c.cik).filter((cik) => !keep.has(cik));
+      for (let i = 0; i < gone.length; i += 200) {
+        const { error } = await store.sb.from("companies").delete().in("cik", gone.slice(i, i + 200));
+        if (error) recordError("remove companies", null, error);
+      }
+      log(`Removed ${gone.length} companies no longer in the universe.`);
+    }
+
+    const all = await companiesForPricing(store);
+    await refreshPrices({ store }, all, { fetchQuotes: false });
+    await store.replaceSectorStats(statsRows(all));
+    const flagged = await updateOverdueFlags(store, all);
+    await store.finishRun(runId, { ...finalStatus(included.length), details: { listings: limited.length, overdueFlagsChanged: flagged } });
+  } finally {
+    rmSync(zip, { force: true });
+  }
+}
+
+// Scans the whole universe for reorganizations: companies with a successor
+// filing (8-K12B, 8-K12G3, 8-K15D5) since 2013, whether a predecessor was
+// identified, and whether combining adds fiscal years of history.
+async function runPredecessorScan() {
+  const { sec } = clients({ needStore: false, needFinnhub: false });
+  const listings = [...pickListings(parseTickersExchange(await sec.tickersExchange())).values()];
+  let list = opts.limit ? listings.slice(0, Number(opts.limit)) : listings;
+  if (opts.ciks) {
+    const only = new Set(opts.ciks.split(",").map(Number));
+    list = list.filter((l) => only.has(l.cik));
+  }
+  log(`Scanning ${list.length} NYSE/Nasdaq listings for successor filings…`);
+  let included = 0;
+  const results = [];
+  let i = 0;
+  for (const l of list) {
+    i++;
+    if (i % 250 === 0) log(`  ${i}/${list.length}`);
+    try {
+      const sub = await sec.submissions(l.cik);
+      if (!sub || !classifySubmission(sub).include) continue;
+      included++;
+      const manual = MANUAL_LINKS.get(l.cik);
+      const d = await detectPredecessor(sec, l.cik, sub);
+      if (d.status === "none" && !d.evidence && !manual) continue;
+      const cited = manual ? manual.predecessorCiks : d.evidence?.predecessors?.map((p) => p.cik) || [];
+      const row = { ticker: l.ticker, cik: l.cik, status: manual ? "manual" : d.status, predCiks: [], cited, evidence: d.evidence, fyAlone: null, fyCombined: null, names: "", check: "" };
+      if (cited.length) {
+        const own = await sec.companyFacts(l.cik);
+        const fetched = [];
+        for (const pc of cited) {
+          const pcf = await sec.companyFacts(pc);
+          if (pcf) fetched.push({ cik: pc, cf: pcf });
+        }
+        let preds = [];
+        if (manual) {
+          preds = fetched;
+        } else {
+          const pick = pickVerifiedPredecessor(own, fetched, d.evidence?.filed);
+          row.check = pick.results.map((r) => `${r.cik}: ${r.matches}/${r.overlaps}`).join("; ");
+          if (pick.cik) {
+            preds = [{ ...fetched.find((f) => f.cik === pick.cik), before: d.evidence.filed }];
+            row.status = "verified";
+          } else {
+            row.status = "not verified";
+          }
+        }
+        row.predCiks = preds.map((p) => p.cik);
+        row.names = preds.map((p) => p.cf.entityName).join(", ");
+        const count = (cf) => extractFinancials(cf).periods.filter((p) => p.type === "FY").length;
+        row.fyAlone = own ? count(own) : 0;
+        row.fyCombined = preds.length ? count(mergeCompanyFacts(own || { cik: l.cik, facts: {} }, preds)) : row.fyAlone;
+      }
+      results.push(row);
+    } catch (err) {
+      recordError("scan", l.ticker, err);
+    }
+  }
+
+  const linked = results.filter((r) => r.predCiks.length);
+  const affected = linked.filter((r) => r.fyCombined > r.fyAlone);
+  const rows = [["Ticker", "CIK", "Status", "Linked", "Predecessor name", "Matching periods (cited CIK: matched/overlapping)", "Successor filing", "FYs alone → combined"]];
+  for (const r of results.sort((a, b) => a.ticker.localeCompare(b.ticker))) {
+    const ev = r.evidence;
+    rows.push([
+      r.ticker, r.cik, r.status, r.predCiks.join(", "), (r.names || "").slice(0, 34), r.check.slice(0, 60),
+      ev?.accession ? `${ev.form} ${ev.filed} ${ev.accession}` : ev?.filings ? `${ev.filings.length} filing(s), no predecessor file number` : "",
+      r.fyAlone == null ? "" : `${r.fyAlone} → ${r.fyCombined}`,
+    ]);
+  }
+  console.log("");
+  printTable(rows, -1);
+  console.log(`\nCompanies in the universe: ${included}`);
+  console.log(`With a successor filing since 2013 (or a manual link): ${results.length}`);
+  console.log(`  predecessor linked: ${linked.length} (${linked.filter((r) => r.status === "manual").length} manual, ${linked.filter((r) => r.status === "verified").length} detected and verified)`);
+  console.log(`  cited companies, but none matched the successor's figures: ${results.filter((r) => r.status === "not verified").length}`);
+  console.log(`  no other company cited: ${results.filter((r) => r.status === "none").length}`);
+  console.log(`Companies whose history gains fiscal years from a predecessor: ${affected.length}`);
+}
+
+async function runEstimate() {
+  const { sec } = clients({ needStore: false, needFinnhub: false });
+  const listings = pickListings(parseTickersExchange(await sec.tickersExchange()));
+  console.log(`NYSE + Nasdaq companies in the SEC ticker list: ${listings.size} (before excluding foreign filers, funds and SPACs)`);
+  printEstimate(estimateStorage({ companies: listings.size }));
+}
+
+async function runSpotCheck(forTickers) {
+  const store = createStore({ url: process.env.NEXT_PUBLIC_SUPABASE_URL, secretKey: process.env.SUPABASE_SECRET_KEY });
+  const tickers = Array.isArray(forTickers)
+    ? forTickers
+    : opts.tickers ? opts.tickers.split(",").map((t) => t.trim().toUpperCase()) : SPOT_CHECK;
+  const companies = await store.readAll("companies", "cik, ticker, name, shares_outstanding, shares_as_of, shares_src, predecessor_ciks", (q) => q.in("ticker", tickers));
+  const out = [];
+  for (const c of companies) {
+    const fin = await store.readAll("financials", "*", (q) => q.eq("cik", c.cik));
+    const [price] = await store.readAll("prices", "price, price_time", (q) => q.eq("cik", c.cik));
+    const [m] = await store.readAll("company_metrics", "*", (q) => q.eq("cik", c.cik));
+    const ids = new Set([c.shares_src].filter(Boolean));
+    const tagIds = new Set();
+    for (const r of fin) for (const k of Object.keys(r)) {
+      if (k.endsWith("_src") && r[k]) ids.add(r[k]);
+      if (k.endsWith("_tag") && r[k]) tagIds.add(r[k]);
+    }
+    const filings = new Map((await store.readAll("filings", "id, accession, form, filed, cik", (q) => q.in("id", [...ids]))).map((f) => [f.id, f]));
+    const tags = new Map((await store.readAll("xbrl_tags", "id, name", (q) => q.in("id", [...tagIds]))).map((t) => [t.id, t.name]));
+    const value = (r, k) => {
+      if (!r || r[k] == null) return null;
+      const f = filings.get(r[`${k}_src`]);
+      const d = r.derived?.[k];
+      return {
+        value: r[k], tag: tags.get(r[`${k}_tag`]), accn: f?.accession, form: f?.form, filed: f?.filed, cik: f?.cik,
+        derived: d ? d.how ?? d : null,
+        inputs: d?.inputs?.map(([accn, v, start, end]) => ({ accn, value: v, start, end })),
+      };
+    };
+    const sorted = fin.slice().sort((x, y) => x.period_end.localeCompare(y.period_end));
+    const fy = sorted.filter((r) => r.period_type === "FY").pop();
+    const ttm = sorted.find((r) => r.period_type === "TTM");
+    const bsRow = sorted.find((r) => r.period_end === m?.balance_sheet_date && r.period_type !== "TTM") || sorted.find((r) => r.period_end === m?.balance_sheet_date);
+    const quarters = sorted.filter((r) => r.period_type === "Q" && ttm && r.period_end <= ttm.period_end);
+    const epsTtm = value(ttm, "eps_diluted");
+    if (epsTtm?.derived === "sum of the last 4 quarters") {
+      epsTtm.parts = quarters.slice(-4).map((q) => ({ end: q.period_end, ...value(q, "eps_diluted") }));
+    }
+    const sf = filings.get(c.shares_src);
+    out.push({
+      ticker: c.ticker,
+      predecessors: c.predecessor_ciks || [],
+      fy: fy && { end: fy.period_end, revenue: value(fy, "revenue"), net_income: value(fy, "net_income"), eps_diluted: value(fy, "eps_diluted") },
+      bs: m?.balance_sheet_date ? { date: m.balance_sheet_date, cash: value(bsRow, "cash"), total_debt: value(bsRow, "total_debt") } : null,
+      shares: c.shares_outstanding != null ? { value: c.shares_outstanding, asOf: c.shares_as_of, accn: sf?.accession, form: sf?.form, filed: sf?.filed } : null,
+      quote: price ? { price: price.price, time: price.price_time } : null,
+      ttmEnd: ttm?.period_end ?? null,
+      eps: epsTtm,
+      pm: m || {},
+      fund: m || {},
+    });
+  }
+  printSpotCheck(out.sort((a, b) => tickers.indexOf(a.ticker) - tickers.indexOf(b.ticker)));
+}
+
+// The same shape as runSpotCheck() builds, from an in-memory company.
+function spotFromMemory(c) {
+  const fyRow = c.extracted.periods.filter((p) => p.type === "FY").pop();
+  const ttm = c.extracted.periods.find((p) => p.type === "TTM");
+  const bs = c.extracted.balanceSheet;
+  return {
+    ticker: c.ticker,
+    predecessors: c.predecessors?.ciks || [],
+    fy: fyRow && { end: fyRow.end, revenue: fyRow.values.revenue, net_income: fyRow.values.net_income, eps_diluted: fyRow.values.eps_diluted },
+    bs: bs && { date: bs.date, cash: bs.cash, total_debt: bs.total_debt },
+    shares: c.extracted.sharesOutstanding,
+    quote: c.quote,
+    ttmEnd: ttm?.end ?? null,
+    eps: ttm?.values.eps_diluted ?? null,
+    pm: c.priceMetrics || {},
+    fund: c.fund,
+  };
+}
+
+// ── Output ───────────────────────────────────────────────────────
+
+const fmtNum = (v, digits = 0) => (v == null ? "—" : v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }));
+const EPS_BREAKDOWN = ["JPM", "LWAY"];
+
+function printTable(rows, numericCol = 2) {
+  const widths = rows[0].map((_, i) => Math.max(...rows.map((r) => String(r[i]).length)));
+  rows.forEach((r, ri) => {
+    console.log(r.map((cell, i) => (i === numericCol ? String(cell).padStart(widths[i]) : String(cell).padEnd(widths[i]))).join("  ").trimEnd());
+    if (ri === 0) console.log(widths.map((w) => "─".repeat(w)).join("  "));
+  });
+}
+
+function printSpotCheck(companies) {
+  console.log("\nSpot check. Revenue, net income and EPS: latest fiscal year. Cash, debt, shares and every valuation");
+  console.log("figure: the most recent balance sheet and cover page; the \"As of\" column shows which date was used.");
+  const rows = [["Ticker", "Item", "Value", "As of", "Form", "Filed", "Accession", "Source"]];
+  const src = (v) => (v ? [v.form ?? "", v.filed ?? "", v.accn ?? "", `${v.tag ?? ""}${v.derived ? ` (${v.derived})` : ""}${v.cik ? ` [CIK ${v.cik}]` : ""}`] : ["", "", "", ""]);
+  for (const c of companies) {
+    const fy = c.fy || {};
+    for (const [label, key, digits] of [["Revenue (FY)", "revenue", 0], ["Net income (FY)", "net_income", 0], ["Diluted EPS (FY)", "eps_diluted", 2]]) {
+      const v = fy[key];
+      rows.push([c.ticker, label, v ? fmtNum(v.value, digits) : "missing", fy.end ?? "—", ...src(v)]);
+    }
+    for (const [label, key] of [["Cash", "cash"], ["Total debt", "total_debt"]]) {
+      const v = c.bs?.[key];
+      rows.push([c.ticker, label, v ? fmtNum(v.value) : "missing", c.bs ? `${c.bs.date} (balance sheet)` : "—", ...src(v)]);
+    }
+    rows.push([c.ticker, "Shares outstanding", c.shares ? fmtNum(c.shares.value) : "missing", c.shares ? `${c.shares.asOf} (cover page)` : "—", ...src(c.shares && { ...c.shares, tag: c.shares.tag ?? "shares outstanding" })]);
+    rows.push([c.ticker, "Price", c.quote ? fmtNum(c.quote.price, 2) : "missing", c.quote ? `${c.quote.time.slice(0, 16).replace("T", " ")} UTC` : "—", "Finnhub", "", "", ""]);
+    rows.push([c.ticker, "Market cap", fmtNum(c.pm.market_cap), c.shares ? `shares ${c.shares.asOf}` : "—", "", "", "", "price × shares outstanding"]);
+    rows.push([c.ticker, "Enterprise value", c.pm.enterprise_value != null ? fmtNum(c.pm.enterprise_value) : "n/a", c.bs ? `${c.bs.date} (balance sheet)` : "—", "", "", "", "market cap + total debt − cash"]);
+    rows.push([c.ticker, "P/E (TTM)", c.pm.pe != null ? fmtNum(c.pm.pe, 1) : "n/a", c.ttmEnd ?? "—", ...src(c.eps && { ...c.eps, tag: `price ÷ TTM EPS ${fmtNum(c.eps.value, 2)}` })]);
+    rows.push([c.ticker, "EV/EBITDA (TTM)", c.pm.ev_ebitda != null ? fmtNum(c.pm.ev_ebitda, 1) : "n/a", c.bs ? `EV ${c.bs.date}` : "—", "", "", "", c.fund?.ebitda_ttm != null ? `EBITDA ${fmtNum(c.fund.ebitda_ttm)} to ${c.ttmEnd}` : ""]);
+    rows.push([c.ticker, "EV/Sales (TTM)", c.pm.ev_sales != null ? fmtNum(c.pm.ev_sales, 2) : "n/a", c.bs ? `EV ${c.bs.date}` : "—", "", "", "", c.fund?.revenue_ttm != null ? `revenue ${fmtNum(c.fund.revenue_ttm)} to ${c.ttmEnd}` : ""]);
+    if (c.predecessors?.length) rows.push([c.ticker, "Predecessors", c.predecessors.join(", "), "", "", "", "", "history combined"]);
+  }
+  printTable(rows);
+
+  for (const c of companies.filter((x) => EPS_BREAKDOWN.includes(x.ticker))) {
+    console.log(`\n${c.ticker}: trailing diluted EPS behind the P/E (${c.eps?.derived ?? "reported"})`);
+    if (!c.eps) { console.log("  no TTM EPS"); continue; }
+    const parts = c.eps.parts || [{ end: c.ttmEnd, ...c.eps }];
+    const er = [["Quarter end", "Diluted EPS", "Form", "Filed", "Accession", "How"]];
+    for (const p of parts) {
+      er.push([p.end, fmtNum(p.value, 2), p.form ?? "", p.filed ?? "", p.accn ?? "", p.derived ?? "reported"]);
+      // A derived quarter: show each input so it can be checked in its filing.
+      for (const inp of p.inputs || []) {
+        const months = inp.start ? Math.round((Date.parse(inp.end) - Date.parse(inp.start)) / 86400000 / 30.4) : null;
+        er.push([`  ${months ? `${months}M to ` : ""}${inp.end}`, fmtNum(inp.value, 2), inp.form ?? "", inp.filed ?? "", inp.accn ?? "", "input"]);
+      }
+    }
+    er.push(["TTM", fmtNum(c.eps.value, 2), "", "", "", c.quote && c.pm.pe != null ? `P/E = ${fmtNum(c.quote.price, 2)} ÷ ${fmtNum(c.eps.value, 2)} = ${fmtNum(c.pm.pe, 1)}` : ""]);
+    printTable(er, 1);
+  }
+}
+
+function printCoverage(companies) {
+  console.log("\nCoverage (latest fiscal year; — = not reported, stored as missing)");
+  const keys = ["revenue", "gross_profit", "operating_income", "net_income", "eps_diluted", "d_and_a", "capex", "operating_cash_flow", "cash", "total_debt", "total_equity", "total_assets", "shares_diluted", "interest_expense", "income_tax"];
+  console.log(`${"Ticker".padEnd(7)} FYs Qs  ${keys.map((k) => k.slice(0, 4).padEnd(4)).join(" ")}  sector / industry`);
+  for (const c of companies) {
+    const fys = c.extracted.periods.filter((p) => p.type === "FY");
+    const qs = c.extracted.periods.filter((p) => p.type === "Q");
+    const fy = fys[fys.length - 1];
+    const cells = keys.map((k) => (fy?.values[k] ? " ✓  " : " —  "));
+    console.log(`${c.ticker.padEnd(7)} ${String(fys.length).padStart(3)} ${String(qs.length).padStart(2)}  ${cells.join(" ")}  ${c.cls.sector} / ${c.cls.industry}${c.cls.isFinancial ? " (financial)" : ""}`);
+  }
+}
+
+function printEstimate(e) {
+  for (const [table, mb] of Object.entries(e.byTable)) console.log(`  ${table.padEnd(16)} ${mb.toFixed(1).padStart(7)} MB`);
+  console.log(`  ${"total".padEnd(16)} ${e.totalMb.toFixed(1).padStart(7)} MB  (free plan limit: 500 MB)`);
+}
+
+function finalStatus(updated) {
+  return { status: errors.length ? "partial" : "succeeded", companiesUpdated: updated, errors, details: {} };
+}
+
+function isoDay(d, offset = 0) {
+  return new Date(d.getTime() + offset * 86400000).toISOString().slice(0, 10);
+}
+
+function isoAdd(iso, days) {
+  return new Date(Date.parse(`${iso}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
+}
+
+// ── Main ─────────────────────────────────────────────────────────
+
+const MODES = {
+  sample: runSample, nightly: runNightly, weekly: runWeekly, estimate: runEstimate, spotcheck: runSpotCheck,
+  predecessors: runPredecessorScan,
+};
+
+if (!MODES[mode]) {
+  console.error(`Usage: node pipeline/run.mjs <${Object.keys(MODES).join("|")}> [--tickers A,B] [--dry-run] [--limit N] [--since YYYY-MM-DD]`);
+  process.exit(2);
+}
+
+try {
+  await MODES[mode]();
+  log(`Done. ${errors.length} error(s).`);
+  process.exit(0);
+} catch (err) {
+  console.error(`Pipeline failed: ${err?.message || err}`);
+  process.exit(1);
+}
