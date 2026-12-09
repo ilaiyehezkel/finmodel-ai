@@ -1428,6 +1428,7 @@ export default function Home() {
               </div>
               <div className="mode-desc">{mode.tagline}</div>
             </div>
+            <a className="history-btn" href="/valuation">Valuation</a>
             <button className="history-btn" onClick={() => setSidebarOpen((o) => !o)}>
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" /></svg>
               History

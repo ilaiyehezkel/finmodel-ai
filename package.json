@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/*.test.js lib/market/*.test.js",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/*.test.js lib/market/*.test.js lib/valuation/*.test.js",
     "verify:supabase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/verify-supabase.mjs",
     "pipeline:sample": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs sample",
     "pipeline:sample:dry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs sample --dry-run",

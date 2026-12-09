@@ -18,7 +18,7 @@ import { rmSync } from "node:fs";
 import { createSecClient, parseDailyIndex, REFRESH_FORMS, HttpError, indexDatesToCheck, advanceProcessedThrough } from "../lib/market/sec.js";
 import {
   latestPeriodicFiling, instanceUrl, parseCoverPage, marketCapFromClasses, normalizeSymbol,
-  shareCountMismatch, loadShareAdjustments, MAX_MARKET_CAP_TO_FLOAT, incorporatedOutsideUS,
+  shareCountMismatch, loadShareAdjustments, MAX_MARKET_CAP_TO_FLOAT, incorporatedOutsideUS, symbolCandidates,
 } from "../lib/market/shareClasses.js";
 import { createFinnhubClient } from "../lib/market/finnhub.js";
 import { parseTickersExchange, pickListings, classifySubmission, recentFilings, hasFinancialStatements } from "../lib/market/universe.js";
@@ -323,12 +323,16 @@ async function refreshPrices({ finnhub, store, sec }, companies, { fetchQuotes =
     if (classQuotes.has(key)) return classQuotes.get(key);
     let p = null;
     if (finnhub) {
-      try {
-        p = (await finnhub.quote(key))?.price ?? null;
-        if (!p) recordError("price", key, "no price from Finnhub for this share class");
-      } catch (err) {
-        recordError("price", key, err);
+      // "BFA" as written on the cover page, then "BF-A" (Finnhub's BF.A).
+      for (const candidate of symbolCandidates(key)) {
+        try {
+          p = (await finnhub.quote(candidate))?.price ?? null;
+        } catch (err) {
+          recordError("price", candidate, err);
+        }
+        if (p) break;
       }
+      if (!p) recordError("price", key, `no price from Finnhub for this share class (tried ${symbolCandidates(key).join(", ")})`);
     }
     classQuotes.set(key, p);
     return p;

@@ -1373,3 +1373,81 @@ a.history-btn { text-decoration: none; }
   .mode-desc { white-space: normal; max-width: 160px; }
   .gloss:hover::after, .gloss:focus::after { max-width: 200px; }
 }
+
+/* ── Valuation ───────────────────────────────────────────────── */
+
+.val-main { width: 100%; max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; display: flex; flex-direction: column; gap: 16px; }
+.val-lead { color: var(--text-2); max-width: 70ch; }
+.val-back { color: var(--text-2); font-size: 12.5px; text-decoration: none; }
+.val-back:hover { color: var(--text); }
+.val-link { color: var(--accent); text-decoration: none; }
+.val-link:hover { text-decoration: underline; }
+.val-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.val-center { align-items: flex-start; }
+.val-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.val-method p { color: var(--text-2); }
+.val-method--off { opacity: 0.7; }
+.val-h3 { font-size: 15px; font-weight: 600; }
+.val-h4 { font-size: 13px; font-weight: 600; margin-top: 6px; }
+.val-para { color: var(--text); max-width: 72ch; line-height: 1.65; }
+.val-list { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; max-width: 72ch; }
+.val-muted { color: var(--text-2); font-size: 12.5px; }
+.val-badge { align-self: flex-start; font-size: 11.5px; color: var(--text-2); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
+.val-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.val-actions a.panel-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.val-company-bar { flex-direction: row; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.val-grow { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.val-error { color: var(--red); font-size: 12.5px; }
+.val-disclaimer { color: var(--text-2); font-size: 12px; line-height: 1.55; border-top: 1px solid var(--border); padding-top: 10px; max-width: 80ch; }
+
+.val-search { position: relative; }
+.val-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 13.5px; }
+.val-input:focus { outline: none; border-color: var(--accent); }
+.val-suggest { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); list-style: none; background: var(--panel-2); border: 1px solid var(--border-2); border-radius: var(--radius-sm); overflow: hidden; }
+.val-suggest li { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; padding: 8px 11px; cursor: pointer; font-size: 13px; }
+.val-suggest li.active { background: var(--accent-soft); }
+.val-ticker { font-family: var(--mono); font-weight: 600; }
+.val-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.val-result-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.val-range { font-size: 24px; font-weight: 600; font-family: var(--mono); letter-spacing: -0.01em; }
+.val-price { text-align: right; }
+.val-price-num { font-size: 20px; font-family: var(--mono); }
+.val-pos { font-size: 12px; font-weight: 600; color: var(--text); border: 1px solid var(--border-2); border-radius: 999px; padding: 1px 9px; display: inline-block; margin-top: 4px; }
+.val-summary { font-size: 14px; line-height: 1.6; }
+.val-warn { border-left: 3px solid #d29922; background: rgba(210, 153, 34, 0.08); padding: 10px 12px; border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.val-alt { border: 1px dashed var(--border-2); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.val-alt h4 { font-size: 13px; }
+
+.val-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.val-table th, .val-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+.val-table th:first-child, .val-table td:first-child { text-align: left; }
+.val-table th { color: var(--text-2); font-weight: 500; }
+.val-table--inputs td:last-child { font-family: var(--mono); white-space: nowrap; }
+.val-table--compact { font-size: 12px; }
+.val-table--compact td:nth-child(2) { text-align: left; }
+.val-row-self td { color: var(--accent); font-weight: 600; }
+.val-peers { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.val-peers .val-table { max-height: 360px; }
+
+.val-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.val-field { display: flex; flex-direction: column; gap: 4px; }
+.val-field-label { font-size: 12.5px; color: var(--text-2); }
+.val-field-input { display: flex; align-items: center; gap: 4px; }
+.val-field-input input { width: 90px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px 7px; font-family: var(--mono); font-size: 13px; }
+.val-field-input input:focus { outline: none; border-color: var(--accent); }
+.val-field-note { font-size: 11.5px; color: var(--text-3); line-height: 1.45; }
+.val-growth { display: flex; flex-direction: column; gap: 6px; }
+.val-growth-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.val-growth-row .val-field-input input { width: 72px; }
+
+.val-sources { font-size: 12px; color: var(--text-2); }
+.val-sources-title { font-weight: 600; margin-bottom: 2px; }
+.val-sources ul { padding-left: 16px; }
+.val-sources li span { color: var(--text); }
+
+.val-chart { position: relative; }
+.val-chart svg { width: 100%; height: auto; display: block; }
+.val-tooltip { position: absolute; transform: translate(8px, -4px); border: 1px solid var(--border-2); border-radius: var(--radius-sm); padding: 6px 9px; font-size: 12px; pointer-events: none; white-space: nowrap; }
+.val-chart-key { margin-top: 4px; }
+.val-saved-body { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
