@@ -189,6 +189,13 @@
       "industry": "Semiconductors & Electronic Components",
       "sector": "Information Technology",
       "reason": "SIC 3559 (special industry machinery); semiconductor manufacturing equipment, grouped with chip companies like Applied Materials"
+    },
+    {
+      "cik": 1181412,
+      "ticker": "SPCX",
+      "industry": "Aerospace & Defense",
+      "sector": "Industrials",
+      "reason": "SIC 7370 (computer services); launch vehicles, spacecraft and satellite services"
     }
   ]
 }
