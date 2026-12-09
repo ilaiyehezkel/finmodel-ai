@@ -15,10 +15,14 @@ import { parseArgs } from "node:util";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { rmSync } from "node:fs";
-import { createSecClient, parseDailyIndex, REFRESH_FORMS } from "../lib/market/sec.js";
+import { createSecClient, parseDailyIndex, REFRESH_FORMS, HttpError, indexDatesToCheck, advanceProcessedThrough } from "../lib/market/sec.js";
+import {
+  latestPeriodicFiling, instanceUrl, parseCoverPage, marketCapFromClasses, normalizeSymbol,
+  shareCountMismatch, loadShareAdjustments, MAX_MARKET_CAP_TO_FLOAT, incorporatedOutsideUS,
+} from "../lib/market/shareClasses.js";
 import { createFinnhubClient } from "../lib/market/finnhub.js";
 import { parseTickersExchange, pickListings, classifySubmission, recentFilings, hasFinancialStatements } from "../lib/market/universe.js";
-import { extractFinancials } from "../lib/market/xbrl.js";
+import { extractFinancials, latestPublicFloat } from "../lib/market/xbrl.js";
 import { fundamentalMetrics, priceMetrics } from "../lib/market/metrics.js";
 import { computeGroupStats, loadSectorOverrides, applySectorOverride } from "../lib/market/sectors.js";
 import { isPriceStale, filingStatus } from "../lib/market/staleness.js";
@@ -32,6 +36,10 @@ import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings
 const MANUAL_LINKS = loadManualLinks(JSON.parse(readFileSync(new URL("./predecessors.json", import.meta.url), "utf8")));
 // Industry/sector corrections for peer comparison (applied before sector stats).
 const SECTOR_OVERRIDES = loadSectorOverrides(JSON.parse(readFileSync(new URL("./sector-overrides.json", import.meta.url), "utf8")));
+// ADS ratios and unlisted share-class conversion rates for market cap.
+const SHARE_ADJUSTMENTS = loadShareAdjustments(JSON.parse(readFileSync(new URL("./share-adjustments.json", import.meta.url), "utf8")));
+// A companyfacts share count older than this (vs. the latest balance sheet) is stale.
+const STALE_SHARES_DAYS = 400;
 // Fiscal years of history the pipeline keeps; fewer means a predecessor may help.
 const HISTORY_YEARS = 12;
 
@@ -100,6 +108,46 @@ async function predecessorsFor(sec, cik, sub, fiscalYears) {
   return { ciks: candidates, source: candidates.length ? "detected" : null, since: d.evidence?.filed ?? null };
 }
 
+// The latest 10-K/10-Q cover page: every share class, its trading symbol,
+// and any ADS ratio.
+async function coverPage(sec, cik, sub) {
+  const filing = latestPeriodicFiling(sub || (await sec.submissions(cik)));
+  if (!filing) return null;
+  const xml = await sec.document(instanceUrl(cik, filing.accession, filing.primaryDocument));
+  return xml ? { ...parseCoverPage(xml), filing } : null;
+}
+
+// Shares outstanding for market cap. The companyfacts count is missing or
+// stale for companies with several share classes (the SEC drops facts broken
+// down by class), so those use the latest cover page, which has every class.
+async function sharesForMarketCap(sec, listing, sub, extracted) {
+  const sh = extracted.sharesOutstanding;
+  const bsDate = extracted.balanceSheet?.date;
+  const stale = !sh || (bsDate && (Date.parse(bsDate) - Date.parse(sh.asOf)) / 86400000 > STALE_SHARES_DAYS);
+  const multiClass = (listing.tickers?.length ?? 0) > 1 || (listing.share_classes?.length ?? 0) > 1 ||
+    (sh && sh.tag !== "dei:EntityCommonStockSharesOutstanding");
+  // Incorporated outside the US: may list ADSs; the cover page states the ratio.
+  const foreign = incorporatedOutsideUS(sub?.stateOfIncorporation);
+  if (!stale && !multiClass && !foreign) return sh;
+  try {
+    const cover = await coverPage(sec, listing.cik, sub);
+    if (cover?.classes.length) {
+      return {
+        value: cover.classes.reduce((t, c) => t + c.shares, 0),
+        asOf: cover.asOf,
+        tag: cover.classes.length > 1 ? "dei:EntityCommonStockSharesOutstanding (all classes)" : "dei:EntityCommonStockSharesOutstanding",
+        accn: cover.filing.accession, form: cover.filing.form, filed: cover.filing.filed,
+        classes: cover.classes.map(({ member, symbol, shares }) => ({ member, symbol, shares })),
+        adsRatio: cover.adsRatio,
+      };
+    }
+  } catch (err) {
+    recordError("cover page", listing.ticker, err);
+  }
+  // A count from years ago is worse than none.
+  return stale ? null : sh;
+}
+
 async function processCompany(sec, listing, getFacts) {
   const sub = await sec.submissions(listing.cik);
   if (!sub) throw new Error("no SEC submissions data");
@@ -144,9 +192,12 @@ async function processCompany(sec, listing, getFacts) {
     return { excluded: { ticker: listing.ticker, name: sub.name, reason: "no XBRL financial data (e.g. a royalty trust or bond-only listing)" } };
   }
 
+  extracted.sharesOutstanding = await sharesForMarketCap(sec, listing, sub, extracted);
+  const publicFloat = latestPublicFloat(cf);
+
   return {
     company: {
-      ...listing, name: sub.name || listing.name, cls, extracted,
+      ...listing, name: sub.name || listing.name, cls, extracted, publicFloat,
       predecessors: preds,
       fund: fundamentalsFrom(extracted, cls.isFinancial),
       status: filingStatus({ lastPeriodEnd: cls.lastPeriodEnd, fiscalYearEnd: cls.fiscalYearEnd }),
@@ -176,6 +227,9 @@ async function saveCompanies(store, batch) {
       next_filing_due: c.status.dueBy, filing_overdue: c.status.overdue,
       shares_outstanding: s?.value ?? null, shares_as_of: s?.asOf ?? null,
       shares_src: s ? store.filingId(s.accn) : null, shares_tag: s ? store.tagId(s.tag) : null,
+      share_classes: s?.classes ?? null,
+      ads_ratio: s?.adsRatio ?? null,
+      public_float: c.publicFloat?.value ?? null, public_float_as_of: c.publicFloat?.asOf ?? null,
       predecessor_ciks: c.predecessors?.ciks.length ? c.predecessors.ciks : null,
       predecessor_source: c.predecessors?.source ?? null,
       updated_at: new Date().toISOString(),
@@ -215,12 +269,71 @@ async function refreshCompanies({ sec, store }, listings, getFacts, label) {
 
 // ── Prices, metrics, stats, flags ────────────────────────────────
 
-async function refreshPrices({ finnhub, store }, companies, { fetchQuotes = true } = {}) {
-  // companies: [{ cik, ticker, is_financial, shares_outstanding, fund }]
+// Market cap and the checks around it for one company.
+async function valueCompany(c, quote, { sec, store, getQuote }) {
+  const adj = SHARE_ADJUSTMENTS.get(c.cik);
+  let adsRatio = adj?.adsRatio ?? c.ads_ratio ?? null;
+  const classes = c.share_classes?.length ? c.share_classes : null;
+
+  const compute = async () => {
+    if (classes) {
+      const quotes = new Map([[normalizeSymbol(c.ticker), quote.price]]);
+      for (const cl of classes) {
+        if (!cl.symbol || normalizeSymbol(cl.symbol) === normalizeSymbol(c.ticker)) continue;
+        const p = await getQuote(cl.symbol);
+        if (p) quotes.set(normalizeSymbol(cl.symbol), p);
+      }
+      return marketCapFromClasses({ classes, primaryTicker: c.ticker, quotes, conversions: adj?.conversions, adsRatio });
+    }
+    return { marketCap: c.shares_outstanding > 0 ? (quote.price * c.shares_outstanding) / (adsRatio || 1) : null, detail: null };
+  };
+
+  let { marketCap, detail } = await compute();
+  // Far above the public float: the count doesn't match the traded security,
+  // usually ordinary shares behind ADSs. The cover page states the ratio.
+  if (shareCountMismatch(marketCap, c.public_float) && !adsRatio && sec) {
+    try {
+      const cover = await coverPage(sec, c.cik);
+      if (cover?.adsRatio) {
+        adsRatio = cover.adsRatio;
+        c.ads_ratio = adsRatio;
+        if (store) await store.sb.from("companies").update({ ads_ratio: adsRatio }).eq("cik", c.cik);
+        ({ marketCap, detail } = await compute());
+      }
+    } catch (err) {
+      recordError("cover page", c.ticker, err);
+    }
+  }
+  const warning = shareCountMismatch(marketCap, c.public_float)
+    ? `market cap is over ${MAX_MARKET_CAP_TO_FLOAT}x the latest public float; check the share count (ADS ratio, reverse split) or the float`
+    : null;
+  return { marketCap, detail, adsRatio, multiClass: (classes?.length ?? 0) > 1, warning };
+}
+
+async function refreshPrices({ finnhub, store, sec }, companies, { fetchQuotes = true } = {}) {
+  // companies: [{ cik, ticker, is_financial, shares_outstanding, share_classes, ads_ratio, public_float, fund }]
   let stored = new Map();
   if (store && !fetchQuotes) {
     stored = new Map((await store.readAll("prices", "cik, price, price_time")).map((p) => [p.cik, p]));
   }
+  // Prices of other listed share classes (GOOG next to GOOGL, BRK-A next to BRK-B).
+  const classQuotes = new Map();
+  const getQuote = async (symbol) => {
+    const key = normalizeSymbol(symbol);
+    if (classQuotes.has(key)) return classQuotes.get(key);
+    let p = null;
+    if (finnhub) {
+      try {
+        p = (await finnhub.quote(key))?.price ?? null;
+        if (!p) recordError("price", key, "no price from Finnhub for this share class");
+      } catch (err) {
+        recordError("price", key, err);
+      }
+    }
+    classQuotes.set(key, p);
+    return p;
+  };
+
   const prices = [];
   const metrics = [];
   let n = 0;
@@ -238,16 +351,23 @@ async function refreshPrices({ finnhub, store }, companies, { fetchQuotes = true
       const p = stored.get(c.cik);
       quote = p ? { price: p.price, time: p.price_time } : null;
     }
-    if (quote) {
+    if (quote && fetchQuotes) {
       prices.push({ cik: c.cik, price: quote.price, price_time: quote.time, fetched_at: new Date().toISOString(), is_stale: isPriceStale(quote.time) });
     }
-    const pm = priceMetrics(c.fund, { price: quote?.price ?? null, sharesOutstanding: c.shares_outstanding, isFinancial: c.is_financial });
-    metrics.push({ cik: c.cik, price: quote?.price ?? null, price_time: quote?.time ?? null, ...pm, updated_at: new Date().toISOString() });
+    const v = quote ? await valueCompany(c, quote, { sec, store, getQuote }) : {};
+    const pm = priceMetrics(c.fund, {
+      price: quote?.price ?? null, sharesOutstanding: c.shares_outstanding, marketCap: v.marketCap,
+      adsRatio: v.adsRatio, multiClass: v.multiClass, warning: v.warning, isFinancial: c.is_financial,
+    });
+    metrics.push({
+      cik: c.cik, price: quote?.price ?? null, price_time: quote?.time ?? null, ...pm,
+      market_cap_detail: v.detail?.length ? v.detail : null, updated_at: new Date().toISOString(),
+    });
     c.quote = quote;
     c.priceMetrics = pm;
-    if (store && (prices.length >= 100 || n === companies.length)) {
+    if (store && (metrics.length >= 100 || n === companies.length)) {
       try {
-        await store.upsertPrices(fetchQuotes ? prices.splice(0) : (prices.length = 0, []));
+        if (prices.length) await store.upsertPrices(prices.splice(0));
         await store.upsertMetrics(metrics.splice(0));
       } catch (err) {
         recordError("save prices", null, err);
@@ -259,7 +379,7 @@ async function refreshPrices({ finnhub, store }, companies, { fetchQuotes = true
 
 async function companiesForPricing(store) {
   const [companies, metrics] = await Promise.all([
-    store.readAll("companies", "cik, ticker, is_financial, shares_outstanding, industry, sector, fiscal_year_end, last_period_end, filing_overdue"),
+    store.readAll("companies", "cik, ticker, is_financial, shares_outstanding, share_classes, ads_ratio, public_float, industry, sector, fiscal_year_end, last_period_end, filing_overdue"),
     store.readAll("company_metrics", "*"),
   ]);
   const byCik = new Map(metrics.map((m) => [m.cik, m]));
@@ -320,9 +440,15 @@ async function runSample() {
   }
 
   const { included, excluded } = await refreshCompanies({ sec, store }, chosen, (cik) => sec.companyFacts(cik), "sample");
-  for (const c of included) { c.shares_outstanding = c.extracted.sharesOutstanding?.value ?? null; c.is_financial = c.cls.isFinancial; }
+  for (const c of included) {
+    c.shares_outstanding = c.extracted.sharesOutstanding?.value ?? null;
+    c.share_classes = c.extracted.sharesOutstanding?.classes ?? null;
+    c.ads_ratio = c.extracted.sharesOutstanding?.adsRatio ?? null;
+    c.public_float = c.publicFloat?.value ?? null;
+    c.is_financial = c.cls.isFinancial;
+  }
   log("Fetching prices…");
-  await refreshPrices({ finnhub, store }, included);
+  await refreshPrices({ finnhub, store, sec }, included);
   const stats = statsRows(included);
   if (store) await store.replaceSectorStats(stats);
 
@@ -344,31 +470,36 @@ async function runSample() {
 async function runNightly() {
   const { sec, finnhub, store } = clients();
   const runId = await store.startRun("nightly");
-  const today = new Date();
-  const yesterday = isoDay(today, -1);
-  const last = opts.since || (await store.lastSuccessfulRun("nightly"))?.slice(0, 10);
-  // Each run covers the days since the last successful run (at most 7).
-  const dates = [];
-  for (let d = last ? last : yesterday; d <= yesterday && dates.length < 7; d = isoAdd(d, 1)) dates.push(d);
-  if (!dates.length) dates.push(yesterday);
-  log(`Nightly run: SEC daily index for ${dates.join(", ")}`);
+  const today = isoDay(new Date());
+  // Every daily index after the last date fully processed, up to yesterday.
+  const prevThrough = opts.since ? isoAdd(opts.since, -1) : await store.lastIndexProcessedThrough();
+  const dates = indexDatesToCheck(prevThrough, today);
+  log(`Nightly run: SEC daily index for ${dates.join(", ") || "(none due)"}`);
 
-  const universe = await store.readAll("companies", "cik, ticker, name, exchange");
+  const universe = await store.readAll("companies", "cik, ticker, name, exchange, share_classes");
   const byCik = new Map(universe.map((c) => [c.cik, c]));
   const changed = new Map();
   const newFilings = [];
+  const indexResults = [];
   for (const date of dates) {
     try {
-      const rows = parseDailyIndex(await sec.dailyIndex(date));
+      const text = await sec.dailyIndex(date);
+      indexResults.push({ date, found: !!text });
+      const rows = parseDailyIndex(text);
       for (const r of rows) {
         if (!REFRESH_FORMS.has(r.form) || !byCik.has(r.cik)) continue;
         changed.set(r.cik, byCik.get(r.cik));
         if (r.accession) newFilings.push({ accession: r.accession, cik: r.cik, form: r.form, filed: r.filed });
       }
     } catch (err) {
-      recordError("daily index", date, err);
+      // The SEC answers 403 for an index that isn't published yet.
+      if (err instanceof HttpError && err.status === 403) indexResults.push({ date, found: false });
+      else { recordError("daily index", date, err); break; }
     }
   }
+  const processedThrough = advanceProcessedThrough(prevThrough, indexResults, today);
+  const pending = indexResults.filter((r) => !r.found && r.date > (processedThrough ?? "")).map((r) => r.date);
+  if (pending.length) log(`Not published yet, retried next run: ${pending.join(", ")}`);
   await store.ensureFilings(newFilings);
   log(`${changed.size} companies filed a 10-K, 10-Q or 8-K`);
 
@@ -376,19 +507,19 @@ async function runNightly() {
 
   log("Refreshing prices for every company…");
   const all = await companiesForPricing(store);
-  await refreshPrices({ finnhub, store }, all);
+  await refreshPrices({ finnhub, store, sec }, all);
   await syncSectorOverrides(store, all);
   await store.replaceSectorStats(statsRows(all));
   const flagged = await updateOverdueFlags(store, all);
 
   await store.finishRun(runId, {
     ...finalStatus(included.length),
-    details: { dates, filers: changed.size, priced: all.length, overdueFlagsChanged: flagged },
+    details: { dates, processedThrough, pending, filers: changed.size, priced: all.length, overdueFlagsChanged: flagged },
   });
 }
 
 async function runWeekly() {
-  const { sec, store } = clients({ needFinnhub: false });
+  const { sec, finnhub, store } = clients();
   const runId = await store.startRun("weekly");
   const zip = join(tmpdir(), `companyfacts-${Date.now()}.zip`);
   try {
@@ -414,7 +545,8 @@ async function runWeekly() {
     }
 
     const all = await companiesForPricing(store);
-    await refreshPrices({ store }, all, { fetchQuotes: false });
+    // Stored prices; only other share classes are quoted.
+    await refreshPrices({ finnhub, store, sec }, all, { fetchQuotes: false });
     await syncSectorOverrides(store, all);
     await store.replaceSectorStats(statsRows(all));
     const flagged = await updateOverdueFlags(store, all);

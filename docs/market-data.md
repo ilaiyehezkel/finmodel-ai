@@ -10,7 +10,10 @@ A company is included when all of these hold:
 
 - Listed on the **NYSE or Nasdaq** in the SEC's `company_tickers_exchange.json`
   (OTC and other venues are excluded). One row per company: the first plain
-  ticker (letters only) is the primary one.
+  ticker (letters only) is the primary one, else the first share-class ticker
+  (e.g. `BRK-B`). Companies with **only preferred shares listed** (tickers
+  like `PCG-PE`, typically utility subsidiaries) are excluded: their common
+  stock doesn't trade.
 - Its latest annual report is a **10-K**, not a 20-F or 40-F (foreign filers
   are excluded), and it filed a 10-K or 10-Q in the last 18 months.
 - It is not a **blank check company** (SIC 6770), **fund or ETF** (SIC 6221,
@@ -77,7 +80,7 @@ items are taken at that date.
 | Operating income | Reported `OperatingIncomeLoss`; otherwise pretax income (`IncomeLossFromContinuingOperationsBeforeIncomeTaxes…`) + interest expense for the same period. Not derived for banks and insurers. Both derivations are marked as derived, with both inputs stored. |
 | D&A | First reported of the D&A tags; otherwise `Depreciation` + `AmortizationOfIntangibleAssets` |
 | Total debt | First option whose required lines are reported at that date: (1) `DebtLongtermAndShorttermCombinedAmount`; (2) `LongTermDebt` + short-term; (3) `LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities` + short-term; (4) `LongTermDebtNoncurrent` + `DebtCurrent`; (5) `LongTermDebtNoncurrent` + `LongTermDebtCurrent` + short-term; (6) `LongTermDebtAndCapitalLeaseObligations` + its current part + short-term; (7) `LongTermNotesPayable` + `NotesPayableCurrent` + short-term; (8) `NotesPayable`. "Short-term" = `ShortTermBorrowings`, or `CommercialPaper` when short-term borrowings aren't reported. An optional line that isn't reported adds nothing. |
-| Shares outstanding (for market cap) | The latest cover-page `dei:EntityCommonStockSharesOutstanding` (summed across share classes reported in the same filing), else the latest `CommonStockSharesOutstanding` |
+| Shares outstanding (for market cap) | The latest cover-page `dei:EntityCommonStockSharesOutstanding`, else the latest `CommonStockSharesOutstanding`. The SEC's companyfacts data drops facts broken down by share class, so this count is missing or years old for multi-class companies. Then (and for companies with several listed classes, or incorporated outside the US) the latest 10-K/10-Q's own XBRL cover page is read: every share class with its count and trading symbol, and any ADS ratio. Totals and non-class figures on that axis ("fully diluted shares", "exchangeable units"), preferred stock and warrants aren't counted. A companyfacts count more than 400 days older than the latest balance sheet is treated as missing. |
 
 ## Derived metrics (`company_metrics`)
 
@@ -98,9 +101,9 @@ meaningless.
 | Effective tax rate | income tax ÷ (net income + income tax), limited to 0–100% | pre-tax income ≤ 0 |
 | ROIC | operating income × (1 − effective tax rate) ÷ (total debt + total equity − cash) | financial company; invested capital ≤ 0 |
 | Revenue growth | latest FY revenue ÷ prior FY revenue − 1 | the two years aren't consecutive; prior revenue ≤ 0 |
-| Market cap | price × latest shares outstanding | no shares outstanding |
+| Market cap | Σ over share classes of shares × price. A listed class uses its own price (GOOG and GOOGL, BRK-A and BRK-B); an unlisted class (Alphabet B, Meta B, Visa B/C, Mastercard B) uses the primary class's price × its conversion ratio (1:1 unless `pipeline/share-adjustments.json` gives one, e.g. Visa's). For ADSs, ordinary shares ÷ the ADS ratio from the cover page. How it was built is stored in `market_cap_detail`. | no shares outstanding |
 | Enterprise value | market cap + total debt − cash (latest balance sheet) | financial company; debt or cash missing |
-| P/E | price ÷ TTM diluted EPS | EPS ≤ 0 |
+| P/E | price ÷ TTM diluted EPS; for ADSs, price ÷ (EPS × ADS ratio); for companies with several share classes, or without EPS, market cap ÷ TTM net income (EPS may be reported per class) | EPS ≤ 0 or net income ≤ 0 |
 | EV/EBITDA | enterprise value ÷ EBITDA | EV ≤ 0 or EBITDA ≤ 0 |
 | EV/Sales | enterprise value ÷ revenue | EV ≤ 0 or revenue ≤ 0 |
 
@@ -129,6 +132,14 @@ tickers like `BRK-B` are sent as `BRK.B`.
 - **Which group to compare against:** a company's industry when that
   industry has at least 8 companies with valid data for the metric, otherwise
   its sector (`resolveBenchmark`).
+
+## Share-count check
+
+If market cap is more than 20× the latest public float (`dei:EntityPublicFloat`
+from the 10-K cover), the cover page is checked for an ADS ratio, and
+`valuation_flag` stores a warning. It never blanks the market cap: most such
+gaps are a float measured a year earlier before the stock rose, a company
+mostly owned by insiders, or a misreported float.
 
 ## Stale data
 
@@ -163,6 +174,14 @@ Combined facts follow the usual rule: for a period reported by both, the most
 recently filed value wins (normally the successor's restated comparative).
 Every value keeps the CIK of the company that filed it. `companies` records
 `predecessor_ciks` and whether the link was manual or detected.
+
+## Daily filing index
+
+Each nightly run records `processedThrough` (in `pipeline_runs.details`): every
+SEC daily index up to that date has been handled. The next run checks every
+day after it up to yesterday. A weekday whose index isn't published yet (the
+SEC answers 403) stays pending and is retried; weekends, and days more than 4
+days old, count as handled.
 
 ## Known limitations
 

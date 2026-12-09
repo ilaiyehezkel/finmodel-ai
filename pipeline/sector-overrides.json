@@ -147,6 +147,48 @@
       "industry": "Transportation & Logistics",
       "sector": "Industrials",
       "reason": "SIC 7389 (business services); ride-hailing and delivery"
+    },
+    {
+      "cik": 858877,
+      "ticker": "CSCO",
+      "industry": "Communications Equipment",
+      "sector": "Information Technology",
+      "reason": "SIC 3576 (computer communications equipment), which maps to computer hardware; networking equipment"
+    },
+    {
+      "cik": 1596532,
+      "ticker": "ANET",
+      "industry": "Communications Equipment",
+      "sector": "Information Technology",
+      "reason": "SIC 3576 (computer communications equipment), which maps to computer hardware; networking equipment"
+    },
+    {
+      "cik": 1327567,
+      "ticker": "PANW",
+      "industry": "Software & IT Services",
+      "sector": "Information Technology",
+      "reason": "SIC 3577 (computer peripheral equipment); revenue is mostly security software and subscriptions"
+    },
+    {
+      "cik": 51143,
+      "ticker": "IBM",
+      "industry": "Software & IT Services",
+      "sector": "Information Technology",
+      "reason": "SIC 3570 (computer equipment); revenue is mostly software and consulting"
+    },
+    {
+      "cik": 40545,
+      "ticker": "GE",
+      "industry": "Aerospace & Defense",
+      "sector": "Industrials",
+      "reason": "SIC 3600 (electronic equipment); GE Aerospace makes aircraft engines"
+    },
+    {
+      "cik": 707549,
+      "ticker": "LRCX",
+      "industry": "Semiconductors & Electronic Components",
+      "sector": "Information Technology",
+      "reason": "SIC 3559 (special industry machinery); semiconductor manufacturing equipment, grouped with chip companies like Applied Materials"
     }
   ]
 }

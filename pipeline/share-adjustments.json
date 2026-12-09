@@ -1,0 +1,16 @@
+{
+  "_about": "Manual share-count adjustments for market cap, by CIK. ads_ratio: ordinary shares per traded ADS, for when the cover page doesn't state it in a recognizable way. conversions: listed-class shares each unlisted share class converts into, keyed by the class's XBRL member (default 1:1). Values found on the cover page take precedence only when this file has no entry for the company.",
+  "adjustments": [
+    {
+      "cik": 1403161,
+      "ticker": "V",
+      "conversions": {
+        "v:CommonClassB1Member": 1.54,
+        "v:CommonClassB2Member": 1.4924,
+        "v:CommonClassB3Member": 1.4773,
+        "us-gaap:CommonClassCMember": 4.0
+      },
+      "note": "Class A shares each unlisted class converts into, from Visa's 10-K for fiscal 2026 (accession 0001403161-26-000134, element v:CommonStockConversionRate, as of 2026-09-30). Update when Visa reports new rates."
+    }
+  ]
+}
