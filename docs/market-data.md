@@ -99,10 +99,11 @@ meaningless.
 | Operating margin | operating income ÷ revenue | revenue ≤ 0 |
 | Net margin | net income ÷ revenue | revenue ≤ 0 |
 | Effective tax rate | income tax ÷ (net income + income tax), limited to 0–100% | pre-tax income ≤ 0 |
-| ROIC | operating income × (1 − effective tax rate) ÷ (total debt + total equity − cash) | financial company; invested capital ≤ 0 |
+| ROIC | operating income × (1 − effective tax rate) ÷ (total debt + total equity − cash and investments) | financial company; invested capital ≤ 0 |
 | Revenue growth | latest FY revenue ÷ prior FY revenue − 1 | the two years aren't consecutive; prior revenue ≤ 0 |
 | Market cap | Σ over share classes of shares × price. A listed class uses its own price (GOOG and GOOGL, BRK-A and BRK-B); an unlisted class (Alphabet B, Meta B, Visa B/C, Mastercard B) uses the primary class's price × its conversion ratio (1:1 unless `pipeline/share-adjustments.json` gives one, e.g. Visa's). For ADSs, ordinary shares ÷ the ADS ratio from the cover page. How it was built is stored in `market_cap_detail`. | no shares outstanding |
-| Enterprise value | market cap + total debt − cash (latest balance sheet) | financial company; debt or cash missing |
+| Cash and investments | cash + short-term investments + long-term marketable securities (latest balance sheet; missing investment lines count as 0) | cash missing |
+| Enterprise value | market cap + total debt − cash and investments (latest balance sheet) | financial company; debt or cash missing |
 | P/E | price ÷ TTM diluted EPS; for ADSs, price ÷ (EPS × ADS ratio); for companies with several share classes, or without EPS, market cap ÷ TTM net income (EPS may be reported per class) | EPS ≤ 0 or net income ≤ 0 |
 | EV/EBITDA | enterprise value ÷ EBITDA | EV ≤ 0 or EBITDA ≤ 0 |
 | EV/Sales | enterprise value ÷ revenue | EV ≤ 0 or revenue ≤ 0 |
@@ -189,3 +190,13 @@ days old, count as handled.
 - Market cap for companies with several share classes multiplies one class's
   price by the total share count.
 - Banks don't report gross profit or operating income, so those stay empty.
+
+## Cash and investments
+
+Short-term investments use, in order: ShortTermInvestments, MarketableSecuritiesCurrent,
+AvailableForSaleSecuritiesDebtSecuritiesCurrent, OtherShortTermInvestments. When none is
+reported but CashCashEquivalentsAndShortTermInvestments is, short-term investments =
+that total − cash (stored as derived, with both inputs). Long-term marketable securities use
+MarketableSecuritiesNoncurrent, then AvailableForSaleSecuritiesDebtSecuritiesNoncurrent.
+LongTermInvestments is not used, because it mixes in equity stakes that may not trade.
+Each value keeps its source filing and tag, like every other figure.
