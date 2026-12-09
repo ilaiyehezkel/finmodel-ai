@@ -1,0 +1,152 @@
+{
+  "_about": "Industry and sector overrides by CIK, for companies whose SIC code puts them in the wrong peer group. Applied before sector statistics are computed. Doesn't change the is_financial flag. Sectors must be one of the 11 in lib/market/sectors.js.",
+  "overrides": [
+    {
+      "cik": 104169,
+      "ticker": "WMT",
+      "industry": "Consumer Staples Retail",
+      "sector": "Consumer Staples",
+      "reason": "SIC 5331 (variety stores); sells mostly groceries and household staples"
+    },
+    {
+      "cik": 909832,
+      "ticker": "COST",
+      "industry": "Consumer Staples Retail",
+      "sector": "Consumer Staples",
+      "reason": "SIC 5331 (variety stores); warehouse club selling mostly staples"
+    },
+    {
+      "cik": 27419,
+      "ticker": "TGT",
+      "industry": "Consumer Staples Retail",
+      "sector": "Consumer Staples",
+      "reason": "SIC 5331 (variety stores); general merchandise and staples retailer"
+    },
+    {
+      "cik": 29534,
+      "ticker": "DG",
+      "industry": "Consumer Staples Retail",
+      "sector": "Consumer Staples",
+      "reason": "SIC 5331 (variety stores); discount retailer of mostly consumables"
+    },
+    {
+      "cik": 935703,
+      "ticker": "DLTR",
+      "industry": "Consumer Staples Retail",
+      "sector": "Consumer Staples",
+      "reason": "SIC 5331 (variety stores); discount retailer of mostly consumables"
+    },
+    {
+      "cik": 1744489,
+      "ticker": "DIS",
+      "industry": "Media & Entertainment",
+      "sector": "Communication Services",
+      "reason": "SIC 7990 (amusement and recreation); mostly a media company"
+    },
+    {
+      "cik": 2115436,
+      "ticker": "XOM",
+      "industry": "Integrated Oil & Gas",
+      "sector": "Energy",
+      "reason": "SIC 2911 (petroleum refining); integrated producer, refiner and chemicals"
+    },
+    {
+      "cik": 93410,
+      "ticker": "CVX",
+      "industry": "Integrated Oil & Gas",
+      "sector": "Energy",
+      "reason": "SIC 2911 (petroleum refining); integrated producer and refiner"
+    },
+    {
+      "cik": 1652044,
+      "ticker": "GOOGL",
+      "industry": "Interactive Media & Services",
+      "sector": "Communication Services",
+      "reason": "SIC 7370 (computer services); revenue is mostly advertising"
+    },
+    {
+      "cik": 1326801,
+      "ticker": "META",
+      "industry": "Interactive Media & Services",
+      "sector": "Communication Services",
+      "reason": "SIC 7370 (computer services); revenue is mostly advertising"
+    },
+    {
+      "cik": 1403161,
+      "ticker": "V",
+      "industry": "Transaction & Payment Processing",
+      "sector": "Financials",
+      "reason": "SIC 7389 (business services); payment network"
+    },
+    {
+      "cik": 1141391,
+      "ticker": "MA",
+      "industry": "Transaction & Payment Processing",
+      "sector": "Financials",
+      "reason": "SIC 7389 (business services); payment network"
+    },
+    {
+      "cik": 1633917,
+      "ticker": "PYPL",
+      "industry": "Transaction & Payment Processing",
+      "sector": "Financials",
+      "reason": "SIC 7389 (business services); payments"
+    },
+    {
+      "cik": 64040,
+      "ticker": "SPGI",
+      "industry": "Financial Data & Exchanges",
+      "sector": "Financials",
+      "reason": "SIC 7320 (credit reporting); ratings and financial data"
+    },
+    {
+      "cik": 1059556,
+      "ticker": "MCO",
+      "industry": "Financial Data & Exchanges",
+      "sector": "Financials",
+      "reason": "SIC 7320 (credit reporting); ratings and financial data"
+    },
+    {
+      "cik": 97745,
+      "ticker": "TMO",
+      "industry": "Life Sciences Tools & Services",
+      "sector": "Health Care",
+      "reason": "SIC 3829 (measuring instruments); life sciences tools"
+    },
+    {
+      "cik": 313616,
+      "ticker": "DHR",
+      "industry": "Life Sciences Tools & Services",
+      "sector": "Health Care",
+      "reason": "SIC 3823 (process control instruments); life sciences and diagnostics"
+    },
+    {
+      "cik": 1467373,
+      "ticker": "ACN",
+      "industry": "Software & IT Services",
+      "sector": "Information Technology",
+      "reason": "SIC 7389 (business services); IT consulting and services"
+    },
+    {
+      "cik": 320187,
+      "ticker": "NKE",
+      "industry": "Apparel & Textiles",
+      "sector": "Consumer Discretionary",
+      "reason": "SIC 3021 (rubber footwear), which maps to chemicals; footwear and apparel brand"
+    },
+    {
+      "cik": 1075531,
+      "ticker": "BKNG",
+      "industry": "Hotels & Leisure",
+      "sector": "Consumer Discretionary",
+      "reason": "SIC 4700 (transportation services); online travel"
+    },
+    {
+      "cik": 1543151,
+      "ticker": "UBER",
+      "industry": "Transportation & Logistics",
+      "sector": "Industrials",
+      "reason": "SIC 7389 (business services); ride-hailing and delivery"
+    }
+  ]
+}

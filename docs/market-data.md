@@ -14,10 +14,14 @@ A company is included when all of these hold:
 - Its latest annual report is a **10-K**, not a 20-F or 40-F (foreign filers
   are excluded), and it filed a 10-K or 10-Q in the last 18 months.
 - It is not a **blank check company** (SIC 6770), **fund or ETF** (SIC 6221,
-  6722, 6726, or "ETF"/"ETN" in the name).
+  6722, 6726, or "ETF"/"ETN" in the name), or **asset-backed trust
+  certificates** (SIC 6189).
+- It has **XBRL financial statements**. Royalty trusts and bond-only listings
+  file 10-Ks without them and can't be valued, so they're excluded.
 
 `is_financial` = SIC 6000–6199 (banks and other lenders) or 6300–6411
-(insurers). Enterprise value, EV multiples and ROIC are left empty for these
+(insurers), except 6324 (health plans such as UnitedHealth, which are Health
+Care companies). Enterprise value, EV multiples and ROIC are left empty for these
 companies, because debt and cash are part of their operating business.
 
 ## Fundamentals (SEC XBRL companyfacts)
@@ -70,6 +74,7 @@ items are taken at that date.
 | Item | Rule |
 |---|---|
 | Gross profit | Reported `GrossProfit`; otherwise revenue − cost of revenue (`CostOfRevenue`, `CostOfGoodsAndServicesSold`, `CostOfGoodsSold` or `CostOfServices`) for the same period |
+| Operating income | Reported `OperatingIncomeLoss`; otherwise pretax income (`IncomeLossFromContinuingOperationsBeforeIncomeTaxes…`) + interest expense for the same period. Not derived for banks and insurers. Both derivations are marked as derived, with both inputs stored. |
 | D&A | First reported of the D&A tags; otherwise `Depreciation` + `AmortizationOfIntangibleAssets` |
 | Total debt | First option whose required lines are reported at that date: (1) `DebtLongtermAndShorttermCombinedAmount`; (2) `LongTermDebt` + short-term; (3) `LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities` + short-term; (4) `LongTermDebtNoncurrent` + `DebtCurrent`; (5) `LongTermDebtNoncurrent` + `LongTermDebtCurrent` + short-term; (6) `LongTermDebtAndCapitalLeaseObligations` + its current part + short-term; (7) `LongTermNotesPayable` + `NotesPayableCurrent` + short-term; (8) `NotesPayable`. "Short-term" = `ShortTermBorrowings`, or `CommercialPaper` when short-term borrowings aren't reported. An optional line that isn't reported adds nothing. |
 | Shares outstanding (for market cap) | The latest cover-page `dei:EntityCommonStockSharesOutstanding` (summed across share classes reported in the same filing), else the latest `CommonStockSharesOutstanding` |
@@ -109,6 +114,11 @@ tickers like `BRK-B` are sent as `BRK.B`.
 
 - Each SIC code maps to an industry and each industry to one of 11 sectors
   (`sectors.js`).
+- **Overrides:** `pipeline/sector-overrides.json` sets the industry and sector
+  by CIK where the SIC code puts a company in the wrong peer group (e.g.
+  Walmart is SIC 5331 "variety stores"; it's Consumer Staples). Overrides are
+  applied before sector statistics are computed and don't change
+  `is_financial`.
 - For every industry and sector: the 25th percentile, median and 75th
   percentile of P/E, EV/EBITDA, EV/Sales, gross, operating and net margin,
   ROIC and revenue growth, with `n` = the number of companies included.

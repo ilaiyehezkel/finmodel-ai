@@ -17,10 +17,10 @@ import { join } from "node:path";
 import { rmSync } from "node:fs";
 import { createSecClient, parseDailyIndex, REFRESH_FORMS } from "../lib/market/sec.js";
 import { createFinnhubClient } from "../lib/market/finnhub.js";
-import { parseTickersExchange, pickListings, classifySubmission, recentFilings } from "../lib/market/universe.js";
+import { parseTickersExchange, pickListings, classifySubmission, recentFilings, hasFinancialStatements } from "../lib/market/universe.js";
 import { extractFinancials } from "../lib/market/xbrl.js";
 import { fundamentalMetrics, priceMetrics } from "../lib/market/metrics.js";
-import { computeGroupStats } from "../lib/market/sectors.js";
+import { computeGroupStats, loadSectorOverrides, applySectorOverride } from "../lib/market/sectors.js";
 import { isPriceStale, filingStatus } from "../lib/market/staleness.js";
 import { downloadBulkCompanyFacts, readCompanyFactsFromZip } from "../lib/market/bulk.js";
 import { createStore } from "../lib/market/store.js";
@@ -30,6 +30,8 @@ import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings
 
 // Manual predecessor links (always used; automatic detection fills the gaps).
 const MANUAL_LINKS = loadManualLinks(JSON.parse(readFileSync(new URL("./predecessors.json", import.meta.url), "utf8")));
+// Industry/sector corrections for peer comparison (applied before sector stats).
+const SECTOR_OVERRIDES = loadSectorOverrides(JSON.parse(readFileSync(new URL("./sector-overrides.json", import.meta.url), "utf8")));
 // Fiscal years of history the pipeline keeps; fewer means a predecessor may help.
 const HISTORY_YEARS = 12;
 
@@ -101,10 +103,10 @@ async function predecessorsFor(sec, cik, sub, fiscalYears) {
 async function processCompany(sec, listing, getFacts) {
   const sub = await sec.submissions(listing.cik);
   if (!sub) throw new Error("no SEC submissions data");
-  const cls = classifySubmission(sub);
+  const cls = applySectorOverride(SECTOR_OVERRIDES, listing.cik, classifySubmission(sub));
   if (!cls.include) return { excluded: { ticker: listing.ticker, name: sub.name, reason: cls.reason } };
   let cf = await getFacts(listing.cik);
-  let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
+  let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
   // Combine with predecessor companies' history (e.g. a new holding company).
   const fiscalYears = extracted.periods.filter((p) => p.type === "FY").length;
@@ -132,15 +134,20 @@ async function processCompany(sec, listing, getFacts) {
     if (!preds.ciks.length) preds.source = null;
     if (predFacts.length) {
       cf = mergeCompanyFacts(cf || { cik: listing.cik, facts: {} }, predFacts);
-      extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd });
+      extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial });
     }
+  }
+
+  // No XBRL financial statements at all (royalty trusts, bond-only listings):
+  // not an operating company we can value.
+  if (!hasFinancialStatements(cf)) {
+    return { excluded: { ticker: listing.ticker, name: sub.name, reason: "no XBRL financial data (e.g. a royalty trust or bond-only listing)" } };
   }
 
   return {
     company: {
       ...listing, name: sub.name || listing.name, cls, extracted,
       predecessors: preds,
-      noFacts: !cf,
       fund: fundamentalsFrom(extracted, cls.isFinancial),
       status: filingStatus({ lastPeriodEnd: cls.lastPeriodEnd, fiscalYearEnd: cls.fiscalYearEnd }),
       filings: recentFilings(sub, REFRESH_FORMS).slice(0, 20),
@@ -193,7 +200,6 @@ async function refreshCompanies({ sec, store }, listings, getFacts, label) {
     try {
       const r = await processCompany(sec, listing, getFacts);
       if (r.excluded) { excluded.push(r.excluded); continue; }
-      if (r.company.noFacts) recordError("companyfacts", listing.ticker, "no XBRL financial data from the SEC");
       included.push(r.company);
       batch.push(r.company);
       if (batch.length >= 25) await flush();
@@ -261,12 +267,24 @@ async function companiesForPricing(store) {
 }
 
 function statsRows(companies) {
-  return computeGroupStats(companies.map((c) => ({
-    industry: c.industry ?? c.cls?.industry,
-    sector: c.sector ?? c.cls?.sector,
-    ...c.fund,
-    ...(c.priceMetrics || {}),
-  })));
+  return computeGroupStats(companies.map((c) => {
+    const group = applySectorOverride(SECTOR_OVERRIDES, c.cik, { industry: c.industry ?? c.cls?.industry, sector: c.sector ?? c.cls?.sector });
+    return { ...c.fund, ...(c.priceMetrics || {}), industry: group.industry, sector: group.sector };
+  }));
+}
+
+// Writes sector overrides to companies already in the database, so they take
+// effect without waiting for each company's next refresh.
+async function syncSectorOverrides(store, companies) {
+  let changed = 0;
+  for (const c of companies) {
+    const o = SECTOR_OVERRIDES.get(c.cik);
+    if (!o || (o.industry === c.industry && o.sector === c.sector)) continue;
+    const { error } = await store.sb.from("companies").update({ industry: o.industry, sector: o.sector }).eq("cik", c.cik);
+    if (error) recordError("sector override", c.ticker, error);
+    else { c.industry = o.industry; c.sector = o.sector; changed++; }
+  }
+  return changed;
 }
 
 async function updateOverdueFlags(store, companies) {
@@ -359,6 +377,7 @@ async function runNightly() {
   log("Refreshing prices for every company…");
   const all = await companiesForPricing(store);
   await refreshPrices({ finnhub, store }, all);
+  await syncSectorOverrides(store, all);
   await store.replaceSectorStats(statsRows(all));
   const flagged = await updateOverdueFlags(store, all);
 
@@ -396,6 +415,7 @@ async function runWeekly() {
 
     const all = await companiesForPricing(store);
     await refreshPrices({ store }, all, { fetchQuotes: false });
+    await syncSectorOverrides(store, all);
     await store.replaceSectorStats(statsRows(all));
     const flagged = await updateOverdueFlags(store, all);
     await store.finishRun(runId, { ...finalStatus(included.length), details: { listings: limited.length, overdueFlagsChanged: flagged } });
