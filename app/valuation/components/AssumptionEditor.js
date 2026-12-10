@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // One editable percentage field. Clearing it keeps the last valid value
 // (it never becomes 0), matching the model panel's behavior.
-function PctField({ label, value, onChange, note, step = 0.1 }) {
+export function PctField({ label, value, onChange, note, step = 0.1 }) {
   const [text, setText] = useState((value * 100).toFixed(1));
   useEffect(() => { setText((value * 100).toFixed(1)); }, [value]);
   return (
@@ -53,6 +53,24 @@ export default function AssumptionEditor({ assumptions, reasons, onChange, showG
         <PctField label="CapEx (% of revenue)" value={assumptions.capexPct} onChange={set("capexPct")} note={reasons?.capexPct} />
         <PctField label="Change in working capital (% of revenue)" value={assumptions.nwcPct} onChange={set("nwcPct")} note={reasons?.nwcPct} />
       </div>
+    </div>
+  );
+}
+
+// Dividend discount model: years 1–5 growth, long-term growth, cost of equity.
+export function DdmEditor({ assumptions, reasons, onChange, sourceText }) {
+  const set = (key) => (v) => onChange({ ...assumptions, [key]: v });
+  const broken = !(assumptions.costOfEquity > assumptions.longTermGrowth);
+  return (
+    <div className="val-card">
+      <h3 className="val-h3">Assumptions</h3>
+      <p className="val-muted">{sourceText} Edit any value and the result updates instantly.</p>
+      <div className="val-fields">
+        <PctField label="Dividend growth, years 1–5" value={assumptions.growth} onChange={set("growth")} note={reasons?.growth} />
+        <PctField label="Long-term growth (after year 5)" value={assumptions.longTermGrowth} onChange={set("longTermGrowth")} note={reasons?.longTermGrowth} />
+        <PctField label="Cost of equity" value={assumptions.costOfEquity} onChange={set("costOfEquity")} note={reasons?.costOfEquity} />
+      </div>
+      {broken && <div className="val-error" role="alert">Cost of equity must be above long-term growth. At or below it, the formula divides by zero or a negative number, so there&apos;s no value.</div>}
     </div>
   );
 }

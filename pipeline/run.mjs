@@ -30,6 +30,8 @@ import { downloadBulkCompanyFacts, readCompanyFactsFromZip } from "../lib/market
 import { createStore } from "../lib/market/store.js";
 import { estimateStorage } from "../lib/market/estimate.js";
 import { readFileSync } from "node:fs";
+import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
+import { methodFit } from "../lib/valuation/fit.js";
 import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings, olderPagesToCheck, pickVerifiedPredecessor } from "../lib/market/successors.js";
 
 // Manual predecessor links (always used; automatic detection fills the gaps).
@@ -91,6 +93,21 @@ function fundamentalsFrom(extracted, isFinancial) {
     }),
     shares_outstanding: shares?.value ?? null,
     shares_as_of: shares?.asOf ?? null,
+    ...fitFields(extracted, isFinancial),
+  };
+}
+
+// Traits and method fit labels (fixed rules, lib/valuation/fit.js), plus
+// payout ratio, dividend growth and 10 years of dividend history.
+function fitFields(extracted, isFinancial) {
+  const traits = companyTraits({ ...rowsFromPeriods(extracted.periods), isFinancial });
+  return {
+    payout_ratio: traits.payoutRatio,
+    dividend_growth_5y: traits.dividendGrowth5y,
+    dividend_growth_10y: traits.dividendGrowth10y,
+    dividend_history: extracted.dividendHistory ?? null,
+    traits,
+    method_fit: methodFit(traits),
   };
 }
 

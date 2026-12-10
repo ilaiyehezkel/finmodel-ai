@@ -4,22 +4,24 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { METHOD_BY_ID } from "../../../../lib/valuation/content";
 import {
-  methodAvailability, unavailableResult, runComparison, runDcf, runReverseDcf, runForwardPe, COMPARISON,
+  methodAvailability, unavailableResult, runComparison, runDcf, runReverseDcf, runForwardPe, runDdm, runCyclePe, COMPARISON,
 } from "../../../../lib/valuation/compute";
-import { historyDefaults } from "../../../../lib/valuation/assumptions";
+import { historyDefaults, ddmDefaults } from "../../../../lib/valuation/assumptions";
 import { saveResult, RUNS_KEY, addRun } from "../../../../lib/valuation/saved";
 import { getSupabaseBrowserClient } from "../../../../lib/supabase/client";
 import CompanySearch from "../../components/CompanySearch";
 import ResultView from "../../components/ResultView";
-import AssumptionEditor from "../../components/AssumptionEditor";
+import AssumptionEditor, { DdmEditor } from "../../components/AssumptionEditor";
 import SignInPrompt from "../../components/SignInPrompt";
 import Disclaimer from "../../components/Disclaimer";
 import useSignedIn from "../../components/useSignedIn";
 import useCompany from "../../components/useCompany";
 import { downloadResult } from "../../components/download";
 
-const AI_METHODS = new Set(["dcf", "reverse-dcf", "forward-pe"]);
-const ASSUMPTIONS_KEY = (t) => `finmodel.valuationAssumptions.${t}`;
+// Methods whose assumptions Claude can propose. DCF, reverse DCF and Model
+// Forward P/E share one set; the DDM has its own.
+const AI_METHODS = new Set(["dcf", "reverse-dcf", "forward-pe", "ddm"]);
+const ASSUMPTIONS_KEY = (t, method) => `finmodel.valuation${method === "ddm" ? "Ddm" : "Assumptions"}.${t}`;
 
 function readJSON(storage, key) {
   try { return JSON.parse(storage.getItem(key)); } catch { return null; }
@@ -40,9 +42,9 @@ export default function UseClient({ method }) {
   // Assumptions chosen for this company earlier in the session (AI or
   // history), so DCF, reverse DCF and forward P/E share one AI call.
   useEffect(() => {
-    setPlan(company ? readJSON(sessionStorage, ASSUMPTIONS_KEY(company.ticker)) : null);
+    setPlan(company ? readJSON(sessionStorage, ASSUMPTIONS_KEY(company.ticker, method)) : null);
     setSaveState(null);
-  }, [company]);
+  }, [company, method]);
 
   useEffect(() => {
     if (!company || method !== "pb" || !company.is_financial) return;
@@ -54,7 +56,7 @@ export default function UseClient({ method }) {
 
   const updatePlan = (next) => {
     setPlan(next);
-    sessionStorage.setItem(ASSUMPTIONS_KEY(company.ticker), JSON.stringify(next));
+    sessionStorage.setItem(ASSUMPTIONS_KEY(company.ticker, method), JSON.stringify(next));
   };
 
   const askClaude = async () => {
@@ -62,7 +64,7 @@ export default function UseClient({ method }) {
     setPlanError(null);
     try {
       const res = await fetch("/api/valuation/assumptions", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker: company.ticker }),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker: company.ticker, kind: method === "ddm" ? "ddm" : "dcf" }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Couldn't prepare assumptions.");
@@ -82,8 +84,9 @@ export default function UseClient({ method }) {
       if (method === "pb" && !peers) return null;
       return runComparison(company, method, { peers });
     }
+    if (method === "cycle-pe") return runCyclePe(company);
     if (!plan) return null;
-    const run = { dcf: runDcf, "reverse-dcf": runReverseDcf, "forward-pe": runForwardPe }[method];
+    const run = { dcf: runDcf, "reverse-dcf": runReverseDcf, "forward-pe": runForwardPe, ddm: runDdm }[method];
     return run(company, plan);
   }, [company, method, peers, plan]);
 
@@ -153,15 +156,22 @@ export default function UseClient({ method }) {
       {company && AI_METHODS.has(method) && methodAvailability(company, method).ok && !plan && (
         <div className="val-card">
           <h3 className="val-h3">Forward assumptions</h3>
-          <p>
-            This method needs assumptions about the next five years: revenue growth, profit margin, a discount rate (WACC) and long-term growth.
-            Claude can propose them from {company.name}&apos;s own history and its sector, with a reason for each. All financial figures come from SEC filings; Claude only suggests rates.
-          </p>
+          {method === "ddm" ? (
+            <p>
+              This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect).
+              Claude can propose them from {company.name}&apos;s dividend history and payout ratio, with a reason for each. All financial figures come from SEC filings; Claude only suggests rates.
+            </p>
+          ) : (
+            <p>
+              This method needs assumptions about the next five years: revenue growth, profit margin, a discount rate (WACC) and long-term growth.
+              Claude can propose them from {company.name}&apos;s own history and its sector, with a reason for each. All financial figures come from SEC filings; Claude only suggests rates.
+            </p>
+          )}
           <div className="val-actions">
             <button className="panel-btn panel-btn--primary" onClick={askClaude} disabled={planBusy}>
               {planBusy ? "Asking Claude…" : "Propose assumptions with Claude (uses 1 AI message)"}
             </button>
-            <button className="panel-btn" onClick={() => updatePlan({ ...historyDefaults(company), notice: null })} disabled={planBusy}>
+            <button className="panel-btn" onClick={() => updatePlan({ ...(method === "ddm" ? ddmDefaults(company) : historyDefaults(company)), notice: null })} disabled={planBusy}>
               Start from the company&apos;s history instead (free)
             </button>
           </div>
@@ -173,6 +183,14 @@ export default function UseClient({ method }) {
       {company && plan && AI_METHODS.has(method) && methodAvailability(company, method).ok && (
         <>
           {plan.notice && <div className="val-warn"><p>{plan.notice}</p></div>}
+          {method === "ddm" ? (
+            <DdmEditor
+              assumptions={plan.assumptions}
+              reasons={plan.reasons}
+              sourceText={plan.source === "ai" ? "Proposed by Claude from the company's dividend history." : "Based on the company's own dividend history (no AI)."}
+              onChange={(a) => updatePlan({ ...plan, assumptions: a })}
+            />
+          ) : (
           <AssumptionEditor
             assumptions={plan.assumptions}
             reasons={plan.reasons}
@@ -180,6 +198,7 @@ export default function UseClient({ method }) {
             sourceText={plan.source === "ai" ? "Proposed by Claude from the company's history and sector." : "Based on the company's own history (no AI)."}
             onChange={(a) => updatePlan({ ...plan, assumptions: a })}
           />
+          )}
           {method === "reverse-dcf" && <p className="val-muted">Revenue growth isn&apos;t editable here: it&apos;s what this method solves for.</p>}
         </>
       )}

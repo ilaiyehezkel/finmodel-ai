@@ -101,3 +101,89 @@ Only the assumption proposal calls Claude, and it counts as one AI message towar
 limit. Comparison methods, editing assumptions, saving, the summary and Excel are free.
 Assumptions are shared across DCF, reverse DCF and Model Forward P/E for the same company
 within a browser session, so one AI message covers all three.
+
+## Dividend discount model (two-stage)
+
+- D0 = dividends declared per share over the last 12 months (× ADS ratio for ADSs; for
+  several share classes, total dividends paid ÷ price-equivalent shares)
+- D_t = D0 × (1 + g1)^t for years 1–5
+- terminal value at year 5 = D5 × (1 + g2) ÷ (r − g2)
+- value = Σ D_t ÷ (1 + r)^t + terminal value ÷ (1 + r)^5
+- r = cost of equity. If r ≤ g2 the result is an error, not a number.
+
+Low / high = lowest / highest value in the inner 3×3 of a 5×5 grid (cost of equity ±1 and
+±2 points × long-term growth ±0.5 and ±1 point). Claude proposes g1, g2 and r from the
+dividend history and payout ratio (bounds: g1 −10% to 25%, g2 0–4% and at least 2 points
+below r, r 5–16%). History defaults: g1 = 5-year dividend growth clamped 0–12%, g2 = 2.5%,
+r = 8.5%. Shown with each result: dividend yield, payout ratio, and 5- and 10-year
+dividend growth. Used for banks and insurers too.
+
+## Cycle-average P/E
+
+- average net margin = mean of net income ÷ revenue over the last 10 fiscal years (at least 7)
+- profit at the average margin = average net margin × revenue (last 12 months)
+- cycle-average EPS = that ÷ price-equivalent shares; cycle-average P/E = price ÷ that EPS
+
+The range applies the peer P/E percentiles to profit at the average margin.
+
+## Method fit
+
+Every method gets **Best fit**, **Use with caution** or **Doesn't fit**, with a one-sentence
+reason, from fixed rules over measured traits. No AI. Computed in the pipeline
+(`company_metrics.traits`, `company_metrics.method_fit`) and, for companies not yet
+refreshed, in the app with the same code (`lib/valuation/traits.js`, `lib/valuation/fit.js`).
+
+### Traits (fiscal years with revenue, up to the last 10)
+
+| Trait | Formula |
+|---|---|
+| History | number of fiscal years with revenue |
+| Profitable | operating income > 0 (net income where no operating income is reported, e.g. most banks and insurers) over the last 12 months, and in how many of the last 5 fiscal years. Non-operating gains and losses don't count. |
+| Margins | operating and net margin, last 12 months; average net margin over 10 years |
+| Margin swing | standard deviation of yearly operating margin (at least 5 years) |
+| Revenue declines | years with revenue down more than 10%; worst yearly change |
+| Capital intensity | capital spending ÷ revenue, average of the last 3 fiscal years |
+| Growth | revenue growth per year over 3 and 5 years |
+| Dividends | fiscal years with a dividend (last 3, last 10); cuts of more than 10% per share; payout ratio = dividends paid ÷ net income (last 12 months); 5- and 10-year growth of dividends per share |
+
+Dividends per share are adjusted for stock splits: a drop of more than 40% per share while
+total dividends paid fell less than 20% is treated as a split, and earlier years are
+divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
+
+### Flags
+
+| Flag | Rule |
+|---|---|
+| Short history | fewer than 5 fiscal years |
+| Cyclical | not short history, average 10-year net margin > 0, and either (margin swing ≥ 4 points and a year with revenue down ≥ 15%) or 3+ years with revenue down more than 10% |
+| Unsteady margins | not cyclical, margin swing ≥ 6 points |
+| Unprofitable | operating loss over the last 12 months |
+| High growth | 3-year revenue growth ≥ 20% a year |
+| Early growth | unprofitable, or high growth with operating margin (net margin for banks and insurers) under 5% |
+| Consistent profit | profitable in each of the last 5 fiscal years and the last 12 months |
+| Dividend payer | dividends in each of the last 3 fiscal years and payout under 100% |
+| Mature dividend payer | dividend payer, consistent profit, not cyclical, not high growth, dividends in 8+ of 10 years, payout ≥ 30% |
+| Capital heavy | capital spending ≥ 15% of revenue |
+
+### Rules (checked in this order for each method)
+
+- **Price-to-book** (banks and insurers only): Best fit.
+- **Trailing P/E**: unprofitable → Doesn't fit; net loss (even with operating profit) → Doesn't fit; cyclical → caution; profitable in fewer than
+  4 of 5 years → caution; unsteady margins → caution; high growth → caution; else Best fit.
+- **Model Forward P/E**: bank/insurer → Doesn't fit; unprofitable with no operating profit →
+  Doesn't fit; cyclical, early or high growth, uneven profits or unsteady margins → caution;
+  else Best fit.
+- **Cycle-average P/E**: fewer than 7 years → Doesn't fit; average margin ≤ 0 → Doesn't fit;
+  cyclical → Best fit; otherwise caution.
+- **EV/EBITDA**: bank/insurer → Doesn't fit; EBITDA ≤ 0 → Doesn't fit; operating loss →
+  caution; capital heavy → caution; otherwise Best fit.
+- **EV/Sales**: bank/insurer → Doesn't fit; early growth → Best fit; otherwise caution.
+- **DCF**: bank/insurer → Doesn't fit; unprofitable, cyclical, high growth, unsteady margins
+  or short history → caution; consistent profit → Best fit; otherwise caution.
+- **Reverse DCF**: bank/insurer → Doesn't fit; early growth → Best fit; cyclical → caution;
+  otherwise Best fit.
+- **DDM**: not paid in each of the last 3 years, dividends ≥ profit, or payout under 25% (most value reaches shareholders through buybacks) → Doesn't fit;
+  bank/insurer or mature dividend payer → Best fit; otherwise caution (cyclical, payout
+  25–30%, or a short or uneven record).
+- **Short history** turns any Best fit into caution for DCF, reverse DCF, Model Forward P/E,
+  DDM and cycle-average P/E.

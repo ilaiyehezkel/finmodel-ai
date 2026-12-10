@@ -200,3 +200,16 @@ that total − cash (stored as derived, with both inputs). Long-term marketable 
 MarketableSecuritiesNoncurrent, then AvailableForSaleSecuritiesDebtSecuritiesNoncurrent.
 LongTermInvestments is not used, because it mixes in equity stakes that may not trade.
 Each value keeps its source filing and tag, like every other figure.
+
+## Dividends
+
+- Dividends declared per share: CommonStockDividendsPerShareDeclared, then
+  CommonStockDividendsPerShareCashPaid. Quarterly values come from 10-Qs; Q4 = full year −
+  9-month YTD when not reported (marked derived).
+- Total dividends paid: PaymentsOfDividendsCommonStock, PaymentsOfDividends,
+  PaymentsOfOrdinaryDividends.
+- Both are stored in `financials` with source filing and tag. 10 years of annual and
+  quarterly dividends per share, each with its filing, are kept in
+  `company_metrics.dividend_history` (financials keeps 8 quarters for every field).
+- Dividend yield = dividends paid (last 12 months) ÷ market cap. Payout ratio = dividends
+  paid ÷ net income. Dividend growth is per share, split-adjusted (see docs/valuation.md).

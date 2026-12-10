@@ -2,6 +2,7 @@
 
 import Disclaimer, { Sources } from "./Disclaimer";
 import PeerList from "./PeerList";
+import FitBadge from "./FitBadge";
 import { price, signedPct } from "../../../lib/valuation/wording";
 
 function RangeTable({ low, base, high, current }) {
@@ -24,7 +25,8 @@ export default function ResultView({ result, peers, actions }) {
   if (result.unavailable) {
     return (
       <div className="val-card">
-        <h3 className="val-h3">{result.methodName} isn't used for {result.companyName}</h3>
+        <h3 className="val-h3">{result.methodName} can't be calculated for {result.companyName} right now</h3>
+        {result.fit && <div className="val-fit-line"><FitBadge fit={result.fit} /> <span className="val-muted">{result.fit.reason}</span></div>}
         <p>{result.reason}</p>
         {actions}
         <Disclaimer />
@@ -37,6 +39,7 @@ export default function ResultView({ result, peers, actions }) {
       <div className="val-result-head">
         <div>
           <div className="val-muted">{result.methodName} · {result.companyName} ({result.ticker})</div>
+          {result.fit && <div className="val-fit-line"><FitBadge fit={result.fit} /> <span className="val-muted">{result.fit.reason}</span></div>}
           {!isGrowth && <div className="val-range">{price(result.low)} – {price(result.high)}</div>}
           {isGrowth && <div className="val-range">{result.inputs[0].value} a year</div>}
         </div>

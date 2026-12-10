@@ -1,7 +1,9 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { CARD_METHODS, METHOD_BY_ID } from "../../lib/valuation/content";
+import { CARD_METHODS, METHOD_BY_ID, FIT_NOTE } from "../../lib/valuation/content";
+import FitBadge from "./components/FitBadge";
+import { sortByFit } from "../../lib/valuation/fit";
 import { TOOL_TAGLINE } from "../../lib/valuation/wording";
 import { methodAvailability } from "../../lib/valuation/compute";
 import CompanySearch from "./components/CompanySearch";
@@ -18,7 +20,9 @@ export default function MethodsClient() {
   const { ready, user } = useSignedIn();
   const { company } = useCompany(ticker, !!user);
   const q = ticker ? `?ticker=${encodeURIComponent(ticker)}` : "";
-  const methods = company?.is_financial ? [...CARD_METHODS, METHOD_BY_ID.pb] : CARD_METHODS;
+  const base = company?.is_financial ? [...CARD_METHODS, METHOD_BY_ID.pb] : CARD_METHODS;
+  // Once a company is chosen: Best fit first, then caution, then doesn't fit.
+  const methods = company?.fit ? sortByFit(base.map((m) => m.id), company.fit).map((id) => METHOD_BY_ID[id]) : base;
 
   return (
     <>
@@ -49,12 +53,17 @@ export default function MethodsClient() {
         </div>
       )}
 
+      {company?.fit && <p className="val-muted">{FIT_NOTE}</p>}
       <div className="val-grid">
         {methods.map((m) => {
           const avail = company ? methodAvailability(company, m.id) : { ok: true };
+          const fit = company?.fit?.[m.id];
+          const off = !avail.ok || fit?.label === "no";
           return (
-            <section key={m.id} className={`val-card val-method ${avail.ok ? "" : "val-method--off"}`}>
+            <section key={m.id} className={`val-card val-method ${off ? "val-method--off" : ""}`}>
               <h2 className="val-h3">{m.name}</h2>
+              {fit && <FitBadge fit={fit} />}
+              {fit && <p className="val-fit-reason">{fit.reason}</p>}
               <p>{m.summary}</p>
               <div className="val-badge">{m.usesAI ? "Uses 1 AI message (Claude proposes assumptions)" : "Free: no AI"}</div>
               {!avail.ok && <p className="val-muted">{avail.reason}</p>}
