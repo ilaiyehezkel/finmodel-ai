@@ -1,19 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { EASE } from "../../components/motionKit";
 import { price as fmtPrice } from "../../../lib/valuation/wording";
 import { FIT_DISPLAY } from "../../../lib/valuation/content";
+import { FitGlyph } from "./FitBadge";
 
 // Football field chart: one horizontal bar per method (low to high), a tick
 // at the base estimate, and a vertical line at the current price. A single
 // series, so identity comes from the row labels rather than color; a table
-// with the same numbers sits under the chart.
+// with the same numbers sits under the chart. Bars draw in one by one and
+// the price line is drawn last. Bars are a neutral grey so nothing reads as
+// good or bad; periwinkle marks only the current price. Each row carries its fit
+// marker (filled / half / slashed dot) and label, never color alone.
 
-const BAR = "#13a594";      // app teal, stepped to pass the dark-surface lightness band
-const SURFACE = "#151a21";
-const INK = "#e6e9ed";
-const MUTED = "#8a94a3";
-const GRID = "#262d38";
+// Colors come from the surface (CSS classes ff-*), so the chart reads on
+// the charcoal product surface: grey bars, light base tick, periwinkle price.
 
 function niceTicks(lo, hi, count = 5) {
   const span = hi - lo || 1;
@@ -28,6 +31,7 @@ function niceTicks(lo, hi, count = 5) {
 
 export default function FootballField({ results, currentPrice }) {
   const [hover, setHover] = useState(null);
+  const reduce = useReducedMotion();
   const rows = results.filter((r) => Number.isFinite(r.low) && Number.isFinite(r.high));
   if (!rows.length) return null;
 
@@ -45,8 +49,8 @@ export default function FootballField({ results, currentPrice }) {
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Estimated share price range for each method, with the current price">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={x(t)} x2={x(t)} y1={TOP - 6} y2={H - AXIS} stroke={GRID} strokeWidth="1" />
-            <text x={x(t)} y={H - 8} fill={MUTED} fontSize="11" textAnchor="middle">{fmtPrice(t).replace(/\.00$/, "")}</text>
+            <line x1={x(t)} x2={x(t)} y1={TOP - 6} y2={H - AXIS} className="ff-grid" strokeWidth="1" />
+            <text x={x(t)} y={H - 8} className="ff-muted" fontSize="11" textAnchor="middle" fontFamily="var(--mono)">{fmtPrice(t).replace(/\.00$/, "")}</text>
           </g>
         ))}
         {rows.map((r, i) => {
@@ -55,37 +59,54 @@ export default function FootballField({ results, currentPrice }) {
           return (
             <g key={r.method} onMouseEnter={() => setHover({ r, i })} onMouseLeave={() => setHover(null)}>
               <rect x={0} y={y - ROW / 2} width={W} height={ROW} fill="transparent" />
-              <text x={LABEL - 12} y={r.fit ? y - 2 : y + 4} fill={INK} fontSize="12" textAnchor="end">{r.methodName}</text>
+              <text x={6} y={r.fit ? y - 3 : y + 4} className="ff-label" fontSize="12.5">{r.methodName}</text>
               {r.fit && (
-                <text x={LABEL - 12} y={y + 12} fill={MUTED} fontSize="10" textAnchor="end">
-                  {FIT_DISPLAY[r.fit.label].symbol} {FIT_DISPLAY[r.fit.label].text}
-                </text>
+                <g>
+                  <g className="ff-muted"><FitGlyph label={r.fit.label} cx={11} cy={y + 9} r={3.6} /></g>
+                  <text x={20} y={y + 12.5} className="ff-muted" fontSize="10.5">{FIT_DISPLAY[r.fit.label].text}</text>
+                </g>
               )}
-              <rect x={x1} y={y - 7} width={Math.max(x2 - x1, 3)} height={14} rx="4" fill={BAR} opacity={hover && hover.i !== i ? 0.55 : 1} />
+              <motion.rect
+                x={x1} y={y - 7} width={Math.max(x2 - x1, 3)} height={12} rx="6" className="ff-bar"
+                style={{ originX: 0, transformBox: "fill-box" }}
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: hover && hover.i !== i ? 0.55 : 1 }}
+                transition={{ duration: 0.4, delay: i * 0.12, ease: EASE }}
+              />
               {Number.isFinite(r.base) && (
-                <line x1={x(r.base)} x2={x(r.base)} y1={y - 10} y2={y + 10} stroke={INK} strokeWidth="2" style={{ paintOrder: "stroke" }} />
+                <motion.line
+                  x1={x(r.base)} x2={x(r.base)} y1={y - 10} y2={y + 10} className="ff-base" strokeWidth="2" strokeLinecap="round"
+                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, delay: i * 0.12 + 0.3 }}
+                />
               )}
             </g>
           );
         })}
         {Number.isFinite(currentPrice) && (
           <g>
-            <line x1={x(currentPrice)} x2={x(currentPrice)} y1={TOP - 10} y2={H - AXIS} stroke={INK} strokeWidth="2" strokeDasharray="4 3" />
-            <text x={x(currentPrice)} y={TOP - 14} fill={INK} fontSize="11" fontWeight="600"
-              textAnchor={x(currentPrice) > W - 90 ? "end" : x(currentPrice) < LABEL + 90 ? "start" : "middle"}>
+            <motion.line
+              x1={x(currentPrice)} x2={x(currentPrice)} y1={TOP - 10} y2={H - AXIS} className="ff-price" strokeWidth="2" strokeDasharray="4 3"
+              initial={reduce ? { opacity: 0 } : { y2: TOP - 10, opacity: 0 }} animate={{ y2: H - AXIS, opacity: 1 }}
+              transition={{ duration: 0.4, delay: rows.length * 0.12 + 0.2, ease: EASE }}
+            />
+            <motion.text
+              x={x(currentPrice)} y={TOP - 14} className="ff-price-text" fontSize="11.5" fontWeight="500"
+              textAnchor={x(currentPrice) > W - 90 ? "end" : x(currentPrice) < LABEL + 90 ? "start" : "middle"}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, delay: rows.length * 0.12 + 0.4 }}
+            >
               Current price {fmtPrice(currentPrice)}
-            </text>
+            </motion.text>
           </g>
         )}
       </svg>
       {hover && (
-        <div className="val-tooltip" style={{ left: `${(x(hover.r.high) / W) * 100}%`, top: TOP + hover.i * ROW, background: SURFACE }}>
+        <div className="val-tooltip" style={{ left: `${(x(hover.r.high) / W) * 100}%`, top: TOP + hover.i * ROW }}>
           <strong>{hover.r.methodName}</strong>
           <div>Low {fmtPrice(hover.r.low)} · Base {fmtPrice(hover.r.base)} · High {fmtPrice(hover.r.high)}</div>
-          {hover.r.fit && <div>{FIT_DISPLAY[hover.r.fit.label].text}</div>}
+          {hover.r.fit && <div>{FIT_DISPLAY[hover.r.fit.label].text}: {hover.r.fit.reason}</div>}
         </div>
       )}
-      <p className="val-muted val-chart-key">Bars run from the low to the high estimate; the white tick marks the base estimate; the dashed line is the current price. Under each method: how well it suits this company's numbers.</p>
+      <p className="chart-key">Bars run from the low to the high estimate; the light tick marks the base estimate; the dashed blue line is the current price. Under each method: how well it suits this company&apos;s numbers (filled dot: best fit, half-filled: use with caution, slashed: doesn&apos;t fit).</p>
     </div>
   );
 }

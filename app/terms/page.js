@@ -1,11 +1,16 @@
 import LegalPage, { CONTACT_EMAIL } from "../LegalPage";
+import { TERMS_VERSION, TERMS_UPDATED } from "../../lib/legal";
 
-export const metadata = { title: "Terms of Use · FinModel AI" };
+export const metadata = { title: "Terms of Service · FinModel AI" };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use">
-      <p>By using FinModel AI, you agree to these terms.</p>
+    <LegalPage title="Terms of Service" version={TERMS_VERSION} updated={TERMS_UPDATED}>
+      <p>
+        By using FinModel AI, you agree to these terms. You can browse without agreeing; the first time you run a
+        valuation method or send a modeling message, and again whenever this document or the Privacy Policy gets a
+        new version number, we ask you to confirm that you agree before you continue.
+      </p>
 
       <h2>An educational tool</h2>
       <p>
@@ -47,7 +52,7 @@ export default function TermsPage() {
       </p>
 
       <h2>Contact</h2>
-      <p>Questions? Email us at {CONTACT_EMAIL}.</p>
+      <p>Questions? Email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     </LegalPage>
   );
 }

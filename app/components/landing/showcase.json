@@ -1,0 +1,218 @@
+{
+  "generatedAt": "2026-12-10T23:12:24.507Z",
+  "company": {
+    "ticker": "AAPL",
+    "name": "Apple Inc.",
+    "sector": "Information Technology",
+    "industry": "Computer Hardware"
+  },
+  "financialsThrough": "2026-09-26",
+  "price": 352.27,
+  "priceTime": "2026-12-09T21:00:00+00:00",
+  "field": [
+    {
+      "method": "dcf",
+      "methodName": "DCF",
+      "low": 130.6116359240724,
+      "base": 157.51608322444892,
+      "high": 200.42157893499498,
+      "fit": {
+        "label": "best",
+        "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
+      }
+    },
+    {
+      "method": "pe",
+      "methodName": "Trailing P/E",
+      "low": 119.8037727370087,
+      "base": 225.73966035132622,
+      "high": 362.2036126836606,
+      "fit": {
+        "label": "best",
+        "reason": "It has been profitable year after year, so its recent profit is a reasonable base for comparison."
+      }
+    },
+    {
+      "method": "forward-pe",
+      "methodName": "Model Forward P/E",
+      "low": 125.49919712532498,
+      "base": 236.4712353059605,
+      "high": 379.4226304331536,
+      "fit": {
+        "label": "best",
+        "reason": "Its profits have been fairly steady, so projecting one year ahead from them is reasonable."
+      }
+    },
+    {
+      "method": "cycle-pe",
+      "methodName": "Cycle-average P/E",
+      "low": 104.44424000705389,
+      "base": 196.79853752686947,
+      "high": 315.7670262822041,
+      "fit": {
+        "label": "caution",
+        "reason": "Its profits are fairly steady, so this gives a similar answer to the trailing P/E and adds little."
+      }
+    },
+    {
+      "method": "ev-ebitda",
+      "methodName": "EV/EBITDA",
+      "low": 106.79293102994063,
+      "base": 203.19075295842202,
+      "high": 404.14315277638923,
+      "fit": {
+        "label": "best",
+        "reason": "It compares the whole business, including debt, with operating profit, which works well for a profitable company like this."
+      }
+    },
+    {
+      "method": "ev-sales",
+      "methodName": "EV/Sales",
+      "low": 38.48312992154098,
+      "base": 65.29294313288467,
+      "high": 156.75854252512292,
+      "fit": {
+        "label": "caution",
+        "reason": "It ignores profit margins, which matter for an established, profitable company like this one."
+      }
+    },
+    {
+      "method": "ddm",
+      "methodName": "DDM",
+      "low": 16.038445991484757,
+      "base": 19.761965157972117,
+      "high": 25.949835361103784,
+      "fit": {
+        "label": "no",
+        "reason": "It pays out only 12% of its profit as dividends, so most of the value reaching shareholders comes through buybacks (the company repurchasing its own shares), which this method leaves out."
+      }
+    },
+    {
+      "method": "total-payout",
+      "methodName": "Total Payout Model",
+      "low": 115.32969336743594,
+      "base": 142.24768621665257,
+      "high": 186.98855186525333,
+      "fit": {
+        "label": "best",
+        "reason": "It has returned a steady amount of cash through dividends and buybacks every year, backed by steady profits."
+      }
+    }
+  ],
+  "dcf": {
+    "years": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "rows": [
+      [
+        "Revenue",
+        [
+          505.3,
+          530.1,
+          552.7,
+          572.8,
+          590
+        ]
+      ],
+      [
+        "EBITDA",
+        [
+          181,
+          189.8,
+          197.9,
+          205.1,
+          211.3
+        ]
+      ],
+      [
+        "Taxes",
+        [
+          28.3,
+          29.7,
+          31,
+          32.1,
+          33.1
+        ]
+      ],
+      [
+        "Capital spending",
+        [
+          9.5,
+          10,
+          10.4,
+          10.8,
+          11.1
+        ]
+      ],
+      [
+        "Free cash flow",
+        [
+          138,
+          144.8,
+          151,
+          156.5,
+          161.1
+        ]
+      ],
+      [
+        "Present value",
+        [
+          126.6,
+          121.9,
+          116.6,
+          110.8,
+          104.7
+        ]
+      ]
+    ],
+    "assumptions": {
+      "growthY1": 0.05532012269212494,
+      "ebitdaMargin": 0.3581324634424456,
+      "wacc": 0.09,
+      "terminalGrowth": 0.025
+    },
+    "impliedSharePrice": 157.51608322444892
+  },
+  "tickers": [
+    "AAPL",
+    "GOOGL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "SPCX",
+    "META",
+    "AVGO",
+    "TSLA",
+    "LLY",
+    "BRK-B",
+    "WMT",
+    "MU",
+    "JPM",
+    "V",
+    "AMD",
+    "XOM",
+    "JNJ",
+    "MA",
+    "ABBV",
+    "COST",
+    "CSCO",
+    "PLTR",
+    "CVX",
+    "KO",
+    "PG",
+    "PANW",
+    "GE",
+    "HD",
+    "MRK",
+    "UNH",
+    "BAC",
+    "INTC",
+    "ORCL",
+    "PM",
+    "RTX"
+  ]
+}

@@ -118,6 +118,48 @@ below r, r 5–16%). History defaults: g1 = 5-year dividend growth clamped 0–1
 r = 8.5%. Shown with each result: dividend yield, payout ratio, and 5- and 10-year
 dividend growth. Used for banks and insurers too.
 
+## Total Payout Model (two-stage)
+
+Same structure, grid and bounds as the DDM, but the starting payment is everything returned
+to shareholders:
+
+- payout per share = average over the last 3 fiscal years of (dividends paid + share
+  repurchases − stock issued) ÷ price-equivalent shares
+- Shown with each result: payout per share, share of cash returned as dividends, payout
+  ratio (cash returned ÷ net income) and payout yield.
+- Claude's bounds: g1 −10% to 20%, g2 0–4%, r 5–16%. History defaults: g1 = 5-year revenue
+  growth clamped 0–8% (4% without history), g2 = 2.5%, r = 8.5%.
+
+## Justified price-to-book (banks and insurers)
+
+- fair P/B = (ROE − g) ÷ (r − g); value per share = fair P/B × book value per share
+- ROE = 5-year average of net income ÷ average(opening, closing) equity, from SEC figures
+  (needs at least 3 years and ROE > 0). Book value per share = total equity ÷ shares.
+- Claude proposes g (0–5%) and r (6–16%) with reasons; it never supplies ROE or book value.
+  History defaults: g = sustainable growth ROE × (1 − payout ratio) clamped 0–4%, r = 10%.
+- Low / high = lowest / highest value of a 3×3 grid (r ±1 point × g ±0.5 point). Error if
+  r ≤ g or ROE ≤ g. Preferred stock is included in equity where the filing does not split it out.
+
+## Guidance, news and citations (AI assumptions)
+
+When Claude proposes rates for the DCF, DDM, Total Payout or Justified P/B, it also reads short
+excerpts (`lib/valuation/guidance.js`, cached by `lib/valuation/guidanceStore.js`):
+
+- the latest earnings release (EX-99.1 of the latest 8-K with Item 2.02),
+- outlook and guidance passages from the MD&A of the latest 10-K or 10-Q,
+- up to 6 Finnhub headlines from the last 30 days that name the company (ticker, or the
+  company name in the first four words), excluding analyst calls.
+
+Only sentences about outlook, guidance, growth, margins, capital spending, dividends,
+buybacks and major events are kept (at most 5 per filing, 1,200 characters). Excerpts are
+cached per company per filing (and news per day) in memory and, when the server has
+`SUPABASE_SECRET_KEY`, in the `guidance_excerpts` table (service role only).
+
+Every proposed rate cites a source: an excerpt (S1, S2… with its link), the SEC history
+(EDGAR filing index), peers, or the FinModel default. A company guidance quote is shown
+next to the rate only if it appears word for word in the cited excerpt. Excerpts only
+inform rates: every financial figure still comes from SEC XBRL data.
+
 ## Cycle-average P/E
 
 - average net margin = mean of net income ÷ revenue over the last 10 fiscal years (at least 7)
@@ -184,6 +226,64 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
   otherwise Best fit.
 - **DDM**: not paid in each of the last 3 years, dividends ≥ profit, or payout under 25% (most value reaches shareholders through buybacks) → Doesn't fit;
   bank/insurer or mature dividend payer → Best fit; otherwise caution (cyclical, payout
-  25–30%, or a short or uneven record).
+  25–30%, or a short or uneven record). A Best fit becomes caution when dividends were
+  under 60% of cash returned (dividends + buybacks) over the last 3 years: "Returns most of
+  its cash through buybacks, which a dividend model misses."
+- **Total Payout Model**: buybacks not reported, 3-year payout ≤ 0, or unprofitable → Doesn't
+  fit; payout over 150% of profit, cyclical, or a payout missing in any of the last 5 years →
+  caution; steady payouts (variation under 0.35) with consistent profit → Best fit; otherwise
+  caution.
+- **Justified P/B** (banks and insurers only): fewer than 3 years of ROE or ROE ≤ 0 → Doesn't
+  fit; otherwise Best fit.
 - **Short history** turns any Best fit into caution for DCF, reverse DCF, Model Forward P/E,
   DDM and cycle-average P/E.
+
+## Peer groups for small, unusual industries
+
+Comparison methods normally use the company's industry when it has at least 8 companies
+with valid data, and otherwise its sector. That fallback misleads when the industry is very
+different from its sector, so (`lib/valuation/peers.js`):
+
+- **Very different** means the company's own SIC code maps to another sector, which
+  happens when it was regrouped by hand in `pipeline/sector-overrides.json` (payment
+  processors such as V, MA and PYPL in Financials; WMT, COST and TGT in Consumer Staples).
+- Peers then come from the first of these with at least **5** valid companies, excluding
+  the company itself:
+  1. a hand-picked group in `lib/valuation/peerGroups.js` that lists the company or its
+     industry (payment networks and processors);
+  2. companies with the same 4-digit SIC code;
+  3. companies in the same 3-digit SIC group.
+- Percentiles are computed on the fly from the latest nightly values. The result page shows
+  the group's name, why it was used, and every peer.
+- If no group has 5 valid companies, P/E, Model Forward P/E and cycle-average P/E (for
+  the P/E statistic), EV/EBITDA and EV/Sales can't be calculated and are labelled Doesn't
+  fit, with that reason.
+
+MA before → after: EV/Sales range $57 / $145 / $251 (Financials, 49 companies, 1.8x / 3.9x /
+6.4x) → $46 / $82 / $129 (14 payment companies, 1.5x / 2.3x / 3.5x); P/E $185 / $220 / $309
+(Financials, 495, 9.5x / 11.3x / 15.9x) → $220 / $398 / $569 (17 payment companies, 11.3x /
+20.5x / 29.3x).
+
+## Pages
+
+- `/`: choose Valuation or Modeling (then Build or Learn).
+- `/model?mode=build|learn`: the modeling workspace (`?history=1` opens history).
+- `/valuation`: company search (⌘K anywhere on valuation pages), methods, and fit groups
+  once a company is chosen (`?ticker=`).
+- `/valuation/use/[method]`, `/valuation/learn/[method]`, `/valuation/summary`, `/valuation/saved`.
+- `/about`: what FinModel is and how the data works. The optional "Who built this" section lives in
+  `app/about/builtBy.js` and stays hidden while its `body` is empty.
+
+## Terms and Privacy agreement
+
+Anyone can browse every page. Users must agree to the current Terms of Service and Privacy Policy
+the first time they press Use on a valuation method or send their first Modeling message (a modal).
+The versions are `TERMS_VERSION` and `PRIVACY_VERSION` in `lib/legal.js`; each document shows its
+version at the top. Agreement is stored on `profiles` (`terms_version_accepted`,
+`privacy_version_accepted`, `legal_accepted_at`) through the `accept_legal_terms` database function,
+which stamps the time itself; users can't write those columns directly.
+
+- To make everyone agree again, raise the version number in `lib/legal.js` (and the matching
+  `*_UPDATED` date). Users with a lower stored version see the modal at their next Use or message.
+- Until they agree, the chat, lesson, valuation assumptions and peers API routes return 403
+  (`code: "agreement_required"`); company search and company data stay open to signed-in users.

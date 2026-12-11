@@ -1,10 +1,11 @@
 import LegalPage, { CONTACT_EMAIL } from "../LegalPage";
+import { PRIVACY_VERSION, PRIVACY_UPDATED } from "../../lib/legal";
 
 export const metadata = { title: "Privacy Policy · FinModel AI" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy">
+    <LegalPage title="Privacy Policy" version={PRIVACY_VERSION} updated={PRIVACY_UPDATED}>
       <p>
         This policy explains what FinModel AI (&quot;we&quot;, &quot;us&quot;) collects when you use the service, how
         it is used, who receives it, and how you can delete it.
@@ -31,6 +32,10 @@ export default function PrivacyPage() {
         <li>
           <strong>Usage counts.</strong> How many AI messages you send and how many automated safety checks run on
           your messages each day, so we can apply daily limits.
+        </li>
+        <li>
+          <strong>Your agreement to our terms.</strong> Which versions of the Terms of Service and this Privacy Policy
+          you agreed to, and when.
         </li>
         <li>
           <strong>Sign-in cookies.</strong> We use cookies to keep you signed in. We don&apos;t use advertising
@@ -94,11 +99,22 @@ export default function PrivacyPage() {
         it.
       </p>
 
-      <h2>Changes to this policy</h2>
-      <p>If we change this policy, we will update the date at the top of this page.</p>
+      <h2>Agreeing to these terms</h2>
+      <p>
+        The first time you run a valuation method or send a modeling message, we ask you to agree to the Terms of
+        Service and this Privacy Policy. We store the version number of each document you agreed to and the date and time you
+        agreed, on your profile. This record is deleted with your account.
+      </p>
 
-      <h2>Contact</h2>
-      <p>Questions about privacy? Email us at {CONTACT_EMAIL}.</p>
+      <h2>Changes to this policy</h2>
+      <p>
+        Each version of this policy and of the Terms of Service has a version number, shown at the top of the page.
+        For small fixes we update the date only. When we make a change you need to agree to, we raise the version
+        number, and the next time you visit we ask you to read the new version and agree again before you continue.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about privacy? Email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     </LegalPage>
   );
 }

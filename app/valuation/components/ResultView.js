@@ -1,89 +1,94 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Disclaimer, { Sources } from "./Disclaimer";
-import PeerList from "./PeerList";
+import PeerStrip from "./PeerStrip";
 import FitBadge from "./FitBadge";
-import { price, signedPct } from "../../../lib/valuation/wording";
+import RangeHero, { GrowthHero, RangeBar } from "./RangeHero";
+import { price } from "../../../lib/valuation/wording";
+import { ledgerSections } from "../../../lib/valuation/ledger";
+import { EASE, TweenText } from "../../components/motionKit";
 
-function RangeTable({ low, base, high, current }) {
-  const change = (v) => (Number.isFinite(v) && current > 0 ? signedPct(v / current - 1) : "—");
+function FitLine({ fit }) {
+  if (!fit) return null;
+  return <div className="result-fit"><FitBadge fit={fit} /><span>{fit.reason}</span></div>;
+}
+
+// Inputs as a ledger: one block per section, label left, value right.
+export function Ledger({ inputs }) {
   return (
-    <table className="val-table">
-      <thead><tr><th></th><th>Low</th><th>Base</th><th>High</th></tr></thead>
-      <tbody>
-        <tr><td>Estimated share price</td><td>{price(low)}</td><td>{price(base)}</td><td>{price(high)}</td></tr>
-        <tr><td>Change from current price</td><td>{change(low)}</td><td>{change(base)}</td><td>{change(high)}</td></tr>
-      </tbody>
-    </table>
+    <section className="ledger">
+      {ledgerSections(inputs).map((s) => (
+        <div key={s.title} className="ledger-section">
+          <h3 className="section-label">{s.title}</h3>
+          <dl className="ledger-rows">
+            {s.rows.map((i) => (
+              <div key={i.label} className="ledger-row">
+                <dt>{i.label}{i.note ? <span className="ledger-note">{i.note}</span> : null}</dt>
+                <dd className="num"><TweenText text={i.value} /></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </section>
   );
 }
 
-// The result of one method: range, current price, change to each end,
-// one-sentence summary, warnings, inputs, peers, sources and the disclaimer.
-export default function ResultView({ result, peers, actions }) {
-  if (!result) return null;
+// The result of one method: fit, range hero, summary, actions, the
+// assumption editor (if any), warnings, the inputs ledger, peers, sources.
+export default function ResultView({ result, peers, actions, editor }) {
+  if (!result) return editor || null;
+  const kicker = <div className="result-kicker">{result.methodName} · {result.companyName} <span className="mono">({result.ticker})</span></div>;
   if (result.unavailable) {
     return (
-      <div className="val-card">
-        <h3 className="val-h3">{result.methodName} can't be calculated for {result.companyName} right now</h3>
-        {result.fit && <div className="val-fit-line"><FitBadge fit={result.fit} /> <span className="val-muted">{result.fit.reason}</span></div>}
-        <p>{result.reason}</p>
+      <article className="result">
+        {kicker}
+        <FitLine fit={result.fit} />
+        <h2 className="result-headline">This method can&apos;t be calculated for {result.companyName} right now.</h2>
+        <p className="result-summary">{result.reason}</p>
         {actions}
+        {editor}
         <Disclaimer />
-      </div>
+      </article>
     );
   }
   const isGrowth = result.kind === "growth";
   return (
-    <div className="val-card val-result">
-      <div className="val-result-head">
-        <div>
-          <div className="val-muted">{result.methodName} · {result.companyName} ({result.ticker})</div>
-          {result.fit && <div className="val-fit-line"><FitBadge fit={result.fit} /> <span className="val-muted">{result.fit.reason}</span></div>}
-          {!isGrowth && <div className="val-range">{price(result.low)} – {price(result.high)}</div>}
-          {isGrowth && <div className="val-range">{result.inputs[0].value} a year</div>}
-        </div>
-        <div className="val-price">
-          <div className="val-muted">Current price</div>
-          <div className="val-price-num">{price(result.price)}</div>
-          {result.position && <div className={`val-pos val-pos--${result.position}`}>{result.position} the range</div>}
-        </div>
-      </div>
-
-      <p className="val-summary">{result.summary}</p>
-      {!isGrowth && <RangeTable low={result.low} base={result.base} high={result.high} current={result.price} />}
+    <article className="result">
+      {kicker}
+      <FitLine fit={result.fit} />
+      {isGrowth ? <GrowthHero result={result} /> : <RangeHero low={result.low} base={result.base} high={result.high} current={result.price} />}
+      <motion.p key={result.summary} className="result-summary" initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: EASE }}>
+        {result.summary}
+      </motion.p>
+      {actions}
+      {editor}
 
       {result.warnings?.length > 0 && (
-        <div className="val-warn" role="note">
+        <div className="note-block" role="note">
           {result.warnings.map((w, i) => (
-            <p key={i}><strong>{w.kind === "note" ? "Note:" : "Heads up:"}</strong> {w.text}{w.detail ? ` ${w.detail}` : ""}</p>
+            <p key={i}><strong>{w.kind === "note" ? "Note" : "Heads up"}</strong> {w.text}{w.detail ? ` ${w.detail}` : ""}</p>
           ))}
         </div>
       )}
       {result.alternative && (
-        <div className="val-alt">
-          <h4>{result.alternative.label}</h4>
-          <p className="val-muted">{result.alternative.explanation}</p>
-          <RangeTable low={result.alternative.low} base={result.alternative.base} high={result.alternative.high} current={result.price} />
-        </div>
+        <section className="alt-block">
+          <h3 className="section-label">{result.alternative.label}</h3>
+          <p className="muted">{result.alternative.explanation}</p>
+          <div className="alt-figs num">{price(result.alternative.low)} · <strong>{price(result.alternative.base)}</strong> · {price(result.alternative.high)}</div>
+          <RangeBar low={result.alternative.low} base={result.alternative.base} high={result.alternative.high} current={result.price} compact />
+        </section>
       )}
 
-      <h4 className="val-h4">Inputs used</h4>
-      <table className="val-table val-table--inputs">
-        <tbody>
-          {result.inputs.map((i) => (
-            <tr key={i.label}><td>{i.label}{i.note ? <div className="val-field-note">{i.note}</div> : null}</td><td>{i.value}</td></tr>
-          ))}
-        </tbody>
-      </table>
+      <Ledger inputs={result.inputs} />
 
       {result.benchmark && result.method !== "reverse-dcf" && (
-        <PeerList ticker={result.ticker} method={result.method} benchmark={result.benchmark} initialPeers={peers} />
+        <PeerStrip ticker={result.ticker} method={result.method} benchmark={result.benchmark} initialPeers={peers} />
       )}
 
-      {actions}
       <Sources sources={result.sources} />
       <Disclaimer />
-    </div>
+    </article>
   );
 }

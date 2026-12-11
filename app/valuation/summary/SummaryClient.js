@@ -7,7 +7,8 @@ import { price, signedPct } from "../../../lib/valuation/wording";
 import { RUNS_KEY, saveSummary } from "../../../lib/valuation/saved";
 import { getSupabaseBrowserClient } from "../../../lib/supabase/client";
 import FootballField from "../components/FootballField";
-import CompanySearch from "../components/CompanySearch";
+import CompanySearch, { CommandPalette } from "../components/CompanySearch";
+import FitBadge from "../components/FitBadge";
 import Disclaimer, { Sources } from "../components/Disclaimer";
 import SignInPrompt from "../components/SignInPrompt";
 import useSignedIn from "../components/useSignedIn";
@@ -45,60 +46,75 @@ export default function SummaryClient() {
   };
   const clear = () => { localStorage.removeItem(RUNS_KEY(ticker)); setRuns([]); };
 
+  const choose = (r) => router.push(`/valuation/summary?ticker=${encodeURIComponent(r.ticker)}`);
   if (ready && !user) return <SignInPrompt what="see your valuation summary" />;
   if (!ticker) {
     return (
       <>
-        <h1 className="account-title">Valuation summary</h1>
-        <div className="val-card"><CompanySearch onSelect={(r) => router.push(`/valuation/summary?ticker=${encodeURIComponent(r.ticker)}`)} /></div>
+        <CommandPalette onSelect={choose} />
+        <section className="val-hero">
+          <div className="hero">
+            <h1 className="display display--md">Valuation summary</h1>
+            <p className="lead">Every method you&apos;ve run on one company, side by side.</p>
+          </div>
+          <div style={{ marginTop: "clamp(32px, 5vw, 64px)" }}><CompanySearch size="hero" autoFocus onSelect={choose} /></div>
+        </section>
       </>
     );
   }
 
   return (
     <>
-      <a className="val-back" href={`/valuation${q}`}>← All methods</a>
-      <h1 className="account-title">Summary: {name} ({ticker})</h1>
+      <CommandPalette onSelect={choose} />
+      <header className="method-head">
+        <a className="back-link" href={`/valuation${q}`}>← All methods</a>
+        <div className="eyebrow">Summary of methods run</div>
+        <h1 className="display display--md">{name} <span className="mono co-ticker">{ticker}</span></h1>
+      </header>
       {!runs.length ? (
-        <div className="val-card">
+        <section className="plan-card">
           <p>You haven&apos;t run any methods on {name} in this browser yet.</p>
-          <a className="panel-btn panel-btn--primary" href={`/valuation${q}`}>Choose a method</a>
-        </div>
+          <div className="action-bar"><a className="btn btn--primary" href={`/valuation${q}`}>Choose a method</a></div>
+        </section>
       ) : (
-        <div className="val-card">
+        <article className="result">
           <FootballField results={runs} currentPrice={current} />
-          <p className="val-summary">{agree.text}</p>
-          <table className="val-table">
-            <thead><tr><th>Method</th><th>Low</th><th>Base</th><th>High</th><th>Change to low / high</th><th>Run</th></tr></thead>
-            <tbody>
-              {runs.map((r) => (
-                <tr key={r.method}>
-                  <td><a className="val-link" href={`/valuation/use/${r.method}${q}`}>{r.methodName}</a></td>
-                  {r.kind === "growth" ? (
-                    <td colSpan={4}>{r.summary}</td>
-                  ) : (
-                    <>
-                      <td>{price(r.low)}</td><td>{price(r.base)}</td><td>{price(r.high)}</td>
-                      <td>{signedPct(r.low / current - 1)} / {signedPct(r.high / current - 1)}</td>
-                    </>
-                  )}
-                  <td className="val-muted">{new Date(r.createdAt).toLocaleString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="val-actions">
-            <button className="panel-btn panel-btn--primary" onClick={onSave} disabled={saveState === "saving" || saveState === "saved"}>
+          <p className="result-summary">{agree.text}</p>
+          <div className="action-bar">
+            <button className="btn btn--primary" onClick={onSave} disabled={saveState === "saving" || saveState === "saved"}>
               {saveState === "saved" ? "Saved" : saveState === "saving" ? "Saving…" : "Save summary"}
             </button>
-            <button className="panel-btn" onClick={() => downloadSummary({ ticker, companyName: name, price: current, results: runs })}>Excel</button>
-            <a className="panel-btn" href={`/valuation${q}`}>Try another method</a>
-            <button className="panel-btn" onClick={clear}>Clear these runs</button>
-            {saveState === "saved" && <a className="val-link" href="/valuation/saved">See saved valuations</a>}
+            <a className="btn" href={`/valuation${q}`}>Try another method</a>
+            <button className="btn" onClick={() => downloadSummary({ ticker, companyName: name, price: current, results: runs })}>Excel</button>
+            <button className="btn" onClick={clear}>Clear these runs</button>
+            {saveState === "saved" && <a className="text-btn" href="/valuation/saved">See saved valuations</a>}
             {saveState?.startsWith("error:") && <span className="val-error">{saveState.slice(6)}</span>}
           </div>
+          <section>
+            <h3 className="section-label ledger-caption">The same numbers as a table</h3>
+            <table className="ledger-table ledger-table--nums">
+              <thead><tr><th>Method</th><th>Fit</th><th>Low</th><th>Base</th><th>High</th><th>Change to low / high</th><th>Run</th></tr></thead>
+              <tbody>
+                {runs.map((r) => (
+                  <tr key={r.method}>
+                    <td><a className="text-link" href={`/valuation/use/${r.method}${q}`}>{r.methodName}</a></td>
+                    <td>{r.fit ? <FitBadge fit={r.fit} /> : "—"}</td>
+                    {r.kind === "growth" ? (
+                      <td colSpan={4} className="ledger-wrap">{r.summary}</td>
+                    ) : (
+                      <>
+                        <td className="num">{price(r.low)}</td><td className="num">{price(r.base)}</td><td className="num">{price(r.high)}</td>
+                        <td className="num">{signedPct(r.low / current - 1)} / {signedPct(r.high / current - 1)}</td>
+                      </>
+                    )}
+                    <td className="muted">{new Date(r.createdAt).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
           <Sources sources={runs[runs.length - 1]?.sources} />
-        </div>
+        </article>
       )}
       <Disclaimer />
     </>

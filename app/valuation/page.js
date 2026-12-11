@@ -4,9 +4,10 @@ import MethodsClient from "./MethodsClient";
 
 export const metadata = { title: "Valuation · FinModel AI" };
 
-export default function ValuationPage() {
+// Editorial (light) until a company is picked, then the product surface.
+export default function ValuationPage({ searchParams }) {
   return (
-    <ValuationShell>
+    <ValuationShell surface={searchParams?.ticker ? "product" : "editorial"}>
       <Suspense fallback={null}>
         <MethodsClient />
       </Suspense>

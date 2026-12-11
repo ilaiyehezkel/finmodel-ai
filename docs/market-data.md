@@ -211,5 +211,9 @@ Each value keeps its source filing and tag, like every other figure.
 - Both are stored in `financials` with source filing and tag. 10 years of annual and
   quarterly dividends per share, each with its filing, are kept in
   `company_metrics.dividend_history` (financials keeps 8 quarters for every field).
+- Share repurchases: PaymentsForRepurchaseOfCommonStock, then PaymentsForRepurchaseOfEquity.
+  Stock issued: ProceedsFromIssuanceOfCommonStock, then ProceedsFromStockOptionsExercised.
+  Both are stored in `financials` (10 years, with source filing and tag) and as `_ttm` in
+  `company_metrics`. Net buybacks = repurchases − stock issued.
 - Dividend yield = dividends paid (last 12 months) ÷ market cap. Payout ratio = dividends
   paid ÷ net income. Dividend growth is per share, split-adjusted (see docs/valuation.md).

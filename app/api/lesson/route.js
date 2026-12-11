@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { agreementRequired } from "../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../lib/supabase/server";
 import { callClaude } from "../../../lib/claude";
 import { consumeDailyMessage, LIMIT_REACHED_MESSAGE, DAILY_MESSAGE_LIMIT } from "../../../lib/usage";
@@ -38,6 +39,8 @@ export async function POST(req) {
   if (!user) {
     return NextResponse.json({ error: "Please sign in to continue the lesson." }, { status: 401 });
   }
+  const blocked = await agreementRequired(supabase, user);
+  if (blocked) return blocked;
 
   let body;
   try {

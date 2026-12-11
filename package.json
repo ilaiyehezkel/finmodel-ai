@@ -14,11 +14,13 @@
     "pipeline:spotcheck": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs spotcheck",
     "pipeline:estimate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs estimate",
     "pipeline:nightly": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs nightly",
+    "showcase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/build-showcase.mjs",
     "pipeline:weekly": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs weekly"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "framer-motion": "^11.18.2",
     "next": "14.2.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

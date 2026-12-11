@@ -5,6 +5,8 @@ import { listSaved, deleteSaved } from "../../../lib/valuation/saved";
 import { price } from "../../../lib/valuation/wording";
 import { getSupabaseBrowserClient } from "../../../lib/supabase/client";
 import FootballField from "../components/FootballField";
+import { Ledger } from "../components/ResultView";
+import { RangeBar } from "../components/RangeHero";
 import Disclaimer, { Sources } from "../components/Disclaimer";
 import SignInPrompt from "../components/SignInPrompt";
 import useSignedIn from "../components/useSignedIn";
@@ -21,41 +23,43 @@ function SavedItem({ row, onDelete }) {
   const isSummary = row.method === "summary";
   const title = isSummary ? "Summary of methods" : r.methodName || row.method;
   return (
-    <section className="val-card">
-      <div className="val-company-bar">
-        <div>
-          <strong>{r.companyName} ({row.ticker})</strong> · {title}
-          <div className="val-muted">Saved {new Date(row.created_at).toLocaleString()} · price then {price(r.price)}</div>
-          {!isSummary && r.kind !== "growth" && <div>{price(r.low)} – {price(r.high)}{r.position ? ` · price ${r.position} the range` : ""}</div>}
+    <li className="saved-item">
+      <div className="saved-row">
+        <div className="saved-id">
+          <span className="saved-co">{r.companyName} <span className="mono co-ticker">{row.ticker}</span></span>
+          <span className="saved-method">{title}</span>
         </div>
-        <div className="val-actions">
-          <button className="panel-btn" onClick={() => setOpen((o) => !o)}>{open ? "Hide" : "Show"}</button>
-          <button className="panel-btn" onClick={() => (isSummary
+        <div className="saved-figs">
+          {!isSummary && r.kind !== "growth" && <span className="num">{price(r.low)} – {price(r.high)}</span>}
+          <span className="muted">Price then <span className="num">{price(r.price)}</span> · saved {new Date(row.created_at).toLocaleDateString()}</span>
+        </div>
+        <div className="saved-actions">
+          <button className="text-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? "Hide" : "Show"}</button>
+          <button className="text-btn" onClick={() => (isSummary
             ? downloadSummary({ ticker: row.ticker, companyName: r.companyName, price: r.price, results: r.runs })
             : downloadResult(savedToResult(row)))}>Excel</button>
-          <button className="panel-btn" onClick={() => onDelete(row.id)}>Delete</button>
+          <button className="text-btn" onClick={() => onDelete(row.id)}>Delete</button>
         </div>
       </div>
       {open && (
-        <div className="val-saved-body">
+        <div className="saved-body">
           {isSummary ? (
             <>
               <FootballField results={r.runs || []} currentPrice={r.price} />
-              <p className="val-summary">{r.agreement}</p>
+              <p className="result-summary">{r.agreement}</p>
             </>
           ) : (
             <>
-              <p className="val-summary">{r.summary}</p>
-              {r.warnings?.map((w, i) => <p key={i} className="val-muted">{w.text}</p>)}
-              <table className="val-table val-table--inputs">
-                <tbody>{(row.inputs?.inputs || []).map((i) => <tr key={i.label}><td>{i.label}</td><td>{i.value}</td></tr>)}</tbody>
-              </table>
+              {r.kind !== "growth" && Number.isFinite(r.low) && <RangeBar low={r.low} base={r.base} high={r.high} current={r.price} />}
+              <p className="result-summary">{r.summary}</p>
+              {r.warnings?.map((w, i) => <p key={i} className="muted">{w.text}</p>)}
+              <Ledger inputs={row.inputs?.inputs || []} />
               <Sources sources={r.sources} />
             </>
           )}
         </div>
       )}
-    </section>
+    </li>
   );
 }
 
@@ -81,13 +85,18 @@ export default function SavedClient() {
 
   return (
     <>
-      <h1 className="account-title">Saved valuations</h1>
+      <header className="method-head">
+        <div className="hero">
+          <h1 className="display display--md">Saved valuations</h1>
+          <p className="lead">Results you saved, with the price and data as they were at the time.</p>
+        </div>
+      </header>
       {ready && !user && <SignInPrompt what="see your saved valuations" />}
-      {error && <div className="val-card val-error">{error}</div>}
+      {error && <p className="val-error">{error}</p>}
       {rows && !rows.length && (
-        <div className="val-card"><p>Nothing saved yet. Run a method and press Save.</p><a className="panel-btn panel-btn--primary" href="/valuation">Go to methods</a></div>
+        <section className="plan-card"><p>Nothing saved yet. Run a method and press Save.</p><div className="action-bar"><a className="btn btn--primary" href="/valuation">Go to methods</a></div></section>
       )}
-      {rows?.map((row) => <SavedItem key={row.id} row={row} onDelete={remove} />)}
+      {rows?.length > 0 && <ul className="saved-list">{rows.map((row) => <SavedItem key={row.id} row={row} onDelete={remove} />)}</ul>}
       <Disclaimer />
     </>
   );

@@ -1,0 +1,82 @@
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../SiteFooter";
+import { CONTACT_EMAIL } from "../../lib/legal";
+import { BUILT_BY } from "./builtBy";
+
+export const metadata = { title: "About · FinModel AI" };
+
+const builtBy = (BUILT_BY.body || []).map((p) => String(p).trim()).filter(Boolean);
+
+const SECTIONS = [
+  {
+    title: "What FinModel is",
+    body: [
+      "FinModel is a tool for learning to build financial models and for estimating what US public companies may be worth.",
+      "In Modeling, you describe a company in plain English and get a DCF, LBO, unit economics or cap table model, either all at once (Build) or one step at a time with each number explained (Learn). In Valuation, you pick a listed company and apply common methods such as discounted cash flow and price-to-earnings to its real reported numbers.",
+    ],
+  },
+  {
+    title: "The goal",
+    body: [
+      "To make professional-grade valuation understandable to anyone. Every result shows the inputs behind it, where each number came from, and which methods suit the company and why, so you can follow the reasoning rather than just read an answer.",
+    ],
+  },
+  {
+    title: "How the data works",
+    list: [
+      "Company financials come straight from the filings companies submit to the SEC (the US Securities and Exchange Commission).",
+      "Share prices come from a market data provider.",
+      "All the math is done by tested code, never by AI.",
+      "AI only suggests assumptions, such as future growth rates, and you can edit every one of them.",
+    ],
+  },
+  {
+    title: "What it isn't",
+    body: [
+      "FinModel is not investment advice, and nothing it shows is a recommendation to buy, sell or hold anything. Estimates depend on assumptions about the future and can be wrong. Check the numbers yourself and talk to a qualified professional before making real financial decisions.",
+    ],
+  },
+];
+
+export default function AboutPage() {
+  const sections = builtBy.length ? [...SECTIONS, { title: BUILT_BY.heading, body: builtBy }] : SECTIONS;
+  return (
+    <div className="page-shell surface surface--editorial" data-surface="editorial">
+      <SiteHeader />
+      <main className="val-main about">
+        <header className="about-hero">
+          <div className="hero">
+            <div>
+              <p className="eyebrow">About</p>
+              <h1 className="display" style={{ marginTop: 16 }}>Valuation you can follow, step by step.</h1>
+            </div>
+            <p className="lead">Real SEC figures, tested math, and AI that only suggests assumptions you can change.</p>
+          </div>
+        </header>
+        <div className="learn-body">
+          {sections.map((s, i) => (
+            <section key={s.title} className="learn-section">
+              <span className="learn-n counter">{String(i + 1).padStart(2, "0")} / {String(sections.length + 1).padStart(2, "0")}</span>
+              <div className="learn-text">
+                <h2 className="section-title">{s.title}</h2>
+                {s.body?.map((p, j) => <p key={j} className="learn-para">{p}</p>)}
+                {s.list && <ul className="learn-list">{s.list.map((p) => <li key={p}>{p}</li>)}</ul>}
+              </div>
+            </section>
+          ))}
+          <section className="learn-section">
+            <span className="learn-n counter">{String(sections.length + 1).padStart(2, "0")} / {String(sections.length + 1).padStart(2, "0")}</span>
+            <div className="learn-text">
+              <h2 className="section-title">Contact</h2>
+              <p className="learn-para">
+                Email <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, the same address listed in
+                our <a className="text-link" href="/privacy#contact">Privacy Policy</a>.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

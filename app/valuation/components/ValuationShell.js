@@ -1,18 +1,15 @@
+import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../SiteFooter";
+import ValuationNav from "./ValuationNav";
 
-// Top bar and footer shared by every valuation page.
-export default function ValuationShell({ children }) {
+// Header, section links and footer shared by every valuation page.
+// `surface`: "product" (charcoal, default) or "editorial" (light).
+export default function ValuationShell({ children, wide = false, surface = "product" }) {
   return (
-    <div className="account-shell">
-      <div className="topbar">
-        <a className="wordmark wordmark-link" href="/">FinModel</a>
-        <nav className="topbar-right">
-          <a className="history-btn" href="/valuation">Methods</a>
-          <a className="history-btn" href="/valuation/saved">Saved</a>
-          <a className="history-btn" href="/">← Workspace</a>
-        </nav>
-      </div>
-      <main className="val-main">{children}</main>
+    <div className={`page-shell surface surface--${surface}`} data-surface={surface}>
+      <SiteHeader />
+      <ValuationNav />
+      <main className={`val-main ${wide ? "val-main--wide" : ""}`}>{children}</main>
       <SiteFooter />
     </div>
   );

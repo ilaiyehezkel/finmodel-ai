@@ -4,14 +4,19 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { METHOD_BY_ID } from "../../../../lib/valuation/content";
 import {
-  methodAvailability, unavailableResult, runComparison, runDcf, runReverseDcf, runForwardPe, runDdm, runCyclePe, COMPARISON,
+  methodAvailability, unavailableResult, runComparison, runDcf, runReverseDcf, runForwardPe, runDdm, runCyclePe,
+  runTotalPayout, runJustifiedPb, COMPARISON,
 } from "../../../../lib/valuation/compute";
-import { historyDefaults, ddmDefaults } from "../../../../lib/valuation/assumptions";
+import { defaultsFor } from "../../../../lib/valuation/assumptions";
+import { useAgreement } from "../../../components/Agreement";
 import { saveResult, RUNS_KEY, addRun } from "../../../../lib/valuation/saved";
 import { getSupabaseBrowserClient } from "../../../../lib/supabase/client";
-import CompanySearch from "../../components/CompanySearch";
+import { CompanySkeleton, SkeletonLines } from "../../components/Skeleton";
+import CompanySearch, { CommandPalette } from "../../components/CompanySearch";
+import FitBadge from "../../components/FitBadge";
+import { price as fmtPrice } from "../../../../lib/valuation/wording";
 import ResultView from "../../components/ResultView";
-import AssumptionEditor, { DdmEditor } from "../../components/AssumptionEditor";
+import AssumptionEditor, { DdmEditor, JpbEditor } from "../../components/AssumptionEditor";
 import SignInPrompt from "../../components/SignInPrompt";
 import Disclaimer from "../../components/Disclaimer";
 import useSignedIn from "../../components/useSignedIn";
@@ -19,9 +24,27 @@ import useCompany from "../../components/useCompany";
 import { downloadResult } from "../../components/download";
 
 // Methods whose assumptions Claude can propose. DCF, reverse DCF and Model
-// Forward P/E share one set; the DDM has its own.
-const AI_METHODS = new Set(["dcf", "reverse-dcf", "forward-pe", "ddm"]);
-const ASSUMPTIONS_KEY = (t, method) => `finmodel.valuation${method === "ddm" ? "Ddm" : "Assumptions"}.${t}`;
+// Forward P/E share one set; the payout and book-value methods have their own.
+const AI_METHODS = new Set(["dcf", "reverse-dcf", "forward-pe", "ddm", "total-payout", "justified-pb"]);
+const OWN_KIND = new Set(["ddm", "total-payout", "justified-pb"]);
+const kindFor = (method) => (OWN_KIND.has(method) ? method : "dcf");
+const STORE_NAME = { dcf: "Assumptions", ddm: "Ddm", "total-payout": "TotalPayout", "justified-pb": "JustifiedPb" };
+const ASSUMPTIONS_KEY = (t, method) => `finmodel.valuation${STORE_NAME[kindFor(method)]}.${t}`;
+const RUN = { dcf: runDcf, "reverse-dcf": runReverseDcf, "forward-pe": runForwardPe, ddm: runDdm, "total-payout": runTotalPayout, "justified-pb": runJustifiedPb };
+
+// What each method asks Claude for, in plain words.
+const PLAN_TEXT = {
+  dcf: (n) => `This method needs assumptions about the next five years: revenue growth, profit margin, a discount rate (WACC) and long-term growth. Claude can propose them from ${n}'s own history, its sector, and its latest guidance and news, citing a source for each.`,
+  ddm: (n) => `This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect). Claude can propose them from ${n}'s dividend history and latest guidance, citing a source for each.`,
+  "total-payout": (n) => `This method needs three assumptions: how fast the cash returned to shareholders (dividends plus buybacks) grows for five years, how fast it grows after that, and the cost of equity. Claude can propose them from ${n}'s payout history and latest guidance, citing a source for each.`,
+  "justified-pb": (n) => `This method needs two assumptions: the cost of equity (the yearly return shareholders expect) and how fast the business grows forever. ${n}'s return on equity comes from its filings. Claude can propose the two rates, citing a source for each.`,
+};
+const SOURCE_TEXT = {
+  dcf: ["Proposed by Claude from the company's history, sector, guidance and news.", "Based on the company's own history (no AI)."],
+  ddm: ["Proposed by Claude from the company's dividend history and guidance.", "Based on the company's own dividend history (no AI)."],
+  "total-payout": ["Proposed by Claude from the company's payout history and guidance.", "Based on the company's own payout history (no AI)."],
+  "justified-pb": ["Proposed by Claude from the company's return on equity and guidance.", "Based on the company's own return on equity (no AI)."],
+};
 
 function readJSON(storage, key) {
   try { return JSON.parse(storage.getItem(key)); } catch { return null; }
@@ -38,6 +61,15 @@ export default function UseClient({ method }) {
   const [planBusy, setPlanBusy] = useState(false);
   const [planError, setPlanError] = useState(null);
   const [saveState, setSaveState] = useState(null);
+  const { status: agreement, requireAgreement, markNeeded } = useAgreement();
+  const kind = kindFor(method);
+
+  // Using a method is the moment the Terms and Privacy agreement is asked
+  // for (browsing doesn't need it). Results stay hidden until agreed.
+  useEffect(() => {
+    if (user && agreement === "needed") requireAgreement();
+  }, [user, agreement, requireAgreement]);
+  const blocked = !!user && agreement === "needed";
 
   // Assumptions chosen for this company earlier in the session (AI or
   // history), so DCF, reverse DCF and forward P/E share one AI call.
@@ -64,11 +96,12 @@ export default function UseClient({ method }) {
     setPlanError(null);
     try {
       const res = await fetch("/api/valuation/assumptions", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker: company.ticker, kind: method === "ddm" ? "ddm" : "dcf" }),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker: company.ticker, kind }),
       });
       const data = await res.json();
+      if (res.status === 403 && data.code === "agreement_required") { markNeeded(); requireAgreement(); throw new Error(data.error); }
       if (!res.ok) throw new Error(data.error || "Couldn't prepare assumptions.");
-      updatePlan({ assumptions: data.assumptions, reasons: data.reasons, source: data.source, notice: data.notice || null });
+      updatePlan({ assumptions: data.assumptions, reasons: data.reasons, citations: data.citations || {}, sourcesUsed: data.sourcesUsed || [], source: data.source, notice: data.notice || null });
     } catch (err) {
       setPlanError(err.message);
     } finally {
@@ -77,7 +110,7 @@ export default function UseClient({ method }) {
   };
 
   const result = useMemo(() => {
-    if (!company) return null;
+    if (!company || blocked) return null;
     const avail = methodAvailability(company, method);
     if (!avail.ok) return unavailableResult(company, method, avail.reason);
     if (COMPARISON[method]) {
@@ -86,9 +119,9 @@ export default function UseClient({ method }) {
     }
     if (method === "cycle-pe") return runCyclePe(company);
     if (!plan) return null;
-    const run = { dcf: runDcf, "reverse-dcf": runReverseDcf, "forward-pe": runForwardPe, ddm: runDdm }[method];
-    return run(company, plan);
-  }, [company, method, peers, plan]);
+    const r = RUN[method](company, plan);
+    return plan.citations ? { ...r, extra: { ...r.extra, citations: plan.citations } } : r;
+  }, [company, method, peers, plan, blocked]);
 
   // Keep the latest run per method for the summary view.
   useEffect(() => {
@@ -111,101 +144,130 @@ export default function UseClient({ method }) {
   };
 
   const q = ticker ? `?ticker=${encodeURIComponent(ticker)}` : "";
+  const choose = (r) => router.push(`/valuation/use/${method}?ticker=${encodeURIComponent(r.ticker)}`);
   const actions = result && (
-    <div className="val-actions">
+    <div className="action-bar">
       {!result.unavailable && (
-        <button className="panel-btn panel-btn--primary" onClick={onSave} disabled={saveState === "saving" || saveState === "saved"}>
+        <button className="btn btn--primary" onClick={onSave} disabled={saveState === "saving" || saveState === "saved"}>
           {saveState === "saved" ? "Saved" : saveState === "saving" ? "Saving…" : "Save"}
         </button>
       )}
-      <a className="panel-btn" href={`/valuation${q}`}>Try another method</a>
-      {!result.unavailable && <a className="panel-btn" href={`/valuation/summary${q}`}>Summary</a>}
-      {!result.unavailable && <button className="panel-btn" onClick={() => downloadResult(result)}>Excel</button>}
-      {saveState === "saved" && <a className="val-link" href="/valuation/saved">See saved valuations</a>}
+      <a className="btn" href={`/valuation${q}`}>Try another method</a>
+      {!result.unavailable && <a className="btn" href={`/valuation/summary${q}`}>Summary</a>}
+      {!result.unavailable && <button className="btn" onClick={() => downloadResult(result)}>Excel</button>}
+      {saveState === "saved" && <a className="text-btn" href="/valuation/saved">See saved valuations</a>}
       {saveState?.startsWith("error:") && <span className="val-error">{saveState.slice(6)}</span>}
     </div>
   );
 
+  const editable = company && plan && AI_METHODS.has(method) && methodAvailability(company, method).ok;
+  const editor = editable && (
+    <>
+      {plan.notice && <div className="note-block"><p>{plan.notice}</p></div>}
+      {kind === "ddm" || kind === "total-payout" ? (
+        <DdmEditor
+          payout={kind === "total-payout"}
+          assumptions={plan.assumptions}
+          reasons={plan.reasons}
+          citations={plan.citations}
+          sourceText={SOURCE_TEXT[kind][plan.source === "ai" ? 0 : 1]}
+          onChange={(a) => updatePlan({ ...plan, assumptions: a })}
+        />
+      ) : kind === "justified-pb" ? (
+        <JpbEditor
+          roe={company.traits?.roeAvg5}
+          assumptions={plan.assumptions}
+          reasons={plan.reasons}
+          citations={plan.citations}
+          sourceText={SOURCE_TEXT[kind][plan.source === "ai" ? 0 : 1]}
+          onChange={(a) => updatePlan({ ...plan, assumptions: a })}
+        />
+      ) : (
+        <AssumptionEditor
+          assumptions={plan.assumptions}
+          reasons={plan.reasons}
+          citations={plan.citations}
+          showGrowth={method !== "reverse-dcf"}
+          sourceText={SOURCE_TEXT.dcf[plan.source === "ai" ? 0 : 1]}
+          onChange={(a) => updatePlan({ ...plan, assumptions: a })}
+        />
+      )}
+      {plan.sourcesUsed?.length > 0 && (
+        <div className="sources-used">
+          <h3 className="eyebrow">Guidance and news Claude read</h3>
+          <ul>{plan.sourcesUsed.map((src) => <li key={src.id}><span className="mono">{src.id}</span> <a className="text-link" href={src.url} target="_blank" rel="noopener noreferrer">{src.title} ↗</a></li>)}</ul>
+          <p className="muted">These only inform the rates. Every financial figure comes from SEC filings.</p>
+        </div>
+      )}
+      {method === "reverse-dcf" && <p className="muted">Revenue growth isn&apos;t editable here: it&apos;s what this method solves for.</p>}
+    </>
+  );
+
   return (
     <>
-      <a className="val-back" href={`/valuation${q}`}>← All methods</a>
-      <h1 className="account-title">{meta.name}</h1>
-      <p className="val-lead">{meta.summary} <a className="val-link" href={`/valuation/learn/${method}${q}`}>How it works</a></p>
+      <CommandPalette onSelect={choose} />
+      <header className="method-head">
+        <a className="back-link" href={`/valuation${q}`}>← All methods</a>
+        <div className="hero">
+          <h1 className="display display--md">{meta.name}</h1>
+          <div className="hero-side">
+            <p className="lead">{meta.summary}</p>
+            <a className="arrow-link" href={`/valuation/learn/${method}${q}`}>How it works →</a>
+          </div>
+        </div>
+      </header>
 
       {ready && !user && <SignInPrompt />}
       {user && !ticker && (
-        <div className="val-card">
-          <h3 className="val-h3">Choose a company</h3>
-          <CompanySearch onSelect={(r) => router.push(`/valuation/use/${method}?ticker=${encodeURIComponent(r.ticker)}`)} />
-        </div>
+        <section className="val-hero val-hero--compact">
+          <h2 className="section-label">Choose a company</h2>
+          <CompanySearch size="hero" autoFocus onSelect={choose} />
+        </section>
       )}
-      {loading && <p className="val-muted">Loading company data…</p>}
-      {error && <div className="val-card val-error">{error}</div>}
+      {loading && <CompanySkeleton />}
+      {error && <p className="val-error">{error}</p>}
 
       {company && (
-        <div className="val-card val-company-bar">
-          <div>
-            <strong>{company.name} ({company.ticker})</strong>
-            <div className="val-muted">Sector: {company.sector} · Industry: {company.industry}{company.is_financial ? " · Bank or insurer" : ""}</div>
-            {company.priceStale && <div className="val-muted">The latest price is more than two trading days old.</div>}
-          </div>
-          <button className="panel-btn" onClick={() => router.push(`/valuation/use/${method}`)}>Change company</button>
+        <div className="co-line">
+          <span className="co-line-name">{company.name}</span>
+          <span className="mono co-line-ticker">{company.ticker}</span>
+          <span className="co-line-meta">{company.sector} · {company.industry}{company.is_financial ? " · Bank or insurer" : ""}</span>
+          <span className="co-line-price">Price <span className="num">{fmtPrice(company.price)}</span>{company.priceStale ? " · more than two trading days old" : ""}</span>
+          <button className="text-btn" onClick={() => router.push(`/valuation/use/${method}`)}>Change company</button>
         </div>
       )}
 
-      {company && AI_METHODS.has(method) && methodAvailability(company, method).ok && !plan && (
-        <div className="val-card">
-          <h3 className="val-h3">Forward assumptions</h3>
-          {method === "ddm" ? (
-            <p>
-              This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect).
-              Claude can propose them from {company.name}&apos;s dividend history and payout ratio, with a reason for each. All financial figures come from SEC filings; Claude only suggests rates.
-            </p>
-          ) : (
-            <p>
-              This method needs assumptions about the next five years: revenue growth, profit margin, a discount rate (WACC) and long-term growth.
-              Claude can propose them from {company.name}&apos;s own history and its sector, with a reason for each. All financial figures come from SEC filings; Claude only suggests rates.
-            </p>
-          )}
-          <div className="val-actions">
-            <button className="panel-btn panel-btn--primary" onClick={askClaude} disabled={planBusy}>
-              {planBusy ? "Asking Claude…" : "Propose assumptions with Claude (uses 1 AI message)"}
+      {blocked && company && (
+        <section className="plan-card">
+          <h2 className="section-title">Agree to the terms to run this method</h2>
+          <p>Browsing is open to everyone; running a method needs a one-time agreement to the Terms of Service and Privacy Policy.</p>
+          <div className="action-bar"><button className="btn btn--primary" onClick={() => requireAgreement()}>Review and agree</button></div>
+        </section>
+      )}
+
+      {company && !blocked && AI_METHODS.has(method) && methodAvailability(company, method).ok && !plan && (
+        <section className="plan-card">
+          {company.fit?.[method] && <div className="result-fit"><FitBadge fit={company.fit[method]} /><span>{company.fit[method].reason}</span></div>}
+          <h2 className="section-title">Forward assumptions</h2>
+          <p>{PLAN_TEXT[kind](company.name)} All financial figures come from SEC filings; Claude only suggests rates.</p>
+          <div className="action-bar">
+            <button className="btn btn--primary" onClick={askClaude} disabled={planBusy}>
+              {planBusy ? "Asking Claude…" : "Propose assumptions with Claude"}
             </button>
-            <button className="panel-btn" onClick={() => updatePlan({ ...(method === "ddm" ? ddmDefaults(company) : historyDefaults(company)), notice: null })} disabled={planBusy}>
-              Start from the company&apos;s history instead (free)
+            <button className="btn" onClick={() => updatePlan({ ...defaultsFor(kind, company), notice: null })} disabled={planBusy}>
+              Start from the company&apos;s history (free)
             </button>
+            <span className="muted">Claude uses 1 AI message.</span>
           </div>
+          {planBusy && <SkeletonLines lines={4} label="Claude is reading the filings and proposing assumptions" />}
           {planError && <div className="val-error">{planError}</div>}
           <Disclaimer />
-        </div>
+        </section>
       )}
 
-      {company && plan && AI_METHODS.has(method) && methodAvailability(company, method).ok && (
-        <>
-          {plan.notice && <div className="val-warn"><p>{plan.notice}</p></div>}
-          {method === "ddm" ? (
-            <DdmEditor
-              assumptions={plan.assumptions}
-              reasons={plan.reasons}
-              sourceText={plan.source === "ai" ? "Proposed by Claude from the company's dividend history." : "Based on the company's own dividend history (no AI)."}
-              onChange={(a) => updatePlan({ ...plan, assumptions: a })}
-            />
-          ) : (
-          <AssumptionEditor
-            assumptions={plan.assumptions}
-            reasons={plan.reasons}
-            showGrowth={method !== "reverse-dcf"}
-            sourceText={plan.source === "ai" ? "Proposed by Claude from the company's history and sector." : "Based on the company's own history (no AI)."}
-            onChange={(a) => updatePlan({ ...plan, assumptions: a })}
-          />
-          )}
-          {method === "reverse-dcf" && <p className="val-muted">Revenue growth isn&apos;t editable here: it&apos;s what this method solves for.</p>}
-        </>
-      )}
+      {company && method === "pb" && !peers && company.is_financial && <SkeletonLines lines={3} label="Loading peers" />}
 
-      {company && method === "pb" && !peers && company.is_financial && <p className="val-muted">Loading peers…</p>}
-
-      <ResultView result={result} peers={method === "pb" && result?.benchmark ? peers?.[result.benchmark.level] : undefined} actions={actions} />
+      <ResultView result={result} peers={method === "pb" && result?.benchmark ? peers?.[result.benchmark.level] : undefined} actions={actions} editor={editor} />
     </>
   );
 }

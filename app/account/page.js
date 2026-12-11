@@ -3,6 +3,7 @@ import { getSupabaseServerClient } from "../../lib/supabase/server";
 import { displayName, avatarUrl } from "../../lib/supabase/auth";
 import DeleteAccount from "./DeleteAccount";
 import SiteFooter from "../SiteFooter";
+import SiteHeader from "../components/SiteHeader";
 
 export const metadata = { title: "Account · FinModel AI" };
 export const dynamic = "force-dynamic";
@@ -16,11 +17,8 @@ export default async function AccountPage() {
   const avatar = avatarUrl(user);
 
   return (
-    <div className="account-shell">
-      <div className="topbar">
-        <a className="wordmark wordmark-link" href="/">FinModel</a>
-        <a className="history-btn" href="/">← Back to workspace</a>
-      </div>
+    <div className="account-shell surface surface--editorial" data-surface="editorial">
+      <SiteHeader />
 
       <main className="account-main">
         <h1 className="account-title">Account</h1>

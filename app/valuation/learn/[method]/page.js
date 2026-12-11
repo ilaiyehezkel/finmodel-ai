@@ -23,21 +23,33 @@ export default function LearnPage({ params, searchParams }) {
   if (!m) notFound();
   const q = searchParams?.ticker ? `?ticker=${encodeURIComponent(searchParams.ticker)}` : "";
   return (
-    <ValuationShell>
-      <a className="val-back" href={`/valuation${q}`}>← All methods</a>
-      <h1 className="account-title">{m.fullName}</h1>
-      <p className="val-lead">{m.summary}</p>
-      {SECTIONS.map(([key, title]) => (
-        <section key={key} className="val-card">
-          <h2 className="val-h3">{title}</h2>
-          {key === "whatItIs"
-            ? m.explanation[key].map((p, i) => <p key={i} className="val-para">{p}</p>)
-            : <ul className="val-list">{m.explanation[key].map((p, i) => <li key={i}>{p}</li>)}</ul>}
-        </section>
-      ))}
-      <div className="val-actions">
-        <a className="panel-btn panel-btn--primary" href={`/valuation/use/${m.id}${q}`}>Use this method</a>
-        <a className="panel-btn" href={`/valuation${q}`}>Back to methods</a>
+    <ValuationShell surface="editorial">
+      <header className="method-head learn-hero">
+        <a className="back-link" href={`/valuation${q}`}>← All methods</a>
+        <div className="hero">
+          <div>
+            <div className="eyebrow">Explanation</div>
+            <h1 className="display display--md" style={{ marginTop: 16 }}>{m.fullName}</h1>
+          </div>
+          <p className="lead">{m.summary}</p>
+        </div>
+      </header>
+      <div className="learn-body">
+        {SECTIONS.map(([key, title], i) => (
+          <section key={key} className="learn-section">
+            <div className="learn-n counter">{String(i + 1).padStart(2, "0")} / {String(SECTIONS.length).padStart(2, "0")}</div>
+            <div className="learn-text">
+              <h2 className="section-title">{title}</h2>
+              {key === "whatItIs"
+                ? m.explanation[key].map((p, j) => <p key={j} className="learn-para">{p}</p>)
+                : <ul className="learn-list">{m.explanation[key].map((p, j) => <li key={j}>{p}</li>)}</ul>}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div className="action-bar">
+        <a className="btn btn--primary" href={`/valuation/use/${m.id}${q}`}>Use this method</a>
+        <a className="btn" href={`/valuation${q}`}>Back to methods</a>
       </div>
       <Disclaimer />
     </ValuationShell>
