@@ -36,6 +36,8 @@ function niceTicks(lo, hi, count = 4) {
 }
 
 // ── Valuation: the company's football field, drawing in row by row ──
+// Only methods built from SEC figures alone (DCF, DDM, Total Payout), so
+// nothing on this public page comes from market prices.
 
 // Ticker tape (tickers only): scrolls while the preview is playing.
 function PreviewTape({ items = [], active }) {
@@ -58,9 +60,9 @@ export function ValuationPreview({ cycle, still, active, tape }) {
   // No share price on the public home page (market prices aren't shown publicly).
   const values = rows.flatMap((r) => [r.low, r.high]);
   const pad = (Math.max(...values) - Math.min(...values)) * 0.06;
-  const lo = Math.max(0, Math.min(...values) - pad);
+  const lo = 0; // start at $0 so short bars (DDM) still read against the axis
   const hi = Math.max(...values) + pad;
-  const W = 640, L = 150, R = 16, TOP = 30, ROW = 34, AXIS = 26;
+  const W = 640, L = 150, R = 16, TOP = 24, ROW = rows.length <= 4 ? 56 : 34, AXIS = 26;
   const H = TOP + rows.length * ROW + AXIS;
   const x = (v) => L + ((v - lo) / (hi - lo)) * (W - L - R);
   return (
@@ -94,7 +96,7 @@ export function ValuationPreview({ cycle, still, active, tape }) {
           );
         })}
       </svg>
-      <p className="pv-caption">{SHOWCASE_CAPTION}. Grey bars run from the low to the high estimate; the dark tick is the base case.</p>
+      <p className="pv-caption">{SHOWCASE_CAPTION}. Three methods that use only SEC filings: grey bars run from the low to the high estimate; the dark tick is the base case.</p>
     </div>
   );
 }

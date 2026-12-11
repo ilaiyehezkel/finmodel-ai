@@ -13,7 +13,7 @@ const FALLBACK_TAPE = [
 export async function GET() {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!canUseValuation(user)) return NextResponse.json({ tape: FALLBACK_TAPE });
+  if (!(await canUseValuation(supabase, user))) return NextResponse.json({ tape: FALLBACK_TAPE });
   const { data, error } = await supabase.from("company_metrics")
     .select("price, market_cap, companies(ticker)")
     .not("market_cap", "is", null).order("market_cap", { ascending: false }).limit(36);

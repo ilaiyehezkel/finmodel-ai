@@ -9,12 +9,26 @@ Code: `lib/valuation/` (calculations, wording, assumptions, data loading, saving
 
 ## Access (allowlist)
 
-Valuation is limited to the emails in `lib/valuationAccess.js` (a confirmed email is required).
-`app/valuation/layout.js` checks every page under `/valuation` on the server and shows a
-"Valuation is coming soon" page to everyone else, signed in or not. Every `/api/valuation`
-route runs the same check after sign-in (`lib/valuationGate.js`, 403 with
-`code: "valuation_unavailable"`); the tape route returns tickers without prices. Modeling is
-open to everyone. The home page preview uses a snapshot with no market prices.
+The list of emails that may use Valuation lives in one place: the database table
+`public.valuation_allowlist` (migration `20261214000000_valuation_allowlist.sql`). The function
+`public.can_use_valuation()` returns true when the signed-in user's confirmed email is on it, and
+both the database and the app use it:
+
+- Database: the market tables (`companies`, `financials`, `filings`, `xbrl_tags`, `prices`,
+  `company_metrics`, `sector_stats`, `pipeline_runs`) are readable only when it returns true.
+  The pipeline writes with the service role, which bypasses RLS.
+- App: `lib/valuationAccess.js` calls it. `app/valuation/layout.js` shows a "Valuation is coming
+  soon" page to everyone else, and every `/api/valuation` route returns 403
+  (`code: "valuation_unavailable"`); the tape route returns tickers without prices. Any error
+  counts as no access.
+
+To give someone access, run in the Supabase SQL editor:
+`insert into public.valuation_allowlist (email) values ('name@example.com');`
+
+Modeling is open to everyone. The public home page shows only methods built from SEC figures
+alone (DCF, DDM, Total Payout), with per-share values on the SEC cover-page share count and
+tickers ranked by SEC revenue, so nothing on it is derived from market prices
+(`npm run showcase` rebuilds it).
 
 ## Data
 

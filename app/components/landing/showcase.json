@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:12:24.507Z",
+  "generatedAt": "2026-12-11T02:33:25.849Z",
   "company": {
     "ticker": "AAPL",
     "name": "Apple Inc.",
@@ -7,6 +7,8 @@
     "industry": "Computer Hardware"
   },
   "financialsThrough": "2026-09-26",
+  "sharesSource": "SEC cover page, as of 2026-10-23",
+  "shares": 14532182000,
   "field": [
     {
       "method": "dcf",
@@ -17,61 +19,6 @@
       "fit": {
         "label": "best",
         "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
-      }
-    },
-    {
-      "method": "pe",
-      "methodName": "Trailing P/E",
-      "low": 119.8037727370087,
-      "base": 225.73966035132622,
-      "high": 362.2036126836606,
-      "fit": {
-        "label": "best",
-        "reason": "It has been profitable year after year, so its recent profit is a reasonable base for comparison."
-      }
-    },
-    {
-      "method": "forward-pe",
-      "methodName": "Model Forward P/E",
-      "low": 125.49919712532498,
-      "base": 236.4712353059605,
-      "high": 379.4226304331536,
-      "fit": {
-        "label": "best",
-        "reason": "Its profits have been fairly steady, so projecting one year ahead from them is reasonable."
-      }
-    },
-    {
-      "method": "cycle-pe",
-      "methodName": "Cycle-average P/E",
-      "low": 104.44424000705389,
-      "base": 196.79853752686947,
-      "high": 315.7670262822041,
-      "fit": {
-        "label": "caution",
-        "reason": "Its profits are fairly steady, so this gives a similar answer to the trailing P/E and adds little."
-      }
-    },
-    {
-      "method": "ev-ebitda",
-      "methodName": "EV/EBITDA",
-      "low": 106.79293102994063,
-      "base": 203.19075295842202,
-      "high": 404.14315277638923,
-      "fit": {
-        "label": "best",
-        "reason": "It compares the whole business, including debt, with operating profit, which works well for a profitable company like this."
-      }
-    },
-    {
-      "method": "ev-sales",
-      "methodName": "EV/Sales",
-      "low": 38.48312992154098,
-      "base": 65.29294313288467,
-      "high": 156.75854252512292,
-      "fit": {
-        "label": "caution",
-        "reason": "It ignores profit margins, which matter for an established, profitable company like this one."
       }
     },
     {
@@ -176,41 +123,41 @@
     "impliedSharePrice": 157.51608322444892
   },
   "tickers": [
+    "AMZN",
+    "WMT",
     "AAPL",
     "GOOGL",
-    "MSFT",
-    "NVDA",
-    "AMZN",
-    "SPCX",
-    "META",
-    "AVGO",
-    "TSLA",
-    "LLY",
-    "BRK-B",
-    "WMT",
-    "MU",
-    "JPM",
-    "V",
-    "AMD",
-    "XOM",
-    "JNJ",
-    "MA",
-    "ABBV",
-    "COST",
-    "CSCO",
-    "PLTR",
-    "CVX",
-    "KO",
-    "PG",
-    "PANW",
-    "GE",
-    "HD",
-    "MRK",
     "UNH",
+    "CVS",
+    "MCK",
+    "XOM",
+    "BRK-B",
+    "NVDA",
+    "MSFT",
+    "COR",
+    "COST",
+    "CI",
+    "CAH",
+    "META",
+    "CVX",
+    "CNC",
+    "JPM",
+    "ELV",
+    "F",
+    "GM",
+    "DELL",
+    "MPC",
+    "HD",
+    "PSX",
+    "SNEX",
+    "HUM",
+    "VLO",
+    "KR",
+    "VZ",
+    "MU",
+    "T",
+    "CMCSA",
     "BAC",
-    "INTC",
-    "ORCL",
-    "PM",
-    "RTX"
+    "TGT"
   ]
 }

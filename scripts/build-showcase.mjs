@@ -1,6 +1,9 @@
 // Writes app/components/landing/showcase.json: the real data behind the home
-// page visuals (a football field and a DCF table for one company, and the
-// largest companies' tickers). Signed-out visitors can't read market data,
+// page visuals (a football field and a DCF table for one company, and a list
+// of tickers). The home page is public, so nothing in it may come from
+// market prices (Finnhub): only methods that use SEC figures alone (DCF,
+// DDM, Total Payout), per-share values on the SEC cover-page share count,
+// and tickers ranked by SEC revenue rather than market cap. Signed-out visitors can't read market data,
 // so the home page uses this snapshot, dated, instead of live queries.
 //
 //   npm run showcase            (default company: AAPL)
@@ -18,9 +21,7 @@ import { loadCompany } from "../lib/valuation/data.js";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
 import { methodFit } from "../lib/valuation/fit.js";
 import { applyPeerFit } from "../lib/valuation/peers.js";
-import {
-  runDcf, runComparison, runForwardPe, runCyclePe, runDdm, runTotalPayout, methodAvailability, dcfBase,
-} from "../lib/valuation/compute.js";
+import { runDcf, runDdm, runTotalPayout, methodAvailability, dcfBase } from "../lib/valuation/compute.js";
 import { defaultsFor } from "../lib/valuation/assumptions.js";
 import { computeDCF, validateAssumptions } from "../lib/dcf.js";
 
@@ -35,17 +36,27 @@ const ex = extractFinancials(await sec.companyFacts(c0.cik), { fiscalYearEnd: c0
 const rows = rowsFromPeriods(ex.periods);
 const fy = rows.fy.slice(-11);
 const traits = { ...(c0.traits || {}), ...companyTraits({ fy, ttm: rows.ttm, isFinancial: c0.is_financial }) };
-const c = { ...c0, traits, fy: c0.fy.map((r) => ({ ...r, ...(fy.find((x) => x.fiscal_year === r.fiscal_year) || {}) })) };
+// Per-share values divide by "price-equivalent" shares (market cap ÷ price),
+// which uses market prices. Replace them with the SEC cover-page count: with
+// one share class and no ADS, price 1 and market cap = shares makes that
+// division return exactly the SEC count, and no price enters any figure.
+const classCount = Array.isArray(c0.share_classes) ? c0.share_classes.length : Number(c0.share_classes ?? 1);
+const secShares = Number(c0.m.shares_outstanding);
+if (c0.ads_ratio || classCount !== 1 || !(secShares > 0)) {
+  throw new Error(`${ticker}: choose a company with a single share class and no ADS, so per-share values need no market price.`);
+}
+const c = {
+  ...c0, traits, price: 1, priceTime: null, m: { ...c0.m, market_cap: secShares },
+  fy: c0.fy.map((r) => ({ ...r, ...(fy.find((x) => x.fiscal_year === r.fiscal_year) || {}) })),
+};
 c.fit = applyPeerFit(methodFit(traits), c0.peerGroups);
 
 const dcfPlan = defaultsFor("dcf", c);
+// Only methods built from SEC figures alone. Multiples (P/E, EV/EBITDA,
+// EV/Sales, P/B) and reverse DCF use market prices, so they are left out.
+const PUBLIC_METHODS = ["dcf", "ddm", "total-payout"];
 const runs = [
   ["dcf", () => runDcf(c, dcfPlan)],
-  ["pe", () => runComparison(c, "pe")],
-  ["forward-pe", () => runForwardPe(c, dcfPlan)],
-  ["cycle-pe", () => runCyclePe(c)],
-  ["ev-ebitda", () => runComparison(c, "ev-ebitda")],
-  ["ev-sales", () => runComparison(c, "ev-sales")],
   ["ddm", () => runDdm(c, defaultsFor("ddm", c))],
   ["total-payout", () => runTotalPayout(c, defaultsFor("total-payout", c))],
 ];
@@ -75,14 +86,17 @@ const dcfTable = {
   impliedSharePrice: computed.impliedSharePrice,
 };
 
-const { data: top } = await store.sb.from("company_metrics").select("market_cap, companies(ticker)").not("market_cap", "is", null)
-  .order("market_cap", { ascending: false }).limit(40);
+// Largest companies by SEC revenue (last twelve months), not market cap.
+const { data: top } = await store.sb.from("company_metrics").select("revenue_ttm, companies(ticker)").not("revenue_ttm", "is", null)
+  .order("revenue_ttm", { ascending: false }).limit(40);
 const tickers = (top || []).map((r) => (Array.isArray(r.companies) ? r.companies[0] : r.companies)?.ticker).filter(Boolean).slice(0, 36);
 
 const out = {
   generatedAt: new Date().toISOString(),
   company: { ticker: c.ticker, name: c.name, sector: c.sector, industry: c.industry },
   financialsThrough: c.m.period_end,
+  sharesSource: `SEC cover page, as of ${c0.m.shares_as_of}`,
+  shares: secShares,
   field,
   dcf: dcfTable,
   tickers,

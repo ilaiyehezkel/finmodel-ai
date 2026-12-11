@@ -8,7 +8,7 @@ export async function GET(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to search companies." }, { status: 401 });
-  const notAllowed = valuationBlocked(user);
+  const notAllowed = await valuationBlocked(supabase, user);
   if (notAllowed) return notAllowed;
   const q = new URL(req.url).searchParams.get("q") || "";
   try {
