@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { valuationBlocked } from "../../../../lib/valuationGate";
 import { agreementRequired } from "../../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { callClaude } from "../../../../lib/claude";
@@ -19,6 +20,8 @@ export async function POST(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to run this method." }, { status: 401 });
+  const notAllowed = valuationBlocked(user);
+  if (notAllowed) return notAllowed;
   const blocked = await agreementRequired(supabase, user);
   if (blocked) return blocked;
   let body;

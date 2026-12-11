@@ -7,7 +7,8 @@
 //   npm run showcase -- AAPL
 //
 // Assumptions are FinModel's history-based defaults (no AI). Every figure
-// comes from SEC filings; the share price is the stored Finnhub price.
+// comes from SEC filings. No market prices are written: the snapshot is
+// shown on the public home page.
 
 import { writeFileSync } from "node:fs";
 import { createStore } from "../lib/market/store.js";
@@ -82,12 +83,10 @@ const out = {
   generatedAt: new Date().toISOString(),
   company: { ticker: c.ticker, name: c.name, sector: c.sector, industry: c.industry },
   financialsThrough: c.m.period_end,
-  price: c.price,
-  priceTime: c.priceTime,
   field,
   dcf: dcfTable,
   tickers,
 };
 writeFileSync(new URL("../app/components/landing/showcase.json", import.meta.url), `${JSON.stringify(out, null, 2)}\n`);
-console.log(`${c.ticker}: ${field.length} methods, price ${c.price}, DCF ${computed.impliedSharePrice.toFixed(2)}, ${tickers.length} tickers`);
+console.log(`${c.ticker}: ${field.length} methods, DCF ${computed.impliedSharePrice.toFixed(2)}, ${tickers.length} tickers`);
 for (const f of field) console.log(`  ${f.methodName.padEnd(20)} ${f.low.toFixed(2)} / ${f.base.toFixed(2)} / ${f.high.toFixed(2)}  ${f.fit?.label ?? ""}`);

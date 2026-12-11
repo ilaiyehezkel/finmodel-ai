@@ -7,6 +7,15 @@ Every result shows the disclaimer, its data sources, and as-of dates.
 Code: `lib/valuation/` (calculations, wording, assumptions, data loading, saving, Excel) and
 `app/valuation/` (pages). Explanation text for each method is in `lib/valuation/content.js`.
 
+## Access (allowlist)
+
+Valuation is limited to the emails in `lib/valuationAccess.js` (a confirmed email is required).
+`app/valuation/layout.js` checks every page under `/valuation` on the server and shows a
+"Valuation is coming soon" page to everyone else, signed in or not. Every `/api/valuation`
+route runs the same check after sign-in (`lib/valuationGate.js`, 403 with
+`code: "valuation_unavailable"`); the tape route returns tickers without prices. Modeling is
+open to everyone. The home page preview uses a snapshot with no market prices.
+
 ## Data
 
 - Company, metrics, peer statistics and prices come from the Phase 2 tables (`companies`,

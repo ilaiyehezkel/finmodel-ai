@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { valuationBlocked } from "../../../../lib/valuationGate";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { searchCompanies } from "../../../../lib/valuation/data";
 
@@ -7,6 +8,8 @@ export async function GET(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to search companies." }, { status: 401 });
+  const notAllowed = valuationBlocked(user);
+  if (notAllowed) return notAllowed;
   const q = new URL(req.url).searchParams.get("q") || "";
   try {
     return NextResponse.json({ results: await searchCompanies(supabase, q) });

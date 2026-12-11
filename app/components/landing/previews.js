@@ -1,20 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { AnimatedNumber, EASE } from "../motionKit";
 import { FitGlyph } from "../../valuation/components/FitBadge";
 import SHOWCASE from "./showcase.json";
 
 // Home page visuals built from real data: SHOWCASE is a dated snapshot
 // (scripts/build-showcase.mjs) of one company's football field and DCF,
-// from SEC filings with FinModel's history-based assumptions. Each preview
+// from SEC filings with FinModel's history-based assumptions. It holds no
+// market prices: those aren't shown on public pages. Each preview
 // takes { active, cycle, still } from usePreviewLoop: `cycle` restarts the
 // animation; `still` shows the finished frame without movement.
 
 export { SHOWCASE };
 // Editorial surface colors (see app/globals.css :root).
-const NAVY = "#2F4FA8";
 const BAR = "#8F8A80";
 const INK = "#1B1B1B";
 const MUTED = "#55524C";
@@ -24,7 +24,7 @@ const usd = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 0, max
 const dateText = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const co = SHOWCASE.company;
 
-export const SHOWCASE_CAPTION = `${co.name} (${co.ticker}) · SEC financials through ${dateText(SHOWCASE.financialsThrough)} · price as of ${dateText(SHOWCASE.priceTime)}`;
+export const SHOWCASE_CAPTION = `${co.name} (${co.ticker}) · SEC financials through ${dateText(SHOWCASE.financialsThrough)}`;
 
 function niceTicks(lo, hi, count = 4) {
   const raw = (hi - lo) / count;
@@ -37,9 +37,9 @@ function niceTicks(lo, hi, count = 4) {
 
 // ── Valuation: the company's football field, drawing in row by row ──
 
-// Ticker tape: scrolls while the preview is playing, still otherwise.
+// Ticker tape (tickers only): scrolls while the preview is playing.
 function PreviewTape({ items = [], active }) {
-  const list = items.map((t) => `${t.ticker}${Number.isFinite(t.price) ? ` ${t.price.toFixed(2)}` : ""}`);
+  const list = items.map((t) => t.ticker);
   return (
     <div className="pv-tape">
       <motion.div
@@ -54,17 +54,15 @@ function PreviewTape({ items = [], active }) {
 }
 
 export function ValuationPreview({ cycle, still, active, tape }) {
-  const reduce = useReducedMotion();
   const rows = SHOWCASE.field;
-  const price = SHOWCASE.price;
-  const values = rows.flatMap((r) => [r.low, r.high]).concat(price);
+  // No share price on the public home page (market prices aren't shown publicly).
+  const values = rows.flatMap((r) => [r.low, r.high]);
   const pad = (Math.max(...values) - Math.min(...values)) * 0.06;
   const lo = Math.max(0, Math.min(...values) - pad);
   const hi = Math.max(...values) + pad;
   const W = 640, L = 150, R = 16, TOP = 30, ROW = 34, AXIS = 26;
   const H = TOP + rows.length * ROW + AXIS;
   const x = (v) => L + ((v - lo) / (hi - lo)) * (W - L - R);
-  const lastDelay = 0.2 + rows.length * 0.12;
   return (
     <div className="pv" aria-hidden="true">
       <PreviewTape items={tape} active={active} />
@@ -95,18 +93,8 @@ export function ValuationPreview({ cycle, still, active, tape }) {
             </g>
           );
         })}
-        <motion.g key={`price-${cycle}`} initial={still ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, delay: lastDelay }}>
-          <motion.line
-            x1={x(price)} x2={x(price)} y1={TOP - 12} stroke={NAVY} strokeWidth="2"
-            initial={still || reduce ? false : { y2: TOP - 12 }} animate={{ y2: H - AXIS }}
-            transition={{ duration: 0.4, delay: lastDelay, ease: EASE }}
-          />
-          <text x={x(price)} y={TOP - 16} fill={NAVY} fontSize="12.5" fontWeight="600" textAnchor={x(price) > W - 110 ? "end" : "middle"} fontFamily="var(--sans)">
-            Price {usd(price)}
-          </text>
-        </motion.g>
       </svg>
-      <p className="pv-caption">{SHOWCASE_CAPTION}. Grey bars run from low to high, the dark tick is the base case, and the blue line is the price.</p>
+      <p className="pv-caption">{SHOWCASE_CAPTION}. Grey bars run from the low to the high estimate; the dark tick is the base case.</p>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { valuationBlocked } from "../../../../lib/valuationGate";
 import { agreementRequired } from "../../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { loadCompany, loadPeers } from "../../../../lib/valuation/data";
@@ -8,6 +9,8 @@ export async function GET(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to see peers." }, { status: 401 });
+  const notAllowed = valuationBlocked(user);
+  if (notAllowed) return notAllowed;
   const blocked = await agreementRequired(supabase, user);
   if (blocked) return blocked;
   const p = new URL(req.url).searchParams;

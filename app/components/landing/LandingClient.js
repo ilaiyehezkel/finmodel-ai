@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePreviewLoop, EASE } from "../motionKit";
 import { ValuationPreview, ModelingPreview, BuildPreview, LearnPreview, LEARN_STEP_MS, SHOWCASE } from "./previews";
 
-// Real tickers from the snapshot (the largest companies by market cap).
-// Signed-in visitors also get stored prices from /api/valuation/tape.
-const SNAPSHOT_TAPE = SHOWCASE.tickers.map((ticker) => ({ ticker, price: null }));
+// Real tickers from the snapshot (the largest companies by market cap),
+// without prices: market prices aren't shown on the public home page.
+const TAPE = SHOWCASE.tickers.map((ticker) => ({ ticker }));
 
 // One large choice panel with a real-data preview that plays on hover (or
 // once when scrolled into view on touch screens).
@@ -71,7 +71,6 @@ const HOW = [
 
 export default function LandingClient() {
   const [stage, setStage] = useState("home");
-  const [tape, setTape] = useState(SNAPSHOT_TAPE);
   const [authError, setAuthError] = useState(false);
 
   useEffect(() => {
@@ -81,9 +80,6 @@ export default function LandingClient() {
       window.history.replaceState(null, "", "/");
     }
     if (params.get("choose") === "modeling") setStage("modeling");
-    fetch("/api/valuation/tape").then((r) => r.json())
-      .then((d) => d.tape?.some((t) => Number.isFinite(t.price)) && setTape(d.tape))
-      .catch(() => {});
   }, []);
 
   return (
@@ -122,7 +118,7 @@ export default function LandingClient() {
                     href="/valuation"
                     period={4200}
                     Preview={ValuationPreview}
-                    previewProps={{ tape }}
+                    previewProps={{ tape: TAPE }}
                   />
                   <Panel
                     n={2} total={2}

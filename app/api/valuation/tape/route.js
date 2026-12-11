@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { canUseValuation } from "../../../../lib/valuationAccess";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 
 // The largest companies by market cap with their latest price, for the
-// ticker tape on the home page. Signed-out visitors get tickers only (market
-// data is readable by signed-in users). Free (no AI).
+// ticker tape. Only users on the valuation allowlist get prices; everyone
+// else gets tickers only. Free (no AI).
 const FALLBACK_TAPE = [
   "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "BRK-B", "AVGO", "TSLA", "JPM", "V", "LLY", "WMT", "MA", "XOM",
   "ORCL", "COST", "PG", "JNJ", "HD", "KO", "NFLX", "BAC", "CVX", "MRK", "PEP", "CAT", "NEE", "PGR", "MU",
@@ -12,7 +13,7 @@ const FALLBACK_TAPE = [
 export async function GET() {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ tape: FALLBACK_TAPE });
+  if (!canUseValuation(user)) return NextResponse.json({ tape: FALLBACK_TAPE });
   const { data, error } = await supabase.from("company_metrics")
     .select("price, market_cap, companies(ticker)")
     .not("market_cap", "is", null).order("market_cap", { ascending: false }).limit(36);
