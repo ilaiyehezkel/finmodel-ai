@@ -10,6 +10,7 @@ import CompanySearch, { CommandPalette } from "./components/CompanySearch";
 import CompanyStrip from "./components/CompanyStrip";
 import { CompanySkeleton } from "./components/Skeleton";
 import MethodRow from "./components/MethodRow";
+import ManagementTeaser from "./components/ManagementTeaser";
 import FitBadge from "./components/FitBadge";
 import Disclaimer from "./components/Disclaimer";
 import SignInPrompt from "./components/SignInPrompt";
@@ -66,7 +67,8 @@ export default function MethodsClient() {
 
       {company && (
         <div className="co-wrap">
-          <CompanyStrip company={company} onChange={() => router.push("/valuation")} extra={<a className="text-btn" href={`/valuation/summary${q}`}>Summary of methods run</a>} />
+          <CompanyStrip company={company} onChange={() => router.push("/valuation")} extra={<><a className="text-btn" href={`/valuation/summary${q}`}>Summary of methods run</a><a className="text-btn" href={`/valuation/management${q}`}>Management</a></>} />
+          <ManagementTeaser ticker={company.ticker} />
         </div>
       )}
 

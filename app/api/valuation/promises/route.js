@@ -1,0 +1,90 @@
+import { NextResponse } from "next/server";
+import { valuationBlocked } from "../../../../lib/valuationGate";
+import { agreementRequired } from "../../../../lib/legalServer";
+import { getSupabaseServerClient } from "../../../../lib/supabase/server";
+import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
+import { cleanQuery } from "../../../../lib/valuation/data";
+import { readCachedResult, latestTrackerAccession, runTracker, adminClient } from "../../../../lib/valuation/promiseStore";
+
+// Management promise tracker for one company.
+//   GET  ?ticker=X            the cached result, if any, and whether a newer
+//                             filing has arrived since (no AI, no limit used).
+//   POST { ticker }           runs the tracker when there is no result or a
+//                             newer filing; counts as one AI message.
+// Same gates as every valuation route: signed in and on the allowlist; the
+// run also needs the terms accepted. Results are stored with the secret key only, so users can
+// never write promises or evidence themselves.
+export const maxDuration = 300;
+
+const LIMIT_TEXT = `You've used all ${DAILY_MESSAGE_LIMIT} of today's AI messages. Running the tracker uses one. Your allowance resets at midnight UTC.`;
+
+// Companies come from the companies table (readable only by allowlisted users).
+async function findCompany(supabase, ticker) {
+  const t = cleanQuery(ticker).toUpperCase().replace(/\./g, "-");
+  if (!t) return null;
+  const { data, error } = await supabase.from("companies").select("cik, ticker, name, fiscal_year_end").eq("ticker", t).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+// What the browser gets: everything except run costs and timings.
+function forClient(result, latest) {
+  if (!result) return { result: null, stale: false };
+  const { cost, seconds, ...rest } = result;
+  return { result: rest, stale: !!(latest && result.latestAccession && latest !== result.latestAccession) };
+}
+
+// Reading a stored result is browsing, like loading company data; running
+// the tracker uses AI, so POST also needs the terms accepted.
+export async function GET(req) {
+  const supabase = getSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Please sign in to see the management tracker." }, { status: 401 });
+  const notAllowed = await valuationBlocked(supabase, user);
+  if (notAllowed) return notAllowed;
+  try {
+    const params = new URL(req.url).searchParams;
+    const company = await findCompany(supabase, params.get("ticker"));
+    if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const result = await readCachedResult(company.cik);
+    const latest = result && params.get("fresh") !== "0" ? await latestTrackerAccession(company.cik) : null;
+    return NextResponse.json(forClient(result, latest));
+  } catch {
+    return NextResponse.json({ error: "Couldn't load the tracker. Please try again." }, { status: 500 });
+  }
+}
+
+export async function POST(req) {
+  const supabase = getSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Please sign in to run the management tracker." }, { status: 401 });
+  const notAllowed = await valuationBlocked(supabase, user);
+  if (notAllowed) return notAllowed;
+  const blocked = await agreementRequired(supabase, user);
+  if (blocked) return blocked;
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+  try {
+    const company = await findCompany(supabase, body?.ticker);
+    if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    if (!process.env.ANTHROPIC_API_KEY || !process.env.SEC_USER_AGENT || !adminClient()) {
+      return NextResponse.json({ error: "The tracker isn't available right now." }, { status: 503 });
+    }
+    // Cached and nothing new filed since: return it without using a message.
+    const cached = await readCachedResult(company.cik);
+    const latest = await latestTrackerAccession(company.cik);
+    if (cached && (!latest || latest === cached.latestAccession)) return NextResponse.json(forClient(cached, latest));
+
+    const usage = await consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT);
+    if (!usage.allowed) return NextResponse.json({ error: LIMIT_TEXT, limitReached: true }, { status: 429 });
+    const result = await runTracker(company, { reader: supabase });
+    return NextResponse.json(forClient(result, result.latestAccession));
+  } catch (err) {
+    if (err?.name === "TrackerIncomplete") return NextResponse.json({ error: "The AI service didn't answer for part of the run, so nothing was saved. Please try again later." }, { status: 502 });
+    return NextResponse.json({ error: "Couldn't run the tracker. Please try again." }, { status: 500 });
+  }
+}

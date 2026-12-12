@@ -363,13 +363,161 @@ MA before → after: EV/Sales range $57 / $145 / $251 (Financials, 49 companies,
 (Financials, 495, 9.5x / 11.3x / 15.9x) → $220 / $398 / $569 (17 payment companies, 11.3x /
 20.5x / 29.3x).
 
+## Management promise tracker
+
+`/valuation/management?ticker=X` lists what a company's management said it would
+do in its SEC filings and whether it happened. Behind the same allowlist as the
+rest of Valuation. Code: `lib/valuation/promises.js` (pure rules, tested),
+`lib/valuation/promiseStore.js` (SEC, Claude, caches), `app/api/valuation/promises`,
+explanation page `/valuation/management/how-it-works` (text in
+`lib/valuation/promiseContent.js`).
+
+**Sources (SEC only).** The last 5 years of 10-K and 10-Q MD&A and the earnings
+release exhibit of 8-K filings with Item 2.02 (EX-99.1, else the largest HTML
+document that isn't the 8-K cover). Older submission pages are read when
+`filings.recent` doesn't reach back 5 years. From each filing we keep up to 40
+forward-looking passages (12,000 characters) and 70 results passages (16,000
+characters). Outlook tables are kept row by row as
+`<heading>: <column labels> | <row>`, so each figure says which period and which
+column (GAAP or non-GAAP) it belongs to. Passages are cached per filing in
+`guidance_excerpts` (`ppv1:<accession>`).
+
+**Extraction.** `claude-haiku-5-5` filters passages (the cheapest model;
+`scripts/eval-promise-filter.mjs` checks it keeps every labeled promise and
+drops at least 80% of boilerplate). Outlook-table rows skip the filter.
+`claude-sonnet-5-5` lists promises in batches of about 6,000 characters (larger
+batches skipped promises). Filter and extraction results are cached per filing
+(`pxv1:<accession>`), so a new filing only costs itself. Both calls use
+structured outputs (JSON schema).
+
+**Validation in code (a promise failing any rule is dropped).**
+- The quote must appear word for word in the cited passage (case, curly quotes,
+  dash style and spacing ignored; at least 20 characters; no ellipses).
+- The target is parsed only from `target_text`, which must appear inside the
+  quote. The AI never supplies a number. Units must match (`%` for percent, `$`
+  or a scale for dollars); a scale can come from a table label such as
+  "Revenue ($B)". Dollar targets under $1,000 that aren't per share are dropped
+  (lost scale). Free cash flow quotes tagged "other" become `free_cash_flow`
+  (higher is better).
+- The deadline is the month the period ends (`YYYY-MM`); a bare month gets its
+  year from the quote or the filing's period. It must fall after the period the
+  filing covers and within 7 years, or the promise has no deadline.
+- Adjusted words in the quote (non-GAAP, adjusted, organic, comparable, constant
+  currency, excluding, net capital spending, "including principal payments"…)
+  mark it adjusted, unless the quote also names plain GAAP figures (an outlook
+  table with both columns), when the reply's basis decides.
+- **Guidance chains** (`buildChains`): promises with a target and a deadline are
+  grouped by metric, period kind and period end. GAAP and adjusted figures given
+  side by side in one filing are separate chains; a figure whose wording changes
+  between filings (META capex "including principal payments on finance leases")
+  stays one chain. Steps are ordered by filing date; repeats of the same target
+  are folded in ("repeated once"); each change is labeled raised, lowered,
+  narrowed, widened or changed. The chain is judged against the **last guidance
+  given on or before the period end**; statements made after the period ended
+  are dropped. Other promises are deduplicated by quote.
+- Buyback quotes whose passage says "net of" proceeds / issuances / employee
+  stock, "net repurchases" or "net buybacks" get `net: true`.
+- A target with "approximately", "about", "around", "roughly" or "~" right
+  before it (or inside it) gets `approx: true`.
+
+**Checking.** Measurable promises on stored metrics (revenue, revenue growth,
+gross and operating margin, operating and net income, diluted EPS, EPS growth,
+capex, buybacks, total debt, debt reduction) with a quarter or fiscal-year
+deadline and a reported basis are scored in code against the `financials` row
+whose period ends within ±12 days of that month. If there is no row (our
+quarterly rows cover about two years), and for everything else, Sonnet gets up
+to 12 candidate passages from filings made after the promise (and within 15
+months of its deadline), ranked by shared words, and must quote its evidence
+word for word; invalid quotes are dropped. A numeric actual must come from
+`actual_text` inside a valid evidence quote, and is then scored with the same
+numeric rules (the AI's verdict is ignored for numbers). Qualitative promises
+need valid evidence for Kept, Partly kept or Missed; silence is Can't verify.
+
+**Status rules** (`RULES` in `promises.js`):
+
+| | Kept | Partly kept | Missed |
+|---|---|---|---|
+| Range | inside the range | within 5% of the nearer end | further off |
+| Point target | within 2% | within 5% | further off |
+| At least / at most | on the right side | short by up to 5% | further off |
+| Percentages (margins, growth) | inside, or within 0.5 point of a point | within 1.5 points | further off |
+| Per share | inside, or within max(2%, $0.01) | within max(5%, $0.03) | further off |
+| Point said "approximately" / "about" | within 5% (1 point for percentages; per share max(5%, $0.01)) | within 10% (2 points; per share max(10%, $0.03)) | further off |
+
+Ranges keep the normal rules even when said "approximately". Buybacks: net
+guidance is compared with `share_repurchases − stock_issued` (no stock-issued
+figure: checked against later filings instead); other buyback guidance with
+gross `share_repurchases`. The evidence label and `basisUsed` say which.
+
+Beating guidance in the good direction counts as Kept: higher for revenue,
+margins, income, EPS, buybacks and debt reduction; lower for total debt and
+expenses. Capex has no good direction. **Too early**: the deadline is after the
+latest period reported (newest `financials` period or 10-K/10-Q period of
+report). **Can't verify**: no figure and no clear evidence.
+
+**Results passages** (`resultPassages`, cached per filing as `prr2:<accession>`):
+from the whole earnings release, 10-Q or 10-K (not just the MD&A), up to 160
+passages / 40,000 characters: sentences about results and launches ("released",
+"became available", "announced"…), and table rows written as
+`<period labels> | <row>` so each figure carries its period and column. They are
+merged with the older MD&A results passages. `scripts/run-promise-tracker.mjs
+--compare` re-checks with the old passages only and prints the change in
+"can't verify".
+
+**One-time items.** For Missed and Partly kept results, passages with one-time
+words (valuation allowance, impairment, restructuring, charge, divestiture,
+"absent the", "would have been"…) from the filing whose figure was used, or
+filed in the 125 days after the period ended, go to Sonnet, which quotes the
+explanation word for word or returns null. The quote is validated, must
+contain a one-time word, and a full-year explanation never explains a
+quarterly result. It is shown as a note (`oneTime`); the status is unchanged
+and the summary counts "missed (n due to a one-time item)".
+
+**Repeats.** Promises without a chain that say the same thing in other
+filings (same metric and deadline month, 60% word overlap or the same quote)
+keep the earliest quote; later ones are listed under `repeats`.
+
+**Page.** With no status filter, Can't verify promises are collapsed into one
+group at the bottom with a one-line reason count (`cantVerifyNote`).
+
+**Summary.** Counts by status (one per chain), and per metric the average gap between actual and
+guidance (relative to the range midpoint or target for amounts, percentage points
+for percentages, dollars per share for EPS) against the final guidance, with
+how many came in above and below, and a revision line: how many guided figures
+were revised before the period ended, the revisions by kind, and the average
+move of the guided midpoint from first to final guidance. Launches, strategy, "other" and tax rates are left out of the averages.
+Facts only, never a label on management. The DCF editor shows the revenue,
+margin and capex gaps next to revenue growth, EBITDA margin and CapEx
+(`dcfGuidanceNotes`).
+
+**Cost and caching.** A run counts as one AI message (`POST`; `GET` reads the
+stored result and never uses AI). Results are stored in `management_promises`
+(service role only) with the newest filing's accession number; a newer filing
+marks the result stale and the next run re-reads only new filings. Each run
+records its tokens and dollar cost per step (`result.cost`, not sent to the
+browser); `scripts/run-promise-tracker.mjs TICKER…` prints it. If any AI
+call fails (outage, no API credit), the run throws `TrackerIncomplete` and
+saves nothing, so a broken run never shows up as a page of "can't verify".
+
+**User notes.** `management_views` (migration
+`20261215000000_management_promises.sql`): one row per user per company with
+their view (strong, mixed or weak), notes and per-promise notes. RLS: own rows
+only, and only while on the allowlist.
+
+**Limits.** Filings only (no earnings calls, investor days or presentations);
+some companies give little guidance in filings; the AI can miss promises and
+chooses the period and metric; adjusted measures are only checked when a later
+filing states the result; no adjustment for restatements, definition changes or
+acquisitions.
+
 ## Pages
 
 - `/`: choose Valuation or Modeling (then Build or Learn).
 - `/model?mode=build|learn`: the modeling workspace (`?history=1` opens history).
 - `/valuation`: company search (⌘K anywhere on valuation pages), methods, and fit groups
   once a company is chosen (`?ticker=`).
-- `/valuation/use/[method]`, `/valuation/learn/[method]`, `/valuation/summary`, `/valuation/saved`.
+- `/valuation/use/[method]`, `/valuation/learn/[method]`, `/valuation/summary`, `/valuation/saved`,
+  `/valuation/management` (promise tracker) and `/valuation/management/how-it-works`.
 - `/about`: what FinModel is and how the data works. The optional "Who built this" section lives in
   `app/about/builtBy.js` and stays hidden while its `body` is empty.
 

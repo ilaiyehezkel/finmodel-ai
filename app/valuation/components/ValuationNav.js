@@ -10,6 +10,7 @@ function Links() {
   const items = [
     { href: `/valuation${q}`, label: "Methods", on: path === "/valuation" || path.startsWith("/valuation/use") || path.startsWith("/valuation/learn") },
     { href: `/valuation/summary${q}`, label: "Summary", on: path.startsWith("/valuation/summary") },
+    { href: `/valuation/management${q}`, label: "Management", on: path.startsWith("/valuation/management") },
     { href: "/valuation/saved", label: "Saved", on: path.startsWith("/valuation/saved") },
   ];
   return (

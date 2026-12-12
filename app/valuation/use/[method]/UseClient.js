@@ -61,6 +61,7 @@ export default function UseClient({ method }) {
   const [planBusy, setPlanBusy] = useState(false);
   const [planError, setPlanError] = useState(null);
   const [saveState, setSaveState] = useState(null);
+  const [track, setTrack] = useState({});        // guidance record from the promise tracker
   const { status: agreement, requireAgreement, markNeeded } = useAgreement();
   const kind = kindFor(method);
 
@@ -85,6 +86,19 @@ export default function UseClient({ method }) {
       .then(([ind, sec]) => setPeers({ industry: ind.peers || [], sector: sec.peers || [] }))
       .catch(() => setPeers({ industry: [], sector: [] }));
   }, [company, method]);
+
+  // The management promise tracker's stored guidance record, shown next to
+  // the DCF defaults it relates to. Stored result only: no AI, no message.
+  useEffect(() => {
+    setTrack({});
+    if (!company || kind !== "dcf" || !AI_METHODS.has(method)) return;
+    let cancelled = false;
+    fetch(`/api/valuation/promises?ticker=${encodeURIComponent(company.ticker)}&fresh=0`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled && d?.result?.dcf) setTrack(d.result.dcf); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [company, kind, method]);
 
   const updatePlan = (next) => {
     setPlan(next);
@@ -187,6 +201,8 @@ export default function UseClient({ method }) {
           reasons={plan.reasons}
           citations={plan.citations}
           showGrowth={method !== "reverse-dcf"}
+          track={track}
+          trackHref={`/valuation/management?ticker=${encodeURIComponent(company.ticker)}`}
           sourceText={SOURCE_TEXT.dcf[plan.source === "ai" ? 0 : 1]}
           onChange={(a) => updatePlan({ ...plan, assumptions: a })}
         />
