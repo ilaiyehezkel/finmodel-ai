@@ -1750,7 +1750,7 @@ a.history-btn { text-decoration: none; }
 .afield-input input:focus { outline: none; border-bottom-color: var(--accent); background: var(--accent-soft); }
 .afield-unit { color: var(--text-2); font-family: var(--mono); font-size: 12px; }
 .afield-group { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.afield-years { display: flex; gap: 16px; }
+.afield-years { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .afield--compact { border: 0; padding: 0; flex-direction: column; gap: 0; }
 .afield--compact .afield-label { font-size: 11px; color: var(--text-2); font-family: var(--mono); }
 .afield--compact input { width: 52px; }

@@ -26,6 +26,7 @@ const SECTIONS = [
     list: [
       "Company financials come straight from the filings companies submit to the SEC (the US Securities and Exchange Commission).",
       "Share prices come from a market data provider.",
+      "Default discount rates come from Aswath Damodaran's industry cost of capital data (NYU Stern, US, January 2026), adjusted for each company's debt. Thanks to Professor Damodaran for publishing it freely at pages.stern.nyu.edu/~adamodar.",
       "All the math is done by tested code, never by AI.",
       "AI only suggests assumptions, such as future growth rates, and you can edit every one of them.",
     ],

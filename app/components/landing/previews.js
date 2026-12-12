@@ -135,7 +135,8 @@ function CountFrom({ value, delay }) {
   return <AnimatedNumber value={go ? value : 0} from={0} format={(v) => v.toFixed(1)} duration={0.6} />;
 }
 
-const DCF_CAPTION = `${co.name} (${co.ticker}): five years projected from SEC figures, starting at ${(SHOWCASE.dcf.assumptions.growthY1 * 100).toFixed(1)}% revenue growth with a ${(SHOWCASE.dcf.assumptions.wacc * 100).toFixed(0)}% discount rate.`;
+const DCF_YEARS = SHOWCASE.dcf.years.length === 10 ? "ten" : "five";
+const DCF_CAPTION = `${co.name} (${co.ticker}): ${DCF_YEARS} years projected from SEC figures, starting at ${(SHOWCASE.dcf.assumptions.growthY1 * 100).toFixed(1)}% revenue growth with a ${(SHOWCASE.dcf.assumptions.wacc * 100).toFixed(1)}% discount rate (Damodaran industry data).`;
 
 export function ModelingPreview({ cycle, still }) {
   return (

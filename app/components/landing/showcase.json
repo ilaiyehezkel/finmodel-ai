@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T02:33:25.849Z",
+  "generatedAt": "2026-12-12T20:33:18.290Z",
   "company": {
     "ticker": "AAPL",
     "name": "Apple Inc.",
@@ -13,9 +13,9 @@
     {
       "method": "dcf",
       "methodName": "DCF",
-      "low": 130.6116359240724,
-      "base": 157.51608322444892,
-      "high": 200.42157893499498,
+      "low": 119.71847293077994,
+      "base": 141.6343916237672,
+      "high": 174.87468020339062,
       "fit": {
         "label": "best",
         "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
@@ -24,9 +24,9 @@
     {
       "method": "ddm",
       "methodName": "DDM",
-      "low": 16.038445991484757,
-      "base": 19.761965157972117,
-      "high": 25.949835361103784,
+      "low": 13.560725665952678,
+      "base": 16.101195879729186,
+      "high": 19.931326908799278,
       "fit": {
         "label": "no",
         "reason": "It pays out only 12% of its profit as dividends, so most of the value reaching shareholders comes through buybacks (the company repurchasing its own shares), which this method leaves out."
@@ -35,9 +35,9 @@
     {
       "method": "total-payout",
       "methodName": "Total Payout Model",
-      "low": 115.32969336743594,
-      "base": 142.24768621665257,
-      "high": 186.98855186525333,
+      "low": 97.42551126487034,
+      "base": 115.78768059101796,
+      "high": 143.47687082968062,
       "fit": {
         "label": "best",
         "reason": "It has returned a steady amount of cash through dividends and buybacks every year, backed by steady profits."
@@ -106,21 +106,21 @@
       [
         "Present value",
         [
-          126.6,
-          121.9,
-          116.6,
-          110.8,
-          104.7
+          125.8,
+          120.2,
+          114.2,
+          107.9,
+          101.2
         ]
       ]
     ],
     "assumptions": {
       "growthY1": 0.05532012269212494,
       "ebitdaMargin": 0.3581324634424456,
-      "wacc": 0.09,
+      "wacc": 0.09744984408555582,
       "terminalGrowth": 0.025
     },
-    "impliedSharePrice": 157.51608322444892
+    "impliedSharePrice": 141.6343916237672
   },
   "tickers": [
     "AMZN",

@@ -66,22 +66,77 @@ DCF, reverse DCF, Model Forward P/E, EV/EBITDA and EV/Sales for banks and insure
 - net debt = total debt − cash (latest balance sheet)
 - shares = price-equivalent shares
 
-Forward rates: Claude proposes revenue growth (5 years), EBITDA margin, WACC and terminal
+Forward rates: Claude proposes revenue growth (one rate per projection year), EBITDA margin, WACC and terminal
 growth, from the company's historical ratios and its peer medians (no dollar figures are sent
 or accepted). Bounds: growth −30% to 60%, margin −50% to 80%, WACC 5% to 16%, terminal growth
 0% to 4% and at least 2 points below WACC. Anything outside the bounds, and any reason with a
 dollar amount or banned wording, falls back to the history default.
 
 History defaults (no AI; also used when the daily limit is reached):
-- growth starts at the 5-year revenue CAGR (clamped −10% to 30%) and moves linearly to 3% by year 5
+- projection length: 5 years, or 10 when the 5-year revenue CAGR is above 8% and the company
+  isn't flagged cyclical (`flags` in `lib/valuation/traits.js`): for a cyclical company fast
+  5-year growth may only be a rebound from a trough, so it keeps 5 years
+- 5 years: growth starts at the 5-year revenue CAGR (clamped −10% to 30%) and moves linearly to 3% by year 5
+- 10 years: growth starts at the 5-year CAGR (clamped to 30%), moves linearly to the
+  industry's median revenue growth by year 5 (latest year, `sector_stats`, sector when the
+  industry has fewer than 8 companies; kept between terminal growth and the starting rate;
+  halfway to terminal growth when no median exists), then linearly to terminal growth by year 10
 - EBITDA margin, D&A % and CapEx % from the last 12 months; when CapEx is above D&A, the
   default is halfway between the two
 - tax = income tax ÷ (net income + income tax), 0–35%, else 21%
-- working capital 1% of revenue, WACC 9%, terminal growth 2.5%
+- working capital 1% of revenue
+- WACC from Damodaran's industry data adjusted for the company's debt (see "Discount rates");
+  9% only when that isn't available
+- terminal growth 2.5%, never above WACC − 2 points
+
+`lib/dcf.js` projects as many years as there are growth rates (5 or 10; anything else is
+treated as 5, so Modeling is unchanged). The terminal value uses the last year's cash flow
+and is discounted from that year. The Excel export has one column per year.
 
 Low / high = the lowest / highest price in the inner 3×3 of the sensitivity grid
 (WACC ±1 point, terminal growth ±0.5 point); base = the base-case price. If the base price
 isn't positive, the result is skipped with an explanation.
+
+## Discount rates (Damodaran)
+
+`lib/valuation/discountRates.js`, attached to each company as `c.discount` when it loads.
+No Finnhub data is used: no prices, market caps or market multiples of the company.
+
+Source: Aswath Damodaran, *Cost of Equity and Capital (US)*, January 2026
+(https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/wacc.html), with his
+EV/EBITDA by industry and his list of companies in each industry. Stored in
+`lib/valuation/damodaran/` (`us-2026-01.json`: the table, his risk-free rate 3.95% and equity
+risk premium 4.46%, source and date; `us-tickers-2026-01.json`: US NYSE/Nasdaq tickers →
+industry). To refresh each January: download `wacc.xls`, `vebitda.xls` and `indname.xls`
+from his data page into an empty folder and run `node scripts/fetch-damodaran.mjs <folder>`.
+
+Usage terms: his "Usage rules"
+(https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html#rules) put no
+restrictions on use. Acknowledgement is welcome but optional ("If not, I will not lose any
+sleep"); he asks to be left out personally when his data is used in legal disputes, and notes
+it wasn't meant for public policy debates. FinModel credits him on the About page,
+in each method's explanation, and with a source link next to every default rate.
+
+1. Group: the industry he lists the ticker under; else our industry mapped to his
+   (`INDUSTRY_MAP`); a group with fewer than 10 companies is replaced by his US market
+   average ("Total Market (without financials)", or "Total Market" for banks and insurers).
+2. Debt share D ÷ (D + E), without prices: business value ≈ his industry EV/EBITDA × the
+   company's EBITDA (last 12 months, SEC); E ≈ that − debt + cash and investments; capped
+   0–80%. No positive EBITDA → the industry's own debt share (no adjustment).
+3. Cost of equity: his industry beta unlevered at the industry D/E and relevered at the
+   company's (β_L = β_U × (1 + 0.75 × D/E), his 25% marginal tax), then 3.95% + β_L × 4.46%.
+   For lending and insurance groups (banks, insurers, brokers, asset managers and
+   "Financial Svcs. (Non-bank & Insurance)") debt is part of the business, so his cost of
+   equity is used as is.
+4. WACC = (1 − D/V) × cost of equity + D/V × his industry pre-tax cost of debt × 0.75. Banks
+   and insurers keep the industry's own WACC (DCF doesn't apply to them).
+5. Both rates are kept between 5% and 16%; the explanation says when that applied.
+
+At the industry's own debt share, steps 3–4 give exactly his published numbers (tested).
+Each rate comes with a sentence such as "6.3%, based on the Beverage (Soft) industry average
+cost of capital (Damodaran, January 2026), adjusted for KO's debt: about 14% of its
+estimated value, against 17% for the industry." When Claude proposes rates, it receives this
+rate and its explanation and is asked to start from it.
 
 ## Reverse DCF
 
@@ -137,8 +192,9 @@ within a browser session, so one AI message covers all three.
 Low / high = lowest / highest value in the inner 3×3 of a 5×5 grid (cost of equity ±1 and
 ±2 points × long-term growth ±0.5 and ±1 point). Claude proposes g1, g2 and r from the
 dividend history and payout ratio (bounds: g1 −10% to 25%, g2 0–4% and at least 2 points
-below r, r 5–16%). History defaults: g1 = 5-year dividend growth clamped 0–12%, g2 = 2.5%,
-r = 8.5%. Shown with each result: dividend yield, payout ratio, and 5- and 10-year
+below r, r 5–16%). History defaults: g1 = 5-year dividend growth clamped 0–12%,
+r = Damodaran cost of equity (see "Discount rates"; 8.5% when unavailable), g2 = 2.5% but
+never above r − 2 points. Shown with each result: dividend yield, payout ratio, and 5- and 10-year
 dividend growth. Used for banks and insurers too.
 
 ## Total Payout Model (two-stage)
@@ -146,22 +202,35 @@ dividend growth. Used for banks and insurers too.
 Same structure, grid and bounds as the DDM, but the starting payment is everything returned
 to shareholders:
 
-- payout per share = average over the last 3 fiscal years of (dividends paid + share
-  repurchases − stock issued) ÷ price-equivalent shares
+- payout per year = dividends paid + share repurchases − stock issued, last 3 fiscal years
+- starting payout = their plain average, or, when buybacks changed a lot, a weighted average
+  with weights 1/6, 2/6, 3/6 (oldest to newest). "A lot": the newest year's buybacks are at
+  least 2× or at most ½ the oldest year's, and buybacks were at least 25% of the cash returned
+  over the 3 years (`payoutWeighting` in `lib/valuation/traits.js`). The result shows the
+  weighting, both buyback figures and the plain average.
+- payout per share = starting payout ÷ price-equivalent shares
 - Shown with each result: payout per share, share of cash returned as dividends, payout
   ratio (cash returned ÷ net income) and payout yield.
 - Claude's bounds: g1 −10% to 20%, g2 0–4%, r 5–16%. History defaults: g1 = 5-year revenue
-  growth clamped 0–8% (4% without history), g2 = 2.5%, r = 8.5%.
+  growth clamped 0–8% (4% without history), r = Damodaran cost of equity (8.5% when
+  unavailable), g2 = 2.5% but never above r − 2 points.
 
-## Justified price-to-book (banks and insurers)
+## Justified price-to-book (banks and insurers): residual income
 
-- fair P/B = (ROE − g) ÷ (r − g); value per share = fair P/B × book value per share
-- ROE = 5-year average of net income ÷ average(opening, closing) equity, from SEC figures
-  (needs at least 3 years and ROE > 0). Book value per share = total equity ÷ shares.
-- Claude proposes g (0–5%) and r (6–16%) with reasons; it never supplies ROE or book value.
-  History defaults: g = sustainable growth ROE × (1 − payout ratio) clamped 0–4%, r = 10%.
-- Low / high = lowest / highest value of a 3×3 grid (r ±1 point × g ±0.5 point). Error if
-  r ≤ g or ROE ≤ g. Preferred stock is included in equity where the filing does not split it out.
+`residualIncome` in `lib/valuation/compute.js`:
+
+- ROE₀ = 5-year average of net income ÷ average(opening, closing) equity, from SEC figures
+  (needs at least 3 years and ROE > 0). B₀ = book value per share = total equity ÷ shares.
+- ROE_t = ROE₀ + (r − ROE₀) × t ÷ 10 for t = 1…10: a straight-line fade to the cost of equity.
+- B_t = B_{t−1} × (1 + g); residual income_t = (ROE_t − r) × B_{t−1}.
+- value = B₀ + Σ residual income_t ÷ (1 + r)^t. No excess return after year 10, so there is no
+  terminal value and no r − g denominator. Fair P/B = value ÷ B₀. Skipped if the value isn't positive.
+- Defaults: r = Damodaran cost of equity (10% when unavailable); g = 2.5%, never above
+  r − 2 points. Claude may propose g (0–5%) and r (6–16%) with reasons; never ROE or book value.
+- The result shows each year's ROE, the present value of each year's excess return, and
+  book value + their sum. Low / high = lowest / highest value of a 3×3 grid (r ±1 point ×
+  g ±0.5 point). The Excel sheet has every year as a live formula.
+- Preferred stock is included in equity where the filing does not split it out.
 
 ## Guidance, news and citations (AI assumptions)
 

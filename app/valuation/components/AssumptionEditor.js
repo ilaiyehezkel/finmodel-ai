@@ -66,7 +66,7 @@ export default function AssumptionEditor({ assumptions, reasons, citations = {},
       {showGrowth && (
         <div className="afield-group">
           <div className="afield-text">
-            <span className="afield-label">Revenue growth, years 1–5</span>
+            <span className="afield-label">Revenue growth, years 1–{assumptions.revenueGrowth.length}</span>
             {reasons?.revenueGrowth && <span className="afield-note">{reasons.revenueGrowth}</span>}
             <Cite cite={citations.revenueGrowth} />
           </div>
@@ -107,17 +107,18 @@ export function DdmEditor({ assumptions, reasons, citations = {}, onChange, sour
   );
 }
 
-// Justified price-to-book: growth forever and cost of equity (ROE comes from the filings).
-export function JpbEditor({ assumptions, reasons, citations = {}, onChange, sourceText, roe }) {
+// Justified price-to-book (residual income): book value growth and cost of
+// equity. ROE comes from the filings and fades to the cost of equity over 10 years.
+export function JpbEditor({ assumptions, reasons, citations = {}, onChange, sourceText }) {
   const set = (key) => (v) => onChange({ ...assumptions, [key]: v });
-  const broken = !(assumptions.costOfEquity > assumptions.growth) || !(roe > assumptions.growth);
+  const broken = !(assumptions.costOfEquity > 0) || !(assumptions.growth > -1);
   return (
     <EditorShell sourceText={sourceText}>
       <div className="afields">
-        <PctField label="Growth forever (g)" value={assumptions.growth} onChange={set("growth")} note={reasons?.growth} cite={citations.growth} />
         <PctField label="Cost of equity" value={assumptions.costOfEquity} onChange={set("costOfEquity")} note={reasons?.costOfEquity} cite={citations.costOfEquity} />
+        <PctField label="Book value growth per year (g)" value={assumptions.growth} onChange={set("growth")} note={reasons?.growth} cite={citations.growth} />
       </div>
-      {broken && <div className="val-error" role="alert">Growth must be below both the cost of equity and the average return on equity; otherwise the formula gives no meaningful value.</div>}
+      {broken && <div className="val-error" role="alert">The cost of equity must be above zero; otherwise the model gives no meaningful value.</div>}
     </EditorShell>
   );
 }
