@@ -37,7 +37,7 @@ const PLAN_TEXT = {
   dcf: (n) => `This method needs assumptions about the next five years: revenue growth, profit margin, a discount rate (WACC) and long-term growth. Claude can propose them from ${n}'s own history, its sector, and its latest guidance and news, citing a source for each.`,
   ddm: (n) => `This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect). Claude can propose them from ${n}'s dividend history and latest guidance, citing a source for each.`,
   "total-payout": (n) => `This method needs three assumptions: how fast the cash returned to shareholders (dividends plus buybacks) grows for five years, how fast it grows after that, and the cost of equity. Claude can propose them from ${n}'s payout history and latest guidance, citing a source for each.`,
-  "justified-pb": (n) => `This method needs two assumptions: the cost of equity (the yearly return shareholders expect) and how fast book value grows. ${n}'s return on equity comes from its filings and fades to the cost of equity over 10 years. Claude can propose the two rates, citing a source for each.`,
+  "justified-pb": (n) => `This method needs two assumptions: the cost of equity (the yearly return shareholders expect) and how fast book value grows. ${n}'s return on equity comes from its filings and fades toward its industry's median over 10 years. Claude can propose the two rates, citing a source for each.`,
 };
 const SOURCE_TEXT = {
   dcf: ["Proposed by Claude from the company's history, sector, guidance and news.", "Based on the company's own history (no AI)."],

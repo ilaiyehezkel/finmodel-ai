@@ -108,17 +108,17 @@ export function DdmEditor({ assumptions, reasons, citations = {}, onChange, sour
 }
 
 // Justified price-to-book (residual income): book value growth and cost of
-// equity. ROE comes from the filings and fades to the cost of equity over 10 years.
+// equity. ROE comes from the filings and fades to the industry median over 10 years.
 export function JpbEditor({ assumptions, reasons, citations = {}, onChange, sourceText }) {
   const set = (key) => (v) => onChange({ ...assumptions, [key]: v });
-  const broken = !(assumptions.costOfEquity > 0) || !(assumptions.growth > -1);
+  const broken = !(assumptions.costOfEquity > 0) || !(assumptions.costOfEquity > assumptions.growth);
   return (
     <EditorShell sourceText={sourceText}>
       <div className="afields">
         <PctField label="Cost of equity" value={assumptions.costOfEquity} onChange={set("costOfEquity")} note={reasons?.costOfEquity} cite={citations.costOfEquity} />
-        <PctField label="Book value growth per year (g)" value={assumptions.growth} onChange={set("growth")} note={reasons?.growth} cite={citations.growth} />
+        <PctField label="Growth per year (g)" value={assumptions.growth} onChange={set("growth")} note={reasons?.growth} cite={citations.growth} />
       </div>
-      {broken && <div className="val-error" role="alert">The cost of equity must be above zero; otherwise the model gives no meaningful value.</div>}
+      {broken && <div className="val-error" role="alert">The cost of equity must be above growth; otherwise the value after year 10 can't be calculated.</div>}
     </EditorShell>
   );
 }

@@ -221,15 +221,22 @@ to shareholders:
 
 - ROE₀ = 5-year average of net income ÷ average(opening, closing) equity, from SEC figures
   (needs at least 3 years and ROE > 0). B₀ = book value per share = total equity ÷ shares.
-- ROE_t = ROE₀ + (r − ROE₀) × t ÷ 10 for t = 1…10: a straight-line fade to the cost of equity.
-- B_t = B_{t−1} × (1 + g); residual income_t = (ROE_t − r) × B_{t−1}.
-- value = B₀ + Σ residual income_t ÷ (1 + r)^t. No excess return after year 10, so there is no
-  terminal value and no r − g denominator. Fair P/B = value ÷ B₀. Skipped if the value isn't positive.
+- Long-run ROE L = the industry's median 5-year ROE (`roe_5y` in `sector_stats`, built by the
+  pipeline from each company's `traits.roeAvg5`; the sector when the industry has fewer than 8
+  companies), but at least r. With no median, L = r.
+- ROE_t = ROE₀ + (L − ROE₀) × t ÷ 10 for t = 1…10; B_t = B_{t−1} × (1 + g);
+  residual income_t = (ROE_t − r) × B_{t−1}.
+- After year 10 the industry-level excess return continues, growing at g:
+  terminal value at year 10 = (L − r) × B₁₀ ÷ (r − g) (zero when L = r).
+- value = B₀ + Σ residual income_t ÷ (1 + r)^t + terminal value ÷ (1 + r)^10.
+  Fair P/B = value ÷ B₀. Error if r ≤ g with L > r; skipped if the value isn't positive.
 - Defaults: r = Damodaran cost of equity (10% when unavailable); g = 2.5%, never above
   r − 2 points. Claude may propose g (0–5%) and r (6–16%) with reasons; never ROE or book value.
-- The result shows each year's ROE, the present value of each year's excess return, and
-  book value + their sum. Low / high = lowest / highest value of a 3×3 grid (r ±1 point ×
-  g ±0.5 point). The Excel sheet has every year as a live formula.
+- Low / high = lowest / highest value of a 3×3 grid: L ± 2 points (around r when there is no
+  median; each cell still floored at its r) × r ± 1 point.
+- The result shows the industry median used, each year's ROE, the present value of each
+  year's excess return, the value after year 10, and book + both sums. The Excel sheet has every
+  year and the terminal value as live formulas.
 - Preferred stock is included in equity where the filing does not split it out.
 
 ## Guidance, news and citations (AI assumptions)

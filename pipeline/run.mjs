@@ -410,7 +410,8 @@ async function companiesForPricing(store) {
 function statsRows(companies) {
   return computeGroupStats(companies.map((c) => {
     const group = applySectorOverride(SECTOR_OVERRIDES, c.cik, { industry: c.industry ?? c.cls?.industry, sector: c.sector ?? c.cls?.sector });
-    return { ...c.fund, ...(c.priceMetrics || {}), industry: group.industry, sector: group.sector };
+    const fund = c.fund || {};
+    return { ...fund, ...(c.priceMetrics || {}), roe_5y: fund.traits?.roeAvg5 ?? null, industry: group.industry, sector: group.sector };
   }));
 }
 
