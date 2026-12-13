@@ -50,7 +50,7 @@ function SavedItem({ row, onDelete }) {
             </>
           ) : (
             <>
-              {r.kind !== "growth" && Number.isFinite(r.low) && <RangeBar low={r.low} base={r.base} high={r.high} current={r.price} />}
+              {r.kind !== "growth" && Number.isFinite(r.low) && <RangeBar low={r.low} base={r.base} high={r.high} current={r.price} fullLow={r.fullLow} fullHigh={r.fullHigh} />}
               <p className="result-summary">{r.summary}</p>
               {r.warnings?.map((w, i) => <p key={i} className="muted">{w.text}</p>)}
               <Ledger inputs={row.inputs?.inputs || []} />

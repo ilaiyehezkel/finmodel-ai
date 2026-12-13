@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { METRICS, STATUS, STATUS_ORDER, targetText, deadlineText, gapText, statusNote, formatValue, chainText, compactTarget, cantVerifyNote,
+import { METRICS, STATUS, STATUS_ORDER, targetText, deadlineText, gapText, statusNote, formatValue, chainText, compactTarget, cantVerifyNote, originalJudgement,
   trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE } from "../../../lib/valuation/promises";
 import { VIEW_LABELS, loadView, saveView, MAX_NOTES, MAX_PROMISE_NOTE } from "../../../lib/valuation/managementViews";
 import { getSupabaseBrowserClient } from "../../../lib/supabase/client";
 import { useAgreement } from "../../components/Agreement";
 import CompanySearch, { CommandPalette } from "../components/CompanySearch";
 import StatusBadge from "../components/StatusBadge";
+import CapitalSection from "./CapitalSection";
 import SignInPrompt from "../components/SignInPrompt";
 import Disclaimer from "../components/Disclaimer";
 import useSignedIn from "../components/useSignedIn";
@@ -151,9 +152,11 @@ export default function ManagementClient() {
           <Overview result={result} stale={data.stale} running={running} onRun={run} runError={runError} />
           <KeyLists promises={result.promises} mine={mine} />
           <p className="mt-see-all"><a className="text-link" href={`/valuation/management${q}&all=1`}>See all promises ({result.promises.length})</a></p>
-          {company && mine.state !== "unavailable" && <ViewPanel {...mine} promises={result.promises} />}
         </>
       )}
+
+      {data && !showAll && <CapitalSection ticker={ticker} />}
+      {result && !showAll && company && mine.state !== "unavailable" && <ViewPanel {...mine} promises={result.promises} />}
 
       {result && showAll && (
         <>
@@ -236,7 +239,7 @@ export function Overview({ result, stale, running, onRun, runError }) {
         <details className="mt-breakdown">
           <summary className="text-btn">How the score is calculated</summary>
           <ul>{score.lines.map((l) => <li key={l}>{l}</li>)}</ul>
-          <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept, 0 if missed (0.5 if the company explains the miss with a one-time item), weighted by importance and recency. Results better or worse than guidance, and guidance raised or cut, adjust it by up to {SCORE.adjustmentCap} points. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. It describes what management said and what happened, nothing more. <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></p>
+          <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept, 0 if missed (0.5 if the company explains the miss with a one-time item), weighted by importance and recency. Guidance that changed counts 70% against the final figure and 30% against the original. How close results came to guidance (far above counts the same as far below) and how often guidance was raised or cut adjust it by up to {SCORE.adjustmentCap} points. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. It describes what management said and what happened, nothing more. <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></p>
         </details>
       </div>
       <p className="muted mt-meta">
@@ -282,7 +285,7 @@ function KeyItem({ p, mine }) {
       <details className="mt-item">
         <summary>
           <StatusBadge status={p.status} />
-          <span className="mt-item-text"><span className="mt-item-promised">{promised}</span> <span className="mt-item-arrow" aria-hidden="true">→</span> <span className="mt-item-happened">{happened}</span>{p.oneTime ? <span className="mt-item-flag"> · one-time item</span> : null}</span>
+          <span className="mt-item-text"><span className="mt-item-promised">{promised}</span> <span className="mt-item-arrow" aria-hidden="true">→</span> <span className="mt-item-happened">{happened}</span>{p.oneTime || p.rebased ? <span className="mt-item-flag"> · one-time item</span> : null}</span>
         </summary>
         <PromiseBody p={p} {...noteProps(mine, p)} />
       </details>
@@ -332,6 +335,16 @@ function Evidence({ p }) {
       {p.actual && p.actual.source === "filing" && <p className="muted">Reported figure: <span className="num">{formatValue(p.actual.value, p.actual.unit)}</span>, as quoted above.</p>}
       {gapText(p) && <p className="mt-gap">{gapText(p)}.</p>}
       {statusNote(p) && <p className="muted">{statusNote(p)}</p>}
+      {p.rebased && (
+        <div className="mt-onetime">
+          <p className="mt-onetime-label">Guidance changed to leave out a one-time item</p>
+          <p className="muted">Before the period ended, the company changed this guidance to exclude the {p.rebased.item}. The result above is on that basis; the figure including it is in the same filing.</p>
+          <blockquote className="mt-ev mt-ev-quote">
+            “{p.rebased.quote}”
+            <footer className="muted">{p.rebased.label}, filed {fmtDate(p.rebased.filed)} · <a className="text-link" href={p.rebased.url} target="_blank" rel="noopener noreferrer">SEC filing ↗</a></footer>
+          </blockquote>
+        </div>
+      )}
       {p.oneTime && (
         <div className="mt-onetime">
           <p className="mt-onetime-label">One-time item, as the company explains it</p>
@@ -381,6 +394,14 @@ function GuidanceChain({ p }) {
           </li>
         ))}
       </ol>
+      {(() => {
+        const o = originalJudgement(p);
+        return o ? (
+          <p className="mt-chain-line muted">
+            Against the original guidance ({compactTarget(o.target)}, {fmtDate(o.date)}): {STATUS[o.status]}. The score counts the final guidance 70% and the original 30%.
+          </p>
+        ) : null;
+      })()}
     </div>
   );
 }

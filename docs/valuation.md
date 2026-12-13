@@ -93,8 +93,10 @@ History defaults (no AI; also used when the daily limit is reached):
 treated as 5, so Modeling is unchanged). The terminal value uses the last year's cash flow
 and is discounted from that year. The Excel export has one column per year.
 
-Low / high = the lowest / highest price in the inner 3×3 of the sensitivity grid
-(WACC ±1 point, terminal growth ±0.5 point); base = the base-case price. If the base price
+Low / high = the 25th / 75th percentile of all 25 prices in the 5×5 sensitivity grid
+(WACC ±2 points, terminal growth ±1 point; `gridRange`); the lowest and highest cells are
+`fullLow` / `fullHigh`, drawn as a faint "Full range of scenarios" band behind the range.
+Base = the base-case price. If the base price
 isn't positive, the result is skipped with an explanation.
 
 ## Discount rates (Damodaran)
@@ -189,8 +191,8 @@ within a browser session, so one AI message covers all three.
 - value = Σ D_t ÷ (1 + r)^t + terminal value ÷ (1 + r)^5
 - r = cost of equity. If r ≤ g2 the result is an error, not a number.
 
-Low / high = lowest / highest value in the inner 3×3 of a 5×5 grid (cost of equity ±1 and
-±2 points × long-term growth ±0.5 and ±1 point). Claude proposes g1, g2 and r from the
+Low / high = 25th / 75th percentile of all valid cells of a 5×5 grid (cost of equity ±1 and
+±2 points × long-term growth ±0.5 and ±1 point); lowest / highest = full range of scenarios. Claude proposes g1, g2 and r from the
 dividend history and payout ratio (bounds: g1 −10% to 25%, g2 0–4% and at least 2 points
 below r, r 5–16%). History defaults: g1 = 5-year dividend growth clamped 0–12%,
 r = Damodaran cost of equity (see "Discount rates"; 8.5% when unavailable), g2 = 2.5% but
@@ -232,7 +234,8 @@ to shareholders:
   Fair P/B = value ÷ B₀. Error if r ≤ g with L > r; skipped if the value isn't positive.
 - Defaults: r = Damodaran cost of equity (10% when unavailable); g = 2.5%, never above
   r − 2 points. Claude may propose g (0–5%) and r (6–16%) with reasons; never ROE or book value.
-- Low / high = lowest / highest value of a 3×3 grid: L ± 2 points (around r when there is no
+- Low / high = 25th / 75th percentile of a 3×3 grid (lowest / highest = full range of
+  scenarios): L ± 2 points (around r when there is no
   median; each cell still floored at its r) × r ± 1 point.
 - The result shows the industry median used, each year's ROE, the present value of each
   year's excess return, the value after year 10, and book + both sums. The Excel sheet has every
@@ -489,6 +492,13 @@ Too early and Can't verify promises are only in "See all promises"
 into one group with a one-line reason count (`cantVerifyNote`). The user's
 view of management and notes are at the bottom of both.
 
+**Outlook rows without a scale** (`mergeScaleless`): a table row such as
+"Projected GAAP Purchases of Property, Plant and Equipment (2.2)" is listed as
+a repeat of the same metric and period's sentence giving $2.2 billion.
+**Exclusions** (`excludesMore`): a result "excluding" an item the guidance
+didn't exclude is not used as the actual; the reported figure is, and a
+deposit, payment or charge the filing excludes can become the one-time note.
+
 **Track record score** (`trackScore`, constants in `SCORE`), 0-100, never
 described as trust:
 - Each resolved promise: Kept 1, Partly kept 0.5, Missed 0; Missed with a
@@ -497,10 +507,16 @@ described as trust:
   EPS, EPS growth, gross and operating margin ×3; capex, buybacks, total debt,
   debt reduction and launches ×2; everything else ×1. Recency: period ended in
   the last 2 years (before `asOf`) ×2.
+- Guidance that changed before the period ended (`originalJudgement`): the
+  promise's value is 0.7 × value against the final guidance + 0.3 × value
+  against the original.
 - Base = 100 × Σ(weight × value) ÷ Σ weight.
-- Accuracy: 8 × (better − worse) ÷ numeric results, on metrics with a better
-  direction (capex and tax rates excluded).
-- Revisions: 7 × (raises in the good direction − cuts) ÷ (raises + cuts) ×
+- Accuracy (`guidanceDistance`): distance outside the guided range in units of
+  the Partly kept tolerance (5% for amounts, 1.5 points, 3 cents or 5% per
+  share; wider for "approximately"); closeness = 1 − min(distance, 2), blended
+  70/30 for changed guidance; accuracy = 8 × average closeness. Above and
+  below count the same, on every metric.
+- Revisions: 12 × (raises in the good direction − cuts) ÷ (raises + cuts) ×
   min(1, (raises + cuts) ÷ 5); lowering expense guidance counts as a raise in
   the good direction.
 - Adjustment = accuracy + revisions, capped at ±15; score rounded, 0-100.
@@ -563,3 +579,41 @@ which stamps the time itself; users can't write those columns directly.
   `*_UPDATED` date). Users with a lower stored version see the modal at their next Use or message.
 - Until they agree, the chat, lesson, valuation assumptions and peers API routes return 403
   (`code: "agreement_required"`); company search and company data stay open to signed-in users.
+
+## Capital allocation and insiders (Management page)
+
+SEC data only, no AI (`lib/valuation/capital.js`, server side in
+`capitalStore.js`, route `GET /api/valuation/capital?ticker=`; same sign-in
+and allowlist gate as every valuation route, no daily message used).
+
+- **Share count** (`capitalYears`, `shareSummary`): diluted weighted-average
+  shares, cash paid for buybacks (`PaymentsForRepurchaseOfCommonStock`) and
+  stock-based compensation (`ShareBasedCompensation`) per fiscal year from the
+  XBRL company facts (10-K, full-year durations; the newest filing for each
+  year). Stock splits are found where a later 10-K restates a year by a whole
+  ratio (`splitFactors`) and counts are put on today's basis. The five-year
+  change is described as shrank (−2% or more), about the same (within ±2%,
+  "the buybacks mostly offset the shares issued") or grew.
+- **Buyback prices**: dollars ÷ shares, both from the same note
+  (`StockRepurchasedAndRetiredDuringPeriodShares`/`Value`,
+  `StockRepurchasedDuringPeriodShares`/`Value`, `TreasuryStockSharesAcquired`
+  / `TreasuryStockValueAcquiredCostMethod`). Cash paid isn't used for the
+  average (it can include taxes paid on employees' vested shares: Microsoft
+  reports 31M shares and $18.4B cash in FY2025). Compared with the signed-in
+  user's latest saved FinModel estimate made during that fiscal year
+  (`savedRangeFor`, read with the user's client under RLS): below, within or
+  above.
+- **Insiders** (`parseForm4`, `insiderSummary`): Form 4 filings from the last
+  12 months (up to 400), officers and directors only; codes P (purchase), S
+  (sale) and F (shares withheld for taxes or an exercise price). 10b5-1: the
+  form's checkbox, the sale's footnote, or a plan footnote when the sale has
+  none. Taxes: code F, or a sale whose footnote mentions tax withholding.
+  Net = purchases − sales; F is listed but not netted.
+- **Caching** (guidance_excerpts, service role only): fiscal-year figures per
+  latest 10-K (`cap<CAPITAL_VERSION>:<accession>`), each parsed Form 4 by
+  accession (`f4v<FORM4_VERSION>:<accession>`).
+- **Wording**: facts and a "why it matters" note, never good or bad labels.
+  `hasForbiddenWords` allows factual phrases (`ALLOWED_PHRASES`: insider sales,
+  share sales, insider purchases, sales to cover, the "to cover" industry term)
+  and still blocks recommendations.
+- Print for tickers: `node --env-file=.env.local scripts/run-capital.mjs AAPL META`.

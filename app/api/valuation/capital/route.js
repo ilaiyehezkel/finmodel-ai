@@ -1,0 +1,37 @@
+import { NextResponse } from "next/server";
+import { valuationBlocked } from "../../../../lib/valuationGate";
+import { getSupabaseServerClient } from "../../../../lib/supabase/server";
+import { cleanQuery } from "../../../../lib/valuation/data";
+import { loadCapital } from "../../../../lib/valuation/capitalStore";
+
+// Capital allocation and insider trades for one company (Management page).
+//   GET ?ticker=X   share count, buyback prices and Form 4 insider trades,
+//                   all from SEC data. No AI, so no daily message is used.
+// Same gates as every valuation route: signed in and on the allowlist.
+// Cached SEC data is written with the secret key only.
+export const maxDuration = 300;
+
+async function findCompany(supabase, ticker) {
+  const t = cleanQuery(ticker).toUpperCase().replace(/\./g, "-");
+  if (!t) return null;
+  const { data, error } = await supabase.from("companies").select("cik, ticker, name").eq("ticker", t).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+export async function GET(req) {
+  const supabase = getSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Please sign in to see capital allocation and insider trades." }, { status: 401 });
+  const notAllowed = await valuationBlocked(supabase, user);
+  if (notAllowed) return notAllowed;
+  try {
+    const company = await findCompany(supabase, new URL(req.url).searchParams.get("ticker"));
+    if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    if (!process.env.SEC_USER_AGENT) return NextResponse.json({ error: "SEC data isn't available right now." }, { status: 503 });
+    const result = await loadCapital(company, { reader: supabase });
+    return NextResponse.json({ result });
+  } catch {
+    return NextResponse.json({ error: "Couldn't load SEC data. Please try again." }, { status: 500 });
+  }
+}

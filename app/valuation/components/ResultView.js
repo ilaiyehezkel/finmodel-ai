@@ -58,7 +58,7 @@ export default function ResultView({ result, peers, actions, editor }) {
     <article className="result">
       {kicker}
       <FitLine fit={result.fit} />
-      {isGrowth ? <GrowthHero result={result} /> : <RangeHero low={result.low} base={result.base} high={result.high} current={result.price} />}
+      {isGrowth ? <GrowthHero result={result} /> : <RangeHero low={result.low} base={result.base} high={result.high} current={result.price} fullLow={result.fullLow} fullHigh={result.fullHigh} />}
       <motion.p key={result.summary} className="result-summary" initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: EASE }}>
         {result.summary}
       </motion.p>

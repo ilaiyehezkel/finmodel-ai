@@ -35,7 +35,9 @@ export default function FootballField({ results, currentPrice }) {
   const rows = results.filter((r) => Number.isFinite(r.low) && Number.isFinite(r.high));
   if (!rows.length) return null;
 
-  const values = rows.flatMap((r) => [r.low, r.high]).concat(Number.isFinite(currentPrice) ? [currentPrice] : []);
+  const hasFull = (r) => Number.isFinite(r.fullLow) && Number.isFinite(r.fullHigh) && (r.fullLow < r.low || r.fullHigh > r.high);
+  const anyFull = rows.some(hasFull);
+  const values = rows.flatMap((r) => (hasFull(r) ? [r.low, r.high, r.fullLow, r.fullHigh] : [r.low, r.high])).concat(Number.isFinite(currentPrice) ? [currentPrice] : []);
   const pad = (Math.max(...values) - Math.min(...values)) * 0.08 || Math.max(...values) * 0.1 || 1;
   const lo = Math.max(0, Math.min(...values) - pad);
   const hi = Math.max(...values) + pad;
@@ -65,6 +67,14 @@ export default function FootballField({ results, currentPrice }) {
                   <g className="ff-muted"><FitGlyph label={r.fit.label} cx={11} cy={y + 9} r={3.6} /></g>
                   <text x={20} y={y + 12.5} className="ff-muted" fontSize="10.5">{FIT_DISPLAY[r.fit.label].text}</text>
                 </g>
+              )}
+              {hasFull(r) && (
+                <motion.rect
+                  x={x(r.fullLow)} y={y - 4} width={Math.max(x(r.fullHigh) - x(r.fullLow), 3)} height={6} rx="3" className="ff-full"
+                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, delay: i * 0.12 }}
+                >
+                  <title>Full range of scenarios {fmtPrice(r.fullLow)}–{fmtPrice(r.fullHigh)}</title>
+                </motion.rect>
               )}
               <motion.rect
                 x={x1} y={y - 7} width={Math.max(x2 - x1, 3)} height={12} rx="6" className="ff-bar"
@@ -103,10 +113,11 @@ export default function FootballField({ results, currentPrice }) {
         <div className="val-tooltip" style={{ left: `${(x(hover.r.high) / W) * 100}%`, top: TOP + hover.i * ROW }}>
           <strong>{hover.r.methodName}</strong>
           <div>Low {fmtPrice(hover.r.low)} · Base {fmtPrice(hover.r.base)} · High {fmtPrice(hover.r.high)}</div>
+          {hasFull(hover.r) && <div>Full range of scenarios {fmtPrice(hover.r.fullLow)}–{fmtPrice(hover.r.fullHigh)}</div>}
           {hover.r.fit && <div>{FIT_DISPLAY[hover.r.fit.label].text}: {hover.r.fit.reason}</div>}
         </div>
       )}
-      <p className="chart-key">Bars run from the low to the high estimate; the light tick marks the base estimate; the dashed blue line is the current price. Under each method: how well it suits this company&apos;s numbers (filled dot: best fit, half-filled: use with caution, slashed: doesn&apos;t fit).</p>
+      <p className="chart-key">Bars run from the low to the high estimate; the light tick marks the base estimate; the dashed blue line is the current price.{anyFull ? " For methods with a sensitivity grid, the bar runs from the 25th to the 75th percentile of the scenarios, and the faint thinner band behind it is the full range of scenarios (lowest to highest)." : ""} Under each method: how well it suits this company&apos;s numbers (filled dot: best fit, half-filled: use with caution, slashed: doesn&apos;t fit).</p>
     </div>
   );
 }

@@ -17,15 +17,26 @@ function scale(values) {
 // Low-to-high bar. On first show the range grows from its center, the base
 // marker drops in, and the current price marker (periwinkle) slides in last.
 // After that, positions tween when inputs change.
-export function RangeBar({ low, base, high, current, compact = false }) {
+export function RangeBar({ low, base, high, current, fullLow, fullHigh, compact = false }) {
   const reduce = useReducedMotion();
-  const pos = scale([low, high, base, current]);
+  const full = ok(fullLow) && ok(fullHigh) && (fullLow < low || fullHigh > high);
+  const pos = scale([low, high, base, current, ...(full ? [fullLow, fullHigh] : [])]);
   const move = reduce ? { duration: 0 } : { duration: 0.4, ease: EASE };
   const left = pos(low), right = pos(high);
   return (
     <div className={`rbar ${compact ? "rbar--compact" : ""}`} role="img"
-      aria-label={`Estimated range ${fmtPrice(low)} to ${fmtPrice(high)}, base ${fmtPrice(base)}; current price ${fmtPrice(current)}`}>
+      aria-label={`Estimated range ${fmtPrice(low)} to ${fmtPrice(high)}, base ${fmtPrice(base)}${full ? `; full range of scenarios ${fmtPrice(fullLow)} to ${fmtPrice(fullHigh)}` : ""}; current price ${fmtPrice(current)}`}>
       <div className="rbar-track" />
+      {full && (
+        <motion.div
+          className="rbar-full"
+          initial={{ opacity: 0 }}
+          animate={{ left: `${pos(fullLow)}%`, width: `${pos(fullHigh) - pos(fullLow)}%`, opacity: 1 }}
+          transition={{ ...move, opacity: { duration: 0.3 } }}
+        >
+          {!compact && <span className="rbar-full-label">Full range of scenarios <span className="num">{fmtPrice(fullLow)}–{fmtPrice(fullHigh)}</span></span>}
+        </motion.div>
+      )}
       <motion.div
         className="rbar-range"
         initial={{ left: `${left}%`, width: `${Math.max(right - left, 0.6)}%`, scaleX: 0, opacity: 0 }}
@@ -66,7 +77,7 @@ function Figure({ label, value, current, strong }) {
   );
 }
 
-export default function RangeHero({ low, base, high, current }) {
+export default function RangeHero({ low, base, high, current, fullLow, fullHigh }) {
   return (
     <div className="rhero">
       <div className="rfigs">
@@ -74,7 +85,7 @@ export default function RangeHero({ low, base, high, current }) {
         <Figure label="Base" value={base} current={current} strong />
         <Figure label="High" value={high} current={current} />
       </div>
-      <RangeBar low={low} base={base} high={high} current={current} />
+      <RangeBar low={low} base={base} high={high} current={current} fullLow={fullLow} fullHigh={fullHigh} />
     </div>
   );
 }
