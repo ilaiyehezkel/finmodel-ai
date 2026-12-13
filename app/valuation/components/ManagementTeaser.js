@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { STATUS_ORDER } from "../../../lib/valuation/promises";
-import StatusBadge from "./StatusBadge";
+import { trackScore, headline, accuracyLine } from "../../../lib/valuation/promises";
 
 // The Management section of the company view: the tracker's stored summary
 // for this company, if anyone has run it, and a link to the full timeline.
@@ -21,22 +20,25 @@ export default function ManagementTeaser({ ticker }) {
   return (
     <section className="mt-teaser plan-card" aria-labelledby="mt-teaser-title">
       <h2 id="mt-teaser-title" className="section-label">Management</h2>
-      {result === undefined ? <p className="muted">Loading…</p> : result ? (
-        <>
-          <p>{result.summary}</p>
-          {result.record.total > 0 && (
-            <dl className="mt-counts">
-              {STATUS_ORDER.map((s) => (
-                <div key={s} className="mt-count"><dt><StatusBadge status={s} /></dt><dd className="num num--lg">{result.record.counts[s] || 0}</dd></div>
-              ))}
-            </dl>
-          )}
-          {result.record.gaps[0] && <p className="muted">{result.record.gaps[0].text}</p>}
-        </>
-      ) : (
+      {result === undefined ? <p className="muted">Loading…</p> : result ? (() => {
+        const sc = trackScore(result.promises, { asOf: result.asOf });
+        const acc = accuracyLine(result.promises, result.record);
+        return (
+          <div className="mt-teaser-body">
+            <div className="mt-score mt-score--sm">
+              <span className="mt-score-n num">{sc.enough ? sc.score : "—"}</span>
+              <span className="mt-score-band">{sc.enough ? sc.band : "Not enough data"}</span>
+            </div>
+            <div>
+              <p className="mt-headline mt-headline--sm">{headline(result.promises)}</p>
+              {acc && <p className="mt-line">{acc}</p>}
+            </div>
+          </div>
+        );
+      })() : (
         <p>See what management said it would do in five years of SEC filings, and whether it happened.</p>
       )}
-      <a className="btn" href={href}>{result ? "See every promise" : "Open the promise tracker"}</a>
+      <a className="btn" href={href}>{result ? "See the track record" : "Open the promise tracker"}</a>
     </section>
   );
 }

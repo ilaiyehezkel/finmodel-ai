@@ -12,7 +12,7 @@
 // ANTHROPIC_API_KEY in the environment. Never prints any of them.
 
 import { adminClient, runTracker } from "../lib/valuation/promiseStore.js";
-import { STATUS, METRICS, chainText, compactTarget } from "../lib/valuation/promises.js";
+import { STATUS, METRICS, chainText, compactTarget, trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner } from "../lib/valuation/promises.js";
 
 const tickers = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const jsonDir = (process.argv.find((a) => a.startsWith("--json=")) || "").split("=")[1] || null;
@@ -63,6 +63,18 @@ for (const t of tickers) {
     continue;
   }
   if (jsonDir) (await import("node:fs")).writeFileSync(`${jsonDir}/${co.ticker}.json`, JSON.stringify(r, null, 1));
+  const sc = trackScore(r.promises, { asOf: r.asOf });
+  console.log(`\n  Track record score: ${sc.enough ? `${sc.score} (${sc.band})` : "Not enough data"}`);
+  console.log(`  ${headline(r.promises)}`);
+  for (const l of [accuracyLine(r.promises, r.record), revisionLine(r.record)].filter(Boolean)) console.log(`  ${l}`);
+  console.log("  Breakdown:");
+  for (const l of sc.lines) console.log(`    · ${l}`);
+  const lists = mainLists(r.promises);
+  for (const [title, items] of [["Biggest promises kept", lists.kept], ["Biggest promises missed", lists.missed]]) {
+    console.log(`  ${title}:`);
+    for (const p of items) { const o = oneLiner(p); console.log(`    [${STATUS[p.status]}] ${o.promised} → ${o.happened}${p.oneTime ? ` · one-time item: "${p.oneTime.quote}"` : ""}`); }
+    if (!items.length) console.log("    (none)");
+  }
   console.log(`\n  ${r.summary}`);
   console.log(`  Filings ${r.firstFiled} to ${r.lastFiled}; latest period reported ${r.asOf}.`);
   for (const g of r.record.gaps) console.log(`  • ${g.text}`);

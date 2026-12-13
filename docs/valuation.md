@@ -477,8 +477,37 @@ and the summary counts "missed (n due to a one-time item)".
 filings (same metric and deadline month, 60% word overlap or the same quote)
 keep the earliest quote; later ones are listed under `repeats`.
 
-**Page.** With no status filter, Can't verify promises are collapsed into one
-group at the bottom with a one-line reason count (`cantVerifyNote`).
+**Page.** The main view shows results only: the track record score beside a
+headline ("Kept 26 of the 31 promises that can be measured"), one line on
+guidance accuracy and one on revisions, then "Biggest promises kept" and
+"Biggest promises missed" (Missed and Partly kept), up to 5 each, ranked by
+importance then most recent (`mainLists`, `rankPromises`). Each item is one
+line (`oneLiner`: what was promised → what happened, with the status); tapping
+it expands the quote, guidance chain, evidence, sources and any one-time note.
+Too early and Can't verify promises are only in "See all promises"
+(`?all=1`), the full timeline with filters, where Can't verify is collapsed
+into one group with a one-line reason count (`cantVerifyNote`). The user's
+view of management and notes are at the bottom of both.
+
+**Track record score** (`trackScore`, constants in `SCORE`), 0-100, never
+described as trust:
+- Each resolved promise: Kept 1, Partly kept 0.5, Missed 0; Missed with a
+  one-time explanation 0.5.
+- Importance (`IMPORTANCE`): revenue, revenue growth, operating and net income,
+  EPS, EPS growth, gross and operating margin ×3; capex, buybacks, total debt,
+  debt reduction and launches ×2; everything else ×1. Recency: period ended in
+  the last 2 years (before `asOf`) ×2.
+- Base = 100 × Σ(weight × value) ÷ Σ weight.
+- Accuracy: 8 × (better − worse) ÷ numeric results, on metrics with a better
+  direction (capex and tax rates excluded).
+- Revisions: 7 × (raises in the good direction − cuts) ÷ (raises + cuts) ×
+  min(1, (raises + cuts) ÷ 5); lowering expense guidance counts as a raise in
+  the good direction.
+- Adjustment = accuracy + revisions, capped at ±15; score rounded, 0-100.
+- Bands: 75+ Strong record, 50-74 Mixed record, below 50 Weak record. Fewer
+  than 8 resolved promises: Not enough data.
+- The page shows the breakdown (`lines`) under "How the score is calculated";
+  the explanation page has the formula (`#score`).
 
 **Summary.** Counts by status (one per chain), and per metric the average gap between actual and
 guidance (relative to the range midpoint or target for amounts, percentage points

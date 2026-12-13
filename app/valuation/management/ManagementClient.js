@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { METRICS, STATUS, STATUS_ORDER, targetText, deadlineText, gapText, statusNote, formatValue, chainText, compactTarget, cantVerifyNote } from "../../../lib/valuation/promises";
+import { METRICS, STATUS, STATUS_ORDER, targetText, deadlineText, gapText, statusNote, formatValue, chainText, compactTarget, cantVerifyNote,
+  trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE } from "../../../lib/valuation/promises";
 import { VIEW_LABELS, loadView, saveView, MAX_NOTES, MAX_PROMISE_NOTE } from "../../../lib/valuation/managementViews";
 import { getSupabaseBrowserClient } from "../../../lib/supabase/client";
 import { useAgreement } from "../../components/Agreement";
@@ -38,12 +39,15 @@ function useManagementView(cik, ticker) {
 const fmtDate = (iso) => (iso ? new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "—");
 const PAGE = 40;
 
-// The management promise tracker for one company: a summary of the track
-// record, the user's own view and notes, then every promise newest first,
-// filterable by status and metric.
+// The management promise tracker for one company. The main view shows
+// results: the track record score and headline, then the most important
+// promises kept and missed, then the user's own view and notes. "See all
+// promises" opens the full timeline with filters (?all=1).
 export default function ManagementClient() {
   const router = useRouter();
-  const ticker = (useSearchParams().get("ticker") || "").toUpperCase();
+  const params = useSearchParams();
+  const ticker = (params.get("ticker") || "").toUpperCase();
+  const showAll = params.get("all") === "1";
   const { ready, user } = useSignedIn();
   const { company } = useCompany(ticker, !!user);
   const { requireAgreement, markNeeded } = useAgreement();
@@ -142,16 +146,25 @@ export default function ManagementClient() {
         </section>
       )}
 
-      {result && (
+      {result && !showAll && (
         <>
-          <Summary result={result} stale={data.stale} running={running} onRun={run} runError={runError} />
+          <Overview result={result} stale={data.stale} running={running} onRun={run} runError={runError} />
+          <KeyLists promises={result.promises} mine={mine} />
+          <p className="mt-see-all"><a className="text-link" href={`/valuation/management${q}&all=1`}>See all promises ({result.promises.length})</a></p>
           {company && mine.state !== "unavailable" && <ViewPanel {...mine} promises={result.promises} />}
-          <section className="mt-timeline" aria-label="Promises">
+        </>
+      )}
+
+      {result && showAll && (
+        <>
+          <p><a className="text-link" href={`/valuation/management${q}`}>← Back to the summary</a></p>
+          <section className="mt-timeline" aria-label="All promises">
+            <h2 className="section-label">All promises</h2>
             <div className="mt-filters">
               <div className="mt-chips" role="group" aria-label="Filter by status">
-                {["all", ...STATUS_ORDER].map((s) => (
-                  <button key={s} className={`mt-chip ${status === s ? "is-on" : ""}`} aria-pressed={status === s} onClick={() => setStatus(s)}>
-                    {s === "all" ? "All" : STATUS[s]} <span className="mt-chip-n">{s === "all" ? result.promises.length : result.record.counts[s] || 0}</span>
+                {["all", ...STATUS_ORDER].map((st) => (
+                  <button key={st} className={`mt-chip ${status === st ? "is-on" : ""}`} aria-pressed={status === st} onClick={() => setStatus(st)}>
+                    {st === "all" ? "All" : STATUS[st]} <span className="mt-chip-n">{st === "all" ? result.promises.length : result.record.counts[st] || 0}</span>
                   </button>
                 ))}
               </div>
@@ -165,13 +178,7 @@ export default function ManagementClient() {
             </div>
             {!matching.length && <p className="muted">{result.promises.length ? "No promises match these filters." : "Nothing to show: no specific promises were found."}</p>}
             <ol className="mt-list">
-              {list.slice(0, shown).map((p) => (
-                <PromiseCard
-                  key={p.id} p={p}
-                  note={mine.state === "unavailable" ? null : mine.view.promiseNotes?.[p.id] || ""}
-                  onNote={(text) => mine.save({ ...mine.view, promiseNotes: { ...mine.view.promiseNotes, [p.id]: text } })}
-                />
-              ))}
+              {list.slice(0, shown).map((p) => <PromiseCard key={p.id} p={p} {...noteProps(mine, p)} />)}
             </ol>
             {list.length > shown && <button className="btn" onClick={() => setShown(shown + PAGE)}>Show more ({list.length - shown} left)</button>}
             {unverified.length > 0 && (
@@ -181,17 +188,12 @@ export default function ManagementClient() {
                   <span className="muted">{cantVerifyNote(unverified)}</span>
                 </summary>
                 <ol className="mt-list">
-                  {unverified.map((p) => (
-                    <PromiseCard
-                      key={p.id} p={p}
-                      note={mine.state === "unavailable" ? null : mine.view.promiseNotes?.[p.id] || ""}
-                      onNote={(text) => mine.save({ ...mine.view, promiseNotes: { ...mine.view.promiseNotes, [p.id]: text } })}
-                    />
-                  ))}
+                  {unverified.map((p) => <PromiseCard key={p.id} p={p} {...noteProps(mine, p)} />)}
                 </ol>
               </details>
             )}
           </section>
+          {company && mine.state !== "unavailable" && <ViewPanel {...mine} promises={result.promises} />}
         </>
       )}
       <Disclaimer />
@@ -199,34 +201,45 @@ export default function ManagementClient() {
   );
 }
 
-export function Summary({ result, stale, running, onRun, runError }) {
-  const r = result.record;
+const noteProps = (mine, p) => ({
+  note: mine.state === "unavailable" ? null : mine.view.promiseNotes?.[p.id] || "",
+  onNote: (text) => mine.save({ ...mine.view, promiseNotes: { ...mine.view.promiseNotes, [p.id]: text } }),
+});
+
+// Top of the main view: the track record score beside the headline, one
+// line on guidance accuracy and one on revisions.
+export function Overview({ result, stale, running, onRun, runError }) {
+  const score = trackScore(result.promises, { asOf: result.asOf });
+  const acc = accuracyLine(result.promises, result.record);
+  const rev = revisionLine(result.record);
   return (
-    <section className="mt-summary">
-      <p className="result-summary">{result.summary}</p>
-      {r.total > 0 && (
-        <dl className="mt-counts">
-          {STATUS_ORDER.map((s) => (
-            <div key={s} className="mt-count">
-              <dt><StatusBadge status={s} /></dt>
-              <dd className="num num--lg">{r.counts[s] || 0}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {(r.gaps.length > 0 || r.revisions || r.oneTime?.missed > 0 || r.oneTime?.partly > 0) && (
-        <div className="mt-gaps">
-          <h2 className="section-label">Guidance compared with results</h2>
-          <ul>
-            {r.gaps.map((g) => <li key={`${g.metric}-${g.unit}`}>{g.text}</li>)}
-            {r.revisions && <li>{r.revisions.text}</li>}
-            {(r.oneTime?.missed > 0 || r.oneTime?.partly > 0) && (
-              <li>{[r.oneTime.missed ? `${r.oneTime.missed} missed due to a one-time item` : null, r.oneTime.partly ? `${r.oneTime.partly} partly kept due to a one-time item` : null].filter(Boolean).join("; ")}, as explained in the company&apos;s own filings.</li>
-            )}
-          </ul>
-        </div>
-      )}
-      <p className="muted">
+    <section className="mt-overview">
+      <div className="mt-score" aria-label="Track record score">
+        {score.enough ? (
+          <>
+            <span className="mt-score-n num">{score.score}</span>
+            <span className="mt-score-of muted">out of 100</span>
+            <span className="mt-score-band">{score.band}</span>
+          </>
+        ) : (
+          <>
+            <span className="mt-score-n mt-score-n--none">—</span>
+            <span className="mt-score-band">Not enough data</span>
+            <span className="mt-score-of muted">Fewer than {SCORE.minResolved} promises with a result</span>
+          </>
+        )}
+      </div>
+      <div className="mt-head">
+        <p className="mt-headline">{headline(result.promises)}</p>
+        {acc && <p className="mt-line">{acc}</p>}
+        {rev && <p className="mt-line">{rev}</p>}
+        <details className="mt-breakdown">
+          <summary className="text-btn">How the score is calculated</summary>
+          <ul>{score.lines.map((l) => <li key={l}>{l}</li>)}</ul>
+          <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept, 0 if missed (0.5 if the company explains the miss with a one-time item), weighted by importance and recency. Results better or worse than guidance, and guidance raised or cut, adjust it by up to {SCORE.adjustmentCap} points. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. It describes what management said and what happened, nothing more. <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></p>
+        </details>
+      </div>
+      <p className="muted mt-meta">
         Read {result.filingsRead} filings from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}. Latest results reported: period ended {fmtDate(result.asOf)}. Updated {fmtDate(result.ranAt)}.
       </p>
       {stale && (
@@ -237,6 +250,43 @@ export function Summary({ result, stale, running, onRun, runError }) {
         </div>
       )}
     </section>
+  );
+}
+
+// "Biggest promises kept" and "Biggest promises missed": one line each,
+// tap to expand the quote, guidance chain, evidence and sources.
+function KeyLists({ promises, mine }) {
+  const { kept, missed } = mainLists(promises);
+  const block = (title, items, empty) => (
+    <section className="mt-key" aria-label={title}>
+      <h2 className="section-label">{title}</h2>
+      {items.length ? (
+        <ul className="mt-key-list">
+          {items.map((p) => <KeyItem key={p.id} p={p} mine={mine} />)}
+        </ul>
+      ) : <p className="muted">{empty}</p>}
+    </section>
+  );
+  return (
+    <div className="mt-keys">
+      {block("Biggest promises kept", kept, "None yet.")}
+      {block("Biggest promises missed", missed, "None missed so far.")}
+    </div>
+  );
+}
+
+function KeyItem({ p, mine }) {
+  const { promised, happened } = oneLiner(p);
+  return (
+    <li>
+      <details className="mt-item">
+        <summary>
+          <StatusBadge status={p.status} />
+          <span className="mt-item-text"><span className="mt-item-promised">{promised}</span> <span className="mt-item-arrow" aria-hidden="true">→</span> <span className="mt-item-happened">{happened}</span>{p.oneTime ? <span className="mt-item-flag"> · one-time item</span> : null}</span>
+        </summary>
+        <PromiseBody p={p} {...noteProps(mine, p)} />
+      </details>
+    </li>
   );
 }
 
@@ -343,6 +393,16 @@ export function PromiseCard({ p, note, onNote }) {
         <span className="mt-metric">{METRICS[p.metric]?.label || "Other"}</span>
         <span className="muted">Said {fmtDate(p.dateMade)} in <a className="text-link" href={p.filing.url} target="_blank" rel="noopener noreferrer">{p.filing.label} ↗</a></span>
       </div>
+      <PromiseBody p={p} note={note} onNote={onNote} />
+    </li>
+  );
+}
+
+// The quote, guidance chain, repeats, facts, evidence and the user's note.
+function PromiseBody({ p, note, onNote }) {
+  return (
+    <div className="mt-body">
+      <p className="muted mt-body-said">Said {fmtDate(p.dateMade)} in <a className="text-link" href={p.filing.url} target="_blank" rel="noopener noreferrer">{p.filing.label} ↗</a></p>
       <blockquote className="mt-quote">“{p.quote}”</blockquote>
       {p.chain?.length > 1 && <GuidanceChain p={p} />}
       {p.repeats?.length > 0 && (
@@ -359,6 +419,6 @@ export function PromiseCard({ p, note, onNote }) {
       </dl>
       {p.status !== "too-early" || p.evidence?.length ? <Evidence p={p} /> : <p className="muted">{statusNote(p)}</p>}
       {note !== null && <PromiseNote saved={note} onSave={onNote} />}
-    </li>
+    </div>
   );
 }

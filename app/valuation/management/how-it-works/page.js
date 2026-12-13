@@ -23,7 +23,7 @@ export default function HowItWorksPage({ searchParams }) {
       </header>
       <div className="learn-body">
         {TRACKER_EXPLAINER.sections.map((s, i) => (
-          <section key={s.title} className="learn-section">
+          <section key={s.title} id={s.id} className="learn-section">
             <div className="learn-n counter">{String(i + 1).padStart(2, "0")} / {String(TRACKER_EXPLAINER.sections.length).padStart(2, "0")}</div>
             <div className="learn-text">
               <h2 className="section-title">{s.title}</h2>
