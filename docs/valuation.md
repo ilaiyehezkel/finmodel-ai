@@ -516,9 +516,9 @@ described as trust:
   share; wider for "approximately"); closeness = 1 − min(distance, 2), blended
   70/30 for changed guidance; accuracy = 8 × average closeness. Above and
   below count the same, on every metric.
-- Revisions: 12 × (raises in the good direction − cuts) ÷ (raises + cuts) ×
-  min(1, (raises + cuts) ÷ 5); lowering expense guidance counts as a raise in
-  the good direction.
+- Revisions: −12 × cuts ÷ (raises + cuts) × min(1, (raises + cuts) ÷ 5).
+  Only cuts subtract; raises add nothing. A cut is lowering guidance on a
+  higher-is-better figure, or raising it on an expense.
 - Adjustment = accuracy + revisions, capped at ±15; score rounded, 0-100.
 - Bands: 75+ Strong record, 50-74 Mixed record, below 50 Weak record. Fewer
   than 8 resolved promises: Not enough data.

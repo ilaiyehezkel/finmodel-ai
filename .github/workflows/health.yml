@@ -1,0 +1,50 @@
+name: Data health check
+
+# Weekly, Monday 12:00 UTC: failed or skipped pipeline runs, stale prices,
+# overdue filings, tickers with no industry or peer group, old Damodaran
+# tables, AI model deprecations and errors, Anthropic spending or credit
+# limits. Results go to public.health_checks (shown on /admin/status); an
+# issue is opened when anything needs attention.
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run the checks
+        id: health
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          HEALTH_ISSUE_FILE: issue.md
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/health-check.mjs
+
+      - name: Open an issue
+        if: steps.health.outputs.failed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Data health check needs attention ($(date -u +%F))" --body-file issue.md
+
+      - name: Report a crash
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Data health check didn't run ($(date -u +%F))" --body "The health check workflow failed before finishing. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -1192,7 +1192,7 @@ export default function Workspace() {
       if (res.status === 403) markNeeded();
       if (data.usage) setUsage(data.usage);
       if (session !== chatSessionRef.current) return;
-      if (data.limitReached) {
+      if (data.limitReached || data.aiUnavailable) {
         setNotice(data.error);
         return;
       }
@@ -1289,8 +1289,8 @@ export default function Workspace() {
       if (res.status === 401) setUser(null);
       if (res.status === 403) markNeeded();
       if (data.usage) setUsage(data.usage);
-      if (data.limitReached) {
-        // Friendly notice, not an error. Put their message back so it isn't lost.
+      if (data.limitReached || data.aiUnavailable) {
+        // Friendly notice, not an error (daily limit, or AI temporarily unavailable). Put their message back so it isn't lost.
         if (session === chatSessionRef.current) {
           setMessages(messages);
           setInput(userMsg);

@@ -1,0 +1,78 @@
+name: Damodaran tables
+
+# Aswath Damodaran posts his new US industry tables in the first weeks of
+# January. Check mid-January and again early February: when the downloaded
+# tables carry a new date, the script writes the new snapshot and updates
+# every reference; the change is committed only if the tests pass.
+# Otherwise an issue is opened. Nothing is committed when nothing changed.
+on:
+  schedule:
+    - cron: "0 14 15 1 *"
+    - cron: "0 14 3 2 *"
+  workflow_dispatch:
+
+concurrency:
+  group: damodaran
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download and compare
+        id: fetch
+        run: |
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-damodaran.mjs --download | tee fetch.log
+          if [ -n "$(git status --porcelain)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Test the new tables
+        id: test
+        if: steps.fetch.outputs.changed == 'true'
+        run: npm test 2>&1 | tail -n 200 > test.log
+
+      - name: Commit
+        if: steps.fetch.outputs.changed == 'true' && steps.test.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib/valuation app docs
+          git commit -m "data: refresh Damodaran industry tables ($(tail -n 1 fetch.log))"
+          git push
+          node scripts/record-run.mjs damodaran succeeded "$(tail -n 1 fetch.log)"
+
+      - name: No new tables
+        if: steps.fetch.outputs.changed != 'true' && steps.fetch.outcome == 'success'
+        run: node scripts/record-run.mjs damodaran succeeded "$(tail -n 1 fetch.log)"
+
+      - name: Report a failure
+        if: failure()
+        run: |
+          node scripts/record-run.mjs damodaran failed "Download, parse or tests failed; see the workflow run." || true
+          {
+            echo "The Damodaran table refresh failed, so nothing was committed."
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```'
+            tail -n 60 test.log 2>/dev/null || tail -n 60 fetch.log 2>/dev/null || true
+            echo '```'
+          } > issue.md
+          gh issue create --title "Damodaran table refresh failed ($(date -u +%F))" --body-file issue.md

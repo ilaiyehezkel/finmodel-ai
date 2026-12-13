@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { agreementRequired } from "../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../lib/supabase/server";
-import { callClaude } from "../../../lib/claude";
+import { aiText, aiGate, refundMessage, isAIUnavailable, isAIPaused, AI_UNAVAILABLE_MESSAGE } from "../../../lib/ai";
 import { consumeDailyMessage, LIMIT_REACHED_MESSAGE, DAILY_MESSAGE_LIMIT } from "../../../lib/usage";
 import {
   buildLesson, renderStep, renderSummary, resolveStepIndex, allowedNumbers, isTemplateLesson,
@@ -67,20 +67,35 @@ export async function POST(req) {
   }
 
   let usage = null;
+  let consumed = false;
   const useAI = async () => {
     if (!process.env.ANTHROPIC_API_KEY) throw new Error("Server is missing ANTHROPIC_API_KEY.");
+    // AI unavailable (spending or credit limit): say so without using a message.
+    const blocked = await aiGate("learn-explain");
+    if (blocked) { const e = new Error(blocked.message); e.code = "ai_unavailable"; throw e; }
     usage = await consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT);
     if (!usage.allowed) throw new LimitReached();
+    consumed = true;
+  };
+  const giveBack = async () => {
+    if (!consumed) return;
+    consumed = false;
+    await refundMessage(user.id);
+    if (usage) usage = { ...usage, used: Math.max(0, (usage.used || 1) - 1) };
   };
 
   let outcome;
   try {
     outcome = isTemplateLesson(lesson.kind)
-      ? await templateAction({ supabase, lesson, action, body, useAI })
+      ? await templateAction({ supabase, lesson, action, body, useAI, giveBack })
       : await aiAction({ supabase, conversationId, lesson, action, body, useAI });
   } catch (err) {
     if (err instanceof LimitReached) {
       return NextResponse.json({ error: LIMIT_REACHED_MESSAGE, limitReached: true, usage }, { status: 429 });
+    }
+    if (isAIUnavailable(err) || isAIPaused(err)) {
+      await giveBack();
+      return NextResponse.json({ error: err.message || AI_UNAVAILABLE_MESSAGE, aiUnavailable: true }, { status: 503 });
     }
     if (err?.status) return NextResponse.json({ error: err.message }, { status: err.status });
     return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
@@ -117,7 +132,7 @@ function badRequest(message) {
 
 // ── Template lessons ─────────────────────────────────────────────
 
-async function templateAction({ supabase, lesson, action, body, useAI }) {
+async function templateAction({ supabase, lesson, action, body, useAI, giveBack }) {
   // The model's current assumptions: the panel's live values if sent,
   // otherwise the saved ones. Every number in the reply is computed from these.
   let raw = body.assumptions;
@@ -179,10 +194,12 @@ async function templateAction({ supabase, lesson, action, body, useAI }) {
           }],
           maxTokens: 300,
           allowed: [...allowedNumbers(lesson.kind, lesson.practice.assumptions), ...numbersFromUserText(answer), 1],
+          task: "learn-short",
         });
         if (ai) feedback = `**Not quite.** ${ai.replace(/^\**not quite\.?\**\s*/i, "")}`;
-      } catch {
-        // keep the template feedback
+      } catch (err) {
+        // keep the template feedback; give the message back if the AI was unavailable
+        if (isAIUnavailable(err) || isAIPaused(err)) await giveBack();
       }
     }
     return {
@@ -202,6 +219,7 @@ async function templateAction({ supabase, lesson, action, body, useAI }) {
     messages: [{ role: "user", content: `Lesson step:\n\n${stepText}` }],
     maxTokens: 400,
     allowed: [...allowedNumbers(lesson.kind, assumptions), 1, idx + 1, steps.length],
+    task: "learn-explain",
   });
   return {
     messages: [{ role: "assistant", content: reply || EXPLAIN_FALLBACK, lesson: { type: "explain", stepId: step.id } }],
@@ -227,7 +245,7 @@ async function aiAction({ supabase, conversationId, lesson, action, useAI }) {
     const finishing = lesson.stepIndex + 1 >= lesson.total;
     const system = finishing ? aiLessonSummaryPrompt(lesson) : aiLessonContinuePrompt(lesson);
     const ask = finishing ? "I've finished the lesson. Please summarize what I learned." : "Next step, please.";
-    const reply = (await callClaude(system, [...history, { role: "user", content: ask }], 600)).trim();
+    const reply = (await aiText("learn-lesson", { system, messages: [...history, { role: "user", content: ask }] })).trim();
     if (!reply) throw new Error("empty reply");
     if (finishing) {
       return {
@@ -245,7 +263,7 @@ async function aiAction({ supabase, conversationId, lesson, action, useAI }) {
 
   const system = action === "explain" ? aiLessonExplainPrompt(lesson) : aiLessonPracticePrompt(lesson);
   const ask = action === "explain" ? "Can you explain that step differently?" : "Let me try calculating something from this step.";
-  const reply = (await callClaude(system, [...history, { role: "user", content: ask }], 500)).trim();
+  const reply = (await aiText(action === "explain" ? "learn-explain" : "learn-lesson", { system, messages: [...history, { role: "user", content: ask }], maxTokens: 500 })).trim();
   if (!reply) throw new Error("empty reply");
   return {
     messages: [{ role: "assistant", content: reply, lesson: { type: action } }],

@@ -2,16 +2,23 @@
 // default discount rates (lib/valuation/discountRates.js).
 //
 // Damodaran updates these tables once a year, in the first weeks of January.
-// To refresh: download the four spreadsheets below into an empty folder, then
-//   node scripts/fetch-damodaran.mjs <folder>
-// and commit the two JSON files it writes. Nothing here uses market prices
-// from Finnhub; every number comes from Damodaran's published tables.
+// GitHub Actions (.github/workflows/damodaran.yml) runs
+//   node scripts/fetch-damodaran.mjs --download
+// in mid-January and early February: it downloads the three spreadsheets
+// below, and when they carry a new date it writes the new snapshot, points
+// lib/valuation/discountRates.js at it, updates the date in the pages and
+// tests that quote it, and removes the old snapshot. The workflow commits
+// the change only if the tests pass. By hand: put the spreadsheets in a
+// folder and run `node scripts/fetch-damodaran.mjs <folder>`.
+// Nothing here uses market prices from Finnhub; every number comes from
+// Damodaran's published tables.
 //
 // Source pages (free to use; Damodaran asks only, optionally, for acknowledgement):
 //   https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
 //   https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html#rules
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, readdirSync, unlinkSync } from "node:fs";
+import os from "node:os";
 import { createRequire } from "node:module";
 import path from "node:path";
 
@@ -25,10 +32,19 @@ export const FILES = {
   indname: `${BASE}/pc/datasets/indname.xls`,
 };
 
-const dir = process.argv[2];
+let dir = process.argv[2];
 if (!dir) {
-  console.error("Usage: node scripts/fetch-damodaran.mjs <folder with wacc.xls, vebitda.xls, indname.xls>");
+  console.error("Usage: node scripts/fetch-damodaran.mjs <folder with wacc.xls, vebitda.xls, indname.xls> | --download");
   process.exit(1);
+}
+if (dir === "--download") {
+  dir = mkdtempSync(path.join(os.tmpdir(), "damodaran-"));
+  for (const [name, url] of Object.entries(FILES)) {
+    const res = await fetch(url, { headers: { "User-Agent": "finmodel-ai data refresh" } });
+    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+    writeFileSync(path.join(dir, `${name}.xls`), Buffer.from(await res.arrayBuffer()));
+  }
+  console.log(`Downloaded ${Object.keys(FILES).length} spreadsheets.`);
 }
 
 const sheetRows = (file, sheet) => {
@@ -118,7 +134,33 @@ const snapshot = {
   industries,
 };
 const stamp = updated.slice(0, 7);
-const out = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "lib", "valuation", "damodaran");
+const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+const out = path.join(root, "lib", "valuation", "damodaran");
+const ratesFile = path.join(root, "lib", "valuation", "discountRates.js");
+
+// The snapshot in use now.
+const ratesSrc = readFileSync(ratesFile, "utf8");
+const oldStamp = (ratesSrc.match(/damodaran\/us-(\d{4}-\d{2})\.json/) || [])[1];
+const oldLabel = oldStamp ? JSON.parse(readFileSync(path.join(out, `us-${oldStamp}.json`), "utf8")).source.label : null;
+
 writeFileSync(path.join(out, `us-${stamp}.json`), JSON.stringify(snapshot, null, 1) + "\n");
 writeFileSync(path.join(out, `us-tickers-${stamp}.json`), JSON.stringify({ updated, tickers }) + "\n");
 console.log(`Wrote ${Object.keys(industries).length} industries and ${Object.keys(tickers).length} US tickers (${month}).`);
+
+if (oldStamp && oldStamp !== stamp) {
+  if (stamp < oldStamp) throw new Error(`Downloaded tables (${stamp}) are older than the ones in use (${oldStamp}).`);
+  // Point the code at the new snapshot and update the date wherever it is quoted.
+  writeFileSync(ratesFile, ratesSrc.replaceAll(`us-${oldStamp}.json`, `us-${stamp}.json`).replaceAll(`us-tickers-${oldStamp}.json`, `us-tickers-${stamp}.json`).replaceAll(oldLabel, month));
+  const QUOTED = ["app/about/page.js", "lib/valuation/content.js", "docs/valuation.md", "lib/valuation/defaults.test.js", "lib/valuation/discountRates.test.js"];
+  for (const rel of QUOTED) {
+    const f = path.join(root, rel);
+    const src = readFileSync(f, "utf8");
+    if (src.includes(oldLabel)) writeFileSync(f, src.replaceAll(oldLabel, month));
+  }
+  for (const f of readdirSync(out)) {
+    if (f === `us-${oldStamp}.json` || f === `us-tickers-${oldStamp}.json`) unlinkSync(path.join(out, f));
+  }
+  console.log(`New tables: ${oldLabel} → ${month}.`);
+} else {
+  console.log(`No new tables: still ${month}.`);
+}

@@ -1,0 +1,102 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const usd = (x) => (x == null ? "—" : `$${x < 1 ? x.toFixed(4) : x.toFixed(2)}`);
+const pct = (x) => `${(x * 100).toFixed(1)}%`;
+const when = (t) => (t ? new Date(t).toLocaleString() : "—");
+const STATUS_COLORS = { ok: "#3fb950", succeeded: "#3fb950", warn: "#d29922", partial: "#d29922", running: "#8b949e", fail: "#f85149", failed: "#f85149" };
+
+function Pill({ status }) {
+  const label = status || "never run";
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+      <span aria-hidden style={{ width: 8, height: 8, borderRadius: 4, background: STATUS_COLORS[status] || "#8b949e" }} />
+      {label}
+    </span>
+  );
+}
+
+function Table({ head, rows }) {
+  return (
+    <div className="table-wrap">
+      <table className="val-table val-table--compact">
+        <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
+
+export default function StatusClient() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    fetch("/api/admin/status")
+      .then(async (res) => {
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || "Couldn't load the status.");
+        setData(body);
+      })
+      .catch((e) => setError(e.message));
+  }, []);
+
+  if (error) return <p className="muted">{error}</p>;
+  if (!data) return <p className="muted">Loading…</p>;
+  const { jobs, health, spend, aiStatus } = data;
+  const maxDay = Math.max(...spend.byDay.map((d) => d.usd), 0.0001);
+
+  return (
+    <div>
+      <h1>Status</h1>
+      <p className="muted">Updated {when(data.generatedAt)}.</p>
+      {aiStatus?.unavailable_since && (
+        <div className="note-block"><p><strong>AI unavailable since {when(aiStatus.unavailable_since)}.</strong> {aiStatus.reason}</p></div>
+      )}
+
+      <h2>Jobs</h2>
+      <Table
+        head={["Job", "Status", "Started", "Finished", "Companies updated", "Errors"]}
+        rows={jobs.map((j) => [j.label, <Pill key="s" status={j.run?.status} />, when(j.run?.started_at), when(j.run?.finished_at), j.run?.companies_updated ?? "—", j.run?.error_count ?? "—"])}
+      />
+
+      <h2>Health checks</h2>
+      <p className="muted">Last run {when(health.runAt)}.</p>
+      {health.checks.length ? (
+        <Table head={["Check", "Status", "Result"]} rows={health.checks.map((c) => [c.id, <Pill key="s" status={c.status} />, c.summary])} />
+      ) : <p className="muted">No health check has run yet.</p>}
+
+      <h2>AI spend</h2>
+      <p>
+        Today: <strong>{usd(spend.budget.today)}</strong> of the {usd(spend.budget.usd)} daily budget ({pct(spend.budget.share)}).{" "}
+        {spend.budget.paused ? "Non-essential features are paused until midnight UTC." : spend.budget.share >= spend.budget.alertAt ? "Over the alert level." : ""}
+      </p>
+      <p className="muted">
+        Last {spend.byDay.length} days: {usd(spend.totalUsd)} over {spend.calls} calls, {spend.cached} answered from the cache, {spend.errors} errors.
+        Escalation rate: {pct(spend.escalation.rate)} ({spend.escalation.escalated} of {spend.escalation.first} Haiku attempts retried on Sonnet).
+      </p>
+
+      <h3>By day</h3>
+      <div role="table" aria-label="AI spend by day">
+        {spend.byDay.map((d) => (
+          <div role="row" key={d.day} title={`${d.day}: ${usd(d.usd)}, ${d.calls} calls`} style={{ display: "grid", gridTemplateColumns: "96px 1fr 90px", alignItems: "center", gap: 8, padding: "2px 0" }}>
+            <span role="cell" className="muted">{d.day}</span>
+            <span role="cell" style={{ height: 10, background: "#21262d", borderRadius: 4 }}>
+              <span style={{ display: "block", height: 10, width: `${(d.usd / maxDay) * 100}%`, minWidth: d.usd ? 2 : 0, background: "#14b8a6", borderRadius: 4 }} />
+            </span>
+            <span role="cell" style={{ textAlign: "right" }}>{usd(d.usd)}</span>
+          </div>
+        ))}
+      </div>
+
+      <h3>By feature</h3>
+      <Table head={["Feature", "Calls", "Spend"]} rows={spend.byFeature.map((f) => [f.feature, f.calls, usd(f.usd)])} />
+      <h3>By model</h3>
+      <Table head={["Model", "Calls", "Input tokens", "Cache reads", "Output tokens", "Spend"]} rows={spend.byModel.map((m) => [m.model, m.calls, m.input.toLocaleString(), m.cacheRead.toLocaleString(), m.output.toLocaleString(), usd(m.usd)])} />
+      <h3>Escalation by task</h3>
+      {spend.escalation.tasks.length ? (
+        <Table head={["Task", "Haiku attempts", "Retried on Sonnet", "Rate"]} rows={spend.escalation.tasks.map((t) => [t.task, t.first, t.escalated, pct(t.rate)])} />
+      ) : <p className="muted">No escalating calls yet.</p>}
+    </div>
+  );
+}

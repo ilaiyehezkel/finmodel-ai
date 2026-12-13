@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { valuationBlocked } from "../../../../lib/valuationGate";
 import { agreementRequired } from "../../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
-import { callClaude } from "../../../../lib/claude";
+import { aiText, aiGate, refundMessage } from "../../../../lib/ai";
 import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
 import { loadCompany } from "../../../../lib/valuation/data";
 import { proposeFor, PROPOSAL_KINDS } from "../../../../lib/valuation/assumptions";
@@ -38,7 +38,11 @@ export async function POST(req) {
     const sources = hasKey ? await loadGuidanceSources(company).catch(() => []) : [];
     const out = await proposeFor(kind, company, {
       consume: hasKey ? () => consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT) : async () => ({ allowed: false, used: 0, limit: DAILY_MESSAGE_LIMIT }),
-      ask: (system, text) => callClaude(system, [{ role: "user", content: text }], 900),
+      // Haiku first, Sonnet if the reply fails our checks; the same company
+      // data and excerpts give the cached answer instead of a new call.
+      ask: (system, text, validate) => aiText("assumptions", { system, messages: [{ role: "user", content: text }], validate, cache: true }),
+      gate: () => aiGate("assumptions", { what: "Claude's assumption proposals" }),
+      refund: () => refundMessage(user.id),
       sources,
     });
     return NextResponse.json(out);

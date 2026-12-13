@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { agreementRequired } from "../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../lib/supabase/server";
-import { postToClaude, callClaude } from "../../../lib/claude";
+import { aiText, aiCall, aiGate, refundMessage, AI_UNAVAILABLE_MESSAGE } from "../../../lib/ai";
+import { chatTask } from "../../../lib/ai/route";
 import {
   consumeDailyMessage, LIMIT_REACHED_MESSAGE, DAILY_MESSAGE_LIMIT,
   consumeSafetyScreen, SAFETY_SCREEN_DAILY_LIMIT,
@@ -291,7 +292,7 @@ async function answerLessonQuestion(messages, lesson, lessonAssumptions) {
   const history = messages.slice(Math.max(0, messages.length - 7), -1);
 
   if (lesson.kind === "ai") {
-    const reply = await callClaude(aiLessonQuestionPrompt(lesson), messages, 600);
+    const reply = await aiText("model-question", { system: aiLessonQuestionPrompt(lesson), messages });
     return { reply: reply || "No response generated.", aiLesson: parseStepHeader(reply) };
   }
 
@@ -308,6 +309,7 @@ async function answerLessonQuestion(messages, lesson, lessonAssumptions) {
     messages: [...history, { role: "user", content: `LESSON SO FAR:\n\n${soFar}\n\nMY MESSAGE: ${question}` }],
     maxTokens: 400,
     allowed,
+    task: "model-question",
   });
   return { reply: reply || LESSON_QUESTION_FALLBACK, lessonQuestion: true };
 }
@@ -324,8 +326,13 @@ async function generateResponse(messages, { learn, lesson, lessonAssumptions }) 
   const kind = routeFor(messages);
   if (kind !== "general") {
     const engine = ENGINES[kind];
-    // 1. Claude extracts raw assumptions only — no math.
-    const assumptionsText = await callClaude(engine.extractPrompt, messages, engine.extractTokens);
+    // 1. Claude extracts raw assumptions only — no math. Haiku first; Sonnet
+    //    when the reply isn't JSON the engine accepts. Same conversation,
+    //    same answer: cached.
+    const { text: assumptionsText } = await aiCall("engine-extract", {
+      system: engine.extractPrompt, messages, maxTokens: engine.extractTokens, cache: true,
+      validate: (t) => { const j = extractJSON(t); if (!j) return false; engine.validate(j); return true; },
+    });
     const assumptions = engine.validate(extractJSON(assumptionsText));
 
     // Learn mode: the lesson's first step is written from templates filled
@@ -337,14 +344,14 @@ async function generateResponse(messages, { learn, lesson, lessonAssumptions }) 
 
     // 3. Claude writes a short interpretation of the computed numbers only.
     const summary = engine.summarize(assumptions, computed);
-    const interpretation = await callClaude(
-      engine.interpPrompt,
-      [{
+    const interpretation = await aiText("engine-interpret", {
+      system: engine.interpPrompt,
+      messages: [{
         role: "user",
         content: `Here are the fully calculated ${engine.label} outputs. Write the interpretation using only these numbers:\n\n${JSON.stringify(summary, null, 2)}`,
       }],
-      400
-    );
+      cache: true,
+    });
     return {
       kind,
       assumptions,
@@ -352,12 +359,15 @@ async function generateResponse(messages, { learn, lesson, lessonAssumptions }) 
     };
   }
 
+  // Learn: short questions on Haiku, lessons on Sonnet. Build: simple
+  // questions on Haiku, models and questions about a model on Sonnet.
+  const task = chatTask(messages, { learn });
   if (learn) {
-    const reply = await callClaude(AI_LESSON_PROMPT, messages, 600);
+    const reply = await aiText(task, { system: AI_LESSON_PROMPT, messages });
     return { reply: reply || "No response generated.", aiLesson: parseStepHeader(reply) };
   }
 
-  const reply = await callClaude(SYSTEM_PROMPT, messages, 2000);
+  const reply = await aiText(task, { system: SYSTEM_PROMPT, messages });
   return { reply: reply || "No response generated." };
 }
 
@@ -451,7 +461,10 @@ export async function POST(req) {
   // locks the conversation. Then the daily limit, then the engine.
   const outcome = await runChatPipeline(messages, {
     // The AI screen runs on Claude Haiku (see lib/safety.js), capped per day.
-    classify: async (msgs) => parseClassifierVerdict(await postToClaude(buildSafetyScreenRequest(msgs))),
+    classify: async (msgs) => parseClassifierVerdict(await aiText("safety", buildSafetyScreenRequest(msgs))),
+    // Spending or credit limit: a friendly message, no daily message used.
+    gate: () => aiGate("build-model"),
+    refund: () => refundMessage(user.id),
     consumeSafetyScreen: () => consumeSafetyScreen(supabase, SAFETY_SCREEN_DAILY_LIMIT),
     consumeUsage: () => consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT),
     generate: (msgs) => generateResponse(msgs, { learn, lesson, lessonAssumptions }),
@@ -465,6 +478,9 @@ export async function POST(req) {
       { error: LIMIT_REACHED_MESSAGE, limitReached: true, usage: outcome.usage },
       { status: 429 }
     );
+  }
+  if (outcome.status === "ai_unavailable") {
+    return NextResponse.json({ error: outcome.message || AI_UNAVAILABLE_MESSAGE, aiUnavailable: true }, { status: 503 });
   }
   if (outcome.status === "generate_error") {
     return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });

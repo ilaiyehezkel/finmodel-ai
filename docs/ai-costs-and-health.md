@@ -1,0 +1,79 @@
+# AI costs, data health and the status page
+
+## Models and tasks
+
+Every AI call goes through `aiCall(task, …)` in `lib/ai/index.js`. Model
+names, tasks, output caps and the daily budget live only in
+`lib/ai/config.js` (a test fails if a model name appears anywhere else, or
+if Opus is configured).
+
+| Task | Model | Used for |
+|---|---|---|
+| safety | Haiku | the safety screen on every chat message |
+| promise-filter | Haiku | dropping filing passages that aren't promises |
+| chat-simple | Haiku | short definitional questions in Build mode |
+| learn-short | Haiku | short Learn questions, gentle feedback on a wrong practice answer |
+| engine-extract | Haiku → Sonnet | DCF/LBO/unit economics/cap table assumptions (JSON) |
+| assumptions | Haiku → Sonnet | valuation assumption proposals |
+| promise-extract | Haiku → Sonnet | listing promises from filing passages |
+| promise-match | Haiku → Sonnet | checking promises against later filings |
+| build-model | Sonnet | full Build-mode models |
+| engine-interpret | Sonnet | interpretation of computed engine outputs |
+| model-question | Sonnet | typed questions about a model or lesson |
+| learn-lesson, learn-explain | Sonnet | Learn lessons and "Explain that differently" |
+| promise-explain | Sonnet | one-time-item explanations for missed promises |
+
+**Escalation.** Haiku → Sonnet tasks retry once on Sonnet when Haiku's answer
+fails the existing checks: JSON the engine accepts (engine-extract), a
+proposal `parse` accepts (assumptions), more than a fifth of quotes failing
+word-for-word validation (promise-extract, promise-match). Every call is
+logged with `escalatable` (a first Haiku attempt) and `escalated` (the
+Sonnet retry), so the status page shows the escalation rate per task.
+
+**Caching.** System prompts of 2,000+ characters, conversation history, and
+long single messages (filing passages) get prompt-cache breakpoints.
+Results are reused: extraction per filing (`guidance_excerpts`), tracker
+results per company until a new filing, and match, explanation, proposal and
+engine results by exact input (`ai_cache`).
+
+## Budget
+
+`DAILY_BUDGET_USD` (UTC day) in `lib/ai/config.js`. At 80% and again at 100%,
+a GitHub issue is opened once (you get the email). At 100% the promise
+tracker and assumption proposals pause with a friendly message; the safety
+check, modeling chat and Learn mode keep working.
+
+The issue needs two environment variables on the server (Vercel):
+`GITHUB_REPOSITORY` (`owner/repo`) and `GITHUB_ISSUES_TOKEN` (a fine-grained
+token with Issues: read and write on this repository only). Without them
+the alert is recorded but no issue is opened.
+
+## AI unavailable
+
+When Anthropic answers with a spending-limit or credit error, AI features
+show "AI features are temporarily unavailable" for 30 minutes (then try
+again), the request doesn't use a daily message (refunded if it was already
+counted), and `ai_status` records it for the status page and health check.
+
+## Workflows
+
+- `damodaran.yml`: January 15 and February 3. Downloads Damodaran's tables;
+  if they carry a new date, writes the new snapshot, updates every reference,
+  runs the tests, and commits only if they pass. Otherwise opens an issue.
+- `health.yml`: Mondays 12:00 UTC. Checks pipeline runs, price age, overdue
+  filings, missing industries and peer groups, Damodaran age, the configured
+  models (one 1-token message each) and billing errors. Results go to
+  `health_checks`; anything not ok opens an issue. Needs the
+  `ANTHROPIC_API_KEY` repository secret.
+
+## Status page
+
+`/admin/status`, for emails in `public.admin_allowlist` only (others get a
+404 from the API): latest run of each job, the latest health checks, spend by
+day, feature and model, escalation rate and today's budget use.
+
+## Cost estimate
+
+`node --env-file=.env.local scripts/estimate-ai-costs.mjs` prints before and
+after estimates for a Build-mode DCF, a Learn lesson, an assumptions proposal
+and a META tracker run.

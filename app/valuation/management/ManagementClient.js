@@ -86,6 +86,8 @@ export default function ManagementClient() {
       if (res.status === 403 && body.code === "agreement_required") { markNeeded(); requireAgreement(); throw new Error(body.error); }
       if (!res.ok) throw new Error(body.error || "Couldn't run the tracker.");
       setData(body);
+      // The saved result, with a note that a fresh run is paused for now.
+      if (body.aiUnavailable && body.error) setRunError(body.error);
     } catch (err) {
       setRunError(err.message);
     } finally {
@@ -239,7 +241,7 @@ export function Overview({ result, stale, running, onRun, runError }) {
         <details className="mt-breakdown">
           <summary className="text-btn">How the score is calculated</summary>
           <ul>{score.lines.map((l) => <li key={l}>{l}</li>)}</ul>
-          <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept, 0 if missed (0.5 if the company explains the miss with a one-time item), weighted by importance and recency. Guidance that changed counts 70% against the final figure and 30% against the original. How close results came to guidance (far above counts the same as far below) and how often guidance was raised or cut adjust it by up to {SCORE.adjustmentCap} points. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. It describes what management said and what happened, nothing more. <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></p>
+          <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept, 0 if missed (0.5 if the company explains the miss with a one-time item), weighted by importance and recency. Guidance that changed counts 70% against the final figure and 30% against the original. How close results came to guidance (far above counts the same as far below) and guidance cuts adjust it by up to {SCORE.adjustmentCap} points; raising guidance adds nothing. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. It describes what management said and what happened, nothing more. <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></p>
         </details>
       </div>
       <p className="muted mt-meta">

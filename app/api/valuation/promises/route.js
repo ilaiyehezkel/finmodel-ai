@@ -5,6 +5,7 @@ import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
 import { cleanQuery } from "../../../../lib/valuation/data";
 import { readCachedResult, latestTrackerAccession, runTracker, adminClient } from "../../../../lib/valuation/promiseStore";
+import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../lib/ai";
 
 // Management promise tracker for one company.
 //   GET  ?ticker=X            the cached result, if any, and whether a newer
@@ -79,10 +80,23 @@ export async function POST(req) {
     const latest = await latestTrackerAccession(company.cik);
     if (cached && (!latest || latest === cached.latestAccession)) return NextResponse.json(forClient(cached, latest));
 
+    // AI unavailable, or today's AI budget spent: a friendly message, and
+    // the cached result (if any) without using a message.
+    const paused = await aiGate("promise-extract", { what: "The management tracker" });
+    if (paused) return NextResponse.json({ ...(cached ? forClient(cached, latest) : {}), error: paused.message, aiUnavailable: true }, { status: cached ? 200 : 503 });
+
     const usage = await consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT);
     if (!usage.allowed) return NextResponse.json({ error: LIMIT_TEXT, limitReached: true }, { status: 429 });
-    const result = await runTracker(company, { reader: supabase });
-    return NextResponse.json(forClient(result, result.latestAccession));
+    try {
+      const result = await runTracker(company, { reader: supabase });
+      return NextResponse.json(forClient(result, result.latestAccession));
+    } catch (err) {
+      if (isAIUnavailable(err) || isAIPaused(err)) {
+        await refundMessage(user.id);
+        return NextResponse.json({ error: err.message, aiUnavailable: true }, { status: 503 });
+      }
+      throw err;
+    }
   } catch (err) {
     if (err?.name === "TrackerIncomplete") return NextResponse.json({ error: "The AI service didn't answer for part of the run, so nothing was saved. Please try again later." }, { status: 502 });
     return NextResponse.json({ error: "Couldn't run the tracker. Please try again." }, { status: 500 });

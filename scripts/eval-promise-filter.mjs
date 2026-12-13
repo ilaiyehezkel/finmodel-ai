@@ -3,14 +3,14 @@
 //
 //   node --env-file=.env.local scripts/eval-promise-filter.mjs [model ...]
 //
-// Default: the tracker's FILTER_MODEL. Passes when recall on promises is
+// Default: the tracker filter model (MODELS.haiku). Passes when recall on promises is
 // 100% (a dropped promise is lost for good) and at least 80% of the
 // non-promises are dropped (they only cost extraction tokens). Prints the
 // result and cost per model. Never prints any key.
 
 import { postToClaudeFull, costOf } from "../lib/claude.js";
 import { FILTER_SYSTEM, filterInput } from "../lib/valuation/promises.js";
-import { FILTER_MODEL } from "../lib/valuation/promiseStore.js";
+import { MODELS } from "../lib/ai/config.js";
 
 const PROMISES = [
   "Forecasting third-quarter 2025 revenue of $12.6 billion to $13.6 billion; expecting third-quarter EPS attributable to Intel of $(0.24) and non-GAAP EPS attributable to Intel of $0.00.",
@@ -41,7 +41,7 @@ const NOISE = [
 
 const items = [...PROMISES.map((t, i) => ({ id: `P${i + 1}`, text: t })), ...NOISE.map((t, i) => ({ id: `N${i + 1}`, text: t }))]
   .sort((a, b) => a.text.localeCompare(b.text));
-const models = process.argv.slice(2).length ? process.argv.slice(2) : [FILTER_MODEL];
+const models = process.argv.slice(2).length ? process.argv.slice(2) : [MODELS.haiku];
 let allPass = true;
 
 for (const model of models) {
