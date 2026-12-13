@@ -349,11 +349,12 @@ function Evidence({ p }) {
       )}
       {p.oneTime && (
         <div className="mt-onetime">
-          <p className="mt-onetime-label">One-time item, as the company explains it</p>
+          <p className="mt-onetime-label">{p.oneTime.source === "reconciliation" ? "One-time item, from the company's GAAP to non-GAAP reconciliation" : "One-time item, as the company explains it"}</p>
           <blockquote className="mt-ev mt-ev-quote">
             “{p.oneTime.quote}”
             <footer className="muted">{p.oneTime.label}, filed {fmtDate(p.oneTime.filed)} · <a className="text-link" href={p.oneTime.url} target="_blank" rel="noopener noreferrer">SEC filing ↗</a></footer>
           </blockquote>
+          {p.oneTime.note && <p className="muted">{p.oneTime.note}</p>}
         </div>
       )}
     </div>
