@@ -50,6 +50,10 @@ for (const t of tickers) {
   const { data: co } = await db.from("companies").select("cik, ticker, name, fiscal_year_end").eq("ticker", t.toUpperCase()).maybeSingle();
   if (!co) { console.log(`\n${t}: not found`); continue; }
   console.log(`\n════ ${co.ticker} · ${co.name} ════`);
+  // The score saved in the database before this run overwrites it.
+  const { data: saved } = await db.from("management_promises").select("result, updated_at").eq("cik", co.cik).maybeSingle();
+  const prev = saved?.result?.promises ? trackScore(saved.result.promises, { asOf: saved.result.asOf }) : null;
+  const prevText = prev ? `previous saved score ${prev.enough ? prev.score : "not enough data"} (saved ${saved.updated_at.slice(0, 16).replace("T", " ")} UTC, tracker version ${saved.result.version ?? "?"})` : "no previous saved score";
   let r;
   let before = null;
   try {
@@ -64,7 +68,7 @@ for (const t of tickers) {
   }
   if (jsonDir) (await import("node:fs")).writeFileSync(`${jsonDir}/${co.ticker}.json`, JSON.stringify(r, null, 1));
   const sc = trackScore(r.promises, { asOf: r.asOf });
-  console.log(`\n  Track record score: ${sc.enough ? `${sc.score} (${sc.band})` : "Not enough data"}`);
+  console.log(`\n  Track record score: ${sc.enough ? `${sc.score} (${sc.band})` : "Not enough data"}; ${prevText}`);
   console.log(`  ${headline(r.promises)}`);
   for (const l of [accuracyLine(r.promises, r.record), revisionLine(r.record)].filter(Boolean)) console.log(`  ${l}`);
   console.log("  Breakdown:");
