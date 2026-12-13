@@ -48,6 +48,12 @@ The issue needs two environment variables on the server (Vercel):
 token with Issues: read and write on this repository only). Without them
 the alert is recorded but no issue is opened.
 
+The token expires on 2027-12-13 (default in `lib/health/checks.js`). Set
+`GITHUB_ISSUES_TOKEN_EXPIRES` (YYYY-MM-DD) in Vercel when you replace it; the
+health workflow reads the optional repository variable `ISSUES_TOKEN_EXPIRES`
+(GitHub doesn't allow names starting with `GITHUB_`). From 30 days before,
+the Monday health check opens an issue, and /admin/status shows the days left.
+
 ## AI unavailable
 
 When Anthropic answers with a spending-limit or credit error, AI features

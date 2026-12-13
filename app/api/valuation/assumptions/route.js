@@ -8,10 +8,10 @@ import { loadCompany } from "../../../../lib/valuation/data";
 import { proposeFor, PROPOSAL_KINDS } from "../../../../lib/valuation/assumptions";
 import { loadGuidanceSources } from "../../../../lib/valuation/guidanceStore";
 
-// Claude proposes forward rates for one kind of method: "dcf" (DCF, reverse
+// The AI suggests forward rates for one kind of method: "dcf" (DCF, reverse
 // DCF and Model Forward P/E), "ddm", "total-payout" or "justified-pb".
 // Counts as one AI message toward the daily limit. The company data is
-// loaded here on the server, so Claude only ever sees real figures and never
+// loaded here on the server, so the AI only ever sees real figures and never
 // supplies any. Short excerpts from the latest earnings release, 10-K/10-Q
 // and news headlines inform the rates; each rate cites its source.
 export const maxDuration = 60;
@@ -41,7 +41,7 @@ export async function POST(req) {
       // Haiku first, Sonnet if the reply fails our checks; the same company
       // data and excerpts give the cached answer instead of a new call.
       ask: (system, text, validate) => aiText("assumptions", { system, messages: [{ role: "user", content: text }], validate, cache: true }),
-      gate: () => aiGate("assumptions", { what: "Claude's assumption proposals" }),
+      gate: () => aiGate("assumptions", { what: "AI-suggested assumptions" }),
       refund: () => refundMessage(user.id),
       sources,
     });

@@ -23,7 +23,7 @@ import useSignedIn from "../../components/useSignedIn";
 import useCompany from "../../components/useCompany";
 import { downloadResult } from "../../components/download";
 
-// Methods whose assumptions Claude can propose. DCF, reverse DCF and Model
+// Methods whose assumptions the AI can suggest. DCF, reverse DCF and Model
 // Forward P/E share one set; the payout and book-value methods have their own.
 const AI_METHODS = new Set(["dcf", "reverse-dcf", "forward-pe", "ddm", "total-payout", "justified-pb"]);
 const OWN_KIND = new Set(["ddm", "total-payout", "justified-pb"]);
@@ -32,18 +32,18 @@ const STORE_NAME = { dcf: "Assumptions", ddm: "Ddm", "total-payout": "TotalPayou
 const ASSUMPTIONS_KEY = (t, method) => `finmodel.valuation${STORE_NAME[kindFor(method)]}.${t}`;
 const RUN = { dcf: runDcf, "reverse-dcf": runReverseDcf, "forward-pe": runForwardPe, ddm: runDdm, "total-payout": runTotalPayout, "justified-pb": runJustifiedPb };
 
-// What each method asks Claude for, in plain words.
+// What each method asks the AI for, in plain words.
 const PLAN_TEXT = {
-  dcf: (n) => `This method needs assumptions about the next five years: revenue growth, profit margin, a discount rate (WACC) and long-term growth. Claude can propose them from ${n}'s own history, its sector, and its latest guidance and news, citing a source for each.`,
-  ddm: (n) => `This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect). Claude can propose them from ${n}'s dividend history and latest guidance, citing a source for each.`,
-  "total-payout": (n) => `This method needs three assumptions: how fast the cash returned to shareholders (dividends plus buybacks) grows for five years, how fast it grows after that, and the cost of equity. Claude can propose them from ${n}'s payout history and latest guidance, citing a source for each.`,
-  "justified-pb": (n) => `This method needs two assumptions: the cost of equity (the yearly return shareholders expect) and how fast book value grows. ${n}'s return on equity comes from its filings and fades toward its industry's median over 10 years. Claude can propose the two rates, citing a source for each.`,
+  dcf: (n) => `This method needs assumptions about the next five years: revenue growth, profit margin, a discount rate (WACC) and long-term growth. FinModel can suggest them from ${n}'s own history, its sector, and its latest guidance and news, citing a source for each.`,
+  ddm: (n) => `This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect). FinModel can suggest them from ${n}'s dividend history and latest guidance, citing a source for each.`,
+  "total-payout": (n) => `This method needs three assumptions: how fast the cash returned to shareholders (dividends plus buybacks) grows for five years, how fast it grows after that, and the cost of equity. FinModel can suggest them from ${n}'s payout history and latest guidance, citing a source for each.`,
+  "justified-pb": (n) => `This method needs two assumptions: the cost of equity (the yearly return shareholders expect) and how fast book value grows. ${n}'s return on equity comes from its filings and fades toward its industry's median over 10 years. FinModel can suggest the two rates, citing a source for each.`,
 };
 const SOURCE_TEXT = {
-  dcf: ["Proposed by Claude from the company's history, sector, guidance and news.", "Based on the company's own history (no AI)."],
-  ddm: ["Proposed by Claude from the company's dividend history and guidance.", "Based on the company's own dividend history (no AI)."],
-  "total-payout": ["Proposed by Claude from the company's payout history and guidance.", "Based on the company's own payout history (no AI)."],
-  "justified-pb": ["Proposed by Claude from the company's return on equity and guidance.", "Based on the company's own return on equity (no AI)."],
+  dcf: ["AI-suggested assumptions, from the company's history, sector, guidance and news.", "Based on the company's own history (no AI)."],
+  ddm: ["AI-suggested assumptions, from the company's dividend history and guidance.", "Based on the company's own dividend history (no AI)."],
+  "total-payout": ["AI-suggested assumptions, from the company's payout history and guidance.", "Based on the company's own payout history (no AI)."],
+  "justified-pb": ["AI-suggested assumptions, from the company's return on equity and guidance.", "Based on the company's own return on equity (no AI)."],
 };
 
 function readJSON(storage, key) {
@@ -105,7 +105,7 @@ export default function UseClient({ method }) {
     sessionStorage.setItem(ASSUMPTIONS_KEY(company.ticker, method), JSON.stringify(next));
   };
 
-  const askClaude = async () => {
+  const askAI = async () => {
     setPlanBusy(true);
     setPlanError(null);
     try {
@@ -209,7 +209,7 @@ export default function UseClient({ method }) {
       )}
       {plan.sourcesUsed?.length > 0 && (
         <div className="sources-used">
-          <h3 className="eyebrow">Guidance and news Claude read</h3>
+          <h3 className="eyebrow">Sources FinModel read</h3>
           <ul>{plan.sourcesUsed.map((src) => <li key={src.id}><span className="mono">{src.id}</span> <a className="text-link" href={src.url} target="_blank" rel="noopener noreferrer">{src.title} ↗</a></li>)}</ul>
           <p className="muted">These only inform the rates. Every financial figure comes from SEC filings.</p>
         </div>
@@ -264,17 +264,17 @@ export default function UseClient({ method }) {
         <section className="plan-card">
           {company.fit?.[method] && <div className="result-fit"><FitBadge fit={company.fit[method]} /><span>{company.fit[method].reason}</span></div>}
           <h2 className="section-title">Forward assumptions</h2>
-          <p>{PLAN_TEXT[kind](company.name)} All financial figures come from SEC filings; Claude only suggests rates.</p>
+          <p>{PLAN_TEXT[kind](company.name)} All financial figures come from SEC filings; the AI only suggests rates.</p>
           <div className="action-bar">
-            <button className="btn btn--primary" onClick={askClaude} disabled={planBusy}>
-              {planBusy ? "Asking Claude…" : "Propose assumptions with Claude"}
+            <button className="btn btn--primary" onClick={askAI} disabled={planBusy}>
+              {planBusy ? "Suggesting assumptions…" : "Suggest assumptions (uses AI, 1 message)"}
             </button>
             <button className="btn" onClick={() => updatePlan({ ...defaultsFor(kind, company), notice: null })} disabled={planBusy}>
               Start from the company&apos;s history (free)
             </button>
-            <span className="muted">Claude uses 1 AI message.</span>
+            <span className="muted">Uses AI: 1 of your daily messages.</span>
           </div>
-          {planBusy && <SkeletonLines lines={4} label="Claude is reading the filings and proposing assumptions" />}
+          {planBusy && <SkeletonLines lines={4} label="FinModel is reading the filings and suggesting assumptions" />}
           {planError && <div className="val-error">{planError}</div>}
           <Disclaimer />
         </section>

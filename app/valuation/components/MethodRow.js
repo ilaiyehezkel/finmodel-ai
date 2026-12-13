@@ -6,7 +6,7 @@ import FitBadge from "./FitBadge";
 import { useAgreement } from "../../components/Agreement";
 import { agreementStep } from "../../../lib/legal";
 
-export const AI_TIP = "Uses 1 AI message: Claude proposes the assumptions, which you can edit. All math is done by tested code.";
+export const AI_TIP = "Uses AI (1 message): FinModel suggests the assumptions, which you can edit. All math is done by tested code.";
 
 // Plain text tag for methods where AI suggests the starting assumptions.
 export function AiTag() {

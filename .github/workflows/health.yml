@@ -35,6 +35,9 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           HEALTH_ISSUE_FILE: issue.md
+          # Optional repository variable (names can't start with GITHUB_);
+          # without it the date in lib/health/checks.js is used.
+          GITHUB_ISSUES_TOKEN_EXPIRES: ${{ vars.ISSUES_TOKEN_EXPIRES }}
         run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/health-check.mjs
 
       - name: Open an issue

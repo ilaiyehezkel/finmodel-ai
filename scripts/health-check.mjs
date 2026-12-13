@@ -17,7 +17,7 @@ import { postToClaudeFull } from "../lib/claude.js";
 import { isSpendingLimitError } from "../lib/ai/index.js";
 import { DAMODARAN } from "../lib/valuation/discountRates.js";
 import { PEER_GROUPS } from "../lib/valuation/peerGroups.js";
-import { checkPipeline, checkPrices, checkFilings, checkClassification, checkDamodaran, checkModels, checkAnthropicBilling, issueBody } from "../lib/health/checks.js";
+import { checkPipeline, checkPrices, checkFilings, checkClassification, checkDamodaran, checkModels, checkAnthropicBilling, checkTokenExpiry, tokenExpiryDate, issueBody } from "../lib/health/checks.js";
 
 const dryRun = process.argv.includes("--dry-run");
 const env = process.env;
@@ -76,6 +76,7 @@ await run("classification", async () => {
   return checkClassification(companies, industries, handPicked);
 });
 await run("damodaran", () => checkDamodaran(DAMODARAN.source.updated, now));
+await run("issues-token", () => checkTokenExpiry(tokenExpiryDate(env), now));
 const probes = await Promise.all(Object.values(MODELS).map(probe));
 await run("ai-models", () => checkModels(probes));
 await run("anthropic-billing", async () => {

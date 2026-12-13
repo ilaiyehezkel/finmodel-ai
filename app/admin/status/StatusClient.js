@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { modelLabel } from "../../../lib/ai/config";
 
 const usd = (x) => (x == null ? "—" : `$${x < 1 ? x.toFixed(4) : x.toFixed(2)}`);
 const pct = (x) => `${(x * 100).toFixed(1)}%`;
@@ -43,7 +44,7 @@ export default function StatusClient() {
 
   if (error) return <p className="muted">{error}</p>;
   if (!data) return <p className="muted">Loading…</p>;
-  const { jobs, health, spend, aiStatus } = data;
+  const { jobs, health, spend, aiStatus, issuesToken } = data;
   const maxDay = Math.max(...spend.byDay.map((d) => d.usd), 0.0001);
 
   return (
@@ -52,6 +53,15 @@ export default function StatusClient() {
       <p className="muted">Updated {when(data.generatedAt)}.</p>
       {aiStatus?.unavailable_since && (
         <div className="note-block"><p><strong>AI unavailable since {when(aiStatus.unavailable_since)}.</strong> {aiStatus.reason}</p></div>
+      )}
+
+      {issuesToken && (
+        <p>
+          GitHub issues token (budget alerts): expires {issuesToken.expires},{" "}
+          <strong>{issuesToken.daysLeft > 0 ? `${issuesToken.daysLeft} days left` : "expired"}</strong>
+          {issuesToken.daysLeft <= issuesToken.warnFrom ? " — replace it soon." : "."}
+          {!issuesToken.configured && <span className="muted"> GITHUB_ISSUES_TOKEN isn&apos;t set on this server.</span>}
+        </p>
       )}
 
       <h2>Jobs</h2>
@@ -92,7 +102,7 @@ export default function StatusClient() {
       <h3>By feature</h3>
       <Table head={["Feature", "Calls", "Spend"]} rows={spend.byFeature.map((f) => [f.feature, f.calls, usd(f.usd)])} />
       <h3>By model</h3>
-      <Table head={["Model", "Calls", "Input tokens", "Cache reads", "Output tokens", "Spend"]} rows={spend.byModel.map((m) => [m.model, m.calls, m.input.toLocaleString(), m.cacheRead.toLocaleString(), m.output.toLocaleString(), usd(m.usd)])} />
+      <Table head={["Model", "Calls", "Input tokens", "Cache reads", "Output tokens", "Spend"]} rows={spend.byModel.map((m) => [m.model === "cache" ? "Cache (no AI call)" : modelLabel(m.model), m.calls, m.input.toLocaleString(), m.cacheRead.toLocaleString(), m.output.toLocaleString(), usd(m.usd)])} />
       <h3>Escalation by task</h3>
       {spend.escalation.tasks.length ? (
         <Table head={["Task", "Haiku attempts", "Retried on Sonnet", "Rate"]} rows={spend.escalation.tasks.map((t) => [t.task, t.first, t.escalated, pct(t.rate)])} />
