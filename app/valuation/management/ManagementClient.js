@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { METRICS, STATUS, STATUS_ORDER, targetText, deadlineText, gapText, statusNote, formatValue, chainText, compactTarget, cantVerifyNote, originalJudgement,
-  trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE } from "../../../lib/valuation/promises";
+  trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE, GROUPS, promiseGroup, groupCounts, groupLine, dataReason } from "../../../lib/valuation/promises";
 import { VIEW_LABELS, loadView, saveView, MAX_NOTES, MAX_PROMISE_NOTE } from "../../../lib/valuation/managementViews";
 import { getSupabaseBrowserClient } from "../../../lib/supabase/client";
 import { useAgreement } from "../../components/Agreement";
@@ -59,6 +59,7 @@ export default function ManagementClient() {
   const [runError, setRunError] = useState(null);
   const [status, setStatus] = useState("all");
   const [metric, setMetric] = useState("all");
+  const [group, setGroup] = useState("all");
   const [shown, setShown] = useState(PAGE);
   const q = `?ticker=${encodeURIComponent(ticker)}`;
 
@@ -101,13 +102,13 @@ export default function ManagementClient() {
     return Object.keys(METRICS).filter((k) => set.has(k));
   }, [result]);
   const matching = useMemo(() => (result?.promises || [])
-    .filter((p) => (status === "all" || p.status === status) && (metric === "all" || p.metric === metric)), [result, status, metric]);
+    .filter((p) => (status === "all" || p.status === status) && (metric === "all" || p.metric === metric) && (group === "all" || promiseGroup(p) === group)), [result, status, metric, group]);
   // The timeline leads with promises that have a result; Can't verify ones
   // are collapsed into one group at the bottom (unless that's the filter).
   const collapse = status === "all";
   const list = useMemo(() => (collapse ? matching.filter((p) => p.status !== "cant-verify") : matching), [matching, collapse]);
   const unverified = useMemo(() => (collapse ? matching.filter((p) => p.status === "cant-verify") : []), [matching, collapse]);
-  useEffect(() => { setShown(PAGE); }, [status, metric]);
+  useEffect(() => { setShown(PAGE); }, [status, metric, group]);
 
   const choose = (r) => router.push(`/valuation/management?ticker=${encodeURIComponent(r.ticker)}`);
   if (ready && !user) return <SignInPrompt what="see the management promise tracker" />;
@@ -134,7 +135,7 @@ export default function ManagementClient() {
         <a className="back-link" href={`/valuation${q}`}>← All methods</a>
         <div className="eyebrow">Management</div>
         <h1 className="display display--md">{name} <span className="mono co-ticker">{ticker}</span></h1>
-        <p className="lead">What management said it would do in its SEC filings over the last five years, and whether it happened. Judge for yourself. <a className="text-link" href={`/valuation/management/how-it-works${q}`}>How the tracker works</a></p>
+        <p className="lead">What management said it would do in its SEC filings over the last {result?.years === 10 ? "ten" : "five"} years, and whether it happened. Judge for yourself. <a className="text-link" href={`/valuation/management/how-it-works${q}`}>How the tracker works</a></p>
       </header>
 
       {loadError && <p className="val-error">{loadError}</p>}
@@ -142,7 +143,7 @@ export default function ManagementClient() {
 
       {data && !result && (
         <section className="plan-card">
-          <p>The tracker reads {name}&apos;s 10-K and 10-Q management discussion and earnings releases from the last five years, lists what management said it would do, and checks what happened against the company&apos;s reported figures and later filings.</p>
+          <p>The tracker reads {name}&apos;s 10-K and 10-Q management discussion, earnings releases, proxy statements and investor day presentations from the last five years (ten when there are few recent promises), lists what management said it would do, and checks what happened against the company&apos;s reported figures and later filings.</p>
           <p className="muted">Running it uses 1 of your daily AI messages and can take a minute or two. The result is saved for everyone until the company files something new.</p>
           <button className="btn btn--primary" onClick={run} disabled={running}>{running ? "Reading five years of filings…" : "Run the tracker"}</button>
           {runError && <p className="val-error">{runError}</p>}
@@ -152,7 +153,7 @@ export default function ManagementClient() {
       {result && !showAll && (
         <>
           <Overview result={result} stale={data.stale} running={running} onRun={run} runError={runError} />
-          <KeyLists promises={result.promises} mine={mine} />
+          {Object.keys(GROUPS).map((g) => <KeyLists key={g} group={g} promises={result.promises} mine={mine} />)}
           <p className="mt-see-all"><a className="text-link" href={`/valuation/management${q}&all=1`}>See all promises ({result.promises.length})</a></p>
         </>
       )}
@@ -173,6 +174,13 @@ export default function ManagementClient() {
                   </button>
                 ))}
               </div>
+              <label className="mt-select">
+                <span className="sr-only">Filter by group</span>
+                <select value={group} onChange={(e) => setGroup(e.target.value)}>
+                  <option value="all">Both groups</option>
+                  {Object.entries(GROUPS).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                </select>
+              </label>
               <label className="mt-select">
                 <span className="sr-only">Filter by metric</span>
                 <select value={metric} onChange={(e) => setMetric(e.target.value)}>
@@ -217,6 +225,8 @@ export function Overview({ result, stale, running, onRun, runError }) {
   const score = trackScore(result.promises, { asOf: result.asOf });
   const acc = accuracyLine(result.promises, result.record);
   const rev = revisionLine(result.record);
+  const groups = groupCounts(result.promises);
+  const reason = result.dataReason ?? dataReason(result.name, result.promises);
   return (
     <section className="mt-overview">
       <div className="mt-score" aria-label="Track record score">
@@ -236,6 +246,11 @@ export function Overview({ result, stale, running, onRun, runError }) {
       </div>
       <div className="mt-head">
         <p className="mt-headline">{headline(result.promises)}</p>
+        {!score.enough && reason && <p className="mt-line mt-reason">{reason}</p>}
+        <dl className="mt-groups">
+          {Object.entries(groups).map(([k, g]) => <div key={k}><dt>{g.label}</dt><dd>{groupLine(g)}</dd></div>)}
+        </dl>
+        <p className="muted mt-line">One score covers both groups.{score.counts.older ? ` There were too few recent promises, so promises from up to ten years ago are included at half weight.` : ""}</p>
         {acc && <p className="mt-line">{acc}</p>}
         {rev && <p className="mt-line">{rev}</p>}
         <details className="mt-breakdown">
@@ -260,8 +275,9 @@ export function Overview({ result, stale, running, onRun, runError }) {
 
 // "Biggest promises kept" and "Biggest promises missed": one line each,
 // tap to expand the quote, guidance chain, evidence and sources.
-function KeyLists({ promises, mine }) {
-  const { kept, missed } = mainLists(promises);
+function KeyLists({ group, promises, mine }) {
+  const mine_ = promises.filter((p) => promiseGroup(p) === group);
+  const { kept, missed } = mainLists(mine_);
   const block = (title, items, empty) => (
     <section className="mt-key" aria-label={title}>
       <h2 className="section-label">{title}</h2>
@@ -273,10 +289,15 @@ function KeyLists({ promises, mine }) {
     </section>
   );
   return (
-    <div className="mt-keys">
-      {block("Biggest promises kept", kept, "None yet.")}
-      {block("Biggest promises missed", missed, "None missed so far.")}
-    </div>
+    <section className="mt-group" aria-label={GROUPS[group]}>
+      <h2 className="mt-group-title">{GROUPS[group]}</h2>
+      {mine_.length ? (
+        <div className="mt-keys">
+          {block("Kept", kept, "None yet.")}
+          {block("Missed or partly kept", missed, "None missed so far.")}
+        </div>
+      ) : <p className="muted">None found in the filings read.</p>}
+    </section>
   );
 }
 
@@ -287,7 +308,7 @@ function KeyItem({ p, mine }) {
       <details className="mt-item">
         <summary>
           <StatusBadge status={p.status} />
-          <span className="mt-item-text"><span className="mt-item-promised">{promised}</span> <span className="mt-item-arrow" aria-hidden="true">→</span> <span className="mt-item-happened">{happened}</span>{p.oneTime || p.rebased ? <span className="mt-item-flag"> · one-time item</span> : null}</span>
+          <span className="mt-item-text"><span className="mt-item-promised">{promised}</span> <span className="mt-item-arrow" aria-hidden="true">→</span> <span className="mt-item-happened">{happened}</span>{p.oneTime || p.rebased ? <span className="mt-item-flag"> · one-time item</span> : null}<Flags p={p} /></span>
         </summary>
         <PromiseBody p={p} {...noteProps(mine, p)} />
       </details>
@@ -416,10 +437,17 @@ export function PromiseCard({ p, note, onNote }) {
         <StatusBadge status={p.status} />
         <span className="mt-metric">{METRICS[p.metric]?.label || "Other"}</span>
         <span className="muted">Said {fmtDate(p.dateMade)} in <a className="text-link" href={p.filing.url} target="_blank" rel="noopener noreferrer">{p.filing.label} ↗</a></span>
+        <Flags p={p} />
       </div>
       <PromiseBody p={p} note={note} onNote={onNote} />
     </li>
   );
+}
+
+// Incentive pay goal, older than five years, made under the previous CEO.
+function Flags({ p }) {
+  const f = [p.source === "proxy" ? "incentive pay goal" : null, p.older ? "over five years old, counts half" : null, p.previousCeo ? "made under the previous CEO" : null].filter(Boolean);
+  return f.length ? <span className="mt-item-flag"> · {f.join(" · ")}</span> : null;
 }
 
 // The quote, guidance chain, repeats, facts, evidence and the user's note.

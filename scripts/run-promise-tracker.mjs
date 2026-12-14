@@ -11,8 +11,8 @@
 // Needs NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, SEC_USER_AGENT and
 // ANTHROPIC_API_KEY in the environment. Never prints any of them.
 
-import { adminClient, runTracker } from "../lib/valuation/promiseStore.js";
-import { STATUS, METRICS, chainText, compactTarget, trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner } from "../lib/valuation/promises.js";
+import { adminClient, runTracker, estimateTracker } from "../lib/valuation/promiseStore.js";
+import { STATUS, METRICS, chainText, compactTarget, trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, groupCounts, groupLine, promiseGroup, isEventPromise, EXTENDED_YEARS, MIN_MEASURABLE } from "../lib/valuation/promises.js";
 
 const tickers = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const jsonDir = (process.argv.find((a) => a.startsWith("--json=")) || "").split("=")[1] || null;
@@ -45,6 +45,25 @@ function pickExamples(promises, n) {
   return out.slice(0, n);
 }
 
+// Estimate first; stop when over $1 unless --yes. Ten years are counted for
+// companies whose saved result had fewer measurable promises than needed.
+const LIMIT = 1;
+{
+  let total = 0;
+  const parts = [];
+  for (const t of tickers) {
+    const { data: co } = await db.from("companies").select("cik, ticker, name, fiscal_year_end").eq("ticker", t.toUpperCase()).maybeSingle();
+    if (!co) continue;
+    const { data: saved } = await db.from("management_promises").select("result").eq("cik", co.cik).maybeSingle();
+    const few = !saved?.result?.promises || saved.result.promises.filter((p) => p.target || (isEventPromise(p) && p.deadline)).length < MIN_MEASURABLE;
+    const e = await estimateTracker(co, { db, years: few ? EXTENDED_YEARS : undefined });
+    total += e.usd;
+    parts.push(`${co.ticker} $${e.usd.toFixed(2)} (${e.toRead} of ${e.filings} filings to read${few ? ", ten years" : ""}, ${e.proxies} proxy statements, ${e.investor} other 8-Ks to screen)`);
+  }
+  console.log(`Estimated AI cost: $${total.toFixed(2)} — ${parts.join("; ")}`);
+  if (total > LIMIT && !process.argv.includes("--yes")) { console.log(`Over $${LIMIT}: stopping. Rerun with --yes to go ahead.`); process.exit(0); }
+}
+
 let grand = 0;
 for (const t of tickers) {
   const { data: co } = await db.from("companies").select("cik, ticker, name, fiscal_year_end").eq("ticker", t.toUpperCase()).maybeSingle();
@@ -73,6 +92,10 @@ for (const t of tickers) {
   for (const l of [accuracyLine(r.promises, r.record), revisionLine(r.record)].filter(Boolean)) console.log(`  ${l}`);
   console.log("  Breakdown:");
   for (const l of sc.lines) console.log(`    · ${l}`);
+  const groups = groupCounts(r.promises);
+  console.log(`  Read ${r.years} years (${r.filingsRead} filings). CEO changes: ${(r.ceoChanges || []).map((c) => c.filed).join(", ") || "none found"}.`);
+  for (const g of Object.values(groups)) console.log(`  ${g.label}: ${groupLine(g)} (${g.total} in all, ${g["cant-verify"]} can't verify)`);
+  if (r.dataReason) console.log(`  Not enough data: ${r.dataReason}`);
   const lists = mainLists(r.promises);
   for (const [title, items] of [["Biggest promises kept", lists.kept], ["Biggest promises missed", lists.missed]]) {
     console.log(`  ${title}:`);

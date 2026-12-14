@@ -352,7 +352,7 @@ different from its sector, so (`lib/valuation/peers.js`):
 - Peers then come from the first of these with at least **5** valid companies, excluding
   the company itself:
   1. a hand-picked group in `lib/valuation/peerGroups.js` that lists the company or its
-     industry (payment networks and processors);
+     industry (payment networks and processors; freight railroads);
   2. companies with the same 4-digit SIC code;
   3. companies in the same 3-digit SIC group.
 - Percentiles are computed on the fly from the latest nightly values. The result page shows
@@ -383,14 +383,39 @@ forward-looking passages (12,000 characters) and 70 results passages (16,000
 characters). Outlook tables are kept row by row as
 `<heading>: <column labels> | <row>`, so each figure says which period and which
 column (GAAP or non-GAAP) it belongs to. Passages are cached per filing in
-`guidance_excerpts` (`ppv1:<accession>`).
+`guidance_excerpts` (`ppv2:<accession>`).
+
+Also read: investor day presentations and shareholder letters furnished on
+8-K under Item 7.01 or 8.01 (the exhibit must match `INVESTOR_DOC`, e.g.
+"Investor Day", "Dear Fellow Shareholders"; other 7.01/8.01 8-Ks are skipped
+and don't make a saved result stale), and proxy statements (DEF 14A): rows
+of the compensation section that state an incentive goal and a result
+(`proxyPassages`), read by Haiku (task promise-proxy, cached `pgq1:`), with
+target and result both taken from the quote and judged in code (beating the
+goal is kept). These are "incentive pay goals".
+
+**Groups.** Financial guidance (company-wide figures for a quarter or year)
+and growth and strategy goals (store_count, customers, expansion, segment,
+deal, launch, strategy, production, cost_savings, debt_reduction, other,
+any multi-year target, proxy and investor day items), each with kept and
+missed counts on the page; one score covers both. Growth words become ranges
+(`wordTarget`: high-teens 17–19%, mid-single-digit 4–6%, double-digit ≥10%).
+
+**Ten years.** With fewer than 8 measurable promises (a target, or an event
+with a deadline) in five years, steps 1–3 run again over ten years; promises
+made before the five-year cutoff are `older` and weigh half in the score.
+8-K Item 5.02 filings are read in code (`namesNewCeo`, cached `ceo1:`); a
+promise made before the latest CEO change is marked `previousCeo`. When
+there's not enough to score, `dataReason` says why (e.g. few earnings
+releases with any checkable target: "gives most of its outlook on earnings
+calls, which FinModel can't read").
 
 **Extraction.** `claude-haiku-5-5` filters passages (the cheapest model;
 `scripts/eval-promise-filter.mjs` checks it keeps every labeled promise and
 drops at least 80% of boilerplate). Outlook-table rows skip the filter.
 `claude-sonnet-5-5` lists promises in batches of about 6,000 characters (larger
 batches skipped promises). Filter and extraction results are cached per filing
-(`pxv1:<accession>`), so a new filing only costs itself. Both calls use
+(`pxv2:<accession>`), so a new filing only costs itself. Both calls use
 structured outputs (JSON schema).
 
 **Validation in code (a promise failing any rule is dropped).**
@@ -633,16 +658,28 @@ guidance_excerpts (`mx1:<accession>`).
   tax rate); the effective rate is clamped to 0–35%, or 21% when missing or
   distorted (pretax loss, or a raw rate below −10% or above 60%). Invested
   capital = equity + debt + operating lease liabilities − cash − short-term
-  investments, averaged over the start and end of the year.
+  investments, averaged over the start and end of the year. With leases in
+  invested capital, the interest part of lease cost is added back to
+  operating income before tax: start-of-year lease liabilities × the
+  company's pre-tax cost of debt (`debtCostPreTax` from `discountRates`).
 - Compared with today's cost of capital (`discountRates`, Damodaran) for every
   year. Banks and insurers: return on equity against the cost of equity.
-- A year is left out, with the reason, when operating income or a balance
-  sheet figure is missing, debt is reported at one end of the year only,
-  invested capital is negative, or acquisitions (cash paid or the rise in
-  goodwill) exceed 25% of starting invested capital. Negative equity is
-  explained.
+- A year is left out, with the reason, only when operating income or a
+  balance sheet figure is missing, debt is reported at one end of the year
+  only, or invested capital is zero or negative. Years with acquisitions
+  (cash paid or the rise in goodwill) above 25% of starting invested capital
+  are shown with a note ("includes about $51.3B of acquisitions"), and the
+  headline counts every year shown. Negative equity is explained.
+- Gross margin uses one definition every year: revenue − the cost-of-sales
+  tag (CostOfRevenue, CostOfGoodsAndServicesSold, …) that covers the most
+  years. Years whose stored gross profit differed by more than half a point
+  of revenue are listed (COST fiscal 2019: 10.8% tagged, 13.0% on the same
+  definition).
 - Margins: average, range, standard deviation, trend (least-squares slope)
-  and the industry median from sector_stats (latest twelve months).
+  and the peer median (latest twelve months) over the valuation peer group:
+  the hand-picked group in `peerGroups.js`, else the industry, else the
+  sector when the industry has fewer than 3 companies. Only peers with over
+  $1B of revenue count; the page lists them.
 - Pricing power: gross margin (operating margin when gross profit isn't
   reported) in the fiscal years ending 2021, 2022 and 2023. Steady: within
   1.5 points and 15% of the 2021 level; fell: more than 4 points or 40%.
@@ -654,10 +691,16 @@ three 10-Ks. Business, Risk Factors and MD&A of each (headings on their own
 line; the whole document when those come to under 80,000 characters), split
 into sentences and screened by keyword. Haiku (moat-filter) keeps concrete
 evidence; Sonnet (moat-extract, effort low) sorts it by type and side with a
-quote, checked word for word in code (at least 8 words). Older 10-Ks read
+quote, checked word for word in code (at least 8 words). Table rows are
+dropped in code before any AI. Haiku (moat-verify) then checks each quote
+on its own: does it show this type is present or weakening? Revenue growth
+alone, unrelated tax or legal matters and quotes that fit another type are
+dropped, and the counts are logged. When a 10-K files its annual report as
+Exhibit 13 (found by document type in the filing's index headers), that
+exhibit is read too. Older 10-Ks read
 only sentences the latest one no longer has. Latest evidence is marked new
 or "also in" an earlier 10-K, ignoring changed numbers. Per filing results are
-cached (`mev2:<accession>`); the combined result is in moat_results
+cached (`mev3:<accession>`); the combined result is in moat_results
 (service role only). The first read uses one daily AI message; a refresh
 after a new 10-K doesn't.
 

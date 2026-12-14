@@ -43,11 +43,16 @@ for (const co of companies) {
   for (const y of n.returns.years) {
     log(fin
       ? `  ${y.fiscalYear} | ${fmt.money(y.netIncome)} | ${fmt.money(y.avgEquity)} | ${y.roe != null ? p1(y.roe) : `not shown (${y.unreliable})`}`
-      : `  ${y.fiscalYear} | ${fmt.money(y.nopat)} | ${fmt.money(y.investedCapital)} | ${y.roic != null ? p1(y.roic) : `not shown (${y.unreliable})`} | ${fmt.pct0(y.taxRate)}${y.taxSource === "fallback" ? "*" : ""}`);
+      : `  ${y.fiscalYear} | ${fmt.money(y.nopat)} | ${fmt.money(y.investedCapital)} | ${y.roic != null ? p1(y.roic) : `not shown (${y.unreliable})`} | ${fmt.pct0(y.taxRate)}${y.taxSource === "fallback" ? "*" : ""} | lease interest ${fmt.money(y.leaseInterest)}${y.note ? ` | ${y.note}` : ""}`);
   }
   const s = n.returns.summary;
   if (s) log(`Years above: ${s.beat} of ${s.usable} (avg spread ${p1(s.avgSpread)})`);
-  log(`Margins (gross | operating), peer median gross ${p1(n.peers.gross?.median)} (${n.peers.gross?.group || "—"}), operating ${p1(n.peers.operating?.median)} (${n.peers.operating?.group || "—"}):`);
+  log(`Peers: ${n.peers.group?.level} ${n.peers.group?.name}; gross median ${p1(n.peers.gross?.median)} (${n.peers.gross?.n || 0}), operating median ${p1(n.peers.operating?.median)} (${n.peers.operating?.n || 0})`);
+  log(`  operating-margin peers: ${(n.peers.operating?.peers || []).map((p) => p.ticker).join(", ")}`);
+  if (n.peers.gross) log(`  gross-margin peers: ${n.peers.gross.peers.map((p) => p.ticker).join(", ")}`);
+  log(`Gross margin definition: revenue − ${n.margins.grossTag || "(stored gross profit)"}; years recalculated: ${n.margins.grossFixes?.map((f) => `${f.fiscalYear} ${p1(f.stored)}→${p1(f.used)}`).join(", ") || "none"}`);
+  log(`Lease interest rate (pre-tax cost of debt): ${p1(n.leaseDebtCost)}`);
+  log("Margins (gross | operating):");
   log("  " + n.margins.years.map((m) => `${m.fiscalYear} ${p1(m.gross)} | ${p1(m.operating)}`).join("; "));
   log(`Pricing: ${n.pricing.available ? n.pricing.text : n.pricing.why}`);
   log(`Reinvestment: capex ${p1(n.reinvestment.capexAvg5)} of revenue, R&D ${p1(n.reinvestment.rndAvg5)} (5-year averages)`);

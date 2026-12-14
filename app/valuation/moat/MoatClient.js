@@ -262,10 +262,12 @@ function Numbers({ n }) {
   const s = n.returns.summary;
   const fin = n.isFinancial;
   const key = fin ? "roe" : "roic";
+  const group = n.peers?.group;
+  const groupName = group ? (group.level === "group" ? `the ${group.name} group` : `its ${group.level} (${group.name})`) : null;
   const margin = (label, st, peer) => st && (
     <li>
       <strong>{label}:</strong> averaged {fmt.pct1(st.mean)} over {st.n} years (from {fmt.pct1(st.min)} to {fmt.pct1(st.max)}, typical swing {fmt.pct1(st.sd)}), {trendText(st.slope)}; latest {fmt.pct1(st.latest)}.
-      {peer ? ` Median for its ${peer.level} (${peer.group}, ${peer.n} companies, latest twelve months): ${fmt.pct1(peer.median)}.` : " No industry median available."}
+      {peer ? <> Median for {groupName}: <span className="num">{fmt.pct1(peer.median)}</span> across {peer.n} {peer.n === 1 ? "company" : "companies"} with over $1B of revenue (latest twelve months). <details className="moat-peers"><summary className="text-btn">Peers counted</summary>{peer.peers.map((p) => `${p.ticker} ${fmt.pct1(p.value)}`).join(" · ")}</details></> : " No peer median available."}
     </li>
   );
   const r = n.reinvestment;
@@ -288,7 +290,7 @@ function Numbers({ n }) {
               <tr key={y.end}>
                 <td>{y.fiscalYear}</td>
                 {fin ? <><td className="num">{fmt.money(y.netIncome)}</td><td className="num">{fmt.money(y.avgEquity)}</td></> : <><td className="num">{fmt.money(y.nopat)}</td><td className="num">{fmt.money(y.investedCapital)}</td></>}
-                <td className="num">{ok(y[key]) ? fmt.pct1(y[key]) : <span className="muted" title={y.unreliable}>not shown</span>}</td>
+                <td className="num">{ok(y[key]) ? <>{fmt.pct1(y[key])}{y.note ? "†" : ""}</> : <span className="muted" title={y.unreliable}>not shown</span>}</td>
                 {!fin && <td className="num">{fmt.pct0(y.taxRate)}{y.taxSource === "fallback" ? "*" : ""}</td>}
               </tr>
             ))}
@@ -296,8 +298,9 @@ function Numbers({ n }) {
         </table>
       </div>
       {s?.skipped.length > 0 && <ul className="muted">{s.skipped.map((x) => <li key={x.year}>Fiscal {x.year} not shown: {x.why}.</li>)}</ul>}
+      {n.returns.years.some((y) => y.note) && <ul className="muted">{n.returns.years.filter((y) => y.note).map((y) => <li key={y.end}>† Fiscal {y.fiscalYear} {y.note}.</li>)}</ul>}
       {!fin && n.returns.years.some((y) => y.taxSource === "fallback") && <p className="muted">* The effective tax rate was missing or distorted that year, so 21% is used.</p>}
-      {!fin && <p className="muted">NOPAT is operating income after tax (effective rate, kept between 0% and 35%). Invested capital is equity plus debt plus operating lease liabilities, minus cash and short-term investments, averaged over the start and end of the year.</p>}
+      {!fin && <p className="muted">NOPAT is operating income after tax (effective rate, kept between 0% and 35%). Invested capital is equity plus debt plus operating lease liabilities, minus cash and short-term investments, averaged over the start and end of the year.{n.returns.years.some((y) => y.leaseInterest > 0) ? ` Because leases count as capital, the interest part of lease cost (start-of-year lease liabilities × a ${fmt.pct1(n.leaseDebtCost)} pre-tax cost of debt) is added back to operating income.` : ""}</p>}
 
       <h3 className="section-label">Margins</h3>
       <ul className="moat-lines">
@@ -322,6 +325,8 @@ function Numbers({ n }) {
           </tbody>
         </table>
       </div>
+
+      {n.margins.grossFixes?.length > 0 && <p className="muted">Gross margin is revenue minus cost of sales ({n.margins.grossTag}) every year. {n.margins.grossFixes.map((f) => `Fiscal ${f.fiscalYear}'s filing tagged a different gross profit figure (${fmt.pct1(f.stored)}); on the same definition it's ${fmt.pct1(f.used)}.`).join(" ")}</p>}
 
       <h3 className="section-label">Pricing power</h3>
       <p>{n.pricing.available ? n.pricing.text : `Can't be checked: ${n.pricing.why}.`}</p>

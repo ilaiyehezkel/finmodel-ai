@@ -11,7 +11,9 @@ if Opus is configured).
 |---|---|---|
 | safety | Haiku | the safety screen on every chat message |
 | promise-filter | Haiku | dropping filing passages that aren't promises |
+| promise-proxy | Haiku | reading incentive pay goals and results from proxy statements |
 | moat-filter | Haiku | keeping 10-K sentences with concrete evidence for the Moat page |
+| moat-verify | Haiku | checking each moat quote shows its type is present or weakening |
 | chat-simple | Haiku | short definitional questions in Build mode |
 | learn-short | Haiku | short Learn questions, gentle feedback on a wrong practice answer |
 | engine-extract | Haiku → Sonnet | DCF/LBO/unit economics/cap table assumptions (JSON) |
