@@ -11,6 +11,7 @@ if Opus is configured).
 |---|---|---|
 | safety | Haiku | the safety screen on every chat message |
 | promise-filter | Haiku | dropping filing passages that aren't promises |
+| moat-filter | Haiku | keeping 10-K sentences with concrete evidence for the Moat page |
 | chat-simple | Haiku | short definitional questions in Build mode |
 | learn-short | Haiku | short Learn questions, gentle feedback on a wrong practice answer |
 | engine-extract | Haiku → Sonnet | DCF/LBO/unit economics/cap table assumptions (JSON) |
@@ -22,6 +23,7 @@ if Opus is configured).
 | model-question | Sonnet | typed questions about a model or lesson |
 | learn-lesson, learn-explain | Sonnet | Learn lessons and "Explain that differently" |
 | promise-explain | Sonnet | one-time-item explanations for missed promises |
+| moat-extract | Sonnet | sorting that evidence by moat type, for or against, with word-for-word quotes |
 
 **Escalation.** Haiku → Sonnet tasks retry once on Sonnet when Haiku's answer
 fails the existing checks: JSON the engine accepts (engine-extract), a

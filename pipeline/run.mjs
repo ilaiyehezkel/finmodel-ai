@@ -32,6 +32,9 @@ import { estimateStorage } from "../lib/market/estimate.js";
 import { readFileSync } from "node:fs";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
 import { methodFit } from "../lib/valuation/fit.js";
+import { moatExtras, fyRowsFromPeriods } from "../lib/valuation/moat.js";
+import { EXTRAS_KEY, computeNumbers, saveNumbers } from "../lib/valuation/moatStore.js";
+import { writeExcerpts } from "../lib/valuation/promiseStore.js";
 import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings, olderPagesToCheck, pickVerifiedPredecessor } from "../lib/market/successors.js";
 
 // Manual predecessor links (always used; automatic detection fills the gaps).
@@ -210,6 +213,9 @@ async function processCompany(sec, listing, getFacts) {
   }
 
   extracted.sharesOutstanding = await sharesForMarketCap(sec, listing, sub, extracted);
+  // Figures the Moat page needs beyond the financials table (small; the
+  // company facts themselves aren't kept).
+  const moat = cf ? moatExtras(cf) : null;
   const publicFloat = latestPublicFloat(cf);
 
   return {
@@ -219,8 +225,31 @@ async function processCompany(sec, listing, getFacts) {
       fund: fundamentalsFrom(extracted, cls.isFinancial),
       status: filingStatus({ lastPeriodEnd: cls.lastPeriodEnd, fiscalYearEnd: cls.fiscalYearEnd }),
       filings: recentFilings(sub, REFRESH_FORMS).slice(0, 20),
+      moatExtras: moat,
     },
   };
+}
+
+// Moat page numbers for companies that filed a new 10-K: recomputed now,
+// and their filing evidence marked for a refresh the next time someone
+// opens the page. Runs after prices so the cost of capital uses fresh metrics.
+async function refreshMoat(store, companies, tenKs) {
+  let n = 0;
+  for (const c of companies) {
+    const t = tenKs.get(c.cik);
+    if (!t || !c.moatExtras) continue;
+    try {
+      await writeExcerpts(store.sb, c.cik, [{ source_key: EXTRAS_KEY(t.accession), kind: "moat", source: c.moatExtras }]);
+      const { data: metrics } = await store.sb.from("company_metrics").select("*").eq("cik", c.cik).maybeSingle();
+      const co = { cik: c.cik, ticker: c.ticker, industry: c.cls.industry, sector: c.cls.sector, is_financial: c.cls.isFinancial };
+      const numbers = computeNumbers(co, { fy: fyRowsFromPeriods(c.extracted.periods), extras: c.moatExtras, metrics, tenK: t });
+      await saveNumbers(store.sb, co, numbers, { markStale: true });
+      n++;
+    } catch (err) {
+      recordError("moat", c.ticker, err);
+    }
+  }
+  return n;
 }
 
 async function saveCompanies(store, batch) {
@@ -533,10 +562,13 @@ async function runNightly() {
   await syncSectorOverrides(store, all);
   await store.replaceSectorStats(statsRows(all));
   const flagged = await updateOverdueFlags(store, all);
+  const tenKs = new Map(newFilings.filter((f) => f.form === "10-K" || f.form === "10-K/A").map((f) => [f.cik, f]));
+  const moatRefreshed = await refreshMoat(store, included, tenKs);
+  if (moatRefreshed) log(`Moat numbers refreshed for ${moatRefreshed} companies with a new 10-K`);
 
   await store.finishRun(runId, {
     ...finalStatus(included.length),
-    details: { dates, processedThrough, pending, filers: changed.size, priced: all.length, overdueFlagsChanged: flagged },
+    details: { dates, processedThrough, pending, filers: changed.size, priced: all.length, overdueFlagsChanged: flagged, moatRefreshed },
   });
 }
 

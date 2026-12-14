@@ -1,0 +1,102 @@
+import { NextResponse } from "next/server";
+import { valuationBlocked } from "../../../../lib/valuationGate";
+import { agreementRequired } from "../../../../lib/legalServer";
+import { getSupabaseServerClient } from "../../../../lib/supabase/server";
+import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
+import { cleanQuery } from "../../../../lib/valuation/data";
+import { adminClient, latestTenK, readMoatRow, loadNumbers, runEvidence, evidenceStale } from "../../../../lib/valuation/moatStore";
+import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../lib/ai";
+
+// The Moat page for one company.
+//   GET  ?ticker=X     the numbers (code only, computed when missing or
+//                      older than the latest 10-K), the stored filing
+//                      evidence, and whether it needs a refresh. No AI.
+//   POST { ticker }    reads the filings. The first read uses one daily AI
+//                      message; a refresh after a new 10-K doesn't.
+// Same gates as every valuation route: signed in and on the allowlist; reading
+// filings also needs the terms accepted. Results are stored with the secret
+// key only, so users can never write evidence themselves.
+export const maxDuration = 300;
+
+const LIMIT_TEXT = `You've used all ${DAILY_MESSAGE_LIMIT} of today's AI messages. Reading the filings uses one. Your allowance resets at midnight UTC.`;
+
+async function findCompany(supabase, ticker) {
+  const t = cleanQuery(ticker).toUpperCase().replace(/\./g, "-");
+  if (!t) return null;
+  const { data, error } = await supabase.from("companies").select("cik, ticker, name, industry, sector, is_financial").eq("ticker", t).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+// Evidence for the browser: without run costs and timings.
+function clientEvidence(e) {
+  if (!e) return null;
+  const { cost, seconds, ...rest } = e;
+  return rest;
+}
+
+export async function GET(req) {
+  const supabase = getSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Please sign in to see the moat page." }, { status: 401 });
+  const notAllowed = await valuationBlocked(supabase, user);
+  if (notAllowed) return notAllowed;
+  try {
+    const company = await findCompany(supabase, new URL(req.url).searchParams.get("ticker"));
+    if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const db = adminClient();
+    const [tenK, row] = await Promise.all([latestTenK(db, company.cik), readMoatRow(db, company.cik)]);
+    const numbers = await loadNumbers(company, { reader: supabase, db, tenK, row });
+    return NextResponse.json({ numbers, evidence: clientEvidence(row?.evidence), stale: evidenceStale(row, tenK), latestTenK: tenK });
+  } catch {
+    return NextResponse.json({ error: "Couldn't load the moat page. Please try again." }, { status: 500 });
+  }
+}
+
+export async function POST(req) {
+  const supabase = getSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Please sign in to read the filings." }, { status: 401 });
+  const notAllowed = await valuationBlocked(supabase, user);
+  if (notAllowed) return notAllowed;
+  const blocked = await agreementRequired(supabase, user);
+  if (blocked) return blocked;
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+  try {
+    const company = await findCompany(supabase, body?.ticker);
+    if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const db = adminClient();
+    if (!process.env.ANTHROPIC_API_KEY || !process.env.SEC_USER_AGENT || !db) {
+      return NextResponse.json({ error: "Reading filings isn't available right now." }, { status: 503 });
+    }
+    const [tenK, row] = await Promise.all([latestTenK(db, company.cik), readMoatRow(db, company.cik)]);
+    const stale = evidenceStale(row, tenK);
+    if (row?.evidence && !stale) return NextResponse.json({ evidence: clientEvidence(row.evidence), stale: false });
+
+    const paused = await aiGate("moat-extract", { what: "Reading filings for the moat page" });
+    if (paused) return NextResponse.json({ evidence: clientEvidence(row?.evidence), stale, error: paused.message, aiUnavailable: true }, { status: row?.evidence ? 200 : 503 });
+
+    // A refresh after a new 10-K is FinModel's upkeep, not the user's request.
+    const charge = !row?.evidence;
+    if (charge) {
+      const usage = await consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT);
+      if (!usage.allowed) return NextResponse.json({ error: LIMIT_TEXT, limitReached: true }, { status: 429 });
+    }
+    try {
+      const evidence = await runEvidence(company, { db });
+      return NextResponse.json({ evidence: clientEvidence(evidence), stale: false });
+    } catch (err) {
+      if (charge) await refundMessage(user.id);
+      if (isAIUnavailable(err) || isAIPaused(err)) return NextResponse.json({ error: err.message, aiUnavailable: true }, { status: 503 });
+      throw err;
+    }
+  } catch (err) {
+    if (err?.name === "EvidenceIncomplete") return NextResponse.json({ error: "The AI service didn't answer for part of the read, so nothing was saved. Please try again later." }, { status: 502 });
+    return NextResponse.json({ error: "Couldn't read the filings. Please try again." }, { status: 500 });
+  }
+}

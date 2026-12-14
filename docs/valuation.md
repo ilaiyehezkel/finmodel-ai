@@ -617,3 +617,56 @@ and allowlist gate as every valuation route, no daily message used).
   share sales, insider purchases, sales to cover, the "to cover" industry term)
   and still blocks recommendations.
 - Print for tickers: `node --env-file=.env.local scripts/run-capital.mjs AAPL META`.
+
+## Moat page
+
+`/valuation/moat` collects evidence for and against a durable competitive
+advantage. FinModel never says whether a company has one: "wide moat",
+"narrow moat" and "no moat" are banned everywhere except the user's own view
+(`lib/valuation/moatViews.js`; enforced by `lib/valuation/moat.test.js`).
+
+**Numbers** (`lib/valuation/moat.js`, code only). Fiscal years from the
+financials table; pretax income, R&D, operating lease liabilities,
+acquisitions and goodwill from the SEC company facts, cached per 10-K in
+guidance_excerpts (`mx1:<accession>`).
+- ROIC = NOPAT ÷ average invested capital. NOPAT = operating income × (1 −
+  tax rate); the effective rate is clamped to 0–35%, or 21% when missing or
+  distorted (pretax loss, or a raw rate below −10% or above 60%). Invested
+  capital = equity + debt + operating lease liabilities − cash − short-term
+  investments, averaged over the start and end of the year.
+- Compared with today's cost of capital (`discountRates`, Damodaran) for every
+  year. Banks and insurers: return on equity against the cost of equity.
+- A year is left out, with the reason, when operating income or a balance
+  sheet figure is missing, debt is reported at one end of the year only,
+  invested capital is negative, or acquisitions (cash paid or the rise in
+  goodwill) exceed 25% of starting invested capital. Negative equity is
+  explained.
+- Margins: average, range, standard deviation, trend (least-squares slope)
+  and the industry median from sector_stats (latest twelve months).
+- Pricing power: gross margin (operating margin when gross profit isn't
+  reported) in the fiscal years ending 2021, 2022 and 2023. Steady: within
+  1.5 points and 15% of the 2021 level; fell: more than 4 points or 40%.
+- Three headline facts: years return beat its hurdle, the operating margin
+  range, and pricing power.
+
+**Evidence** (`lib/valuation/moatEvidence.js`, `moatStore.js`). The latest
+three 10-Ks. Business, Risk Factors and MD&A of each (headings on their own
+line; the whole document when those come to under 80,000 characters), split
+into sentences and screened by keyword. Haiku (moat-filter) keeps concrete
+evidence; Sonnet (moat-extract, effort low) sorts it by type and side with a
+quote, checked word for word in code (at least 8 words). Older 10-Ks read
+only sentences the latest one no longer has. Latest evidence is marked new
+or "also in" an earlier 10-K, ignoring changed numbers. Per filing results are
+cached (`mev2:<accession>`); the combined result is in moat_results
+(service role only). The first read uses one daily AI message; a refresh
+after a new 10-K doesn't.
+
+**Updates.** The nightly pipeline recomputes the numbers for companies that
+filed a 10-K and sets `evidence_stale`; the page reads the new filing the
+next time someone opens it. **Views**: moat_views (own rows, allowlist),
+with the 10-K filing date at save time so the page can say when a newer
+10-K is out.
+
+`scripts/run-moat.mjs TICKERS [--json=dir] [--numbers-only] [--yes]` prints
+everything and stops before reading filings if the estimated AI cost is
+over $1.
