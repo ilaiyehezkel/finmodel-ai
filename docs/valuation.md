@@ -352,7 +352,10 @@ different from its sector, so (`lib/valuation/peers.js`):
 - Peers then come from the first of these with at least **5** valid companies, excluding
   the company itself:
   1. a hand-picked group in `lib/valuation/peerGroups.js` that lists the company or its
-     industry (payment networks and processors; freight railroads);
+     industry (payment networks and processors; warehouse clubs and discount
+     stores; software companies; freight railroads). Valuation multiples use
+     a group only when it has at least 5 valid peers; the Moat page's lower
+     minimum (3, for industry margin medians) doesn't apply here;
   2. companies with the same 4-digit SIC code;
   3. companies in the same 3-digit SIC group.
 - Percentiles are computed on the fly from the latest nightly values. The result page shows
@@ -404,7 +407,7 @@ missed counts on the page; one score covers both. Growth words become ranges
 **Ten years.** With fewer than 8 measurable promises (a target, or an event
 with a deadline) in five years, steps 1–3 run again over ten years; promises
 made before the five-year cutoff are `older` and weigh half in the score.
-8-K Item 5.02 filings are read in code (`namesNewCeo`, cached `ceo1:`); a
+8-K Item 5.02 filings are read in code (`namesNewCeo`, cached `ceo4:`); a
 promise made before the latest CEO change is marked `previousCeo`. When
 there's not enough to score, `dataReason` says why (e.g. few earnings
 releases with any checkable target: "gives most of its outlook on earnings
@@ -679,7 +682,8 @@ guidance_excerpts (`mx1:<accession>`).
   and the peer median (latest twelve months) over the valuation peer group:
   the hand-picked group in `peerGroups.js`, else the industry, else the
   sector when the industry has fewer than 3 companies. Only peers with over
-  $1B of revenue count; the page lists them.
+  $1B of revenue count; the page lists them. No peer gross margin is shown
+  when the company itself doesn't report gross profit.
 - Pricing power: gross margin (operating margin when gross profit isn't
   reported) in the fiscal years ending 2021, 2022 and 2023. Steady: within
   1.5 points and 15% of the 2021 level; fell: more than 4 points or 40%.
@@ -695,7 +699,10 @@ quote, checked word for word in code (at least 8 words). Table rows are
 dropped in code before any AI. Haiku (moat-verify) then checks each quote
 on its own: does it show this type is present or weakening? Revenue growth
 alone, unrelated tax or legal matters and quotes that fit another type are
-dropped, and the counts are logged. When a 10-K files its annual report as
+dropped, and the counts are logged. In code, reported growth in subscribers,
+users, customers, volume or sales (a figure or "grew", "increased") is
+dropped unless the quote also mentions retention, renewal, contracts or
+switching (`growthOnly`), including in evidence saved before this rule. When a 10-K files its annual report as
 Exhibit 13 (found by document type in the filing's index headers), that
 exhibit is read too. Older 10-Ks read
 only sentences the latest one no longer has. Latest evidence is marked new
