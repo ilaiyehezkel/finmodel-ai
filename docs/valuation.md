@@ -464,6 +464,16 @@ structured outputs (JSON schema).
   expected to be available in December 2017 and calendar year 2018,
   respectively" becomes two promises, each with its own `item` and deadline,
   when the names and dates pair up. Evidence passages must name the item.
+- **One promise per multi-year program** (`mergePrograms`): statements about a
+  program (capital return, buyback, savings…) running a year or more, with
+  the same deadline month and either the same program name ("capital return
+  program") or the same dollar target, are one promise; the earliest with a
+  target stays and the others are its repeats. AAPL's "$300 billion by the end
+  of March 2019" and "execute its capital return program by the end of March
+  2019" are one. Such a program is Kept only when a filing says it was
+  completed (or gives a total at or above the target); Missed or Partly kept
+  need a filing from after the deadline. Progress partway is Can't verify
+  (`programOutcome`).
 
 **Checking.** Measurable promises on stored metrics (revenue, revenue growth,
 gross and operating margin, operating and net income, diluted EPS, EPS growth,
