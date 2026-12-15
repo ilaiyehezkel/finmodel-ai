@@ -30,6 +30,7 @@
   "devDependencies": {
     "eslint": "^8",
     "eslint-config-next": "14.2.5",
+    "hyparquet-writer": "^0.18.9",
     "hyperformula": "^3.5.0"
   }
 }

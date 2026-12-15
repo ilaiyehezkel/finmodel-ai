@@ -756,3 +756,5 @@ with the 10-K filing date at save time so the page can say when a newer
 `scripts/run-moat.mjs TICKERS [--json=dir] [--numbers-only] [--yes]` prints
 everything and stops before reading filings if the estimated AI cost is
 over $1.
+
+The tracker's history, point-in-time scores, accuracy check and export are described in `docs/dataset.md`.
