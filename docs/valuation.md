@@ -407,8 +407,11 @@ missed counts on the page; one score covers both. Growth words become ranges
 **Ten years.** With fewer than 8 measurable promises (a target, or an event
 with a deadline) in five years, steps 1–3 run again over ten years; promises
 made before the five-year cutoff are `older` and weigh half in the score.
-8-K Item 5.02 filings are read in code (`namesNewCeo`, cached `ceo4:`); a
-promise made before the latest CEO change is marked `previousCeo`. When
+8-K Item 5.02 filings are read in code (`ceoChange`, cached `ceo5:`). The
+change is dated when the new CEO takes over ("effective January 1, 2021"),
+not when it was announced; 8-Ks repeating the same start date count once. A
+promise made before the latest CEO who has already taken over is marked
+`previousCeo`. When
 there's not enough to score, `dataReason` says why (e.g. few earnings
 releases with any checkable target: "gives most of its outlook on earnings
 calls, which FinModel can't read").
@@ -450,6 +453,17 @@ structured outputs (JSON schema).
   stock, "net repurchases" or "net buybacks" get `net: true`.
 - A target with "approximately", "about", "around", "roughly" or "~" right
   before it (or inside it) gets `approx: true`.
+- Estimates of amounts owed are not goals: tax payments or liabilities,
+  litigation, settlements, fines, milestone or contingent payments (KO's
+  "approximately $5.9 billion" tax payment). Tax rate guidance stays, and so
+  does a figure that only excludes such an item ("free cash flow excluding the
+  fairlife contingent consideration payment").
+- "Will complete the previous $210 billion authorization": finishing a buyback
+  program, so it has no dollar target.
+- **One promise per item** (`splitRespectively`): "HomePod and AirPower …
+  expected to be available in December 2017 and calendar year 2018,
+  respectively" becomes two promises, each with its own `item` and deadline,
+  when the names and dates pair up. Evidence passages must name the item.
 
 **Checking.** Measurable promises on stored metrics (revenue, revenue growth,
 gross and operating margin, operating and net income, diluted EPS, EPS growth,
@@ -462,7 +476,19 @@ months of its deadline), ranked by shared words, and must quote its evidence
 word for word; invalid quotes are dropped. A numeric actual must come from
 `actual_text` inside a valid evidence quote, and is then scored with the same
 numeric rules (the AI's verdict is ignored for numbers). Qualitative promises
-need valid evidence for Kept, Partly kept or Missed; silence is Can't verify.
+need valid evidence for Kept, Partly kept or Missed; silence is Can't verify,
+with one exception: a product split out of a sentence that promised several,
+more than a year past its date, that no filing in the next two years mentions
+again while at least two of them report other launches, is Missed
+(`silentLaunch`; AAPL's AirPower). A result whose only evidence repeats the
+goal ("as we maintain our target of reaching a net cash neutral position") is
+Can't verify (`restatedOnly`).
+
+The AI's answer is cached per promise (`pmm1:<hash>`), keyed on the
+instructions, the promise and its candidate passages, so other promises
+coming, going or moving between batches never change it. Only promises
+without a cached answer are sent, in batches; one left out of a reply isn't
+cached and is asked again next run.
 
 **Status rules** (`RULES` in `promises.js`):
 

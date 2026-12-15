@@ -93,7 +93,7 @@ for (const t of tickers) {
   console.log("  Breakdown:");
   for (const l of sc.lines) console.log(`    · ${l}`);
   const groups = groupCounts(r.promises);
-  console.log(`  Read ${r.years} years (${r.filingsRead} filings). CEO changes: ${(r.ceoChanges || []).map((c) => c.filed).join(", ") || "none found"}.`);
+  console.log(`  Read ${r.years} years (${r.filingsRead} filings). CEO changes: ${(r.ceoChanges || []).map((c) => `took over ${c.effective} (announced ${c.filed})`).join(", ") || "none found"}.`);
   for (const g of Object.values(groups)) console.log(`  ${g.label}: ${groupLine(g)} (${g.total} in all, ${g["cant-verify"]} can't verify)`);
   if (r.dataReason) console.log(`  Not enough data: ${r.dataReason}`);
   const lists = mainLists(r.promises);
