@@ -458,6 +458,15 @@ structured outputs (JSON schema).
   "approximately $5.9 billion" tax payment). Tax rate guidance stays, and so
   does a figure that only excludes such an item ("free cash flow excluding the
   fairlife contingent consideration payment").
+- A company-level dollar target (capex, revenue, income, cash flow, buybacks,
+  debt…) between $1,000 and $1 million with no scale word is in millions
+  (`scaleAssumed`): COST's "$5,000" of capex in a filing reporting in millions.
+- A quote that starts mid-sentence ("which we expect to begin launching…") is
+  widened to the start of its sentence in the passage (`widenQuote`), so it
+  says what was promised.
+- Launches and other events keep `updates`: later passages that name them
+  and say they were delayed, cancelled, not done yet or now expected in a
+  later year (`eventUpdates`, code only), for the point-in-time scores.
 - "Will complete the previous $210 billion authorization": finishing a buyback
   program, so it has no dollar target.
 - **One promise per item** (`splitRespectively`): "HomePod and AirPower …

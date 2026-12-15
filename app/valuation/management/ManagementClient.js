@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { METRICS, STATUS, STATUS_ORDER, targetText, deadlineText, gapText, statusNote, formatValue, chainText, compactTarget, cantVerifyNote, originalJudgement,
   trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE, GROUPS, promiseGroup, groupCounts, groupLine, dataReason } from "../../../lib/valuation/promises";
 import { VIEW_LABELS, loadView, saveView, MAX_NOTES, MAX_PROMISE_NOTE } from "../../../lib/valuation/managementViews";
+import { overdueUnconfirmed } from "../../../lib/valuation/dataset";
 import { getSupabaseBrowserClient } from "../../../lib/supabase/client";
 import { useAgreement } from "../../components/Agreement";
 import CompanySearch, { CommandPalette } from "../components/CompanySearch";
@@ -227,6 +228,7 @@ export function Overview({ result, stale, running, onRun, runError }) {
   const rev = revisionLine(result.record);
   const groups = groupCounts(result.promises);
   const reason = result.dataReason ?? dataReason(result.name, result.promises);
+  const overdue = overdueUnconfirmed(result.promises, new Date().toISOString().slice(0, 10));
   return (
     <section className="mt-overview">
       <div className="mt-score" aria-label="Track record score">
@@ -251,6 +253,13 @@ export function Overview({ result, stale, running, onRun, runError }) {
           {Object.entries(groups).map(([k, g]) => <div key={k}><dt>{g.label}</dt><dd>{groupLine(g)}</dd></div>)}
         </dl>
         <p className="muted mt-line">One score covers both groups.{score.counts.older ? ` There were too few recent promises, so promises from up to ten years ago are included at half weight.` : ""}</p>
+        {overdue.n > 0 && (
+          <p className="mt-line muted">
+            {overdue.n - overdue.withUpdate > 0 ? `${overdue.n - overdue.withUpdate} overdue with no update in the filings` : ""}
+            {overdue.withUpdate > 0 ? `${overdue.n - overdue.withUpdate > 0 ? "; " : ""}${overdue.withUpdate} overdue where a later filing mentions a delay but not the result` : ""}
+            . Not counted in the score: silence is never a miss.
+          </p>
+        )}
         {acc && <p className="mt-line">{acc}</p>}
         {rev && <p className="mt-line">{rev}</p>}
         <details className="mt-breakdown">

@@ -85,16 +85,28 @@ The score each quarter end would have shown using only what was public then.
 | coverage_start | Oldest filing the run read. Quarters soon after it rest on few promises. |
 | as_of | The quarter end. |
 | score, band | The score and band on that date (empty: not enough results yet). |
-| resolved, kept, partly, missed | Results public by that date. |
+| resolved, kept, partly, missed | Results as of that date: reported by then, plus overdue launches and other events a filing had already said were late (below). |
+| missed_overdue | Of the missed, launches and other events past their deadline plus one quarter, without their result public yet, that a filing public by then said were delayed, pushed to a later date, cancelled or not done yet. The reported result replaces this from its date on. |
+| overdue_unconfirmed | Launches and other events past their deadline plus one quarter with nothing public either way. Not in the score: silence is never a miss. Events the tracker judged can't verify are always here once overdue, never missed. |
 | promises_known | Promises made in filings public by that date (within the run's 5 or 10 year look-back from that date). |
 | awaiting_result | Of those, promises whose deadline had passed but whose result wasn't public yet. |
 
 Rules: a promise counts from the filing date of the filing that made it. Its
-result counts from `result_public_date` (below). Guidance given after the
+result counts from `result_public_date` (below). A launch or other event
+whose deadline plus one quarter has passed without its result public counts
+as missed only if a filing public by then said it was delayed, pushed to a
+later date, cancelled or not done yet (`updates`, found in code when the
+tracker runs: a later passage that names the event and says so, or gives a
+later year than promised). Otherwise it is overdue, unconfirmed and stays out
+of the score. If the tracker's final judgment is can't verify, it is
+unconfirmed at every date. Financial figures wait for the filing reporting
+the period. Guidance given after the
 date is left out of a chain. "More than five years old" (half weight) is
 measured from the date. The judgments themselves come from the run (its
 rules and cached AI answers); only what was public decides what's included.
-On the day a run was computed, its as-of score equals the live score.
+On the day a run was computed, its as-of score equals the live score (apart
+from late events a filing had already flagged whose result came out after
+the run's latest reported period).
 
 ## `promises`
 
@@ -133,7 +145,7 @@ On the day a run was computed, its as-of score equals the live score.
 | actual_value | The result as a number (same units as the target). |
 | actual_text | The result as written in the filing. |
 | actual_source | `sec-data` or `filing`. |
-| result_public_date | When the result became public: the latest filing date among the evidence it rests on. Empty when there's no result. |
+| result_public_date | When the result became public: for a figure, the filing whose quote holds it (or the filing behind the SEC figure); otherwise the earliest piece of evidence. Empty when there's no result. |
 | result_date_estimated | True when the filing date of an SEC figure wasn't recorded and the deadline plus 90 days was used instead (the longest 10-K deadline, so never too early). |
 | evidence_quote, evidence_url, evidence_filed | The first piece of evidence: the quote (or the SEC figure's description), a link, its filing date. |
 | evidence_count | Pieces of evidence. |
@@ -166,7 +178,11 @@ period ended.
 run at the current tracker version, taking one company at a time and rotating
 through category × status groups so no company or group swamps it. Reviews
 are made on `/admin/accuracy` (admin allowlist only): Correct, Wrong status,
-Wrong number, Not a real promise, and a note. The page shows the error rate
+Wrong number, Not a real promise, and a note. A new sample keeps verdicts
+already given in earlier samples (or `--carry-from=<sample>`), matched by
+promise ID, when the promise's status and actual are unchanged; those count
+in the error rates and aren't shown for review again (the page hides reviewed
+promises unless asked). The page shows the error rate
 (any verdict but Correct) overall and by category, confidence label and
 status, with a 95% Wilson range.
 
@@ -176,8 +192,10 @@ Based on real runs (AI calls are logged in `ai_calls`):
 
 - A fresh run read 72 TSLA filings (five years, including proxies and 8-Ks)
   for **$0.065** in 103 seconds; a fresh ten-year AAPL extraction cost $0.045
-  plus about $0.02 for explanations. The tracker's built-in estimate is about
-  5× higher than what runs actually cost.
+  plus about $0.02 for explanations. The tracker's built-in estimate
+  (`TRACKER_ESTIMATE`) now uses these measured rates.
+- Fresh five-year runs since then: AMZN $0.064 (103 s), DIS $0.086 (122 s),
+  JPM $0.065 (111 s).
 - All tracker AI spend since logging began (Dec 13–15, 7 companies, with many
   reruns while the rules changed) was about $2.3, or $0.33 a company: a
   ceiling, not a typical cost.

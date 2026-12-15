@@ -84,7 +84,9 @@ export default function AccuracyClient() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [sample, setSample] = useState(null);
-  const [onlyOpen, setOnlyOpen] = useState(false);
+  // Reviewed promises (including verdicts carried over from an earlier
+  // sample) are hidden unless asked for.
+  const [showReviewed, setShowReviewed] = useState(false);
   const load = useCallback((name) => {
     fetch(`/api/admin/accuracy${name ? `?sample=${encodeURIComponent(name)}` : ""}`)
       .then(async (res) => {
@@ -103,7 +105,7 @@ export default function AccuracyClient() {
   if (!data) return <p className="muted">Loading…</p>;
   if (!data.sample) return <p className="muted">No sample yet. Create one with scripts/sample-accuracy.mjs --save.</p>;
   const { rates } = data;
-  const items = onlyOpen ? data.items.filter((i) => !i.review) : data.items;
+  const items = showReviewed ? data.items : data.items.filter((i) => !i.review);
   return (
     <div>
       <h1>Accuracy check</h1>
@@ -120,7 +122,8 @@ export default function AccuracyClient() {
       <Rates title="Category" groups={Object.fromEntries(Object.entries(rates.byCategory).map(([k, v]) => [k === "goals" ? "Growth and strategy goals" : "Financial guidance", v]))} />
       <Rates title="Status" groups={rates.byStatus} />
       <h2>Promises</h2>
-      <label><input type="checkbox" checked={onlyOpen} onChange={(e) => setOnlyOpen(e.target.checked)} /> Only not yet reviewed</label>
+      <p className="muted">{data.items.length - rates.reviewed} left to review.</p>
+      <label><input type="checkbox" checked={showReviewed} onChange={(e) => setShowReviewed(e.target.checked)} /> Also show reviewed promises</label>
       <div style={{ marginTop: 12 }}>
         {items.map((i) => <Item key={i.id} item={i} onSaved={onSaved} />)}
       </div>

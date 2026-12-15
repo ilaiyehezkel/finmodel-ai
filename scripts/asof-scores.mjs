@@ -21,9 +21,9 @@ for (const t of tickers) {
   const filedOf = await filedLookup(db, [r]);
   const rows = asOfRows(r, { id: run.id, computedAt: run.computedAt, filedOf }, { from: since });
   console.log(`${t} — tracker version ${r.version}, computed ${String(run.computedAt).slice(0, 10)}, filings from ${r.firstFiled} (${r.years} years)`);
-  console.log("  as of        score  band            resolved (kept/partly/missed)  promises known  awaiting result");
+  console.log("  as of        score  band              kept  partly  missed (flagged late)  overdue, unconfirmed  promises  awaiting");
   for (const x of rows) {
-    console.log(`  ${x.as_of}   ${x.score == null ? "  —" : String(x.score).padStart(3)}    ${(x.band || "not enough data").padEnd(16)}${String(x.resolved).padStart(3)} (${x.kept}/${x.partly}/${x.missed})${" ".repeat(19 - `${x.kept}/${x.partly}/${x.missed}`.length)}${String(x.promises_known).padStart(5)}${String(x.awaiting_result).padStart(17)}`);
+    console.log(`  ${x.as_of}   ${x.score == null ? "  —" : String(x.score).padStart(3)}    ${(x.band || "not enough data").padEnd(16)} ${String(x.kept).padStart(5)}  ${String(x.partly).padStart(6)}  ${String(x.missed).padStart(6)} (${x.missed_overdue})${" ".repeat(Math.max(1, 14 - String(x.missed_overdue).length))}${String(x.overdue_unconfirmed).padStart(7)}${" ".repeat(14)}${String(x.promises_known).padStart(8)}  ${String(x.awaiting_result).padStart(8)}`);
   }
   console.log("");
 }

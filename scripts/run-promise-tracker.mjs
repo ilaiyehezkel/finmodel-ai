@@ -18,6 +18,8 @@ const tickers = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const jsonDir = (process.argv.find((a) => a.startsWith("--json=")) || "").split("=")[1] || null;
 const examples = Number((process.argv.find((a) => a.startsWith("--examples=")) || "--examples=3").split("=")[1]);
 const compare = process.argv.includes("--compare");
+// --years=5: read five years only (no ten-year extension).
+const maxYears = Number((process.argv.find((a) => a.startsWith("--years=")) || "").split("=")[1]) || undefined;
 const chainArg = (process.argv.find((a) => a.startsWith("--chain=")) || "").split("=")[1] || null;
 const db = adminClient();
 if (!db) throw new Error("Supabase service access is not configured.");
@@ -55,7 +57,7 @@ const LIMIT = 1;
     const { data: co } = await db.from("companies").select("cik, ticker, name, fiscal_year_end").eq("ticker", t.toUpperCase()).maybeSingle();
     if (!co) continue;
     const { data: saved } = await db.from("management_promises").select("result").eq("cik", co.cik).maybeSingle();
-    const few = !saved?.result?.promises || saved.result.promises.filter((p) => p.target || (isEventPromise(p) && p.deadline)).length < MIN_MEASURABLE;
+    const few = maxYears !== 5 && (!saved?.result?.promises || saved.result.promises.filter((p) => p.target || (isEventPromise(p) && p.deadline)).length < MIN_MEASURABLE);
     const e = await estimateTracker(co, { db, years: few ? EXTENDED_YEARS : undefined });
     total += e.usd;
     parts.push(`${co.ticker} $${e.usd.toFixed(2)} (${e.toRead} of ${e.filings} filings to read${few ? ", ten years" : ""}, ${e.proxies} proxy statements, ${e.investor} other 8-Ks to screen)`);
@@ -77,9 +79,9 @@ for (const t of tickers) {
   let before = null;
   try {
     if (compare) {
-      before = await runTracker(co, { db, legacyEvidence: true, log: (m) => console.log(`  · (old evidence) ${m}`) });
+      before = await runTracker(co, { maxYears, db, legacyEvidence: true, log: (m) => console.log(`  · (old evidence) ${m}`) });
     }
-    r = await runTracker(co, { db, log: (m) => console.log(`  · ${m}`) });
+    r = await runTracker(co, { maxYears, db, log: (m) => console.log(`  · ${m}`) });
   } catch (err) {
     console.log(`  ✗ ${err.message}\n`);
     process.exitCode = 1;
