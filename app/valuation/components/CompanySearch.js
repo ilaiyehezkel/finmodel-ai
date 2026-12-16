@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import useDialogFocus from "../../components/useDialogFocus";
 import { AnimatePresence, motion } from "framer-motion";
 import { money } from "../../../lib/valuation/wording";
 
@@ -103,6 +104,9 @@ export default function CompanySearch({ onSelect, autoFocus = false, size = "nor
 export function CommandPalette({ onSelect }) {
   const [open, setOpen] = useState(false);
   const inputRef = useRef(null);
+  const boxRef = useRef(null);
+  const close = useCallback(() => setOpen(false), []);
+  useDialogFocus(boxRef, close, open);
   useEffect(() => {
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen((o) => !o); }
@@ -116,7 +120,7 @@ export function CommandPalette({ onSelect }) {
       {open && (
         <motion.div className="palette-overlay" onMouseDown={() => setOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           <motion.div
-            className="palette" role="dialog" aria-modal="true" aria-label="Search companies"
+            ref={boxRef} className="palette" role="dialog" aria-modal="true" aria-label="Search companies"
             onMouseDown={(e) => e.stopPropagation()}
             initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.2, ease: "easeOut" }}
           >

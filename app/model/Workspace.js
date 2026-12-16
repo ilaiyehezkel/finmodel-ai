@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { formatMessage } from "../../lib/format";
+import useDialogFocus from "../components/useDialogFocus";
+import { MAX_MESSAGE_CHARS } from "../../lib/chatLimits";
 import * as XLSXStyle from "xlsx-js-style";
 import { computeDCF, computeSensitivity as computeDCFSensitivity, validateAssumptions as validateDCFAssumptions } from "../../lib/dcf";
 import { computeLBO, computeSensitivity as computeLBOSensitivity, validateAssumptions as validateLBOAssumptions } from "../../lib/lbo";
@@ -747,6 +749,7 @@ export default function Workspace() {
   const [simpleMode, setSimpleMode] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState(null);
   const [modal, setModal] = useState(null);
+  const closeModal = useCallback(() => setModal(null), []);
   const [mobileTab, setMobileTab] = useState("chat");
   const [templateSel, setTemplateSel] = useState("");
   const [dcfFields, setDcfFields] = useState(null);
@@ -1370,7 +1373,7 @@ export default function Workspace() {
           <span className="sidebar-title">Conversations</span>
           <div className="sidebar-head-actions">
             {user && <button className="sidebar-new" onClick={newChat}>+ New chat</button>}
-            <button className="sidebar-close" onClick={() => setSidebarOpen(false)}>×</button>
+            <button className="sidebar-close" onClick={() => setSidebarOpen(false)} aria-label="Close history">×</button>
           </div>
         </div>
         <div className="sidebar-list">
@@ -1391,6 +1394,7 @@ export default function Workspace() {
               >
                 {renamingId === conv.id ? (
                   <input
+                    aria-label="Conversation name"
                     className="sidebar-rename"
                     value={renameText}
                     autoFocus
@@ -1410,10 +1414,10 @@ export default function Workspace() {
                     </button>
                     <div className="sidebar-item-actions">
                       <button className="sidebar-action" onClick={() => startRename(conv)} title="Rename" aria-label="Rename conversation">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" /></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" /></svg>
                       </button>
                       <button className="sidebar-action sidebar-action--danger" onClick={() => deleteConversation(conv)} title="Delete" aria-label="Delete conversation">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19a2 2 0 002 2h8a2 2 0 002-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" /></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19a2 2 0 002 2h8a2 2 0 002-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" /></svg>
                       </button>
                     </div>
                   </>
@@ -1430,7 +1434,7 @@ export default function Workspace() {
         <SiteHeader user={user} authReady={authReady} onSignOut={signOut} onHistory={() => setSidebarOpen((o) => !o)} />
 
         {/* Mode bar: Build or Learn */}
-        <div className="mode-bar">
+        <nav className="mode-bar" aria-label="Mode">
           <a className="mode-bar-back" href="/">Modeling</a>
           <div className="mode-wrap">
             <div className="mode-row">
@@ -1454,7 +1458,7 @@ export default function Workspace() {
             </div>
             <div className="mode-desc">{mode.tagline}</div>
           </div>
-        </div>
+        </nav>
 
         {/* Mobile tab bar */}
         <div className="mobile-tabbar">
@@ -1467,7 +1471,8 @@ export default function Workspace() {
         </div>
 
         {/* Workspace */}
-        <div className="workspace">
+        <main className="workspace">
+          <h1 className="sr-only">Modeling</h1>
           {/* Left pane — chat */}
           <section className={`pane pane-chat ${mobileTab === "chat" ? "mobile-active" : ""}`}>
             <div className="chat-scroll">
@@ -1592,6 +1597,7 @@ export default function Workspace() {
             <div className="composer">
               <div className="composer-toolbar">
                 <select
+                  aria-label="Start from a template"
                   className="template-select"
                   value={templateSel}
                   onChange={(e) => {
@@ -1610,6 +1616,8 @@ export default function Workspace() {
                 <textarea
                   ref={textareaRef}
                   value={input}
+                  maxLength={MAX_MESSAGE_CHARS}
+                  aria-label="Message"
                   onChange={(e) => {
                     setInput(e.target.value);
                     e.target.style.height = "auto";
@@ -1630,10 +1638,11 @@ export default function Workspace() {
                 />
                 <button
                   className="send-btn"
+                  aria-label="Send message"
                   onClick={() => sendMessage()}
                   disabled={!user || !input.trim() || loading || lessonBusy}
                 >
-                  <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z" /></svg>
                 </button>
               </div>
               {notice && <div className="notice-msg">{notice}</div>}
@@ -1799,6 +1808,7 @@ export default function Workspace() {
                             {dcfFields.growth.map((g, gi) => (
                               <td key={gi} className="cell-num dcf-cell-editable">
                                 <input
+                                  aria-label={`Revenue growth, year ${gi + 1}`}
                                   className="dcf-input dcf-input--cell"
                                   value={g}
                                   onChange={(e) => updateDcfGrowth(gi, e.target.value)}
@@ -2043,6 +2053,7 @@ export default function Workspace() {
                             {lboFields.growth.map((g, gi) => (
                               <td key={gi} className="cell-num dcf-cell-editable">
                                 <input
+                                  aria-label={`Revenue growth, year ${gi + 1}`}
                                   className="dcf-input dcf-input--cell"
                                   value={g}
                                   onChange={(e) => updateLboGrowth(gi, e.target.value)}
@@ -2383,6 +2394,7 @@ export default function Workspace() {
                             <tr key={i}>
                               <td className="dcf-cell-editable">
                                 <input
+                                  aria-label={`Founder ${i + 1} name`}
                                   className="dcf-input dcf-input-text dcf-input--cell"
                                   value={f.name}
                                   onChange={(e) => updateFounder(i, "name", e.target.value)}
@@ -2390,6 +2402,7 @@ export default function Workspace() {
                               </td>
                               <td className="cell-num dcf-cell-editable">
                                 <input
+                                  aria-label={`Founder ${i + 1} shares`}
                                   className="dcf-input dcf-input--cell"
                                   value={f.shares}
                                   onChange={(e) => updateFounder(i, "shares", e.target.value)}
@@ -2530,14 +2543,14 @@ export default function Workspace() {
               )}
             </div>
           </section>
-        </div>
+        </main>
         <SiteFooter />
       </div>
 
       {/* First-visit popup explaining the two modes */}
       {showModesIntro && (
         <div className="modal-overlay" onClick={dismissModesIntro}>
-          <div className="modal modes-intro" role="dialog" aria-modal="true" aria-labelledby="modes-intro-title" onClick={(e) => e.stopPropagation()}>
+          <DialogBox onClose={dismissModesIntro} className="modal modes-intro" labelledBy="modes-intro-title">
             <div className="modal-head">
               <span id="modes-intro-title">Two ways to use FinModel</span>
               <button className="modal-close" onClick={dismissModesIntro} aria-label="Close">×</button>
@@ -2555,17 +2568,17 @@ export default function Workspace() {
             <div className="modal-foot">
               <button className="modal-btn modal-btn--go" onClick={dismissModesIntro} autoFocus>Got it</button>
             </div>
-          </div>
+          </DialogBox>
         </div>
       )}
 
       {/* Edit Assumptions Modal */}
       {modal && (
         <div className="modal-overlay" onClick={() => setModal(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
+          <DialogBox onClose={closeModal} className="modal" labelledBy="edit-assumptions-title">
             <div className="modal-head">
-              <span>Edit assumptions</span>
-              <button className="modal-close" onClick={() => setModal(null)}>×</button>
+              <span id="edit-assumptions-title">Edit assumptions</span>
+              <button className="modal-close" onClick={() => setModal(null)} aria-label="Close">×</button>
             </div>
             <div className="modal-body">
               <div className="table-wrap">
@@ -2582,6 +2595,7 @@ export default function Workspace() {
                           <td key={ci}>
                             <input
                               className="cell-input"
+                              aria-label={`${row[0] || `Row ${ri + 1}`}, ${modal.table.headers[ci] || `column ${ci + 1}`}`}
                               value={cell}
                               onChange={(e) => {
                                 const t = JSON.parse(JSON.stringify(modal.table));
@@ -2604,9 +2618,20 @@ export default function Workspace() {
                 Regenerate ↗
               </button>
             </div>
-          </div>
+          </DialogBox>
         </div>
       )}
     </>
+  );
+}
+
+// A modal dialog box: focus stays inside, Escape closes it.
+function DialogBox({ onClose, className, labelledBy, children }) {
+  const ref = useRef(null);
+  useDialogFocus(ref, onClose);
+  return (
+    <div ref={ref} className={className} role="dialog" aria-modal="true" aria-labelledby={labelledBy} onClick={(e) => e.stopPropagation()}>
+      {children}
+    </div>
   );
 }

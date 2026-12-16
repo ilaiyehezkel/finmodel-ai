@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rateLimited } from "../../../../lib/rateLimitResponse";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { isAdmin } from "../../../../lib/admin/gate";
 import { adminClient } from "../../../../lib/valuation/promiseStore";
@@ -16,6 +17,8 @@ async function gate() {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { res: NextResponse.json({ error: "Please sign in." }, { status: 401 }) };
+  const limited = rateLimited(user);
+  if (limited) return { res: limited };
   if (!(await isAdmin(supabase, user))) return { res: NextResponse.json({ error: "Not found." }, { status: 404 }) };
   const db = adminClient();
   if (!db) return { res: NextResponse.json({ error: "Not available right now." }, { status: 503 }) };

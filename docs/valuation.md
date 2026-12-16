@@ -458,9 +458,16 @@ structured outputs (JSON schema).
   "approximately $5.9 billion" tax payment). Tax rate guidance stays, and so
   does a figure that only excludes such an item ("free cash flow excluding the
   fairlife contingent consideration payment").
-- A company-level dollar target (capex, revenue, income, cash flow, buybacks,
-  debt…) between $1,000 and $1 million with no scale word is in millions
-  (`scaleAssumed`): COST's "$5,000" of capex in a filing reporting in millions.
+- Units: a dollar figure with no scale word of its own is in the units the
+  filing states where the passage sits (`scaleStated`): the last "dollars in
+  millions" / "amounts in thousands" / "…, except per share" statement before
+  it, or a bare "(in thousands)" table header within 2,500 characters. Only
+  when a filing states none does the size rule apply (`scaleAssumed`: under
+  $1,000 is dropped, $1,000 to $1 million of a company-level figure is in
+  millions). Per-share figures are never scaled.
+- An amount added to a total ("increase revenues approximately $370") isn't
+  a target for the total, and a reported figure more than 20 times off a
+  dollar target is never judged against it.
 - A quote that starts mid-sentence ("which we expect to begin launching…") is
   widened to the start of its sentence in the passage (`widenQuote`), so it
   says what was promised.

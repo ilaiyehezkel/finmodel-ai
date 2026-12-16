@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rateLimited } from "../../../../lib/rateLimitResponse";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { deleteConversationWithFiles } from "../../../../lib/storage";
 
@@ -10,6 +11,8 @@ export async function DELETE(_req, { params }) {
   if (!user) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });
   }
+  const limited = rateLimited(user);
+  if (limited) return limited;
 
   try {
     const { found } = await deleteConversationWithFiles(supabase, user.id, params.id);

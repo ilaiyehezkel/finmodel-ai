@@ -48,7 +48,7 @@ export default function FootballField({ results, currentPrice }) {
 
   return (
     <div className="val-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Estimated share price range for each method, with the current price">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
         {ticks.map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={TOP - 6} y2={H - AXIS} className="ff-grid" strokeWidth="1" />
@@ -117,6 +117,20 @@ export default function FootballField({ results, currentPrice }) {
           {hover.r.fit && <div>{FIT_DISPLAY[hover.r.fit.label].text}: {hover.r.fit.reason}</div>}
         </div>
       )}
+      <table className="sr-only">
+        <caption>Estimated share price range for each method{Number.isFinite(currentPrice) ? `; current price ${fmtPrice(currentPrice)}` : ""}</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Low</th><th scope="col">Base</th><th scope="col">High</th><th scope="col">Full range of scenarios</th><th scope="col">Fit</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.methodName}>
+              <th scope="row">{r.methodName}</th>
+              <td>{fmtPrice(r.low)}</td><td>{fmtPrice(r.base)}</td><td>{fmtPrice(r.high)}</td>
+              <td>{hasFull(r) ? `${fmtPrice(r.fullLow)} to ${fmtPrice(r.fullHigh)}` : "—"}</td>
+              <td>{r.fit ? `${FIT_DISPLAY[r.fit.label].text}: ${r.fit.reason}` : "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <p className="chart-key">Bars run from the low to the high estimate; the light tick marks the base estimate; the dashed blue line is the current price.{anyFull ? " For methods with a sensitivity grid, the bar runs from the 25th to the 75th percentile of the scenarios, and the faint thinner band behind it is the full range of scenarios (lowest to highest)." : ""} Under each method: how well it suits this company&apos;s numbers (filled dot: best fit, half-filled: use with caution, slashed: doesn&apos;t fit).</p>
     </div>
   );

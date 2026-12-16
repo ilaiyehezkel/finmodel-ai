@@ -97,7 +97,8 @@ export async function POST(req) {
       await giveBack();
       return NextResponse.json({ error: err.message || AI_UNAVAILABLE_MESSAGE, aiUnavailable: true }, { status: 503 });
     }
-    if (err?.status) return NextResponse.json({ error: err.message }, { status: err.status });
+    // Only our own "bad request" messages reach the user, never an API error.
+    if (err?.expose) return NextResponse.json({ error: err.message }, { status: err.status });
     return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
 
@@ -127,6 +128,7 @@ export async function POST(req) {
 function badRequest(message) {
   const err = new Error(message);
   err.status = 400;
+  err.expose = true;
   return err;
 }
 

@@ -111,7 +111,7 @@ export default function AccuracyClient() {
       <h1>Accuracy check</h1>
       <p className="muted">
         Sample{" "}
-        <select value={sample || ""} onChange={(e) => load(e.target.value)}>
+        <select aria-label="Sample" value={sample || ""} onChange={(e) => load(e.target.value)}>
           {data.samples.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
         {" · "}{rates.reviewed} of {rates.total} reviewed. An error is any verdict but Correct.

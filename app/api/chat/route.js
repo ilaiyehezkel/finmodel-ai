@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sanitizeMessages, MAX_BODY_BYTES } from "../../../lib/chatLimits";
 import { agreementRequired } from "../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../lib/supabase/server";
 import { aiText, aiCall, aiGate, refundMessage, AI_UNAVAILABLE_MESSAGE } from "../../../lib/ai";
@@ -375,18 +376,6 @@ const STRUCTURED_KINDS = ["dcf", "lbo", "unitEconomics", "capTable"];
 
 // Only role + content ever reach Claude; anything else the client sends
 // (e.g. the stored model assumptions) is dropped.
-function sanitizeMessages(raw) {
-  if (!Array.isArray(raw) || raw.length === 0) return null;
-  const clean = [];
-  for (const m of raw) {
-    if (!m || (m.role !== "user" && m.role !== "assistant")) return null;
-    if (typeof m.content !== "string" || !m.content.trim()) return null;
-    clean.push({ role: m.role, content: m.content });
-  }
-  if (clean[clean.length - 1].role !== "user") return null;
-  return clean;
-}
-
 function titleFrom(text) {
   const firstLine = text.split("\n").find((l) => l.trim()) || "New conversation";
   const t = firstLine.trim();
@@ -402,17 +391,23 @@ export async function POST(req) {
   const blocked = await agreementRequired(supabase, user);
   if (blocked) return blocked;
 
+  if (Number(req.headers.get("content-length") || 0) > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "That request is too large." }, { status: 413 });
+  }
   let body;
   try {
-    body = await req.json();
+    const raw = await req.text();
+    if (raw.length > MAX_BODY_BYTES) return NextResponse.json({ error: "That request is too large." }, { status: 413 });
+    body = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const messages = sanitizeMessages(body?.messages);
-  if (!messages) {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  const checked = sanitizeMessages(body?.messages);
+  if (checked.error) {
+    return NextResponse.json({ error: checked.error }, { status: checked.status });
   }
+  const messages = checked.messages;
   // "Learn" in the UI; stored as mode "simple" so older conversations keep working.
   const learn = !!body.simpleMode;
 

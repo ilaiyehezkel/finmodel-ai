@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rateLimited } from "../../../../lib/rateLimitResponse";
 import { canUseValuation } from "../../../../lib/valuationAccess";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 
@@ -13,6 +14,8 @@ const FALLBACK_TAPE = [
 export async function GET() {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
+  const limited = rateLimited(user);
+  if (limited) return limited;
   if (!(await canUseValuation(supabase, user))) return NextResponse.json({ tape: FALLBACK_TAPE });
   const { data, error } = await supabase.from("company_metrics")
     .select("price, market_cap, companies(ticker)")

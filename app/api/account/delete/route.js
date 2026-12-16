@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rateLimited } from "../../../../lib/rateLimitResponse";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { deleteAccountWithFiles } from "../../../../lib/storage";
 
@@ -11,6 +12,8 @@ export async function POST() {
   if (!user) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });
   }
+  const limited = rateLimited(user);
+  if (limited) return limited;
 
   try {
     await deleteAccountWithFiles(supabase, user.id);

@@ -12,6 +12,7 @@
 // ANTHROPIC_API_KEY in the environment. Never prints any of them.
 
 import { adminClient, runTracker, estimateTracker } from "../lib/valuation/promiseStore.js";
+import { setRunCap } from "../lib/ai/runCap.js";
 import { STATUS, METRICS, chainText, compactTarget, trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, groupCounts, groupLine, promiseGroup, isEventPromise, EXTENDED_YEARS, MIN_MEASURABLE } from "../lib/valuation/promises.js";
 
 const tickers = process.argv.slice(2).filter((a) => !a.startsWith("--"));
@@ -64,6 +65,8 @@ const LIMIT = 1;
   }
   console.log(`Estimated AI cost: $${total.toFixed(2)} — ${parts.join("; ")}`);
   if (total > LIMIT && !process.argv.includes("--yes")) { console.log(`Over $${LIMIT}: stopping. Rerun with --yes to go ahead.`); process.exit(0); }
+  const cap = setRunCap(total);
+  console.log(`Hard stop for this run: $${cap.toFixed(2)} of AI spend (--max-spend=N to change).`);
 }
 
 let grand = 0;
@@ -85,6 +88,7 @@ for (const t of tickers) {
   } catch (err) {
     console.log(`  ✗ ${err.message}\n`);
     process.exitCode = 1;
+    if (err.code === "ai_run_cap") break;
     continue;
   }
   if (jsonDir) (await import("node:fs")).writeFileSync(`${jsonDir}/${co.ticker}.json`, JSON.stringify(r, null, 1));

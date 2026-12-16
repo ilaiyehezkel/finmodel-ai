@@ -10,6 +10,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { adminClient, latestTenK, readMoatRow, loadNumbers, estimateEvidence, runEvidence } from "../lib/valuation/moatStore.js";
+import { setRunCap } from "../lib/ai/runCap.js";
 import { headlineFacts, fmt } from "../lib/valuation/moat.js";
 import { byType } from "../lib/valuation/moatEvidence.js";
 import { MOAT_TYPES } from "../lib/valuation/moatContent.js";
@@ -74,11 +75,14 @@ if (estimate > LIMIT_USD && !opt("yes")) {
   log(`That's over $${LIMIT_USD}. Stopping. Run again with --yes to go ahead.`);
   process.exit(2);
 }
+const cap = setRunCap(estimate);
+log(`Hard stop for this run: $${cap.toFixed(2)} of AI spend (--max-spend=N to change).`);
 
 let total = 0;
 for (const co of companies) {
   log(`\n════ ${co.ticker} evidence ════`);
-  const r = await runEvidence(co, { db, log: (m) => log(`  · ${m}`) });
+  let r;
+  try { r = await runEvidence(co, { db, log: (m) => log(`  · ${m}`) }); } catch (err) { if (err.code === "ai_run_cap") { log(`  ✗ ${err.message}`); process.exitCode = 1; break; } throw err; }
   total += r.cost?.usd || 0;
   log(`  AI cost: $${(r.cost?.usd || 0).toFixed(4)}`);
   const g = byType(r.items);
