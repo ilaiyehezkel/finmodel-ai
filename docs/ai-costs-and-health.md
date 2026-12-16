@@ -47,6 +47,14 @@ a GitHub issue is opened once (you get the email). At 100% the promise
 tracker and assumption proposals pause with a friendly message; the safety
 check, modeling chat and Learn mode keep working.
 
+`HARD_CEILING_USD` ($30, three times the budget) is the hard stop: at that
+spend every AI call is refused before it's made, including the AI safety
+screen, modeling chat and Learn mode, until midnight UTC. Users see "AI
+features are temporarily unavailable" and no daily message is used; the
+keyword safety check (no AI) keeps running. A GitHub issue opens once that
+day (stored as alert level 300). Scripts also stop at their own per-run cap
+(`AI_RUN_CAP_USD`, `--max-spend=N`).
+
 The issue needs two environment variables on the server (Vercel):
 `GITHUB_REPOSITORY` (`owner/repo`) and `GITHUB_ISSUES_TOKEN` (a fine-grained
 token with Issues: read and write on this repository only). Without them
