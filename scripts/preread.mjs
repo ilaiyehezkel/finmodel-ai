@@ -2,24 +2,28 @@
 // evidence for the largest companies by market cap, so users find results
 // ready instead of waiting on AI.
 //
-//   node --env-file=.env.local scripts/preread.mjs [--limit=500] [--max-spend=8]
+//   node --env-file=.env.local scripts/preread.mjs [--limit=100] [--max-spend=1]
 //        [--minutes=300] [--dry-run] [--sample=12]
 //
-// Largest first. A company is skipped when its results are current: the
-// tracker when no filing has come in since its last run (10-K, 10-Q, 8-K or
-// proxy), moat evidence when no new 10-K has. Before each company the
-// estimated cost is checked against what's left of --max-spend; the run's
-// hard cap (AI_RUN_CAP_USD) stops any call that would go over it. Background
-// spend counts toward the $30 daily hard ceiling, not the users' $10 budget.
+// Largest first. A company not yet covered is read in full. Once covered,
+// it's refreshed only when it files a new 10-K or 10-Q (the tracker) or a
+// new 10-K (moat evidence); 8-Ks, proxies and FinModel's own updates don't
+// bring it back. New reads and refreshes share the nightly cap: before each
+// company its estimated cost is checked against what's left of --max-spend,
+// and the night stops as soon as the next company would go over it. The
+// run's hard cap (AI_RUN_CAP_USD) stops any call that would go over it.
+// Background spend counts toward the $30 daily hard ceiling, not the users'
+// $10 budget. Every other company works as usual: read the first time
+// someone opens it, then saved.
 //
 // --dry-run: no AI. Checks which of the companies need a run, estimates the
 // cost of a sample of them from their filings, and prints the total and how
 // many nights it takes at --max-spend a night.
 
 import { appendFileSync } from "node:fs";
-import { adminClient, secGetter, readCachedResult, latestTrackerAccession, estimateTracker, runTracker } from "../lib/valuation/promiseStore.js";
-import { latestTenK, readMoatRow, evidenceStale, estimateEvidence, runEvidence } from "../lib/valuation/moatStore.js";
-import { planNights, pickWithinBudget, PREREAD_DEFAULTS } from "../lib/valuation/preread.js";
+import { adminClient, secGetter, trackerFilingList, estimateTracker, runTracker } from "../lib/valuation/promiseStore.js";
+import { latestTenK, readMoatRow, estimateEvidence, runEvidence } from "../lib/valuation/moatStore.js";
+import { planNights, pickWithinBudget, trackerNeed, moatNeed, PREREAD_DEFAULTS } from "../lib/valuation/preread.js";
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? Number(a.split("=")[1]) : d; };
@@ -56,11 +60,16 @@ async function topCompanies(n) {
 }
 
 // What one company needs: { tracker: bool, moat: bool }.
+// What one company needs: { tracker, moat } each "new", "refresh" or null.
+// A saved result of any version counts as covered.
 async function needs(co) {
-  const [cached, latest, tenK, row] = await Promise.all([readCachedResult(co.cik, { db }), latestTrackerAccession(co.cik), latestTenK(db, co.cik), readMoatRow(db, co.cik)]);
-  const tracker = !cached || !!(latest && latest !== cached.latestAccession);
-  const moat = !!tenK && (!row?.evidence || evidenceStale(row, tenK));
-  return { tracker, moat, fresh: !cached };
+  const [{ data: saved }, tenK, row] = await Promise.all([
+    db.from("management_promises").select("lastFiled:result->>lastFiled").eq("cik", co.cik).maybeSingle(),
+    latestTenK(db, co.cik), readMoatRow(db, co.cik),
+  ]);
+  // Only covered companies need the filing list (to spot a new 10-K or 10-Q).
+  const filings = saved ? await trackerFilingList(co.cik, { get: secGetter(process.env.SEC_USER_AGENT) }) : [];
+  return { tracker: trackerNeed(saved, filings), moat: moatNeed(row, tenK) };
 }
 
 // The SEC briefly refuses requests after sustained volume. Before each
@@ -92,7 +101,8 @@ log(`${companies.length} largest companies by market cap; checking which need a 
 // (under the SEC's 10 requests a second), so parallel readers would add up.
 const checked = await pool(companies, 1, async (co) => ({ co, ...(await needs(co).catch(() => ({ tracker: false, moat: false, error: true }))) }));
 const todo = checked.filter((c) => c.tracker || c.moat);
-log(`Need a run: ${todo.length} (tracker ${todo.filter((c) => c.tracker).length}, moat evidence ${todo.filter((c) => c.moat).length}); current: ${checked.length - todo.length - checked.filter((c) => c.error).length}; check failed: ${checked.filter((c) => c.error).length}`);
+const count = (k, v) => todo.filter((c) => c[k] === v).length;
+log(`Need a run: ${todo.length} — tracker ${count("tracker", "new")} new, ${count("tracker", "refresh")} after a new 10-K or 10-Q; moat evidence ${count("moat", "new")} new, ${count("moat", "refresh")} after a new 10-K. Current: ${checked.length - todo.length - checked.filter((c) => c.error).length}; check failed (skipped tonight): ${checked.filter((c) => c.error).length}`);
 
 // Cost of one company's run, from its filings (no AI). One at a time and
 // retried once: the SEC limits how fast filings can be fetched. If it still

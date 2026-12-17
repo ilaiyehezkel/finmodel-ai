@@ -99,13 +99,15 @@ and a META tracker run.
 ## Nightly pre-read (off until approved)
 
 `.github/workflows/preread.yml` runs `scripts/preread.mjs` daily at 10:30 UTC
-for the 500 largest companies by market cap: the management promise tracker
-and moat evidence, largest first, skipping companies whose results are
-current. It is off until the repository variable `PREREAD_ENABLED` is set to
+for the 100 largest companies by market cap: the management promise tracker
+and moat evidence, largest first. Once a company is covered it is refreshed
+only after a new 10-K or 10-Q (moat evidence: a new 10-K). Every other
+company is read the first time someone opens it, then saved. It is off until the repository variable `PREREAD_ENABLED` is set to
 `true`; the manual run defaults to a dry run (estimate only, no AI).
 
-- Hard cap: `--max-spend=8` sets `AI_RUN_CAP_USD`, so no call is made that
-  would take the night over $8.
+- Hard cap: `--max-spend=1` sets `AI_RUN_CAP_USD`, so no call is made that
+  would take the night over $1. New reads and refreshes share it; the night
+  stops as soon as the next company's estimate would go over.
 - Its calls are logged as `preread:<feature>` and run with `AI_BACKGROUND=1`.
   They count toward the $30 hard ceiling but not the $10 daily budget, so
   pre-reading never pauses features for users (lib/ai/index.js
