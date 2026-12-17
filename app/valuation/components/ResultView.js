@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion } from "framer-motion";
 import Disclaimer, { Sources } from "./Disclaimer";
 import PeerStrip from "./PeerStrip";
@@ -8,6 +9,9 @@ import RangeHero, { GrowthHero, RangeBar } from "./RangeHero";
 import { price } from "../../../lib/valuation/wording";
 import { ledgerSections } from "../../../lib/valuation/ledger";
 import { EASE, TweenText } from "../../components/motionKit";
+import { keyStats } from "../../../lib/valuation/grades";
+import { impliedGrowth10, impliedGrowthLine, impliedGrowthTip, meaningSentences, sensitivityGrid } from "../../../lib/valuation/meaning";
+import { MetricStrip, InfoTip, Tabs } from "./report";
 
 function FitLine({ fit }) {
   if (!fit) return null;
@@ -35,9 +39,12 @@ export function Ledger({ inputs }) {
   );
 }
 
-// The result of one method: fit, range hero, summary, actions, the
-// assumption editor (if any), warnings, the inputs ledger, peers, sources.
-export default function ResultView({ result, peers, actions, editor }) {
+// The result of one method. The top (fit, range hero) is unchanged; below
+// it, plain-language meaning, the key stats strip and the growth the price
+// implies, then tabs: Summary (default), Assumptions, Sensitivity, Sources.
+export default function ResultView({ result, company, peers, actions, editor, sourcesUsed }) {
+  const implied = useMemo(() => (company ? impliedGrowth10(company) : null), [company]);
+  const stats = useMemo(() => (company ? keyStats(company) : null), [company]);
   if (!result) return editor || null;
   const kicker = <div className="result-kicker">{result.methodName} · {result.companyName} <span className="mono">({result.ticker})</span></div>;
   if (result.unavailable) {
@@ -54,17 +61,47 @@ export default function ResultView({ result, peers, actions, editor }) {
     );
   }
   const isGrowth = result.kind === "growth";
+  const meaning = meaningSentences(result);
+  const grid = sensitivityGrid(result);
+  const tabs = [
+    { id: "summary", label: "Summary", content: <SummaryTab result={result} peers={peers} /> },
+    { id: "assumptions", label: "Assumptions", content: <>{editor}<Ledger inputs={result.inputs} /></> },
+    { id: "sensitivity", label: "Sensitivity", content: <SensitivityTab result={result} grid={grid} /> },
+    { id: "sources", label: "Sources", content: <><Sources sources={result.sources} />{sourcesUsed}</> },
+  ];
   return (
     <article className="result">
       {kicker}
       <FitLine fit={result.fit} />
       {isGrowth ? <GrowthHero result={result} /> : <RangeHero low={result.low} base={result.base} high={result.high} current={result.price} fullLow={result.fullLow} fullHigh={result.fullHigh} />}
-      <motion.p key={result.summary} className="result-summary" initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: EASE }}>
-        {result.summary}
-      </motion.p>
-      {actions}
-      {editor}
 
+      <section className="rpt-meaning" aria-label="What this means">
+        <h2 className="section-label">What this means</h2>
+        {meaning.map((t) => (
+          <motion.p key={t} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: EASE }}>{t}</motion.p>
+        ))}
+        {implied && result.method !== "reverse-dcf" && (
+          <p className="rpt-implied">
+            <span>{impliedGrowthLine(implied)}</span>
+            <InfoTip text={impliedGrowthTip(implied)} label="What the implied growth means" />
+          </p>
+        )}
+      </section>
+
+      {stats && <MetricStrip title="Key stats" tiles={stats} legendNote="Only net debt ÷ EBITDA is a business number, so it's the only one coloured. Price-based numbers are never coloured." />}
+
+      {actions}
+
+      <Tabs tabs={tabs} label="Result details" />
+      <Disclaimer />
+    </article>
+  );
+}
+
+function SummaryTab({ result, peers }) {
+  return (
+    <>
+      <MainInputs inputs={result.inputs} />
       {result.warnings?.length > 0 && (
         <div className="note-block" role="note">
           {result.warnings.map((w, i) => (
@@ -80,15 +117,67 @@ export default function ResultView({ result, peers, actions, editor }) {
           <RangeBar low={result.alternative.low} base={result.alternative.base} high={result.alternative.high} current={result.price} compact />
         </section>
       )}
-
-      <Ledger inputs={result.inputs} />
-
       {result.benchmark && result.method !== "reverse-dcf" && (
         <PeerStrip ticker={result.ticker} method={result.method} benchmark={result.benchmark} initialPeers={peers} />
       )}
+      <p className="muted">The full list of inputs is in the Assumptions tab; how the range moves when the main rates change is in Sensitivity.</p>
+    </>
+  );
+}
 
-      <Sources sources={result.sources} />
-      <Disclaimer />
-    </article>
+// The first few inputs, as a short list; the rest are in Assumptions.
+function MainInputs({ inputs = [] }) {
+  const rows = inputs.filter((i) => i.value && i.value !== "—").slice(0, 5);
+  if (!rows.length) return null;
+  return (
+    <section className="ledger">
+      <div className="ledger-section">
+        <h3 className="section-label">Main inputs</h3>
+        <dl className="ledger-rows">
+          {rows.map((i) => <div key={i.label} className="ledger-row"><dt>{i.label}</dt><dd className="num">{i.value}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function SensitivityTab({ result, grid }) {
+  const hasBand = Number.isFinite(result.fullLow) && Number.isFinite(result.fullHigh);
+  const rangeNote = result.inputs?.find((i) => /^(Low and high|Peer .*25th percentile)/.test(i.label));
+  return (
+    <>
+      {grid ? (
+        <>
+          <p className="muted">Value per share for each pair of rates. The middle cell is the base case. The low and high of the range are the 25th and 75th percentiles of these cells; the full band runs from the lowest to the highest.</p>
+          <div className="table-scroll">
+            <table className="sens-grid">
+              <caption className="sr-only">{grid.rowLabel} down the side, {grid.colLabel} across the top</caption>
+              <thead>
+                <tr><th scope="col"><span className="muted">{grid.rowLabel} ↓ · {grid.colLabel} →</span></th>{grid.cols.map((c) => <th key={c} scope="col" className="num">{c}</th>)}</tr>
+              </thead>
+              <tbody>
+                {grid.rows.map((r, i) => (
+                  <tr key={r}>
+                    <th scope="row" className="num">{r}</th>
+                    {grid.cells[i].map((v, j) => (
+                      <td key={j} className={`num ${i === Math.floor(grid.rows.length / 2) && j === Math.floor(grid.cols.length / 2) ? "is-base" : ""}`}>{v === null ? <span className="muted" title="The discount rate is too close to growth for this pair">n/a</span> : price(v)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : (
+        <p className="muted">{result.kind === "growth" ? "This method solves for growth, so it has no grid of values." : "This method has no grid of scenarios: its range comes from what similar companies trade at."}{rangeNote ? ` ${rangeNote.label}: ${rangeNote.value}.` : ""}</p>
+      )}
+      {hasBand && (
+        <section className="alt-block">
+          <h3 className="section-label">Full range of scenarios</h3>
+          <div className="alt-figs num">{price(result.fullLow)} to {price(result.fullHigh)}</div>
+          <RangeBar low={result.fullLow} base={result.base} high={result.fullHigh} current={result.price} compact />
+        </section>
+      )}
+    </>
   );
 }

@@ -1,0 +1,63 @@
+name: Nightly pre-read
+
+# Runs the management promise tracker and reads moat evidence for the 500
+# largest companies by market cap, largest first, so pages open with results
+# ready. Skips companies whose results are current; refreshes a company after
+# it files a new 10-K or 10-Q. Hard cap: $8 of AI a night (the script stops
+# before going over), counted toward the $30 daily ceiling but not the users'
+# $10 budget.
+#
+# OFF until the repository variable PREREAD_ENABLED is set to "true"
+# (Settings → Secrets and variables → Actions → Variables). Without it the
+# scheduled run does nothing.
+on:
+  schedule:
+    - cron: "30 10 * * *"   # daily, after the 07:30 market-data run
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Estimate only (no AI)"
+        type: boolean
+        default: true
+
+# Never two pre-reads at once.
+concurrency:
+  group: preread
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  preread:
+    if: vars.PREREAD_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Pre-read
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          FLAGS="--limit=500 --max-spend=8 --minutes=300"
+          if [ "$DRY_RUN" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/preread.mjs $FLAGS
+
+      - name: Report a crash
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Nightly pre-read didn't finish ($(date -u +%F))" --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

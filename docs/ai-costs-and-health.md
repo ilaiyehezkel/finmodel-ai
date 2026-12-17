@@ -95,3 +95,21 @@ day, feature and model, escalation rate and today's budget use.
 `node --env-file=.env.local scripts/estimate-ai-costs.mjs` prints before and
 after estimates for a Build-mode DCF, a Learn lesson, an assumptions proposal
 and a META tracker run.
+
+## Nightly pre-read (off until approved)
+
+`.github/workflows/preread.yml` runs `scripts/preread.mjs` daily at 10:30 UTC
+for the 500 largest companies by market cap: the management promise tracker
+and moat evidence, largest first, skipping companies whose results are
+current. It is off until the repository variable `PREREAD_ENABLED` is set to
+`true`; the manual run defaults to a dry run (estimate only, no AI).
+
+- Hard cap: `--max-spend=8` sets `AI_RUN_CAP_USD`, so no call is made that
+  would take the night over $8.
+- Its calls are logged as `preread:<feature>` and run with `AI_BACKGROUND=1`.
+  They count toward the $30 hard ceiling but not the $10 daily budget, so
+  pre-reading never pauses features for users (lib/ai/index.js
+  `userSpentToday`; the admin status page's budget line leaves them out too).
+- One company at a time, with a pause, and an SEC check before each company
+  (the SEC briefly refuses requests after sustained volume; a run never reads
+  filings while refused).

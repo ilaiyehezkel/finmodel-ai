@@ -440,7 +440,8 @@ function statsRows(companies) {
   return computeGroupStats(companies.map((c) => {
     const group = applySectorOverride(SECTOR_OVERRIDES, c.cik, { industry: c.industry ?? c.cls?.industry, sector: c.sector ?? c.cls?.sector });
     const fund = c.fund || {};
-    return { ...fund, ...(c.priceMetrics || {}), roe_5y: fund.traits?.roeAvg5 ?? null, industry: group.industry, sector: group.sector };
+    const fcfMargin = Number.isFinite(fund.fcf_ttm) && fund.revenue_ttm > 0 ? fund.fcf_ttm / fund.revenue_ttm : null;
+    return { ...fund, ...(c.priceMetrics || {}), roe_5y: fund.traits?.roeAvg5 ?? null, fcf_margin: fcfMargin, industry: group.industry, sector: group.sector };
   }));
 }
 

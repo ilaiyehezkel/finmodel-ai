@@ -5,6 +5,7 @@ import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
 import { cleanQuery } from "../../../../lib/valuation/data";
 import { readCachedResult, latestTrackerAccession, runTracker, adminClient } from "../../../../lib/valuation/promiseStore";
+import { progressResponse } from "../../../../lib/progressStream";
 import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../lib/ai";
 
 // Management promise tracker for one company.
@@ -17,6 +18,7 @@ import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../
 // never write promises or evidence themselves.
 export const maxDuration = 300;
 
+const INCOMPLETE_TEXT = "The AI service didn't answer for part of the run, so nothing was saved. Please try again later.";
 const LIMIT_TEXT = `You've used all ${DAILY_MESSAGE_LIMIT} of today's AI messages. Running the tracker uses one. Your allowance resets at midnight UTC.`;
 
 // Companies come from the companies table (readable only by allowlisted users).
@@ -87,18 +89,25 @@ export async function POST(req) {
 
     const usage = await consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT);
     if (!usage.allowed) return NextResponse.json({ error: LIMIT_TEXT, limitReached: true }, { status: 429 });
-    try {
-      const result = await runTracker(company, { reader: supabase });
-      return NextResponse.json(forClient(result, result.latestAccession));
-    } catch (err) {
-      if (isAIUnavailable(err) || isAIPaused(err)) {
-        await refundMessage(user.id);
-        return NextResponse.json({ error: err.message, aiUnavailable: true }, { status: 503 });
+    // With { stream: true } the browser gets progress lines while it runs.
+    const run = async (progress) => {
+      try {
+        const result = await runTracker(company, { reader: supabase, progress });
+        return { status: 200, body: forClient(result, result.latestAccession) };
+      } catch (err) {
+        if (isAIUnavailable(err) || isAIPaused(err)) {
+          await refundMessage(user.id);
+          return { status: 503, body: { error: err.message, aiUnavailable: true } };
+        }
+        if (err?.name === "TrackerIncomplete") return { status: 502, body: { error: INCOMPLETE_TEXT } };
+        return { status: 500, body: { error: "Couldn't run the tracker. Please try again." } };
       }
-      throw err;
-    }
+    };
+    if (body?.stream === true) return progressResponse(run);
+    const out = await run(() => {});
+    return NextResponse.json(out.body, { status: out.status });
   } catch (err) {
-    if (err?.name === "TrackerIncomplete") return NextResponse.json({ error: "The AI service didn't answer for part of the run, so nothing was saved. Please try again later." }, { status: 502 });
+    if (err?.name === "TrackerIncomplete") return NextResponse.json({ error: INCOMPLETE_TEXT }, { status: 502 });
     return NextResponse.json({ error: "Couldn't run the tracker. Please try again." }, { status: 500 });
   }
 }

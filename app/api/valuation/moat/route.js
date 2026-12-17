@@ -5,6 +5,7 @@ import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
 import { cleanQuery } from "../../../../lib/valuation/data";
 import { adminClient, latestTenK, readMoatRow, loadNumbers, runEvidence, evidenceStale } from "../../../../lib/valuation/moatStore";
+import { progressResponse } from "../../../../lib/progressStream";
 import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../lib/ai";
 
 // The Moat page for one company.
@@ -18,6 +19,7 @@ import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../
 // key only, so users can never write evidence themselves.
 export const maxDuration = 300;
 
+const INCOMPLETE_TEXT = "The AI service didn't answer for part of the read, so nothing was saved. Please try again later.";
 const LIMIT_TEXT = `You've used all ${DAILY_MESSAGE_LIMIT} of today's AI messages. Reading the filings uses one. Your allowance resets at midnight UTC.`;
 
 async function findCompany(supabase, ticker) {
@@ -87,16 +89,23 @@ export async function POST(req) {
       const usage = await consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT);
       if (!usage.allowed) return NextResponse.json({ error: LIMIT_TEXT, limitReached: true }, { status: 429 });
     }
-    try {
-      const evidence = await runEvidence(company, { db });
-      return NextResponse.json({ evidence: clientEvidence(evidence), stale: false });
-    } catch (err) {
-      if (charge) await refundMessage(user.id);
-      if (isAIUnavailable(err) || isAIPaused(err)) return NextResponse.json({ error: err.message, aiUnavailable: true }, { status: 503 });
-      throw err;
-    }
+    // With { stream: true } the browser gets progress lines while it reads.
+    const run = async (progress) => {
+      try {
+        const evidence = await runEvidence(company, { db, progress });
+        return { status: 200, body: { evidence: clientEvidence(evidence), stale: false } };
+      } catch (err) {
+        if (charge) await refundMessage(user.id);
+        if (isAIUnavailable(err) || isAIPaused(err)) return { status: 503, body: { error: err.message, aiUnavailable: true } };
+        if (err?.name === "EvidenceIncomplete") return { status: 502, body: { error: INCOMPLETE_TEXT } };
+        return { status: 500, body: { error: "Couldn't read the filings. Please try again." } };
+      }
+    };
+    if (body?.stream === true) return progressResponse(run);
+    const out = await run(() => {});
+    return NextResponse.json(out.body, { status: out.status });
   } catch (err) {
-    if (err?.name === "EvidenceIncomplete") return NextResponse.json({ error: "The AI service didn't answer for part of the read, so nothing was saved. Please try again later." }, { status: 502 });
+    if (err?.name === "EvidenceIncomplete") return NextResponse.json({ error: INCOMPLETE_TEXT }, { status: 502 });
     return NextResponse.json({ error: "Couldn't read the filings. Please try again." }, { status: 500 });
   }
 }

@@ -13,15 +13,14 @@ import { saveResult, RUNS_KEY, addRun } from "../../../../lib/valuation/saved";
 import { getSupabaseBrowserClient } from "../../../../lib/supabase/client";
 import { CompanySkeleton, SkeletonLines } from "../../components/Skeleton";
 import CompanySearch, { CommandPalette } from "../../components/CompanySearch";
-import FitBadge from "../../components/FitBadge";
 import { price as fmtPrice } from "../../../../lib/valuation/wording";
 import ResultView from "../../components/ResultView";
 import AssumptionEditor, { DdmEditor, JpbEditor } from "../../components/AssumptionEditor";
 import SignInPrompt from "../../components/SignInPrompt";
-import Disclaimer from "../../components/Disclaimer";
 import useSignedIn from "../../components/useSignedIn";
 import useCompany from "../../components/useCompany";
 import { downloadResult } from "../../components/download";
+import { ProgressLine } from "../../components/report";
 
 // Methods whose assumptions the AI can suggest. DCF, reverse DCF and Model
 // Forward P/E share one set; the payout and book-value methods have their own.
@@ -123,6 +122,11 @@ export default function UseClient({ method }) {
     }
   };
 
+  // Never wait on AI: until the user asks for AI suggestions (or edits),
+  // the method runs on the company's own history, computed in the browser.
+  const usable = !!company && AI_METHODS.has(method) && methodAvailability(company, method).ok;
+  const activePlan = useMemo(() => plan || (usable ? { ...defaultsFor(kind, company), source: "history", notice: null } : null), [plan, usable, kind, company]);
+
   const result = useMemo(() => {
     if (!company || blocked) return null;
     const avail = methodAvailability(company, method);
@@ -132,10 +136,10 @@ export default function UseClient({ method }) {
       return runComparison(company, method, { peers });
     }
     if (method === "cycle-pe") return runCyclePe(company);
-    if (!plan) return null;
-    const r = RUN[method](company, plan);
-    return plan.citations ? { ...r, extra: { ...r.extra, citations: plan.citations } } : r;
-  }, [company, method, peers, plan, blocked]);
+    if (!activePlan) return null;
+    const r = RUN[method](company, activePlan);
+    return activePlan.citations ? { ...r, extra: { ...r.extra, citations: activePlan.citations } } : r;
+  }, [company, method, peers, activePlan, blocked]);
 
   // Keep the latest run per method for the summary view.
   useEffect(() => {
@@ -174,48 +178,63 @@ export default function UseClient({ method }) {
     </div>
   );
 
-  const editable = company && plan && AI_METHODS.has(method) && methodAvailability(company, method).ok;
+  const editable = usable && !!activePlan;
+  const plan_ = activePlan;
+  const aiOffer = editable && plan_.source !== "ai" && (
+    <section className="plan-card">
+      <p>These assumptions start from {company.name}&apos;s own history (no AI). {PLAN_TEXT[kind](company.name)}</p>
+      <div className="action-bar">
+        <button className="btn btn--primary" onClick={askAI} disabled={planBusy}>
+          {planBusy ? "Suggesting assumptions…" : "Suggest assumptions (uses AI, 1 message)"}
+        </button>
+      </div>
+      {planBusy && <ProgressLine text="Reading the latest guidance and news, then suggesting rates" />}
+      {planError && <div className="val-error">{planError}</div>}
+    </section>
+  );
   const editor = editable && (
     <>
-      {plan.notice && <div className="note-block"><p>{plan.notice}</p></div>}
+      {aiOffer}
+      {plan_.notice && <div className="note-block"><p>{plan_.notice}</p></div>}
       {kind === "ddm" || kind === "total-payout" ? (
         <DdmEditor
           payout={kind === "total-payout"}
-          assumptions={plan.assumptions}
-          reasons={plan.reasons}
-          citations={plan.citations}
-          sourceText={SOURCE_TEXT[kind][plan.source === "ai" ? 0 : 1]}
-          onChange={(a) => updatePlan({ ...plan, assumptions: a })}
+          assumptions={plan_.assumptions}
+          reasons={plan_.reasons}
+          citations={plan_.citations}
+          sourceText={SOURCE_TEXT[kind][plan_.source === "ai" ? 0 : 1]}
+          onChange={(a) => updatePlan({ ...plan_, assumptions: a })}
         />
       ) : kind === "justified-pb" ? (
         <JpbEditor
-          assumptions={plan.assumptions}
-          reasons={plan.reasons}
-          citations={plan.citations}
-          sourceText={SOURCE_TEXT[kind][plan.source === "ai" ? 0 : 1]}
-          onChange={(a) => updatePlan({ ...plan, assumptions: a })}
+          assumptions={plan_.assumptions}
+          reasons={plan_.reasons}
+          citations={plan_.citations}
+          sourceText={SOURCE_TEXT[kind][plan_.source === "ai" ? 0 : 1]}
+          onChange={(a) => updatePlan({ ...plan_, assumptions: a })}
         />
       ) : (
         <AssumptionEditor
-          assumptions={plan.assumptions}
-          reasons={plan.reasons}
-          citations={plan.citations}
+          assumptions={plan_.assumptions}
+          reasons={plan_.reasons}
+          citations={plan_.citations}
           showGrowth={method !== "reverse-dcf"}
           track={track}
           trackHref={`/valuation/management?ticker=${encodeURIComponent(company.ticker)}`}
-          sourceText={SOURCE_TEXT.dcf[plan.source === "ai" ? 0 : 1]}
-          onChange={(a) => updatePlan({ ...plan, assumptions: a })}
+          sourceText={SOURCE_TEXT.dcf[plan_.source === "ai" ? 0 : 1]}
+          onChange={(a) => updatePlan({ ...plan_, assumptions: a })}
         />
-      )}
-      {plan.sourcesUsed?.length > 0 && (
-        <div className="sources-used">
-          <h3 className="eyebrow">Sources FinModel read</h3>
-          <ul>{plan.sourcesUsed.map((src) => <li key={src.id}><span className="mono">{src.id}</span> <a className="text-link" href={src.url} target="_blank" rel="noopener noreferrer">{src.title} ↗</a></li>)}</ul>
-          <p className="muted">These only inform the rates. Every financial figure comes from SEC filings.</p>
-        </div>
       )}
       {method === "reverse-dcf" && <p className="muted">Revenue growth isn&apos;t editable here: it&apos;s what this method solves for.</p>}
     </>
+  );
+
+  const sourcesUsed = editable && plan_.sourcesUsed?.length > 0 && (
+        <div className="sources-used">
+          <h3 className="eyebrow">Sources FinModel read</h3>
+          <ul>{plan_.sourcesUsed.map((src) => <li key={src.id}><span className="mono">{src.id}</span> <a className="text-link" href={src.url} target="_blank" rel="noopener noreferrer">{src.title} ↗</a></li>)}</ul>
+          <p className="muted">These only inform the rates. Every financial figure comes from SEC filings.</p>
+        </div>
   );
 
   return (
@@ -260,29 +279,9 @@ export default function UseClient({ method }) {
         </section>
       )}
 
-      {company && !blocked && AI_METHODS.has(method) && methodAvailability(company, method).ok && !plan && (
-        <section className="plan-card">
-          {company.fit?.[method] && <div className="result-fit"><FitBadge fit={company.fit[method]} /><span>{company.fit[method].reason}</span></div>}
-          <h2 className="section-title">Forward assumptions</h2>
-          <p>{PLAN_TEXT[kind](company.name)} All financial figures come from SEC filings; the AI only suggests rates.</p>
-          <div className="action-bar">
-            <button className="btn btn--primary" onClick={askAI} disabled={planBusy}>
-              {planBusy ? "Suggesting assumptions…" : "Suggest assumptions (uses AI, 1 message)"}
-            </button>
-            <button className="btn" onClick={() => updatePlan({ ...defaultsFor(kind, company), notice: null })} disabled={planBusy}>
-              Start from the company&apos;s history (free)
-            </button>
-            <span className="muted">Uses AI: 1 of your daily messages.</span>
-          </div>
-          {planBusy && <SkeletonLines lines={4} label="FinModel is reading the filings and suggesting assumptions" />}
-          {planError && <div className="val-error">{planError}</div>}
-          <Disclaimer />
-        </section>
-      )}
-
       {company && method === "pb" && !peers && company.is_financial && <SkeletonLines lines={3} label="Loading peers" />}
 
-      <ResultView result={result} peers={method === "pb" && result?.benchmark ? peers?.[result.benchmark.level] : undefined} actions={actions} editor={editor} />
+      <ResultView result={result} company={company} peers={method === "pb" && result?.benchmark ? peers?.[result.benchmark.level] : undefined} actions={actions} editor={editor} sourcesUsed={sourcesUsed} />
     </>
   );
 }

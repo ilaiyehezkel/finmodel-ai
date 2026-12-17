@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getSupabaseBrowserClient } from "../../lib/supabase/client";
+import { clearCache } from "../../lib/clientCache";
 import { signInWithGoogle, displayName, avatarUrl } from "../../lib/supabase/auth";
 
 // Main sections. `match` decides which one is highlighted for a path.
@@ -47,6 +48,7 @@ export default function SiteHeader({ user: userProp, authReady: readyProp, onSig
   const ready = controlled ? readyProp : own.ready;
 
   const signOut = async () => {
+    clearCache(window.localStorage);
     if (onSignOut) return onSignOut();
     await getSupabaseBrowserClient().auth.signOut();
     window.location.href = "/";

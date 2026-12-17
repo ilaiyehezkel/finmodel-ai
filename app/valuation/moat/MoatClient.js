@@ -13,6 +13,11 @@ import SignInPrompt from "../components/SignInPrompt";
 import Disclaimer from "../components/Disclaimer";
 import useSignedIn from "../components/useSignedIn";
 import useCompany from "../components/useCompany";
+import useCachedJson from "../components/useCachedJson";
+import { SkeletonLines } from "../components/Skeleton";
+import { MetricStrip, Tabs, SummaryCard, ProgressLine } from "../components/report";
+import { businessTiles, moatReturn } from "../../../lib/valuation/grades";
+import { readProgress } from "../../../lib/progressStream";
 
 const fmtDate = (iso) => (iso ? new Date(`${String(iso).slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "—");
 const ok = (v) => typeof v === "number" && Number.isFinite(v);
@@ -49,45 +54,33 @@ export default function MoatClient() {
   const { company } = useCompany(ticker, !!user);
   const { requireAgreement, markNeeded } = useAgreement();
   const mine = useMoatView(company?.cik, ticker);
-  const [data, setData] = useState(null);
-  const [loadError, setLoadError] = useState(null);
+  const q = `?ticker=${encodeURIComponent(ticker)}`;
+  // Stored evidence and code-only numbers: a saved copy shows at once, the
+  // fresh one replaces it. Reading filings (AI) never blocks the page.
+  const { data, error: loadError, setData } = useCachedJson(ticker && user ? `/api/valuation/moat${q}` : null, { cacheKey: `moat.${ticker}`, errorText: "Couldn't load the moat page." });
   const [reading, setReading] = useState(false);
+  const [progress, setProgress] = useState(null);
   const [readError, setReadError] = useState(null);
   const autoRefreshed = useRef(false);
-  const q = `?ticker=${encodeURIComponent(ticker)}`;
-
-  useEffect(() => {
-    if (!ticker || !user) return;
-    let cancelled = false;
-    setData(null);
-    setLoadError(null);
-    autoRefreshed.current = false;
-    fetch(`/api/valuation/moat${q}`)
-      .then(async (res) => {
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error || "Couldn't load the moat page.");
-        if (!cancelled) setData(body);
-      })
-      .catch((err) => { if (!cancelled) setLoadError(err.message); });
-    return () => { cancelled = true; };
-  }, [ticker, user, q]);
-
+  useEffect(() => { autoRefreshed.current = false; }, [ticker]);
   const read = useCallback(async () => {
     setReading(true);
     setReadError(null);
+    setProgress("Starting");
     try {
-      const res = await fetch("/api/valuation/moat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker }) });
-      const body = await res.json();
-      if (res.status === 403 && body.code === "agreement_required") { markNeeded(); requireAgreement(); throw new Error(body.error); }
-      if (!res.ok) throw new Error(body.error || "Couldn't read the filings.");
+      const res = await fetch("/api/valuation/moat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker, stream: true }) });
+      const { status, ok: good, body } = await readProgress(res, setProgress);
+      if (status === 403 && body.code === "agreement_required") { markNeeded(); requireAgreement(); throw new Error(body.error); }
+      if (!good) throw new Error(body.error || "Couldn't read the filings.");
       setData((d) => ({ ...d, evidence: body.evidence ?? d?.evidence, stale: !!body.stale }));
       if (body.aiUnavailable && body.error) setReadError(body.error);
     } catch (err) {
       setReadError(err.message);
     } finally {
       setReading(false);
+      setProgress(null);
     }
-  }, [ticker, markNeeded, requireAgreement]);
+  }, [ticker, markNeeded, requireAgreement, setData]);
 
   // A newer 10-K since the evidence was read: refresh it now (no AI message used).
   useEffect(() => {
@@ -124,39 +117,60 @@ export default function MoatClient() {
       </header>
 
       {loadError && <p className="val-error">{loadError}</p>}
-      {!data && !loadError && <p className="muted">Loading…</p>}
 
-      {n && (
-        <section className="moat-facts" aria-label="Headline facts">
-          <ul>{headlineFacts(n).map((f) => <li key={f}>{f}.</li>)}</ul>
-        </section>
-      )}
+      <SummaryCard eyebrow="Moat at a glance">
+        {n ? <ul className="rpt-facts">{headlineFacts(n).map((f) => <li key={f}>{f}.</li>)}</ul> : !loadError && <SkeletonLines lines={3} label="Loading the headline facts" />}
+        {data && <EvidenceLine evidence={data.evidence} reading={reading} />}
+        {reading && <ProgressLine text={progress} />}
+      </SummaryCard>
 
-      {data && <TypeCards evidence={data.evidence} />}
+      {company && <MetricStrip title="Business numbers" tiles={businessTiles(company, { returns: n ? moatReturn(n) : null })} />}
 
-      {data && !data.evidence && (
-        <section className="plan-card">
-          <p>FinModel reads the Business, Risk Factors and MD&amp;A sections of {name}&apos;s latest 10-K, plus what changed from the two before it, and collects quotes that point for or against each kind of advantage. Every quote is checked word for word against the filing.</p>
-          <p className="muted">Reading uses 1 of your daily AI messages and can take a minute or two. The result is saved for everyone and refreshed when a new 10-K comes out.</p>
-          <button className="btn btn--primary" onClick={read} disabled={reading}>{reading ? "Reading three annual reports…" : "Read the filings"}</button>
-          {readError && <p className="val-error">{readError}</p>}
-        </section>
-      )}
-      {data?.evidence && (reading || readError) && (
-        <div className="note-block">
-          {reading && <p>A newer 10-K is out. Reading it now; the evidence below is from the previous one.</p>}
-          {readError && <p className="val-error">{readError}</p>}
-        </div>
-      )}
-
-      {data && <TypeDetails evidence={data.evidence} mine={mine} tenKFiled={data.latestTenK?.filed} />}
-      {n && <Numbers n={n} />}
-      {data && company && mine.state !== "unavailable" && <ViewPanel {...mine} tenKFiled={data.latestTenK?.filed} />}
-      {data?.evidence && <EvidenceMeta evidence={data.evidence} />}
-      <p className="muted moat-note">{MOAT_NOTE}</p>
+      <Tabs label="Moat details" tabs={[
+        { id: "evidence", label: "Evidence", content: (
+          <>
+            <TypeCards evidence={data?.evidence} />
+            {data && !data.evidence && (
+              <section className="plan-card">
+                <p>FinModel reads the Business, Risk Factors and MD&amp;A sections of {name}&apos;s latest 10-K, plus what changed from the two before it, and collects quotes that point for or against each kind of advantage. Every quote is checked word for word against the filing.</p>
+                <p className="muted">Reading uses 1 of your daily AI messages and can take a minute or two. The result is saved for everyone and refreshed when a new 10-K comes out.</p>
+                <button className="btn btn--primary" onClick={read} disabled={reading}>{reading ? "Reading…" : "Read the filings"}</button>
+                {readError && <p className="val-error">{readError}</p>}
+              </section>
+            )}
+            {data?.evidence && (reading || readError) && (
+              <div className="note-block">
+                {reading && <p>A newer 10-K is out. Reading it now; the evidence below is from the previous one.</p>}
+                {readError && <p className="val-error">{readError}</p>}
+              </div>
+            )}
+            {data && <TypeDetails evidence={data.evidence} mine={mine} tenKFiled={data.latestTenK?.filed} />}
+          </>
+        ) },
+        { id: "details", label: "Details", content: n ? <Numbers n={n} /> : <SkeletonLines lines={4} label="Loading the numbers" /> },
+        { id: "view", label: "Your view", content: data && company && mine.state !== "unavailable" ? <ViewPanel {...mine} tenKFiled={data.latestTenK?.filed} /> : <p className="muted">Your view can&apos;t be loaded right now.</p> },
+        { id: "sources", label: "Sources", content: (
+          <>
+            {data?.evidence ? <EvidenceMeta evidence={data.evidence} /> : <p className="muted">The filings haven&apos;t been read for this company yet.</p>}
+            {data?.evidence?.filings?.length > 0 && (
+              <ul className="moat-lines">{data.evidence.filings.map((f) => <li key={f.accession}><a className="text-link" href={f.url} target="_blank" rel="noopener noreferrer">10-K for fiscal {f.fiscalYear}, filed {fmtDate(f.filed)} ↗</a></li>)}</ul>
+            )}
+            <p className="muted">The numbers come from the company&apos;s XBRL financial statements filed with the SEC. The cost of capital is Aswath Damodaran&apos;s industry estimate (January 2026).</p>
+            <p className="muted moat-note">{MOAT_NOTE}</p>
+          </>
+        ) },
+      ]} />
       <Disclaimer />
     </>
   );
+}
+
+function EvidenceLine({ evidence, reading }) {
+  if (!evidence) return <p className="muted">{reading ? "Reading the annual reports now." : "The annual reports haven't been read yet: see the Evidence tab."}</p>;
+  const g = Object.values(byType(evidence.items));
+  const forN = g.reduce((t, x) => t + x.for.length, 0);
+  const againstN = g.reduce((t, x) => t + x.against.length, 0);
+  return <p className="muted">From the annual reports: {forN} quote{forN === 1 ? "" : "s"} pointing to a lasting advantage and {againstN} pointing against one, across five kinds of advantage.</p>;
 }
 
 // ── Moat type cards ─────────────────────────────────────────────
@@ -272,8 +286,8 @@ function Numbers({ n }) {
   );
   const r = n.reinvestment;
   return (
-    <details className="moat-numbers">
-      <summary className="section-label">The numbers behind the headline facts</summary>
+    <section className="moat-numbers">
+      <h2 className="section-label">The numbers behind the headline facts</h2>
       {fin && <p className="note-block">{FINANCIAL_NOTE}</p>}
       {n.notes.map((x) => <p key={x.id} className="note-block">{x.text}</p>)}
 
@@ -337,7 +351,7 @@ function Numbers({ n }) {
         Capital spending averaged {ok(r.capexAvg5) ? fmt.pct1(r.capexAvg5) : "—"} of revenue over the last five years
         {r.rndReported ? `; research and development ${ok(r.rndAvg5) ? fmt.pct1(r.rndAvg5) : "—"}` : "; research and development isn't reported separately"}.
       </p>
-    </details>
+    </section>
   );
 }
 

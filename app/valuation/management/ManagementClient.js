@@ -15,6 +15,12 @@ import SignInPrompt from "../components/SignInPrompt";
 import Disclaimer from "../components/Disclaimer";
 import useSignedIn from "../components/useSignedIn";
 import useCompany from "../components/useCompany";
+import useCachedJson from "../components/useCachedJson";
+import { SkeletonLines } from "../components/Skeleton";
+import { MetricStrip, Tabs, SummaryCard, ProgressLine, GradeBadge, InfoTip } from "../components/report";
+import { returnTile, leverageTile, shareChange5y, scoreGrade, gradePercentile, RULES } from "../../../lib/valuation/grades";
+import { resolveBenchmark } from "../../../lib/market/sectors";
+import { readProgress } from "../../../lib/progressStream";
 
 // The user's own view and notes for one company, loaded from and saved to
 // their account.
@@ -54,46 +60,44 @@ export default function ManagementClient() {
   const { company } = useCompany(ticker, !!user);
   const { requireAgreement, markNeeded } = useAgreement();
   const mine = useManagementView(company?.cik, ticker);
-  const [data, setData] = useState(null);        // { result, stale }
-  const [loadError, setLoadError] = useState(null);
+  const q = `?ticker=${encodeURIComponent(ticker)}`;
+  // The stored result shows at once (fresh=0 skips the SEC check); whether a
+  // newer filing is out is checked afterwards, without holding the page.
+  const { data, error: loadError, setData } = useCachedJson(ticker && user ? `/api/valuation/promises${q}&fresh=0` : null, { cacheKey: `promises.${ticker}`, errorText: "Couldn't load the tracker." });
+  const [stale, setStale] = useState(false);
   const [running, setRunning] = useState(false);
+  const [progress, setProgress] = useState(null);
   const [runError, setRunError] = useState(null);
   const [status, setStatus] = useState("all");
   const [metric, setMetric] = useState("all");
   const [group, setGroup] = useState("all");
   const [shown, setShown] = useState(PAGE);
-  const q = `?ticker=${encodeURIComponent(ticker)}`;
-
+  const hasResult = !!data?.result;
   useEffect(() => {
-    if (!ticker || !user) return;
+    setStale(false);
+    if (!ticker || !user || !hasResult) return;
     let cancelled = false;
-    setData(null);
-    setLoadError(null);
-    fetch(`/api/valuation/promises${q}`)
-      .then(async (res) => {
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error || "Couldn't load the tracker.");
-        if (!cancelled) setData(body);
-      })
-      .catch((err) => { if (!cancelled) setLoadError(err.message); });
+    fetch(`/api/valuation/promises${q}`).then((r) => (r.ok ? r.json() : null)).then((d) => { if (!cancelled && d) setStale(!!d.stale); }).catch(() => {});
     return () => { cancelled = true; };
-  }, [ticker, user, q]);
+  }, [ticker, user, q, hasResult]);
 
   const run = async () => {
     setRunning(true);
     setRunError(null);
+    setProgress("Starting");
     try {
-      const res = await fetch("/api/valuation/promises", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker }) });
-      const body = await res.json();
-      if (res.status === 403 && body.code === "agreement_required") { markNeeded(); requireAgreement(); throw new Error(body.error); }
-      if (!res.ok) throw new Error(body.error || "Couldn't run the tracker.");
-      setData(body);
+      const res = await fetch("/api/valuation/promises", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticker, stream: true }) });
+      const { status: code, ok: good, body } = await readProgress(res, setProgress);
+      if (code === 403 && body.code === "agreement_required") { markNeeded(); requireAgreement(); throw new Error(body.error); }
+      if (!good) throw new Error(body.error || "Couldn't run the tracker.");
+      if (body.result) { setData(body); setStale(!!body.stale); }
       // The saved result, with a note that a fresh run is paused for now.
       if (body.aiUnavailable && body.error) setRunError(body.error);
     } catch (err) {
       setRunError(err.message);
     } finally {
       setRunning(false);
+      setProgress(null);
     }
   };
 
@@ -140,27 +144,34 @@ export default function ManagementClient() {
       </header>
 
       {loadError && <p className="val-error">{loadError}</p>}
-      {!data && !loadError && <p className="muted">Loading…</p>}
 
-      {data && !result && (
-        <section className="plan-card">
-          <p>The tracker reads {name}&apos;s 10-K and 10-Q management discussion, earnings releases, proxy statements and investor day presentations from the last five years (ten when there are few recent promises), lists what management said it would do, and checks what happened against the company&apos;s reported figures and later filings.</p>
-          <p className="muted">Running it uses 1 of your daily AI messages and can take a minute or two. The result is saved for everyone until the company files something new.</p>
-          <button className="btn btn--primary" onClick={run} disabled={running}>{running ? "Reading five years of filings…" : "Run the tracker"}</button>
-          {runError && <p className="val-error">{runError}</p>}
-        </section>
-      )}
-
-      {result && !showAll && (
+      {!showAll && (
         <>
-          <Overview result={result} stale={data.stale} running={running} onRun={run} runError={runError} />
-          {Object.keys(GROUPS).map((g) => <KeyLists key={g} group={g} promises={result.promises} mine={mine} />)}
-          <p className="mt-see-all"><a className="text-link" href={`/valuation/management${q}&all=1`}>See all promises ({result.promises.length})</a></p>
+          <ScoreCard result={result} loading={!data && !loadError} stale={stale} running={running} progress={progress} onRun={run} runError={runError} />
+          {company && <MetricStrip title="Management numbers" tiles={managementTiles(company, result)} />}
+          {data && !result && (
+            <section className="plan-card">
+              <p>The tracker reads {name}&apos;s 10-K and 10-Q management discussion, earnings releases, proxy statements and investor day presentations from the last five years (ten when there are few recent promises), lists what management said it would do, and checks what happened against the company&apos;s reported figures and later filings.</p>
+              <p className="muted">Running it uses 1 of your daily AI messages and can take a minute or two. The result is saved for everyone until the company files something new.</p>
+              <button className="btn btn--primary" onClick={run} disabled={running}>{running ? "Reading…" : "Run the tracker"}</button>
+              {running && <ProgressLine text={progress} />}
+              {runError && <p className="val-error">{runError}</p>}
+            </section>
+          )}
+          <Tabs label="Management details" tabs={[
+            { id: "promises", label: "Promises", content: result ? (
+              <>
+                {Object.keys(GROUPS).map((g) => <KeyLists key={g} group={g} promises={result.promises} mine={mine} />)}
+                <p className="mt-see-all"><a className="text-link" href={`/valuation/management${q}&all=1`}>See all promises ({result.promises.length})</a></p>
+              </>
+            ) : data ? <p className="muted">No promises yet: the tracker hasn&apos;t run for this company.</p> : <SkeletonLines lines={4} label="Loading promises" /> },
+            { id: "details", label: "Score details", content: result ? <Overview result={result} /> : <p className="muted">The score appears once the tracker has run.</p> },
+            { id: "capital", label: "Capital and insiders", content: <CapitalSection ticker={ticker} /> },
+            { id: "view", label: "Your view", content: result && company && mine.state !== "unavailable" ? <ViewPanel {...mine} promises={result.promises} /> : <p className="muted">Your view and notes appear once the tracker has run.</p> },
+            { id: "sources", label: "Sources", content: <TrackerSources result={result} ticker={ticker} /> },
+          ]} />
         </>
       )}
-
-      {data && !showAll && <CapitalSection ticker={ticker} />}
-      {result && !showAll && company && mine.state !== "unavailable" && <ViewPanel {...mine} promises={result.promises} />}
 
       {result && showAll && (
         <>
@@ -220,9 +231,9 @@ const noteProps = (mine, p) => ({
   onNote: (text) => mine.save({ ...mine.view, promiseNotes: { ...mine.view.promiseNotes, [p.id]: text } }),
 });
 
-// Top of the main view: the track record score beside the headline, one
-// line on guidance accuracy and one on revisions.
-export function Overview({ result, stale, running, onRun, runError }) {
+// The Score details tab: groups, overdue events, accuracy and revisions,
+// and how the score is calculated.
+export function Overview({ result }) {
   const score = trackScore(result.promises, { asOf: result.asOf });
   const acc = accuracyLine(result.promises, result.record);
   const rev = revisionLine(result.record);
@@ -231,23 +242,7 @@ export function Overview({ result, stale, running, onRun, runError }) {
   const overdue = overdueUnconfirmed(result.promises, new Date().toISOString().slice(0, 10));
   return (
     <section className="mt-overview">
-      <div className="mt-score" aria-label="Track record score">
-        {score.enough ? (
-          <>
-            <span className="mt-score-n num">{score.score}</span>
-            <span className="mt-score-of muted">out of 100</span>
-            <span className="mt-score-band">{score.band}</span>
-          </>
-        ) : (
-          <>
-            <span className="mt-score-n mt-score-n--none">—</span>
-            <span className="mt-score-band">Not enough data</span>
-            <span className="mt-score-of muted">Fewer than {SCORE.minResolved} promises with a result</span>
-          </>
-        )}
-      </div>
       <div className="mt-head">
-        <p className="mt-headline">{headline(result.promises)}</p>
         {!score.enough && reason && <p className="mt-line mt-reason">{reason}</p>}
         <dl className="mt-groups">
           {Object.entries(groups).map(([k, g]) => <div key={k}><dt>{g.label}</dt><dd>{groupLine(g)}</dd></div>)}
@@ -268,16 +263,64 @@ export function Overview({ result, stale, running, onRun, runError }) {
           <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept, 0 if missed (0.5 if the company explains the miss with a one-time item), weighted by importance and recency. Guidance that changed counts 70% against the final figure and 30% against the original. How close results came to guidance (far above counts the same as far below) and guidance cuts adjust it by up to {SCORE.adjustmentCap} points; raising guidance adds nothing. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. It describes what management said and what happened, nothing more. <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></p>
         </details>
       </div>
-      <p className="muted mt-meta">
-        Read {result.filingsRead} filings from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}. Latest results reported: period ended {fmtDate(result.asOf)}. Updated {fmtDate(result.ranAt)}.
-      </p>
-      {stale && (
-        <div className="note-block">
-          <p>The company has filed something new since this was made.</p>
-          <button className="btn btn--primary" onClick={onRun} disabled={running}>{running ? "Reading the new filing…" : "Update (uses 1 AI message)"}</button>
-          {runError && <p className="val-error">{runError}</p>}
-        </div>
+    </section>
+  );
+}
+
+// Top of the page: the score with its band (word, icon, colour), the
+// headline and two plain lines. Technical detail is in the tabs.
+function ScoreCard({ result, loading, stale, running, progress, onRun, runError }) {
+  if (loading) return <SummaryCard eyebrow="Track record"><SkeletonLines lines={3} label="Loading the track record" /></SummaryCard>;
+  if (!result) return null;
+  const score = trackScore(result.promises, { asOf: result.asOf });
+  const acc = accuracyLine(result.promises, result.record);
+  const reason = result.dataReason ?? dataReason(result.name, result.promises);
+  const facts = [headline(result.promises), acc, !score.enough ? reason : revisionLine(result.record)].filter(Boolean).slice(0, 3);
+  const scoreBlock = score.enough ? (
+    <>
+      <span className="rpt-score-num">{score.score}</span>
+      <span className="muted">out of 100</span>
+      <span className="rpt-score-band"><GradeBadge grade={scoreGrade(score.band)} word={score.band} /><InfoTip text={RULES.scoreBands} label="How the score bands work" /></span>
+    </>
+  ) : (
+    <>
+      <span className="rpt-score-num">—</span>
+      <span className="muted">Not enough data</span>
+    </>
+  );
+  return (
+    <SummaryCard eyebrow="Track record" score={scoreBlock} facts={facts}>
+      <p className="muted rpt-meta">Read {result.filingsRead} filings from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}. Updated {fmtDate(result.ranAt)}.</p>
+      {stale && !running && (
+        <p className="rpt-meta">The company has filed something new since this was made. <button className="text-btn" onClick={onRun}>Update (uses 1 AI message)</button></p>
       )}
+      {running && <ProgressLine text={progress} />}
+      {runError && <p className="val-error">{runError}</p>}
+    </SummaryCard>
+  );
+}
+
+// The colored strip: the score in its own bands, then business numbers.
+function managementTiles(c, result) {
+  const score = result ? trackScore(result.promises, { asOf: result.asOf }) : null;
+  const fcf = c.m && Number.isFinite(c.m.fcf_ttm) && c.m.revenue_ttm > 0 ? c.m.fcf_ttm / c.m.revenue_ttm : null;
+  const fcfBench = resolveBenchmark(c.stats || [], c, "fcf_margin");
+  const sc = shareChange5y(c);
+  return [
+    { id: "score", label: "Track record score", value: score?.enough ? `${score.score} / 100` : "—", grade: score?.enough ? scoreGrade(score.band) : null, word: score?.enough ? score.band : undefined, detail: score?.enough ? "Promises kept, weighted by importance and recency" : result ? "Fewer than enough promises with a result" : "The tracker hasn't run yet", rule: RULES.scoreBands },
+    returnTile({ ret: c.m?.roic, hurdle: c.is_financial ? c.discount?.costOfEquity : c.discount?.wacc, isFinancial: !!c.is_financial }),
+    { id: "fcf", label: "Free cash flow margin", value: fcf === null ? "—" : `${(fcf * 100).toFixed(1)}%`, grade: gradePercentile(fcf, fcfBench), detail: fcfBench ? `Peer median ${(fcfBench.median * 100).toFixed(1)}%` : "No peer data yet", rule: RULES.peerPercentile(fcfBench ? `the ${fcfBench.group_name} ${fcfBench.level} (${fcfBench.n} companies)` : "its peers") },
+    leverageTile(c),
+    { id: "shares", label: "Share count, 5 years", value: sc ? `${sc.value >= 0 ? "+" : "−"}${Math.abs(sc.value * 100).toFixed(1)}%` : "—", grade: null, detail: sc ? `Diluted shares, fiscal ${sc.from} to ${sc.to}` : "Not enough history", rule: "Shown for context, not graded: buybacks and share issuance are covered in Capital and insiders." },
+  ].filter((t) => !(c.is_financial && t.id === "fcf"));
+}
+
+function TrackerSources({ result, ticker }) {
+  return (
+    <section>
+      {result ? <p>Read {result.filingsRead} SEC filings from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}: 10-K and 10-Q management discussion, earnings releases, proxy statements and investor presentations. Latest results reported: period ended {fmtDate(result.asOf)}.</p> : <p className="muted">The tracker hasn&apos;t run for this company yet.</p>}
+      <p className="muted">Every promise links to the filing it came from, in the Promises tab. Capital allocation and insider trades come from XBRL financial statements and Form 4 filings.</p>
+      <p><a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(ticker)}`}>How the tracker works</a></p>
     </section>
   );
 }

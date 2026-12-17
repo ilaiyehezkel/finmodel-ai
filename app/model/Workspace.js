@@ -17,6 +17,7 @@ import SiteHeader from "../components/SiteHeader";
 import { useAgreement } from "../components/Agreement";
 import { revealState, rowVisibility, changeNote, renderStep as renderLessonStep, isTemplateLesson } from "../../lib/lessons";
 import { annotateGlossary } from "../../lib/glossary";
+import { clearCache } from "../../lib/clientCache";
 import { resolveFields, sameFields } from "../../lib/fields";
 
 // ── Templates ───────────────────────────────────────────────────
@@ -989,6 +990,7 @@ export default function Workspace() {
   };
 
   const signOut = async () => {
+    clearCache(window.localStorage);
     await getSupabaseBrowserClient().auth.signOut();
     newChat();
     setUser(null);
