@@ -22,16 +22,16 @@ async function findCompany(supabase, ticker) {
 export async function GET(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Please sign in to see capital allocation and insider trades." }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "Please sign in to see how the company spends its cash and insider trades." }, { status: 401 });
   const notAllowed = await valuationBlocked(supabase, user);
   if (notAllowed) return notAllowed;
   try {
     const company = await findCompany(supabase, new URL(req.url).searchParams.get("ticker"));
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
-    if (!process.env.SEC_USER_AGENT) return NextResponse.json({ error: "SEC data isn't available right now." }, { status: 503 });
+    if (!process.env.SEC_USER_AGENT) return NextResponse.json({ error: "Company reports aren't available right now." }, { status: 503 });
     const result = await loadCapital(company, { reader: supabase });
     return NextResponse.json({ result });
   } catch {
-    return NextResponse.json({ error: "Couldn't load SEC data. Please try again." }, { status: 500 });
+    return NextResponse.json({ error: "Couldn't load the company's reports. Please try again." }, { status: 500 });
   }
 }

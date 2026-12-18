@@ -11,14 +11,15 @@ const SECTIONS = [
   {
     title: "What FinModel is",
     body: [
-      "FinModel is a tool for learning to build financial models and for estimating what US public companies may be worth.",
-      "In Modeling, you describe a company in plain English and get a DCF, LBO, unit economics or cap table model, either all at once (Build) or one step at a time with each number explained (Learn). In Valuation, you pick a listed company and apply common methods such as discounted cash flow and price-to-earnings to its real reported numbers.",
+      "FinModel helps you learn to build financial models, and to estimate what companies on the US stock market may be worth.",
+      "In Modeling, you describe a business in your own words and get a financial model of it. That can be a DCF (what its future cash is worth today), an LBO (buying it mostly with borrowed money), unit economics (whether each customer is worth what it costs to win) or a cap table (who owns how much). You get it all at once (Build) or one step at a time with each number explained (Learn).",
+      "In Valuation, you pick a company on the US stock market and apply common methods, such as discounted cash flow and price-to-earnings, to the numbers it reported.",
     ],
   },
   {
     title: "The goal",
     body: [
-      "To make professional-grade valuation understandable to anyone. Every result shows the inputs behind it, where each number came from, and which methods suit the company and why, so you can follow the reasoning rather than just read an answer.",
+      "To make valuing a company understandable to anyone. Every result shows the inputs behind it, where each number came from, and which methods suit the company and why. You can follow each step yourself.",
     ],
   },
   {
@@ -26,7 +27,7 @@ const SECTIONS = [
     list: [
       "Company financials come straight from the filings companies submit to the SEC (the US Securities and Exchange Commission).",
       "Share prices come from a market data provider.",
-      "Default discount rates come from Aswath Damodaran's industry cost of capital data (NYU Stern, US, January 2026), adjusted for each company's debt. Thanks to Professor Damodaran for publishing it freely at pages.stern.nyu.edu/~adamodar.",
+      "Starting discount rates (what a company's money costs each year) come from industry data by Aswath Damodaran, a finance professor at NYU Stern (US, January 2026). They're adjusted for each company's debt. Thanks to Professor Damodaran for publishing it freely at pages.stern.nyu.edu/~adamodar.",
       "All the math is done by tested code, never by AI.",
       "AI only suggests assumptions, such as future growth rates, and you can edit every one of them.",
     ],
@@ -51,7 +52,7 @@ export default function AboutPage() {
               <p className="eyebrow">About</p>
               <h1 className="display" style={{ marginTop: 16 }}>Valuation you can follow, step by step.</h1>
             </div>
-            <p className="lead">Real SEC figures, tested math, and AI that only suggests assumptions you can change.</p>
+            <p className="lead">Real figures from company reports, tested math, and AI that only suggests guesses you can change.</p>
           </div>
         </header>
         <div className="learn-body">

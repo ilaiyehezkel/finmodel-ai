@@ -19,7 +19,7 @@ export default function PeerList({ ticker, method, benchmark, initialPeers }) {
       if (!res.ok) throw new Error(data.error);
       setPeers(data.peers);
     } catch (err) {
-      setError(err.message || "Couldn't load peers.");
+      setError(err.message || "Couldn't load the similar companies.");
     }
   };
 
@@ -34,7 +34,7 @@ export default function PeerList({ ticker, method, benchmark, initialPeers }) {
       {open && peers && (
         <>
           <p className="val-muted">
-            Values as of the latest nightly update; the percentiles above were computed at the last weekly refresh, so a few companies may differ.
+            Each company&apos;s figure is from the latest nightly update. Low, middle and high above were worked out at the weekly update, so a few may differ slightly.
           </p>
           <table className="val-table val-table--compact">
             <thead><tr><th>Ticker</th><th>Company</th><th>Multiple</th></tr></thead>

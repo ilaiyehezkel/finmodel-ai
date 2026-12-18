@@ -32,7 +32,7 @@ export default function Tabs({ tabs, initial, label = "Sections" }) {
     <div className="rpt-tabs">
       <div className="rpt-tablist" role="tablist" aria-label={label}>
         {visible.map((t, i) => (
-          <button key={t.id} ref={(el) => { refs.current[t.id] = el; }} type="button" role="tab" id={`${base}-tab-${t.id}`}
+          <button key={t.id} ref={(el) => { refs.current[t.id] = el; }} type="button" role="tab" id={`${base}-tab-${t.id}`} data-tab-id={t.id}
             aria-selected={t.id === current?.id} aria-controls={`${base}-panel-${t.id}`} tabIndex={t.id === current?.id ? 0 : -1}
             className={`rpt-tab ${t.id === current?.id ? "is-on" : ""}`} onClick={() => choose(t.id)} onKeyDown={(e) => onKey(e, i)}>
             {t.label}

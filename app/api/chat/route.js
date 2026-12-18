@@ -356,7 +356,7 @@ async function generateResponse(messages, { learn, lesson, lessonAssumptions }) 
     return {
       kind,
       assumptions,
-      interpretation: interpretation.trim() || "Model calculated — see the panel for the full breakdown.",
+      interpretation: interpretation.trim() || "Model calculated. See the panel for the full breakdown.",
     };
   }
 
@@ -400,7 +400,7 @@ export async function POST(req) {
     if (raw.length > MAX_BODY_BYTES) return NextResponse.json({ error: "That request is too large." }, { status: 413 });
     body = JSON.parse(raw);
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
 
   const checked = sanitizeMessages(body?.messages);
@@ -412,7 +412,7 @@ export async function POST(req) {
   const learn = !!body.simpleMode;
 
   if (!process.env.ANTHROPIC_API_KEY) {
-    return NextResponse.json({ error: "Server is missing ANTHROPIC_API_KEY." }, { status: 500 });
+    return NextResponse.json({ error: "AI features aren't set up on this server." }, { status: 500 });
   }
 
   // If continuing a conversation, make sure it exists and is this user's

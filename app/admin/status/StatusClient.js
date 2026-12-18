@@ -59,7 +59,7 @@ export default function StatusClient() {
         <p>
           GitHub issues token (budget alerts): expires {issuesToken.expires},{" "}
           <strong>{issuesToken.daysLeft > 0 ? `${issuesToken.daysLeft} days left` : "expired"}</strong>
-          {issuesToken.daysLeft <= issuesToken.warnFrom ? " — replace it soon." : "."}
+          {issuesToken.daysLeft <= issuesToken.warnFrom ? ". Replace it soon." : "."}
           {!issuesToken.configured && <span className="muted"> GITHUB_ISSUES_TOKEN isn&apos;t set on this server.</span>}
         </p>
       )}

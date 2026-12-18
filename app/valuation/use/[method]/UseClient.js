@@ -33,16 +33,16 @@ const RUN = { dcf: runDcf, "reverse-dcf": runReverseDcf, "forward-pe": runForwar
 
 // What each method asks the AI for, in plain words.
 const PLAN_TEXT = {
-  dcf: (n) => `This method needs assumptions about the next five years: revenue growth, profit margin, a discount rate (WACC) and long-term growth. FinModel can suggest them from ${n}'s own history, its sector, and its latest guidance and news, citing a source for each.`,
-  ddm: (n) => `This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect). FinModel can suggest them from ${n}'s dividend history and latest guidance, citing a source for each.`,
-  "total-payout": (n) => `This method needs three assumptions: how fast the cash returned to shareholders (dividends plus buybacks) grows for five years, how fast it grows after that, and the cost of equity. FinModel can suggest them from ${n}'s payout history and latest guidance, citing a source for each.`,
-  "justified-pb": (n) => `This method needs two assumptions: the cost of equity (the yearly return shareholders expect) and how fast book value grows. ${n}'s return on equity comes from its filings and fades toward its industry's median over 10 years. FinModel can suggest the two rates, citing a source for each.`,
+  dcf: (n) => `This method needs a few guesses about the next five years: how fast sales grow, how much profit is kept, what the company's money costs each year (the discount rate) and growth after that. FinModel can suggest them from ${n}'s own history, its industry, and its latest forecasts and news. It names a source for each.`,
+  ddm: (n) => `This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect). FinModel can suggest them from ${n}'s dividend history and latest forecasts. It names a source for each.`,
+  "total-payout": (n) => `This method needs three assumptions: how fast the cash returned to shareholders (dividends plus buybacks) grows for five years, how fast it grows after that, and the cost of equity. FinModel can suggest them from ${n}'s payout history and latest forecasts. It names a source for each.`,
+  "justified-pb": (n) => `This method needs two assumptions: the cost of equity (the yearly return shareholders expect) and how fast book value grows. ${n}'s return on equity (profit on shareholders' money) comes from its reports. It moves toward the typical level in its industry over 10 years. FinModel can suggest the two rates and names a source for each.`,
 };
 const SOURCE_TEXT = {
-  dcf: ["AI-suggested assumptions, from the company's history, sector, guidance and news.", "Based on the company's own history (no AI)."],
-  ddm: ["AI-suggested assumptions, from the company's dividend history and guidance.", "Based on the company's own dividend history (no AI)."],
-  "total-payout": ["AI-suggested assumptions, from the company's payout history and guidance.", "Based on the company's own payout history (no AI)."],
-  "justified-pb": ["AI-suggested assumptions, from the company's return on equity and guidance.", "Based on the company's own return on equity (no AI)."],
+  dcf: ["Suggested by AI, from the company's history, industry, forecasts and news.", "Based on the company's own history (no AI)."],
+  ddm: ["Suggested by AI, from the company's dividend history and forecasts.", "Based on the company's own dividend history (no AI)."],
+  "total-payout": ["Suggested by AI, from the company's payout history and forecasts.", "Based on the company's own payout history (no AI)."],
+  "justified-pb": ["Suggested by AI, from the company's return on equity and forecasts.", "Based on the company's own return on equity (no AI)."],
 };
 
 function readJSON(storage, key) {
@@ -60,7 +60,6 @@ export default function UseClient({ method }) {
   const [planBusy, setPlanBusy] = useState(false);
   const [planError, setPlanError] = useState(null);
   const [saveState, setSaveState] = useState(null);
-  const [track, setTrack] = useState({});        // guidance record from the promise tracker
   const { status: agreement, requireAgreement, markNeeded } = useAgreement();
   const kind = kindFor(method);
 
@@ -85,19 +84,6 @@ export default function UseClient({ method }) {
       .then(([ind, sec]) => setPeers({ industry: ind.peers || [], sector: sec.peers || [] }))
       .catch(() => setPeers({ industry: [], sector: [] }));
   }, [company, method]);
-
-  // The management promise tracker's stored guidance record, shown next to
-  // the DCF defaults it relates to. Stored result only: no AI, no message.
-  useEffect(() => {
-    setTrack({});
-    if (!company || kind !== "dcf" || !AI_METHODS.has(method)) return;
-    let cancelled = false;
-    fetch(`/api/valuation/promises?ticker=${encodeURIComponent(company.ticker)}&fresh=0`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (!cancelled && d?.result?.dcf) setTrack(d.result.dcf); })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, [company, kind, method]);
 
   const updatePlan = (next) => {
     setPlan(next);
@@ -188,7 +174,7 @@ export default function UseClient({ method }) {
           {planBusy ? "Suggesting assumptions…" : "Suggest assumptions (uses AI, 1 message)"}
         </button>
       </div>
-      {planBusy && <ProgressLine text="Reading the latest guidance and news, then suggesting rates" />}
+      {planBusy && <ProgressLine text="Reading the latest forecasts and news, then suggesting rates" />}
       {planError && <div className="val-error">{planError}</div>}
     </section>
   );
@@ -219,13 +205,11 @@ export default function UseClient({ method }) {
           reasons={plan_.reasons}
           citations={plan_.citations}
           showGrowth={method !== "reverse-dcf"}
-          track={track}
-          trackHref={`/valuation/management?ticker=${encodeURIComponent(company.ticker)}`}
           sourceText={SOURCE_TEXT.dcf[plan_.source === "ai" ? 0 : 1]}
           onChange={(a) => updatePlan({ ...plan_, assumptions: a })}
         />
       )}
-      {method === "reverse-dcf" && <p className="muted">Revenue growth isn&apos;t editable here: it&apos;s what this method solves for.</p>}
+      {method === "reverse-dcf" && <p className="muted">Sales growth can&apos;t be changed here, because it&apos;s the answer this method works out.</p>}
     </>
   );
 
@@ -233,7 +217,7 @@ export default function UseClient({ method }) {
         <div className="sources-used">
           <h3 className="eyebrow">Sources FinModel read</h3>
           <ul>{plan_.sourcesUsed.map((src) => <li key={src.id}><span className="mono">{src.id}</span> <a className="text-link" href={src.url} target="_blank" rel="noopener noreferrer">{src.title} ↗</a></li>)}</ul>
-          <p className="muted">These only inform the rates. Every financial figure comes from SEC filings.</p>
+          <p className="muted">These only help set the rates. Every financial figure comes from the company&apos;s reports to the SEC.</p>
         </div>
   );
 
@@ -274,12 +258,12 @@ export default function UseClient({ method }) {
       {blocked && company && (
         <section className="plan-card">
           <h2 className="section-title">Agree to the terms to run this method</h2>
-          <p>Browsing is open to everyone; running a method needs a one-time agreement to the Terms of Service and Privacy Policy.</p>
+          <p>Anyone can browse. To run a method, you need to agree to the Terms of Service and Privacy Policy once.</p>
           <div className="action-bar"><button className="btn btn--primary" onClick={() => requireAgreement()}>Review and agree</button></div>
         </section>
       )}
 
-      {company && method === "pb" && !peers && company.is_financial && <SkeletonLines lines={3} label="Loading peers" />}
+      {company && method === "pb" && !peers && company.is_financial && <SkeletonLines lines={3} label="Loading similar companies" />}
 
       <ResultView result={result} company={company} peers={method === "pb" && result?.benchmark ? peers?.[result.benchmark.level] : undefined} actions={actions} editor={editor} sourcesUsed={sourcesUsed} />
     </>

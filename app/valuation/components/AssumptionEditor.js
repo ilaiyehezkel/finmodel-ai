@@ -20,13 +20,6 @@ export function Cite({ cite }) {
   );
 }
 
-// The company's guidance record from the management promise tracker, shown
-// next to the related default so users can adjust for it.
-export function TrackNote({ gap, href }) {
-  if (!gap) return null;
-  return <span className="afield-track">Guidance record: {gap.text}{href ? <> <a className="text-link" href={href}>See the promises</a></> : null}</span>;
-}
-
 export function PctField({ label, value, onChange, note, cite, track, step = 0.1, compact = false }) {
   const [text, setText] = useState((value * 100).toFixed(1));
   useEffect(() => { setText((value * 100).toFixed(1)); }, [value]);
@@ -66,9 +59,7 @@ function EditorShell({ sourceText, children }) {
   );
 }
 
-// `track`: { revenue, margin, capex } guidance gaps, and `trackHref`, from
-// the management promise tracker (lib/valuation/promises.js dcfGuidanceNotes).
-export default function AssumptionEditor({ assumptions, reasons, citations = {}, onChange, showGrowth = true, sourceText, track = {}, trackHref }) {
+export default function AssumptionEditor({ assumptions, reasons, citations = {}, onChange, showGrowth = true, sourceText }) {
   const set = (key) => (v) => onChange({ ...assumptions, [key]: v });
   const setGrowth = (i) => (v) => onChange({ ...assumptions, revenueGrowth: assumptions.revenueGrowth.map((g, j) => (j === i ? v : g)) });
   return (
@@ -79,7 +70,6 @@ export default function AssumptionEditor({ assumptions, reasons, citations = {},
             <span className="afield-label">Revenue growth, years 1–{assumptions.revenueGrowth.length}</span>
             {reasons?.revenueGrowth && <span className="afield-note">{reasons.revenueGrowth}</span>}
             <Cite cite={citations.revenueGrowth} />
-            <TrackNote gap={track.revenue} href={trackHref} />
           </div>
           <div className="afield-years">
             {assumptions.revenueGrowth.map((g, i) => (
@@ -89,13 +79,13 @@ export default function AssumptionEditor({ assumptions, reasons, citations = {},
         </div>
       )}
       <div className="afields">
-        <PctField label="EBITDA margin" value={assumptions.ebitdaMargin} onChange={set("ebitdaMargin")} note={reasons?.ebitdaMargin} cite={citations["ebitdaMargin"]} track={<TrackNote gap={track.margin} href={trackHref} />} />
-        <PctField label="WACC (discount rate)" value={assumptions.wacc} onChange={set("wacc")} note={reasons?.wacc} cite={citations["wacc"]} />
-        <PctField label="Terminal growth" value={assumptions.terminalGrowth} onChange={set("terminalGrowth")} note={reasons?.terminalGrowth} cite={citations["terminalGrowth"]} />
+        <PctField label="Profit margin before interest, tax and wear (EBITDA margin)" value={assumptions.ebitdaMargin} onChange={set("ebitdaMargin")} note={reasons?.ebitdaMargin} cite={citations["ebitdaMargin"]} />
+        <PctField label="Discount rate: what the company's money costs each year (WACC)" value={assumptions.wacc} onChange={set("wacc")} note={reasons?.wacc} cite={citations["wacc"]} />
+        <PctField label="Long-term growth after the forecast years (terminal growth)" value={assumptions.terminalGrowth} onChange={set("terminalGrowth")} note={reasons?.terminalGrowth} cite={citations["terminalGrowth"]} />
         <PctField label="Tax rate" value={assumptions.taxRate} onChange={set("taxRate")} note={reasons?.taxRate} cite={citations["taxRate"]} />
-        <PctField label="D&A (% of revenue)" value={assumptions.daPct} onChange={set("daPct")} note={reasons?.daPct} cite={citations["daPct"]} />
-        <PctField label="CapEx (% of revenue)" value={assumptions.capexPct} onChange={set("capexPct")} note={reasons?.capexPct} cite={citations["capexPct"]} track={<TrackNote gap={track.capex} href={trackHref} />} />
-        <PctField label="Change in working capital (% of revenue)" value={assumptions.nwcPct} onChange={set("nwcPct")} note={reasons?.nwcPct} cite={citations["nwcPct"]} />
+        <PctField label="Wear on equipment, D&A (% of sales)" value={assumptions.daPct} onChange={set("daPct")} note={reasons?.daPct} cite={citations["daPct"]} />
+        <PctField label="Spending on equipment, capex (% of sales)" value={assumptions.capexPct} onChange={set("capexPct")} note={reasons?.capexPct} cite={citations["capexPct"]} />
+        <PctField label="Extra cash tied up day to day, working capital (% of sales)" value={assumptions.nwcPct} onChange={set("nwcPct")} note={reasons?.nwcPct} cite={citations["nwcPct"]} />
       </div>
     </EditorShell>
   );
@@ -111,7 +101,7 @@ export function DdmEditor({ assumptions, reasons, citations = {}, onChange, sour
       <div className="afields">
         <PctField label={payout ? "Payout growth, years 1–5" : "Dividend growth, years 1–5"} value={assumptions.growth} onChange={set("growth")} note={reasons?.growth} cite={citations.growth} />
         <PctField label="Long-term growth (after year 5)" value={assumptions.longTermGrowth} onChange={set("longTermGrowth")} note={reasons?.longTermGrowth} cite={citations.longTermGrowth} />
-        <PctField label="Cost of equity" value={assumptions.costOfEquity} onChange={set("costOfEquity")} note={reasons?.costOfEquity} cite={citations.costOfEquity} />
+        <PctField label="Cost of equity: the return shareholders expect" value={assumptions.costOfEquity} onChange={set("costOfEquity")} note={reasons?.costOfEquity} cite={citations.costOfEquity} />
       </div>
       {broken && <div className="val-error" role="alert">Cost of equity must be above long-term growth. At or below it, the formula divides by zero or a negative number, so there&apos;s no value.</div>}
     </EditorShell>
@@ -127,9 +117,9 @@ export function JpbEditor({ assumptions, reasons, citations = {}, onChange, sour
     <EditorShell sourceText={sourceText}>
       <div className="afields">
         <PctField label="Cost of equity" value={assumptions.costOfEquity} onChange={set("costOfEquity")} note={reasons?.costOfEquity} cite={citations.costOfEquity} />
-        <PctField label="Growth per year (g)" value={assumptions.growth} onChange={set("growth")} note={reasons?.growth} cite={citations.growth} />
+        <PctField label="Growth per year" value={assumptions.growth} onChange={set("growth")} note={reasons?.growth} cite={citations.growth} />
       </div>
-      {broken && <div className="val-error" role="alert">The cost of equity must be above growth; otherwise the value after year 10 can't be calculated.</div>}
+      {broken && <div className="val-error" role="alert">The cost of equity must be above growth. Otherwise the value after year 10 can't be worked out.</div>}
     </EditorShell>
   );
 }

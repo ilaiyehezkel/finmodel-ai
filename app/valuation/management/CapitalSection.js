@@ -27,16 +27,16 @@ export default function CapitalSection({ ticker }) {
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
         if (!live) return;
-        setState(res.ok ? { result: data.result } : { error: data.error || "Couldn't load SEC data." });
+        setState(res.ok ? { result: data.result } : { error: data.error || "Couldn't load the company's reports." });
       })
-      .catch(() => live && setState({ error: "Couldn't load SEC data." }));
+      .catch(() => live && setState({ error: "Couldn't load the company's reports." }));
     return () => { live = false; };
   }, [ticker]);
 
   return (
     <section className="mt-capital" aria-labelledby="capital-title">
-      <h2 id="capital-title" className="mt-section-title">Capital allocation and insiders</h2>
-      {state.loading && <p className="muted">Reading SEC filings… the first visit for a company can take up to a minute.</p>}
+      <h2 id="capital-title" className="mt-section-title">How it spends its cash, and insider trades</h2>
+      {state.loading && <p className="muted">Reading the reports filed with the SEC. The first visit for a company can take up to a minute.</p>}
       {state.error && <p className="val-error">{state.error}</p>}
       {state.result && <Body r={state.result} all={all} setAll={setAll} />}
     </section>
@@ -55,11 +55,11 @@ function Body({ r, all, setAll }) {
     <>
       <div className="mt-cap-block">
         <h3 className="mt-cap-title">Share count</h3>
-        <p>{r.shares?.text || "There isn't enough SEC data on the diluted share count for this company."}</p>
+        <p>{r.shares?.text || "There isn't enough data on the number of shares for this company."}</p>
         {r.years.length > 0 && (
           <div className="mt-table-wrap">
             <table className="mt-table">
-              <thead><tr><th>Fiscal year</th><th>Diluted shares</th><th>Buybacks (cash paid)</th><th>Stock-based compensation</th></tr></thead>
+              <thead><tr><th>Year</th><th>Shares</th><th>Spent on buybacks</th><th>Paid to employees in shares</th></tr></thead>
               <tbody>
                 {r.years.map((y) => (
                   <tr key={y.end}>
@@ -84,7 +84,7 @@ function Body({ r, all, setAll }) {
             {priced.map((y) => <li key={y.end}><span className="mt-cap-year">{y.label.replace("fiscal year ended ", "")}</span> {y.priceLine}</li>)}
           </ul>
         ) : <p>No buybacks in this period.</p>}
-        <p className="muted">Average price = dollars paid ÷ shares repurchased, both from the same note in the 10-K. The comparison uses a FinModel estimate you saved during that fiscal year; save estimates from the method pages to build this up over time.</p>
+        <p className="muted">Average price is the dollars paid divided by the shares bought back, both from the same note in the yearly report. It is compared with a FinModel estimate you saved during that year. Save estimates from the method pages to build this up over time.</p>
         <Why>{r.why.prices}</Why>
       </div>
 
@@ -105,7 +105,7 @@ function Body({ r, all, setAll }) {
                     <td className="num">{ok(t.price) ? `$${t.price.toFixed(2)}` : "—"}</td>
                     <td className="num">{money(t.value)}</td>
                     <td>
-                      {[t.plan ? "Pre-planned 10b5-1 trading plan" : null, t.tax ? "To cover taxes" : null].filter(Boolean).join(" · ")}
+                      {[t.plan ? "Planned in advance (10b5-1 plan)" : null, t.tax ? "To cover taxes" : null].filter(Boolean).join(" · ")}
                       {" "}<a className="text-link" href={t.url} target="_blank" rel="noopener noreferrer">Form 4 ↗</a>
                     </td>
                   </tr>
@@ -117,7 +117,7 @@ function Body({ r, all, setAll }) {
         {ins.rows.length > SHOW && (
           <button className="btn" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${ins.rows.length} trades`}</button>
         )}
-        <p className="muted">From {r.form4Read} Form 4 filings{r.form4Capped ? " (the most recent 400)" : ""}. Officers and directors only; stock grants and option exercises aren&apos;t listed. Net = purchases − sales; shares the company withheld for taxes or an exercise price are listed but aren&apos;t sales on the market.</p>
+        <p className="muted">From {r.form4Read} Form 4 reports{r.form4Capped ? " (the most recent 400)" : ""}, which insiders must file when they trade. Officers and directors only. Shares they were given aren&apos;t listed. Net is purchases minus sales. Shares the company kept back for tax are listed, but they weren&apos;t sold on the market.</p>
         <Why>{r.why.insiders}</Why>
       </div>
     </>

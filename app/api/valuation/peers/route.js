@@ -8,7 +8,7 @@ import { loadCompany, loadPeers } from "../../../../lib/valuation/data";
 export async function GET(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Please sign in to see peers." }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "Please sign in to see similar companies." }, { status: 401 });
   const notAllowed = await valuationBlocked(supabase, user);
   if (notAllowed) return notAllowed;
   const blocked = await agreementRequired(supabase, user);
@@ -21,6 +21,6 @@ export async function GET(req) {
     const peers = await loadPeers(supabase, company, p.get("method") || "pe", level);
     return NextResponse.json({ peers, level, group: level === "sector" ? company.sector : company.industry });
   } catch {
-    return NextResponse.json({ error: "Couldn't load the peer list. Please try again." }, { status: 500 });
+    return NextResponse.json({ error: "Couldn't load the similar companies. Please try again." }, { status: 500 });
   }
 }

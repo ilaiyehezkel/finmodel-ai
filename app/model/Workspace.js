@@ -25,65 +25,65 @@ import { resolveFields, sameFields } from "../../lib/fields";
 const TEMPLATES = [
   {
     label: "DCF",
-    prompt: `Build a complete DCF model with these assumptions:
-- Company type: SaaS
-- Year 1 Revenue: $5M, growing 60% / 45% / 30% / 20% / 15% over 5 years
-- Gross margin: 75% | EBITDA margin (stabilized): 20%
-- CapEx: 3% of revenue | NWC change: 2% of revenue delta
-- WACC: 12% | Terminal growth rate: 3%
+    prompt: `Build a DCF model (what a company's future cash is worth today) with these numbers:
+- Company type: software sold by subscription (SaaS)
+- Year 1 sales: $5M, growing 60% / 45% / 30% / 20% / 15% over 5 years
+- Gross margin: 75% | Profit margin before interest, tax and wear (EBITDA margin), once it settles: 20%
+- Spending on equipment (capex): 3% of sales | Extra cash tied up day to day: 2% of the increase in sales
+- Discount rate (WACC, what the company's money costs each year): 12% | Growth after year 5: 3%
 - Net debt: $0
 
-Show: 5-year DCF, terminal value, enterprise value, equity value, and a sensitivity table for WACC (10–14%) vs. terminal growth rate (2–4%).`,
+Show the 5 years of cash, the value after year 5 (terminal value), the value of the whole business and of its shares, and a table showing how the value changes with the discount rate (10–14%) and the growth after year 5 (2–4%).`,
   },
   {
     label: "Cap Table",
-    prompt: `Model a startup cap table through Series A:
-- 2 founders, 2,000,000 shares each at founding
-- Employee option pool: 10% of fully diluted (pre-Series A)
-- Seed: $2M raised at $8M pre-money
-- Series A: $10M raised at $40M pre-money + 10% post-money option top-up
+    prompt: `Model a startup's cap table (who owns how much) through its first big funding round (Series A):
+- 2 founders, 2,000,000 shares each at the start
+- Shares set aside for employees (option pool): 10% of all shares, before the Series A
+- Seed round: $2M raised, with the company valued at $8M before the money comes in (pre-money)
+- Series A: $10M raised at a $40M pre-money value, plus enough new employee shares to make the pool 10% after the round
 
-Show share counts, ownership %, and dilution at each round for all stakeholders.`,
+Show the number of shares, the % each person owns, and how much each owner's slice shrinks (dilution) at each round.`,
   },
   {
     label: "LBO",
-    prompt: `Build a leveraged buyout model:
-- Target EBITDA: $20M | Purchase price: 8x EBITDA
-- Debt: 60% of purchase price, Term Loan B at SOFR+400bps, 1% annual amortization
-- Revenue growth: 5%/yr | EBITDA margin: +1%/yr improvement
-- Management fees: $1M/yr | Tax rate: 25%
-- Exit: 5 years at 7x, 8x, and 9x EBITDA
+    prompt: `Build a leveraged buyout (LBO) model, where a firm buys a company mostly with borrowed money:
+- The company's EBITDA (profit before interest, tax and wear): $20M | Price paid: 8 times EBITDA
+- Debt: 60% of the price, a bank loan at the benchmark rate (SOFR) plus 4%, with 1% of it repaid each year
+- Sales growth: 5% a year | EBITDA margin: up 1 point a year
+- Fees paid to the buying firm: $1M a year | Tax rate: 25%
+- Sale after 5 years at 7, 8 and 9 times EBITDA
 
-Show: sources & uses, debt schedule, P&L, cash flow, MoM and IRR at each exit multiple.`,
+Show where the money comes from and what it pays for (sources and uses), the debt each year, profit and cash flow, and how many times over the buyer gets its money back (MOIC) and its yearly return (IRR) at each sale price.`,
   },
   {
     label: "Unit Economics",
-    prompt: `Calculate unit economics for a B2B SaaS company:
-- MRR per customer: $500 | Gross margin: 80%
-- Monthly churn: 2% | Sales cycle: 45 days
-- Fully loaded CAC: $3,000
-- Marketing: $20K/month generating 50 MQLs
+    prompt: `Work out the unit economics (whether each customer is worth what it costs to win) for a company selling software to businesses by subscription:
+- Each customer pays $500 a month | Gross margin: 80%
+- 2% of customers cancel each month (churn) | It takes 45 days to close a sale
+- Total cost to win one customer, all costs included (CAC): $3,000
+- Marketing: $20K a month, bringing in 50 interested leads
 
-Calculate LTV, LTV/CAC, CAC payback period, contribution margin, and Rule of 40. Show sensitivity on churn (1%, 2%, 3%, 4%).`,
+Work out what a customer is worth over its lifetime (LTV), LTV divided by CAC, how many months it takes to earn back the CAC, the profit per customer after direct costs, and the Rule of 40. Show how the results change with churn of 1%, 2%, 3% and 4%.`,
   },
   {
     label: "3-Statement",
-    prompt: `Build a 3-statement model for a retail company:
-- Year 1 Revenue: $10M, growing 15%/yr for 3 years
-- COGS: 60% | OpEx: $2.5M fixed + 5% variable | D&A: $300K/yr
-- CapEx: $500K/yr | AR: 30 days | Inventory: 45 days | AP: 30 days
-- Opening cash: $1M | Existing debt: $2M at 6% | Tax rate: 25%
+    prompt: `Build a 3-statement model (profit, what it owns and owes, and cash) for a shop chain:
+- Year 1 sales: $10M, growing 15% a year for 3 years
+- Cost of the goods sold: 60% of sales | Running costs: $2.5M fixed plus 5% of sales | Wear on equipment (D&A): $300K a year
+- Spending on equipment (capex): $500K a year | Customers pay in 30 days | Stock lasts 45 days | It pays suppliers in 30 days
+- Starting cash: $1M | Existing debt: $2M at 6% | Tax rate: 25%
 
-Produce a linked Income Statement, Balance Sheet, and Cash Flow Statement for 3 years. Ensure they tie.`,
+Make a linked income statement, balance sheet and cash flow statement for 3 years, and check that they agree with each other.`,
   },
   {
     label: "Startup Valuation",
-    prompt: `Value a pre-revenue B2B SaaS / HR Tech startup:
-- Stage: Seed | Team: 3 ex-FAANG/McKinsey founders + 2 engineers
-- Product: MVP live, 5 design partners with LOIs | TAM: $8B
-- Comps: valued at 10–15x ARR | Raising: $2M seed
+    prompt: `Value a startup that sells HR software to businesses and has no sales yet:
+- Stage: first funding round (seed) | Team: 3 founders from big tech and consulting firms, plus 2 engineers
+- Product: a first working version is live, and 5 early customers have signed letters saying they plan to use it | Total market size: $8B
+- Similar startups are valued at 10 to 15 times their yearly subscription sales | Raising: $2M
 
-Apply: (1) Scorecard method, (2) Berkus method, (3) First Chicago method with 3 scenarios, (4) VC method at 10x target return / 5-yr exit. Recommend a valuation range.`,
+Use (1) the Scorecard method, (2) the Berkus method, (3) the First Chicago method with 3 scenarios and (4) the venture capital method, aiming for 10 times the money back after 5 years. Then suggest a range of values.`,
   },
 ];
 
@@ -94,15 +94,15 @@ const STRUCTURED_KINDS = ["dcf", "lbo", "unitEconomics", "capTable"];
 // ── Suggestions ─────────────────────────────────────────────────
 
 const BUILD_SUGGESTIONS = [
-  "Build a DCF model for a SaaS company with $2M ARR growing 80% YoY",
-  "Model a cap table for a startup raising a $3M seed at $12M pre-money",
-  "Calculate LTV/CAC ratio given $50 monthly revenue, 85% retention, $200 CAC",
+  "Build a DCF model for a subscription software company with $2M of yearly sales, growing 80% a year",
+  "Model a cap table for a startup raising $3M when it's valued at $12M",
+  "Is a customer worth it? $50 a month in sales, 85% stay each month, $200 to win them",
 ];
 
 const LEARN_SUGGESTIONS = [
-  "Teach me a DCF for a SaaS company with $2M ARR growing 80% a year",
-  "Teach me a cap table for a startup raising a $3M seed at $12M pre-money",
-  "Teach me unit economics with $50 monthly revenue, 85% retention and $200 CAC",
+  "Teach me a DCF for a subscription software company with $2M of yearly sales, growing 80% a year",
+  "Teach me a cap table for a startup raising $3M when it's valued at $12M",
+  "Teach me unit economics: $50 a month in sales, 85% of customers stay each month, $200 to win one",
 ];
 
 // The two modes. Conversations store them as "pro" (Build) and "simple"
@@ -497,7 +497,7 @@ function assumptionsFromFields(f) {
 
 function dcfSummaryText(a, computed) {
   const lines = [
-    `${a.companyName} — DCF Model`,
+    `${a.companyName}: DCF model`,
     `Enterprise value: ${formatMoney(computed.enterpriseValue)}`,
     `Equity value: ${formatMoney(computed.equityValue)}`,
     `Implied share price: ${formatPrice(computed.impliedSharePrice)}`,
@@ -578,14 +578,14 @@ function assumptionsFromLBOFields(f) {
 
 function lboSummaryText(a, computed) {
   const lines = [
-    `${a.companyName} — LBO Model`,
+    `${a.companyName}: LBO model`,
     `Entry EV: ${formatMoney(computed.sourcesUses.entryEV)}  |  Sponsor equity: ${formatMoney(computed.sourcesUses.sponsorEquity)}`,
     `Exit equity value (Year ${a.holdingPeriod}): ${formatMoney(computed.exit.exitEquityValue)}`,
   ];
   if (computed.valid) {
     lines.push(`MOIC: ${computed.returns.moic.toFixed(2)}x  |  IRR: ${formatPct(computed.returns.irr)}`);
   } else {
-    lines.push("(Sponsor equity is zero or negative — this capital structure doesn't work as specified.)");
+    lines.push("(The buyer's own money comes out at zero or less, so this mix of debt and equity doesn't work as set up.)");
   }
   return lines.join("\n");
 }
@@ -626,7 +626,7 @@ function assumptionsFromUEFields(f) {
 
 function ueSummaryText(a, computed) {
   const lines = [
-    `${a.companyName} — Unit Economics`,
+    `${a.companyName}: unit economics`,
     `Gross profit/customer/mo: ${formatMoney(computed.grossProfitPerMonth)}`,
     `LTV: ${formatMoney(computed.simpleLTV)}  |  LTV/CAC: ${formatMultiple(computed.ltvToCac)}`,
     computed.cacPaybackMonths !== null
@@ -687,7 +687,7 @@ function assumptionsFromCapTableFields(f) {
 }
 
 function capTableSummaryText(a, computed) {
-  const lines = [`${a.companyName} — Cap Table`];
+  const lines = [`${a.companyName}: cap table`];
   computed.finalOwnership.forEach((h) => {
     lines.push(`${h.name}: ${formatPct(h.pct)}`);
   });
@@ -1502,7 +1502,7 @@ export default function Workspace() {
                   )}
                   {messages.map((m, i) => {
                     const displayText = m.role === "assistant"
-                      ? (stripTables(m.content) || "Model updated — see the Model panel.")
+                      ? (stripTables(m.content) || "Model updated. See the Model panel.")
                       : m.content;
                     const html = formatMessage(displayText);
                     const isLessonRoot = !!lessonState && m.id != null && m.id === lessonState.rootMessageId;
@@ -1918,7 +1918,7 @@ export default function Workspace() {
                   </div>
 
                   <div className={lb(["sensitivity"])}>
-                    <div className="dcf-section-title">Sensitivity — implied share price</div>
+                    <div className="dcf-section-title">How the share value changes with the discount rate and growth</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
                         <thead>
@@ -1944,7 +1944,7 @@ export default function Workspace() {
                   </div>
 
                   <p className="dcf-note">
-                    Assumptions were generated by AI and should be checked — the math above is calculated deterministically, not by the AI.
+                    The AI picked the inputs, so check them. The math above is done by code, never by the AI.
                   </p>
                 </div>
               )}
@@ -2031,7 +2031,7 @@ export default function Workspace() {
                             <td className="cell-num">
                               {liveLboComputed.valid
                                 ? formatMoney(liveLboComputed.sourcesUses.sponsorEquity)
-                                : <span className="dcf-error">{formatMoney(liveLboComputed.sourcesUses.sponsorEquity)} — zero or negative</span>}
+                                : <span className="dcf-error">{formatMoney(liveLboComputed.sourcesUses.sponsorEquity)}: zero or less</span>}
                             </td>
                           </tr>
                         </tbody>
@@ -2191,7 +2191,7 @@ export default function Workspace() {
                   </div>
 
                   <div className={lb(["sensitivity"])}>
-                    <div className="dcf-section-title">Sensitivity — sponsor IRR</div>
+                    <div className="dcf-section-title">How the buyer's yearly return (IRR) changes</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
                         <thead>
@@ -2217,7 +2217,7 @@ export default function Workspace() {
                   </div>
 
                   <p className="dcf-note">
-                    Assumptions were generated by AI and should be checked — the math above is calculated deterministically, not by the AI.
+                    The AI picked the inputs, so check them. The math above is done by code, never by the AI.
                   </p>
                 </div>
               )}
@@ -2331,7 +2331,7 @@ export default function Workspace() {
                   </div>
 
                   <div className={lb(["sensitivity"])}>
-                    <div className="dcf-section-title">Sensitivity — LTV / CAC</div>
+                    <div className="dcf-section-title">How LTV / CAC changes</div>
                     <div className="model-table-wrap">
                       <table className="model-table">
                         <thead>
@@ -2357,7 +2357,7 @@ export default function Workspace() {
                   </div>
 
                   <p className="dcf-note">
-                    Assumptions were generated by AI and should be checked — the math above is calculated deterministically, not by the AI.
+                    The AI picked the inputs, so check them. The math above is done by code, never by the AI.
                   </p>
                 </div>
               )}
@@ -2537,7 +2537,7 @@ export default function Workspace() {
                   </div>
 
                   <p className="dcf-note">
-                    Assumptions were generated by AI and should be checked — the math above is calculated deterministically, not by the AI.
+                    The AI picked the inputs, so check them. The math above is done by code, never by the AI.
                     Round pricing and exit payouts use an iterative solver, since the option pool shuffle, SAFE conversion, and the
                     convert-vs-preference decision all depend on each other.
                   </p>

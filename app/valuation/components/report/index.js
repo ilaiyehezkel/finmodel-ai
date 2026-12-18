@@ -6,3 +6,4 @@ export { default as MetricStrip } from "./MetricStrip";
 export { default as Tabs } from "./Tabs";
 export { default as SummaryCard } from "./SummaryCard";
 export { default as ProgressLine } from "./ProgressLine";
+export { default as Term } from "./Term";

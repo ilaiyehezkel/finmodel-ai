@@ -88,7 +88,7 @@ export default function ResultView({ result, company, peers, actions, editor, so
         )}
       </section>
 
-      {stats && <MetricStrip title="Key stats" tiles={stats} legendNote="Only net debt ÷ EBITDA is a business number, so it's the only one coloured. Price-based numbers are never coloured." />}
+      {stats && <MetricStrip title="Key stats" tiles={stats} legendNote="Only the debt tile is about the business itself, so it's the only one coloured. Numbers based on the share price are never coloured." />}
 
       {actions}
 
@@ -105,7 +105,7 @@ function SummaryTab({ result, peers }) {
       {result.warnings?.length > 0 && (
         <div className="note-block" role="note">
           {result.warnings.map((w, i) => (
-            <p key={i}><strong>{w.kind === "note" ? "Note" : "Heads up"}</strong> {w.text}{w.detail ? ` ${w.detail}` : ""}</p>
+            <p key={i}><strong>{w.kind === "note" ? "Note" : "Worth knowing"}</strong> {w.text}{w.detail ? ` ${w.detail}` : ""}</p>
           ))}
         </div>
       )}
@@ -120,7 +120,7 @@ function SummaryTab({ result, peers }) {
       {result.benchmark && result.method !== "reverse-dcf" && (
         <PeerStrip ticker={result.ticker} method={result.method} benchmark={result.benchmark} initialPeers={peers} />
       )}
-      <p className="muted">The full list of inputs is in the Assumptions tab; how the range moves when the main rates change is in Sensitivity.</p>
+      <p className="muted">Every input is in the Assumptions tab. To see how the range moves when the main rates change, open Sensitivity.</p>
     </>
   );
 }
@@ -143,12 +143,12 @@ function MainInputs({ inputs = [] }) {
 
 function SensitivityTab({ result, grid }) {
   const hasBand = Number.isFinite(result.fullLow) && Number.isFinite(result.fullHigh);
-  const rangeNote = result.inputs?.find((i) => /^(Low and high|Peer .*25th percentile)/.test(i.label));
+  const rangeNote = result.inputs?.find((i) => /^(Low and high|Similar companies' .*low \/ middle \/ high)/.test(i.label));
   return (
     <>
       {grid ? (
         <>
-          <p className="muted">Value per share for each pair of rates. The middle cell is the base case. The low and high of the range are the 25th and 75th percentiles of these cells; the full band runs from the lowest to the highest.</p>
+          <p className="muted">The value of one share for each pair of rates. The middle cell is the main estimate. The low and high of the range leave out the most extreme quarter of cells at each end. The full range below runs from the lowest cell to the highest.</p>
           <div className="table-scroll">
             <table className="sens-grid">
               <caption className="sr-only">{grid.rowLabel} down the side, {grid.colLabel} across the top</caption>
@@ -160,7 +160,7 @@ function SensitivityTab({ result, grid }) {
                   <tr key={r}>
                     <th scope="row" className="num">{r}</th>
                     {grid.cells[i].map((v, j) => (
-                      <td key={j} className={`num ${i === Math.floor(grid.rows.length / 2) && j === Math.floor(grid.cols.length / 2) ? "is-base" : ""}`}>{v === null ? <span className="muted" title="The discount rate is too close to growth for this pair">n/a</span> : price(v)}</td>
+                      <td key={j} className={`num ${i === Math.floor(grid.rows.length / 2) && j === Math.floor(grid.cols.length / 2) ? "is-base" : ""}`}>{v === null ? <span className="muted" title="The discount rate is too close to the growth rate for this pair, so there is no value">n/a</span> : price(v)}</td>
                     ))}
                   </tr>
                 ))}
@@ -169,7 +169,7 @@ function SensitivityTab({ result, grid }) {
           </div>
         </>
       ) : (
-        <p className="muted">{result.kind === "growth" ? "This method solves for growth, so it has no grid of values." : "This method has no grid of scenarios: its range comes from what similar companies trade at."}{rangeNote ? ` ${rangeNote.label}: ${rangeNote.value}.` : ""}</p>
+        <p className="muted">{result.kind === "growth" ? "This method works out a growth rate, so it has no grid of values." : "This method has no grid of scenarios. Its range comes from the prices of similar companies."}{rangeNote ? ` ${rangeNote.label}: ${rangeNote.value}.` : ""}</p>
       )}
       {hasBand && (
         <section className="alt-block">

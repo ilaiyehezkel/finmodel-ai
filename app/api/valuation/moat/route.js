@@ -58,7 +58,7 @@ export async function GET(req) {
 export async function POST(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Please sign in to read the filings." }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "Please sign in to read the reports." }, { status: 401 });
   const notAllowed = await valuationBlocked(supabase, user);
   if (notAllowed) return notAllowed;
   const blocked = await agreementRequired(supabase, user);
@@ -67,14 +67,14 @@ export async function POST(req) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
   try {
     const company = await findCompany(supabase, body?.ticker);
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
     const db = adminClient();
     if (!process.env.ANTHROPIC_API_KEY || !process.env.SEC_USER_AGENT || !db) {
-      return NextResponse.json({ error: "Reading filings isn't available right now." }, { status: 503 });
+      return NextResponse.json({ error: "Reading reports isn't available right now." }, { status: 503 });
     }
     const [tenK, row] = await Promise.all([latestTenK(db, company.cik), readMoatRow(db, company.cik)]);
     const stale = evidenceStale(row, tenK);
@@ -98,7 +98,7 @@ export async function POST(req) {
         if (charge) await refundMessage(user.id);
         if (isAIUnavailable(err) || isAIPaused(err)) return { status: 503, body: { error: err.message, aiUnavailable: true } };
         if (err?.name === "EvidenceIncomplete") return { status: 502, body: { error: INCOMPLETE_TEXT } };
-        return { status: 500, body: { error: "Couldn't read the filings. Please try again." } };
+        return { status: 500, body: { error: "Couldn't read the reports. Please try again." } };
       }
     };
     if (body?.stream === true) return progressResponse(run);
@@ -106,6 +106,6 @@ export async function POST(req) {
     return NextResponse.json(out.body, { status: out.status });
   } catch (err) {
     if (err?.name === "EvidenceIncomplete") return NextResponse.json({ error: INCOMPLETE_TEXT }, { status: 502 });
-    return NextResponse.json({ error: "Couldn't read the filings. Please try again." }, { status: 500 });
+    return NextResponse.json({ error: "Couldn't read the reports. Please try again." }, { status: 500 });
   }
 }

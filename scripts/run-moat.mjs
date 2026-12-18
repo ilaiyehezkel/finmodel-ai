@@ -11,7 +11,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { adminClient, latestTenK, readMoatRow, loadNumbers, estimateEvidence, runEvidence } from "../lib/valuation/moatStore.js";
 import { setRunCap } from "../lib/ai/runCap.js";
-import { headlineFacts, fmt } from "../lib/valuation/moat.js";
+import { headlineFacts, fmt, capPct } from "../lib/valuation/moat.js";
 import { byType } from "../lib/valuation/moatEvidence.js";
 import { MOAT_TYPES } from "../lib/valuation/moatContent.js";
 
@@ -48,6 +48,9 @@ for (const co of companies) {
   }
   const s = n.returns.summary;
   if (s) log(`Years above: ${s.beat} of ${s.usable} (avg spread ${p1(s.avgSpread)})`);
+  log("Return on capital, with goodwill | without goodwill and acquired intangibles:");
+  for (const y of n.returns.years) log(`  ${y.fiscalYear}: ${p1(fin ? y.roe : y.roic)} | ${capPct(fin ? y.roeExGoodwill : y.roicExGoodwill)}${y.exUnreliable ? ` (${y.exUnreliable})` : ""}`);
+  if (n.clearing) log(`Clearing money held for members (left out of cash and capital): ${fmt.money(n.clearing.held)}; own cash ${fmt.money(n.clearing.own)}`);
   log(`Peers: ${n.peers.group?.level} ${n.peers.group?.name}; gross median ${p1(n.peers.gross?.median)} (${n.peers.gross?.n || 0}), operating median ${p1(n.peers.operating?.median)} (${n.peers.operating?.n || 0})`);
   log(`  operating-margin peers: ${(n.peers.operating?.peers || []).map((p) => p.ticker).join(", ")}`);
   if (n.peers.gross) log(`  gross-margin peers: ${n.peers.gross.peers.map((p) => p.ticker).join(", ")}`);
@@ -85,12 +88,17 @@ for (const co of companies) {
   try { r = await runEvidence(co, { db, log: (m) => log(`  · ${m}`) }); } catch (err) { if (err.code === "ai_run_cap") { log(`  ✗ ${err.message}`); process.exitCode = 1; break; } throw err; }
   total += r.cost?.usd || 0;
   log(`  AI cost: $${(r.cost?.usd || 0).toFixed(4)}`);
-  const g = byType(r.items);
-  for (const t of MOAT_TYPES) {
-    const x = g[t.id];
-    log(`  ${t.name}: ${x.for.length} for, ${x.against.length} against`);
-    if (x.for[0]) log(`    for: “${x.for[0].quote}” (${x.for[0].section}, FY${x.for[0].fiscalYear} 10-K${x.for[0].change ? `, ${x.for[0].change}` : ""})`);
-    if (x.against[0]) log(`    against: “${x.against[0].quote}” (${x.against[0].section}, FY${x.against[0].fiscalYear} 10-K${x.against[0].change ? `, ${x.against[0].change}` : ""})`);
+  const sm = r.summary;
+  const byId = new Map(r.items.map((it) => [it.id, it]));
+  const cite = (ids) => ids.map((id) => `${id}: “${byId.get(id).quote}”`).join("\n        ");
+  if (!sm) log("  (no summary)");
+  else {
+    log("  Where an advantage could come from:");
+    for (const a of sm.advantages) for (const x of a.sentences) log(`    ${MOAT_TYPES.find((t) => t.id === a.type).name}: ${x.text}\n        ${cite(x.quotes)}`);
+    log("  What could weaken it:");
+    for (const x of sm.threats) log(`    ${x.text}\n        ${cite(x.quotes)}`);
+    log(`  No clear sign of: ${sm.noSign.map((id) => MOAT_TYPES.find((t) => t.id === id).name).join(", ") || "(none)"}`);
+    log(`  Generic competition statements left out: ${sm.generic.length}; sentences dropped by the checks: ${sm.dropped}`);
   }
   if (jsonDir) {
     mkdirSync(jsonDir, { recursive: true });

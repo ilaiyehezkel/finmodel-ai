@@ -124,7 +124,7 @@ export default function ManagementClient() {
         <section className="val-hero">
           <div className="hero">
             <h1 className="display display--md">Management promise tracker</h1>
-            <p className="lead">What management said it would do in its SEC filings, and whether it happened.</p>
+            <p className="lead">What a company&apos;s leaders said they would do, and whether they did it. Taken from the reports the company files with the SEC, the US market regulator.</p>
           </div>
           <div style={{ marginTop: "clamp(32px, 5vw, 64px)" }}><CompanySearch size="hero" autoFocus onSelect={choose} /></div>
         </section>
@@ -140,7 +140,7 @@ export default function ManagementClient() {
         <a className="back-link" href={`/valuation${q}`}>← All methods</a>
         <div className="eyebrow">Management</div>
         <h1 className="display display--md">{name} <span className="mono co-ticker">{ticker}</span></h1>
-        <p className="lead">What management said it would do in its SEC filings over the last {result?.years === 10 ? "ten" : "five"} years, and whether it happened. Judge for yourself. <a className="text-link" href={`/valuation/management/how-it-works${q}`}>How the tracker works</a></p>
+        <p className="lead">What {name}&apos;s leaders said they would do over the last {result?.years === 10 ? "ten" : "five"} years, and whether they did it. Taken from the reports the company files with the SEC, the US market regulator. You decide what to make of it. <a className="text-link" href={`/valuation/management/how-it-works${q}`}>How the tracker works</a></p>
       </header>
 
       {loadError && <p className="val-error">{loadError}</p>}
@@ -151,8 +151,8 @@ export default function ManagementClient() {
           {company && <MetricStrip title="Management numbers" tiles={managementTiles(company, result)} />}
           {data && !result && (
             <section className="plan-card">
-              <p>The tracker reads {name}&apos;s 10-K and 10-Q management discussion, earnings releases, proxy statements and investor day presentations from the last five years (ten when there are few recent promises), lists what management said it would do, and checks what happened against the company&apos;s reported figures and later filings.</p>
-              <p className="muted">Running it uses 1 of your daily AI messages and can take a minute or two. The result is saved for everyone until the company files something new.</p>
+              <p>The tracker reads what {name}&apos;s leaders wrote over the last five years: yearly and quarterly reports, results announcements, letters to shareholders and investor presentations. It lists each thing they said they would do. Then it checks what happened, using the figures the company reported later.</p>
+              <p className="muted">It looks back ten years when there are few recent promises. Running it uses 1 of your daily AI messages and takes a minute or two. The result is saved for everyone until the company files something new.</p>
               <button className="btn btn--primary" onClick={run} disabled={running}>{running ? "Reading…" : "Run the tracker"}</button>
               {running && <ProgressLine text={progress} />}
               {runError && <p className="val-error">{runError}</p>}
@@ -165,9 +165,9 @@ export default function ManagementClient() {
                 <p className="mt-see-all"><a className="text-link" href={`/valuation/management${q}&all=1`}>See all promises ({result.promises.length})</a></p>
               </>
             ) : data ? <p className="muted">No promises yet: the tracker hasn&apos;t run for this company.</p> : <SkeletonLines lines={4} label="Loading promises" /> },
-            { id: "details", label: "Score details", content: result ? <Overview result={result} /> : <p className="muted">The score appears once the tracker has run.</p> },
-            { id: "capital", label: "Capital and insiders", content: <CapitalSection ticker={ticker} /> },
-            { id: "view", label: "Your view", content: result && company && mine.state !== "unavailable" ? <ViewPanel {...mine} promises={result.promises} /> : <p className="muted">Your view and notes appear once the tracker has run.</p> },
+            { id: "details", label: "Score details", content: result ? <Overview result={result} /> : <p className="muted">The score shows up once the tracker has run.</p> },
+            { id: "capital", label: "Cash and insiders", content: <CapitalSection ticker={ticker} /> },
+            { id: "view", label: "Your view", content: result && company && mine.state !== "unavailable" ? <ViewPanel {...mine} promises={result.promises} /> : <p className="muted">You can add your view and notes once the tracker has run.</p> },
             { id: "sources", label: "Sources", content: <TrackerSources result={result} ticker={ticker} /> },
           ]} />
         </>
@@ -201,7 +201,7 @@ export default function ManagementClient() {
                 </select>
               </label>
             </div>
-            {!matching.length && <p className="muted">{result.promises.length ? "No promises match these filters." : "Nothing to show: no specific promises were found."}</p>}
+            {!matching.length && <p className="muted">{result.promises.length ? "No promises match these filters." : "No specific promises were found."}</p>}
             <ol className="mt-list">
               {list.slice(0, shown).map((p) => <PromiseCard key={p.id} p={p} {...noteProps(mine, p)} />)}
             </ol>
@@ -252,7 +252,7 @@ export function Overview({ result }) {
           <p className="mt-line muted">
             {overdue.n - overdue.withUpdate > 0 ? `${overdue.n - overdue.withUpdate} overdue with no update in the filings` : ""}
             {overdue.withUpdate > 0 ? `${overdue.n - overdue.withUpdate > 0 ? "; " : ""}${overdue.withUpdate} overdue where a later filing mentions a delay but not the result` : ""}
-            . Not counted in the score: silence is never a miss.
+            . These don&apos;t count in the score: saying nothing is never counted as a miss.
           </p>
         )}
         {acc && <p className="mt-line">{acc}</p>}
@@ -260,7 +260,7 @@ export function Overview({ result }) {
         <details className="mt-breakdown">
           <summary className="text-btn">How the score is calculated</summary>
           <ul>{score.lines.map((l) => <li key={l}>{l}</li>)}</ul>
-          <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept, 0 if missed (0.5 if the company explains the miss with a one-time item), weighted by importance and recency. Guidance that changed counts 70% against the final figure and 30% against the original. How close results came to guidance (far above counts the same as far below) and guidance cuts adjust it by up to {SCORE.adjustmentCap} points; raising guidance adds nothing. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. It describes what management said and what happened, nothing more. <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></p>
+          <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept and 0 if missed. A miss the company explains with a one-time event counts 0.5. Bigger and more recent promises count more. When a forecast changed, the result is judged 70% against the last forecast and 30% against the first. How close results came to the forecasts, and any forecast cuts, move the score by up to {SCORE.adjustmentCap} points. Landing far above a forecast counts the same as far below. Raising a forecast adds nothing. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. The score only describes what the leaders said and what happened. <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></p>
         </details>
       </div>
     </section>
@@ -285,14 +285,14 @@ function ScoreCard({ result, loading, stale, running, progress, onRun, runError 
   ) : (
     <>
       <span className="rpt-score-num">—</span>
-      <span className="muted">Not enough data</span>
+      <span className="muted">Not enough promises with a result yet</span>
     </>
   );
   return (
     <SummaryCard eyebrow="Track record" score={scoreBlock} facts={facts}>
       <p className="muted rpt-meta">Read {result.filingsRead} filings from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}. Updated {fmtDate(result.ranAt)}.</p>
       {stale && !running && (
-        <p className="rpt-meta">The company has filed something new since this was made. <button className="text-btn" onClick={onRun}>Update (uses 1 AI message)</button></p>
+        <p className="rpt-meta">The company has filed a new report since this was made. <button className="text-btn" onClick={onRun}>Update (uses 1 AI message)</button></p>
       )}
       {running && <ProgressLine text={progress} />}
       {runError && <p className="val-error">{runError}</p>}
@@ -307,19 +307,19 @@ function managementTiles(c, result) {
   const fcfBench = resolveBenchmark(c.stats || [], c, "fcf_margin");
   const sc = shareChange5y(c);
   return [
-    { id: "score", label: "Track record score", value: score?.enough ? `${score.score} / 100` : "—", grade: score?.enough ? scoreGrade(score.band) : null, word: score?.enough ? score.band : undefined, detail: score?.enough ? "Promises kept, weighted by importance and recency" : result ? "Fewer than enough promises with a result" : "The tracker hasn't run yet", rule: RULES.scoreBands },
+    { id: "score", label: "Track record score", value: score?.enough ? `${score.score} / 100` : "—", grade: score?.enough ? scoreGrade(score.band) : null, word: score?.enough ? score.band : undefined, detail: score?.enough ? "How many promises they kept. Big and recent ones count more." : result ? "Not enough promises with a result yet." : "The tracker hasn't run yet.", rule: RULES.scoreBands },
     returnTile({ ret: c.m?.roic, hurdle: c.is_financial ? c.discount?.costOfEquity : c.discount?.wacc, isFinancial: !!c.is_financial }),
-    { id: "fcf", label: "Free cash flow margin", value: fcf === null ? "—" : `${(fcf * 100).toFixed(1)}%`, grade: gradePercentile(fcf, fcfBench), detail: fcfBench ? `Peer median ${(fcfBench.median * 100).toFixed(1)}%` : "No peer data yet", rule: RULES.peerPercentile(fcfBench ? `the ${fcfBench.group_name} ${fcfBench.level} (${fcfBench.n} companies)` : "its peers") },
+    { id: "fcf", label: "Free cash flow margin", value: fcf === null ? "—" : `${(fcf * 100).toFixed(1)}%`, grade: gradePercentile(fcf, fcfBench), detail: fcfBench ? `Similar companies: ${(fcfBench.median * 100).toFixed(1)}%.` : "No comparison yet.", rule: `Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. ${RULES.peerPercentile(fcfBench ? `similar companies (${fcfBench.group_name}, ${fcfBench.n} companies)` : "similar companies")}` },
     leverageTile(c),
-    { id: "shares", label: "Share count, 5 years", value: sc ? `${sc.value >= 0 ? "+" : "−"}${Math.abs(sc.value * 100).toFixed(1)}%` : "—", grade: null, detail: sc ? `Diluted shares, fiscal ${sc.from} to ${sc.to}` : "Not enough history", rule: "Shown for context, not graded: buybacks and share issuance are covered in Capital and insiders." },
+    { id: "shares", label: "Number of shares, 5 years", value: sc ? `${sc.value >= 0 ? "+" : "−"}${Math.abs(sc.value * 100).toFixed(1)}%` : "—", grade: null, detail: sc ? (sc.value < -0.005 ? `Fewer shares than in ${sc.from}, so each share owns a bigger slice.` : sc.value > 0.005 ? `More shares than in ${sc.from}, so each share owns a smaller slice.` : `About the same number of shares as in ${sc.from}.`) : "Not enough history.", rule: "Shown for context, not graded. Buying back shares and issuing new ones are covered in Cash and insiders." },
   ].filter((t) => !(c.is_financial && t.id === "fcf"));
 }
 
 function TrackerSources({ result, ticker }) {
   return (
     <section>
-      {result ? <p>Read {result.filingsRead} SEC filings from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}: 10-K and 10-Q management discussion, earnings releases, proxy statements and investor presentations. Latest results reported: period ended {fmtDate(result.asOf)}.</p> : <p className="muted">The tracker hasn&apos;t run for this company yet.</p>}
-      <p className="muted">Every promise links to the filing it came from, in the Promises tab. Capital allocation and insider trades come from XBRL financial statements and Form 4 filings.</p>
+      {result ? <p>Read {result.filingsRead} reports filed with the SEC from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}: yearly and quarterly reports (10-K and 10-Q), results announcements, letters to shareholders (proxy statements) and investor presentations. The latest results cover the period that ended {fmtDate(result.asOf)}.</p> : <p className="muted">The tracker hasn&apos;t run for this company yet.</p>}
+      <p className="muted">Every promise links to the report it came from, in the Promises tab. How the company spent its cash comes from its financial statements. Trades by insiders (its leaders and board) come from Form 4, the report they must file when they trade the company&apos;s shares.</p>
       <p><a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(ticker)}`}>How the tracker works</a></p>
     </section>
   );
@@ -360,7 +360,7 @@ function KeyItem({ p, mine }) {
       <details className="mt-item">
         <summary>
           <StatusBadge status={p.status} />
-          <span className="mt-item-text"><span className="mt-item-promised">{promised}</span> <span className="mt-item-arrow" aria-hidden="true">→</span> <span className="mt-item-happened">{happened}</span>{p.oneTime || p.rebased ? <span className="mt-item-flag"> · one-time item</span> : null}<Flags p={p} /></span>
+          <span className="mt-item-text"><span className="mt-item-promised">{promised}</span> <span className="mt-item-arrow" aria-hidden="true">→</span> <span className="mt-item-happened">{happened}</span>{p.oneTime || p.rebased ? <span className="mt-item-flag"> · one-time event</span> : null}<Flags p={p} /></span>
         </summary>
         <PromiseBody p={p} {...noteProps(mine, p)} />
       </details>
@@ -373,7 +373,7 @@ export function ViewPanel({ view, setView, save, state, promises }) {
   const noted = Object.keys(view.promiseNotes || {}).filter((id) => promises.some((p) => p.id === id)).length;
   return (
     <section className="mt-view plan-card">
-      <h2 className="section-label">Your view of management</h2>
+      <h2 className="section-label">Your view of the leaders</h2>
       <div className="mt-seg" role="radiogroup" aria-label="Your view of management">
         {Object.entries(VIEW_LABELS).map(([k, label]) => (
           <button key={k} role="radio" aria-checked={view.view === k} className={`mt-seg-btn ${view.view === k ? "is-on" : ""}`} onClick={() => save({ ...view, view: view.view === k ? null : k })}>{label}</button>
@@ -381,7 +381,7 @@ export function ViewPanel({ view, setView, save, state, promises }) {
       </div>
       <label className="mt-notes">
         <span className="muted">Your notes (only you can see these)</span>
-        <textarea rows={4} maxLength={MAX_NOTES} value={view.notes} onChange={(e) => setView({ ...view, notes: e.target.value })} onBlur={() => save(view)} placeholder="What stands out to you about how management follows through?" />
+        <textarea rows={4} maxLength={MAX_NOTES} value={view.notes} onChange={(e) => setView({ ...view, notes: e.target.value })} onBlur={() => save(view)} placeholder="What stands out to you about whether the leaders do what they say?" />
       </label>
       <p className="muted" aria-live="polite">
         {state === "saving" ? "Saving…" : state === "saved" ? "Saved to your account." : state === "error" ? "Couldn't save. Please try again." : ""}
@@ -399,7 +399,7 @@ function Evidence({ p }) {
       {items.map((e, i) => (e.kind === "sec-data" ? (
         <p key={i} className="mt-ev">
           <span className="mt-ev-figure">{e.label}: <span className="num">{formatValue(e.value, e.unit)}</span></span>
-          <span className="muted"> From the company&apos;s SEC financial data{e.url ? <>, <a className="text-link" href={e.url} target="_blank" rel="noopener noreferrer">filing ↗</a></> : ""}.</span>
+          <span className="muted"> From the figures the company reported to the SEC{e.url ? <>, <a className="text-link" href={e.url} target="_blank" rel="noopener noreferrer">open the report ↗</a></> : ""}.</span>
         </p>
       ) : (
         <blockquote key={i} className="mt-ev mt-ev-quote">
@@ -412,8 +412,8 @@ function Evidence({ p }) {
       {statusNote(p) && <p className="muted">{statusNote(p)}</p>}
       {p.rebased && (
         <div className="mt-onetime">
-          <p className="mt-onetime-label">Guidance changed to leave out a one-time item</p>
-          <p className="muted">Before the period ended, the company changed this guidance to exclude the {p.rebased.item}. The result above is on that basis; the figure including it is in the same filing.</p>
+          <p className="mt-onetime-label">Forecast changed to leave out a one-time event</p>
+          <p className="muted">Before the period ended, the company changed this forecast to leave out the {p.rebased.item}. The result above leaves it out too. The figure that includes it is in the same report.</p>
           <blockquote className="mt-ev mt-ev-quote">
             “{p.rebased.quote}”
             <footer className="muted">{p.rebased.label}, filed {fmtDate(p.rebased.filed)} · <a className="text-link" href={p.rebased.url} target="_blank" rel="noopener noreferrer">SEC filing ↗</a></footer>
@@ -422,7 +422,7 @@ function Evidence({ p }) {
       )}
       {p.oneTime && (
         <div className="mt-onetime">
-          <p className="mt-onetime-label">{p.oneTime.source === "reconciliation" ? "One-time item, from the company's GAAP to non-GAAP reconciliation" : "One-time item, as the company explains it"}</p>
+          <p className="mt-onetime-label">{p.oneTime.source === "reconciliation" ? "One-time event, from the table where the company adjusts its official figures" : "One-time event, as the company explains it"}</p>
           <blockquote className="mt-ev mt-ev-quote">
             “{p.oneTime.quote}”
             <footer className="muted">{p.oneTime.label}, filed {fmtDate(p.oneTime.filed)} · <a className="text-link" href={p.oneTime.url} target="_blank" rel="noopener noreferrer">SEC filing ↗</a></footer>
@@ -464,7 +464,7 @@ function GuidanceChain({ p }) {
       <ol className="mt-chain-steps">
         {p.chain.map((s, i) => (
           <li key={`${s.accession}-${i}`}>
-            <span className="mt-chain-what">{i === 0 ? "Guided" : s.change[0].toUpperCase() + s.change.slice(1)} <span className="num">{compactTarget(s.target)}</span></span>
+            <span className="mt-chain-what">{i === 0 ? "Forecast" : s.change[0].toUpperCase() + s.change.slice(1)} <span className="num">{compactTarget(s.target)}</span></span>
             <span className="muted"> · {fmtDate(s.date)} · <a className="text-link" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>{s.reaffirmed ? ` · repeated ${s.reaffirmed === 1 ? "once" : `${s.reaffirmed} times`}` : ""}</span>
             {i < p.chain.length - 1 && <span className="mt-chain-quote">“{s.quote}”</span>}
           </li>
@@ -474,7 +474,7 @@ function GuidanceChain({ p }) {
         const o = originalJudgement(p);
         return o ? (
           <p className="mt-chain-line muted">
-            Against the original guidance ({compactTarget(o.target)}, {fmtDate(o.date)}): {STATUS[o.status]}. The score counts the final guidance 70% and the original 30%.
+            Against the first forecast ({compactTarget(o.target)}, {fmtDate(o.date)}): {STATUS[o.status]}. The score counts the last forecast 70% and the first 30%.
           </p>
         ) : null;
       })()}
@@ -498,7 +498,7 @@ export function PromiseCard({ p, note, onNote }) {
 
 // Incentive pay goal, older than five years, made under the previous CEO.
 function Flags({ p }) {
-  const f = [p.source === "proxy" ? "incentive pay goal" : null, p.older ? "over five years old, counts half" : null, p.previousCeo ? "made under the previous CEO" : null].filter(Boolean);
+  const f = [p.source === "proxy" ? "bonus goal" : null, p.older ? "over five years old, counts half" : null, p.previousCeo ? "made under the previous CEO" : null].filter(Boolean);
   return f.length ? <span className="mt-item-flag"> · {f.join(" · ")}</span> : null;
 }
 
@@ -519,7 +519,7 @@ function PromiseBody({ p, note, onNote }) {
       <dl className="mt-facts">
         {targetText(p) && <div><dt>Target</dt><dd className="num">{targetText(p)}</dd></div>}
         <div><dt>Deadline</dt><dd>{deadlineText(p)}</dd></div>
-        <div><dt>Filing</dt><dd className="mono mt-accn">{p.filing.accession}</dd></div>
+        <div><dt>Report number</dt><dd className="mono mt-accn">{p.filing.accession}</dd></div>
       </dl>
       {p.status !== "too-early" || p.evidence?.length ? <Evidence p={p} /> : <p className="muted">{statusNote(p)}</p>}
       {note !== null && <PromiseNote saved={note} onSave={onNote} />}

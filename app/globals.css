@@ -2135,8 +2135,6 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .mt-pnote { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .mt-pnote-text { margin: 0; font-size: 13.5px; color: var(--text-2); }
 .mt-pnote-actions { display: flex; gap: 14px; align-items: center; }
-.mt-teaser { margin-top: 24px; }
-.mt-teaser .mt-counts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .afield-track { font-size: 12.5px; color: var(--text-2); line-height: 1.5; }
 .afield-track a { color: var(--text-2); }
 @media (max-width: 720px) {
@@ -2193,7 +2191,6 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
   .mt-overview { grid-template-columns: 1fr; }
   .mt-headline { font-size: 19px; }
 }
-.mt-teaser-body { display: flex; gap: 20px; align-items: center; }
 .mt-score--sm { padding: 12px 16px; min-width: 110px; background: var(--bg); }
 .mt-score--sm .mt-score-n { font-size: 34px; }
 .mt-headline--sm { font-size: 17px; margin: 0 0 4px; }
@@ -2219,11 +2216,17 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 /* ── Moat page ── */
 .moat-facts ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border); border-radius: var(--radius); overflow: hidden; }
 .moat-facts li { background: var(--panel); padding: 16px 18px; font-size: 15.5px; line-height: 1.45; }
-.moat-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
-.moat-card { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); color: var(--text); text-decoration: none; }
-.moat-card:hover { border-color: var(--border-2); }
-.moat-card-name { font-weight: 600; font-size: 14px; line-height: 1.3; }
-.moat-card-counts { font-size: 13px; color: var(--text-2); }
+.moat-top { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; padding: 22px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+.moat-top.plan-card { display: block; }
+.moat-top-col { min-width: 0; }
+.moat-top-note, .moat-top .rpt-progress { grid-column: 1 / -1; margin: 0; }
+.moat-src-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55; }
+.moat-cite { font-size: 13px; white-space: nowrap; }
+.moat-backup { margin-top: 28px; }
+.moat-backup > .muted { margin: 6px 0 0; font-size: 14px; }
+.moat-gw-explain { font-size: 13.5px; }
+.moat-nosign { margin-top: 18px; font-size: 14px; }
+.moat-ev.is-flash { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; transition: outline-color 0.6s; }
 .moat-types { margin-top: 28px; display: flex; flex-direction: column; gap: 8px; }
 .moat-type { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
 .moat-type > summary { cursor: pointer; padding: 14px 16px; font-size: 15px; }
@@ -2247,7 +2250,7 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .moat-meta, .moat-note { margin-top: 20px; font-size: 13px; }
 @media (max-width: 900px) {
   .moat-facts ul { grid-template-columns: 1fr; }
-  .moat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .moat-top { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
   .moat-sides { grid-template-columns: 1fr; }
 }
 .table-scroll { overflow-x: auto; }

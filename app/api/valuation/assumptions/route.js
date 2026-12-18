@@ -28,7 +28,7 @@ export async function POST(req) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
   try {
     const company = await loadCompany(supabase, body?.ticker || "");

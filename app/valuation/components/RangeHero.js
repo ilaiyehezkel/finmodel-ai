@@ -97,7 +97,7 @@ export function GrowthHero({ result }) {
   const marks = [
     { label: "Last 5 years", value: e.cagr5 },
     { label: "Last 10 years", value: e.cagr10 },
-    { label: "Peer median, last year", value: e.industryMedianGrowth },
+    { label: "Similar companies, last year", value: e.industryMedianGrowth },
   ].filter((m) => ok(m.value));
   const pos = scale([e.impliedGrowth, ...marks.map((m) => m.value)].map((v) => v + 1));
   const at = (v) => `${pos(v + 1)}%`;
@@ -105,7 +105,7 @@ export function GrowthHero({ result }) {
     <div className="rhero">
       <div className="rfigs rfigs--one">
         <div className="rfig rfig--base">
-          <div className="rfig-label">Revenue growth the price assumes, per year for 5 years</div>
+          <div className="rfig-label">Sales growth the price assumes, each year for 5 years</div>
           <div className="rfig-value num">{result.inputs[0].value}</div>
         </div>
       </div>

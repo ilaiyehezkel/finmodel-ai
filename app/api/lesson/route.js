@@ -46,11 +46,11 @@ export async function POST(req) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
   const { conversationId, action } = body || {};
   if (!conversationId || !ACTIONS.has(action)) {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
 
   const { data: conversation } = await supabase

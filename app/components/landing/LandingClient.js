@@ -64,9 +64,9 @@ function Headline({ lines }) {
 }
 
 const HOW = [
-  ["Pick a company", "Search US-listed companies that file with the SEC. Ten years of 10-K and 10-Q figures load with each one."],
-  ["Choose a method", "Eleven methods, each labeled for how well it fits this company, with a plain-English reason."],
-  ["See the range", "Low, base and high values beside today's price, every input traceable to a filing, and an Excel file to check it."],
+  ["Pick a company", "Search for a US company. Ten years of figures from its yearly and quarterly reports load with it."],
+  ["Choose a method", "Eleven ways to value it. Each one says how well it fits this company, and why."],
+  ["See the range", "A low, middle and high value next to today's price. Every input links to the report it came from, and you can check it all in Excel."],
 ];
 
 export default function LandingClient() {
@@ -93,7 +93,7 @@ export default function LandingClient() {
                 <div className="hero">
                   <Headline lines={["What is a business", "worth, and why?"]} />
                   <motion.div className="hero-side" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.35 }}>
-                    <p className="lead">Value US public companies from their SEC filings, or build a financial model by describing a company in plain English. Every number shows where it came from.</p>
+                    <p className="lead">Work out what US companies may be worth from their own reports, or build a financial model by describing a business in your own words. Every number shows where it came from.</p>
                     <div className="home-cta-row">
                       <a className="btn btn--primary" href="/valuation">Value a company</a>
                       <button className="btn" onClick={() => setStage("modeling")}>Build a model</button>
@@ -113,7 +113,7 @@ export default function LandingClient() {
                   <Panel
                     n={1} total={2}
                     title="Valuation"
-                    line="Estimate what a public company may be worth with eleven common methods, using its SEC filings."
+                    line="Estimate what a company on the stock market may be worth, with eleven common methods and its own reports."
                     cta="Open valuation"
                     href="/valuation"
                     period={4200}
@@ -123,7 +123,7 @@ export default function LandingClient() {
                   <Panel
                     n={2} total={2}
                     title="Modeling"
-                    line="Build DCF, LBO, unit economics and cap table models by describing a company in plain English."
+                    line="Describe a business in your own words and get a financial model of it: a DCF, an LBO, unit economics or a cap table."
                     cta="Choose how to build"
                     onClick={() => setStage("modeling")}
                     period={4600}
@@ -136,8 +136,8 @@ export default function LandingClient() {
             <section className="band">
               <div className="wrap">
                 <div className="hero hero--top">
-                  <h2 className="display display--sm">From filing to fair range in three steps.</h2>
-                  <p className="lead">No spreadsheets to set up. FinModel reads the numbers, proposes assumptions with sources, and lets you change any of them.</p>
+                  <h2 className="display display--sm">From a company's reports to a range of values, in three steps.</h2>
+                  <p className="lead">No spreadsheets to set up. FinModel reads the numbers, suggests the guesses a valuation needs with a source for each, and lets you change any of them.</p>
                 </div>
                 <ol className="steps" style={{ marginTop: "clamp(32px, 5vw, 56px)" }}>
                   {HOW.map(([h, p], i) => (
@@ -171,7 +171,7 @@ export default function LandingClient() {
                   <Panel
                     n={1} total={2}
                     title="Build"
-                    line="Get the full model instantly, with every table filled in and every assumption editable."
+                    line="Get the whole model at once, with every table filled in. You can change any number."
                     cta="Start in Build"
                     href="/model?mode=build"
                     period={3000}
@@ -180,7 +180,7 @@ export default function LandingClient() {
                   <Panel
                     n={2} total={2}
                     title="Learn"
-                    line="Build it step by step, with each number explained as it appears."
+                    line="Build it one step at a time, with each number explained as it appears."
                     cta="Start in Learn"
                     href="/model?mode=learn"
                     period={LEARN_STEP_MS * 8 + 1400}
