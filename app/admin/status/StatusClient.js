@@ -44,7 +44,7 @@ export default function StatusClient() {
 
   if (error) return <p className="muted">{error}</p>;
   if (!data) return <p className="muted">Loading…</p>;
-  const { jobs, health, spend, aiStatus, issuesToken } = data;
+  const { jobs, health, spend, aiStatus, issuesToken, emailSignups } = data;
   const maxDay = Math.max(...spend.byDay.map((d) => d.usd), 0.0001);
 
   return (
@@ -63,6 +63,11 @@ export default function StatusClient() {
           {!issuesToken.configured && <span className="muted"> GITHUB_ISSUES_TOKEN isn&apos;t set on this server.</span>}
         </p>
       )}
+
+      <p>
+        Email updates list: <strong>{emailSignups == null ? "not set up yet" : `${emailSignups.toLocaleString()} ${emailSignups === 1 ? "signup" : "signups"}`}</strong>
+        <span className="muted"> (export with scripts/email-signups.mjs)</span>
+      </p>
 
       <h2>Jobs</h2>
       <Table
