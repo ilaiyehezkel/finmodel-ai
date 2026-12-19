@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePreviewLoop, EASE } from "../motionKit";
 import { ValuationPreview, ModelingPreview, BuildPreview, LearnPreview, LEARN_STEP_MS, SHOWCASE } from "./previews";
+import EmailSignup from "./EmailSignup";
 
 // Real tickers from the snapshot (the largest companies by market cap),
 // without prices: market prices aren't shown on the public home page.
@@ -11,7 +12,7 @@ const TAPE = SHOWCASE.tickers.map((ticker) => ({ ticker }));
 
 // One large choice panel with a real-data preview that plays on hover (or
 // once when scrolled into view on touch screens).
-function Panel({ n, total, title, line, cta, href, onClick, period, Preview, previewProps }) {
+function Panel({ n, total, title, tag, line, cta, href, onClick, period, Preview, previewProps }) {
   const ref = useRef(null);
   const [hovered, setHovered] = useState(false);
   const loop = usePreviewLoop(ref, { hovered, period });
@@ -35,6 +36,7 @@ function Panel({ n, total, title, line, cta, href, onClick, period, Preview, pre
     >
       <span className="choice-top">
         <span className="counter">{String(n).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+        {tag && <span className="soon-tag">{tag}</span>}
       </span>
       <span className="choice-title">{title}</span>
       <span className="choice-line">{line}</span>
@@ -69,7 +71,37 @@ const HOW = [
   ["See the range", "A low, middle and high value next to today's price. Every input links to the report it came from, and you can check it all in Excel."],
 ];
 
-export default function LandingClient() {
+// Build vs Learn, shown on the home page and on the "How would you like to
+// work?" step.
+function ModeChoices({ build, learn }) {
+  return (
+    <div className="choices">
+      <Panel
+        n={1} total={2}
+        title="Build"
+        line={build}
+        cta="Start in Build"
+        href="/model?mode=build"
+        period={3000}
+        Preview={BuildPreview}
+      />
+      <Panel
+        n={2} total={2}
+        title="Learn"
+        line={learn}
+        cta="Start in Learn"
+        href="/model?mode=learn"
+        period={LEARN_STEP_MS * 8 + 1400}
+        Preview={LearnPreview}
+      />
+    </div>
+  );
+}
+
+// `valuationOpen` comes from the server (app/page.js): true only for people
+// on the valuation allowlist. Everyone else sees Valuation as coming soon;
+// its links still go to /valuation, which shows the coming-soon page.
+export default function LandingClient({ valuationOpen = false }) {
   const [stage, setStage] = useState("home");
   const [authError, setAuthError] = useState(false);
 
@@ -95,8 +127,8 @@ export default function LandingClient() {
                   <motion.div className="hero-side" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.35 }}>
                     <p className="lead">Work out what US companies may be worth from their own reports, or build a financial model by describing a business in your own words. Every number shows where it came from.</p>
                     <div className="home-cta-row">
-                      <a className="btn btn--primary" href="/valuation">Value a company</a>
-                      <button className="btn" onClick={() => setStage("modeling")}>Build a model</button>
+                      <button className="btn btn--primary" onClick={() => setStage("modeling")}>Build a model</button>
+                      <a className="btn" href="/valuation">{valuationOpen ? "Value a company" : "Valuation (coming soon)"}</a>
                     </div>
                   </motion.div>
                 </div>
@@ -113,6 +145,7 @@ export default function LandingClient() {
                   <Panel
                     n={1} total={2}
                     title="Valuation"
+                    tag={valuationOpen ? null : "Coming soon"}
                     line="Estimate what a company on the stock market may be worth, with eleven common methods and its own reports."
                     cta="Open valuation"
                     href="/valuation"
@@ -136,7 +169,25 @@ export default function LandingClient() {
             <section className="band">
               <div className="wrap">
                 <div className="hero hero--top">
-                  <h2 className="display display--sm">From a company's reports to a range of values, in three steps.</h2>
+                  <h2 className="display display--sm">Modeling: Build or Learn.</h2>
+                  <p className="lead">Two ways to make the same model. You can switch between them at any time in the workspace.</p>
+                </div>
+                <div style={{ marginTop: "clamp(32px, 5vw, 56px)" }}>
+                  <ModeChoices
+                    build="Describe a business and get the full model instantly."
+                    learn="Build it one step at a time. Every number is explained as it appears, and you can try calculating it yourself."
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section className="band">
+              <div className="wrap">
+                <div className="hero hero--top">
+                  <h2 className="display display--sm">
+                    From a company&apos;s reports to a range of values, in three steps.
+                    {!valuationOpen && <> <span className="soon-tag">Coming soon</span></>}
+                  </h2>
                   <p className="lead">No spreadsheets to set up. FinModel reads the numbers, suggests the guesses a valuation needs with a source for each, and lets you change any of them.</p>
                 </div>
                 <ol className="steps" style={{ marginTop: "clamp(32px, 5vw, 56px)" }}>
@@ -153,6 +204,8 @@ export default function LandingClient() {
                 </div>
               </div>
             </section>
+
+            <EmailSignup source="/" />
           </motion.div>
         ) : (
           <motion.div key="modeling" exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
@@ -167,26 +220,10 @@ export default function LandingClient() {
             </section>
             <section className="band" style={{ paddingTop: 0 }}>
               <div className="wrap">
-                <div className="choices">
-                  <Panel
-                    n={1} total={2}
-                    title="Build"
-                    line="Get the whole model at once, with every table filled in. You can change any number."
-                    cta="Start in Build"
-                    href="/model?mode=build"
-                    period={3000}
-                    Preview={BuildPreview}
-                  />
-                  <Panel
-                    n={2} total={2}
-                    title="Learn"
-                    line="Build it one step at a time, with each number explained as it appears."
-                    cta="Start in Learn"
-                    href="/model?mode=learn"
-                    period={LEARN_STEP_MS * 8 + 1400}
-                    Preview={LearnPreview}
-                  />
-                </div>
+                <ModeChoices
+                  build="Get the whole model at once, with every table filled in. You can change any number."
+                  learn="Build it one step at a time, with each number explained as it appears."
+                />
               </div>
             </section>
           </motion.div>

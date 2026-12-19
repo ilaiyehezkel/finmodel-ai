@@ -2359,3 +2359,15 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
   .rfig-value { font-size: clamp(20px, 6.4vw, 34px); }
   .rfig-change { font-size: 11px; }
 }
+
+/* "Coming soon" tag (Valuation, for people not on the allowlist) */
+.soon-tag { display: inline-block; vertical-align: middle; font-family: var(--sans); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--text-2); border: 1px solid var(--border-2); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+
+/* Email updates signup (home page) */
+.signup { display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+.signup-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.signup-input { flex: 1 1 240px; min-width: 0; background: var(--panel); color: var(--text); border: 1px solid var(--border-2); border-radius: 6px; padding: 11px 14px; font: inherit; font-size: 14.5px; }
+.signup-input:focus { outline: 2px solid var(--text); outline-offset: 1px; }
+.signup-note { color: var(--text-2); font-size: 13px; }
+.signup-msg { font-size: 14px; color: var(--text); }
+.signup-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

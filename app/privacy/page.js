@@ -92,6 +92,29 @@ export default function PrivacyPage() {
         backup copies for a limited time under their own policies.
       </p>
 
+      <h2 id="email-updates">Email updates list</h2>
+      <p>
+        You can join our email updates list from the home page without creating an account. This list is separate
+        from your account, and joining it is optional.
+      </p>
+      <ul>
+        <li>
+          <strong>What we store.</strong> Your email address, the date and time you signed up, and which page the
+          signup form was on.
+        </li>
+        <li>
+          <strong>Why.</strong> Only to email you FinModel updates, such as when a new feature launches. We don&apos;t
+          use the list for anything else, and we don&apos;t sell or share it. It is stored with Supabase and can only
+          be read by us, not from the website.
+        </li>
+        <li>
+          <strong>Unsubscribing or removal.</strong> Use the unsubscribe link in any update email, or email us at{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will delete your address from the list.
+          Deleting your account doesn&apos;t remove you from this list, because the two are kept separately; ask us
+          and we will remove it.
+        </li>
+      </ul>
+
       <h2>Age requirements</h2>
       <p>
         FinModel AI is for people aged 13 and older. If you are under 18, you need a parent&apos;s or guardian&apos;s

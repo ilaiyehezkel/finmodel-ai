@@ -14,6 +14,7 @@
     "pipeline:spotcheck": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs spotcheck",
     "pipeline:estimate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs estimate",
     "pipeline:nightly": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs nightly",
+    "signups:export": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/email-signups.mjs export",
     "showcase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/build-showcase.mjs",
     "pipeline:weekly": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs weekly"
   },
