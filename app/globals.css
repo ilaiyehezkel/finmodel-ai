@@ -2371,3 +2371,21 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .signup-note { color: var(--text-2); font-size: 13px; }
 .signup-msg { font-size: 14px; color: var(--text); }
 .signup-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Modeling panel on the home page: model types, then Build vs Learn cards.
+   The panel is a container (not a link); each card is a link. */
+.choice--modeling { cursor: default; container-type: inline-size; }
+.choice--modeling .choice-preview { flex: none; }
+.mode-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@container (max-width: 520px) { .mode-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .mode-cards { grid-template-columns: minmax(0, 1fr); } }
+.mode-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); text-decoration: none; transition: border-color .25s ease-out, box-shadow .25s ease-out; }
+.mode-card:hover, .mode-card:focus-visible { border-color: var(--border-2); box-shadow: 0 8px 24px -16px rgba(27, 27, 27, 0.25); }
+.mode-card:hover .choice-cta, .mode-card:focus-visible .choice-cta { text-decoration: underline; text-underline-offset: 4px; }
+.mode-card-title { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+.mode-card-line { color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.mode-card-preview { display: flex; flex-direction: column; min-width: 0; overflow-x: auto; border-top: 1px solid var(--border); padding-top: 12px; }
+.mode-card .pv-table { font-size: 11px; }
+.mode-card .pv-table th, .mode-card .pv-table td { padding: 5px 3px; }
+.mode-card .pv-learn li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 6px; padding: 6px 4px; font-size: 12.5px; }
+.mode-card .pv-foot { font-size: 12px; }

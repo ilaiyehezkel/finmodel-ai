@@ -48,6 +48,69 @@ function Panel({ n, total, title, tag, line, cta, href, onClick, period, Preview
   );
 }
 
+// A smaller card inside the Modeling panel: Build or Learn, with its
+// preview, linking straight into the workspace.
+function ModeCard({ title, line, cta, href, period, Preview }) {
+  const ref = useRef(null);
+  const [hovered, setHovered] = useState(false);
+  const loop = usePreviewLoop(ref, { hovered, period });
+  return (
+    <motion.a
+      ref={ref}
+      href={href}
+      className="mode-card"
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+    >
+      <span className="mode-card-title">{title}</span>
+      <span className="mode-card-line">{line}</span>
+      <span className="mode-card-preview">
+        <Preview {...loop} />
+      </span>
+      <span className="choice-cta">{cta} <span aria-hidden="true">→</span></span>
+    </motion.a>
+  );
+}
+
+const BUILD_LINE = "Describe a business and get the full model instantly.";
+const LEARN_LINE = "Build it one step at a time. Every number is explained as it appears, and you can try calculating it yourself.";
+
+// The Modeling panel: a short intro, the model types, then the Build vs
+// Learn choice as two cards (side by side, stacked on phones). The panel
+// itself isn't a link, since the cards inside it are.
+function ModelingPanel({ n, total }) {
+  const ref = useRef(null);
+  const [hovered, setHovered] = useState(false);
+  const loop = usePreviewLoop(ref, { hovered, period: 4600 });
+  return (
+    <motion.div
+      ref={ref}
+      className="choice choice--modeling"
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35, delay: 0.3 + (n - 1) * 0.06, ease: EASE }}
+    >
+      <span className="choice-top">
+        <span className="counter">{String(n).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+      </span>
+      <span className="choice-title">Modeling</span>
+      <span className="choice-line">Describe a business in your own words and get a financial model of it.</span>
+      <span className="choice-preview">
+        <ModelingPreview {...loop} />
+      </span>
+      <div className="mode-cards">
+        <ModeCard title="Build" line={BUILD_LINE} cta="Start in Build" href="/model?mode=build" period={3000} Preview={BuildPreview} />
+        <ModeCard title="Learn" line={LEARN_LINE} cta="Start in Learn" href="/model?mode=learn" period={LEARN_STEP_MS * 8 + 1400} Preview={LearnPreview} />
+      </div>
+    </motion.div>
+  );
+}
+
 // Headline that fades up one line at a time on load.
 function Headline({ lines }) {
   return (
@@ -71,8 +134,7 @@ const HOW = [
   ["See the range", "A low, middle and high value next to today's price. Every input links to the report it came from, and you can check it all in Excel."],
 ];
 
-// Build vs Learn, shown on the home page and on the "How would you like to
-// work?" step.
+// Build vs Learn on the "How would you like to work?" step.
 function ModeChoices({ build, learn }) {
   return (
     <div className="choices">
@@ -156,32 +218,8 @@ export default function LandingClient({ valuationOpen = false }) {
                       previewProps={{ tape: TAPE }}
                     />
                   ) : (
-                    <Panel
-                      key={key}
-                      n={i + 1} total={2}
-                      title="Modeling"
-                      line="Describe a business in your own words and get a financial model of it: a DCF, an LBO, unit economics or a cap table."
-                      cta="Choose how to build"
-                      onClick={() => setStage("modeling")}
-                      period={4600}
-                      Preview={ModelingPreview}
-                    />
+                    <ModelingPanel key={key} n={i + 1} total={2} />
                   )))}
-                </div>
-              </div>
-            </section>
-
-            <section className="band">
-              <div className="wrap">
-                <div className="hero hero--top">
-                  <h2 className="display display--sm">Modeling: Build or Learn.</h2>
-                  <p className="lead">Two ways to make the same model. You can switch between them at any time in the workspace.</p>
-                </div>
-                <div style={{ marginTop: "clamp(32px, 5vw, 56px)" }}>
-                  <ModeChoices
-                    build="Describe a business and get the full model instantly."
-                    learn="Build it one step at a time. Every number is explained as it appears, and you can try calculating it yourself."
-                  />
                 </div>
               </div>
             </section>

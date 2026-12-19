@@ -104,8 +104,8 @@ export function ValuationPreview({ cycle, still, active, tape }) {
 
 // ── Modeling: one DCF calculation (SHOWCASE.dcf, from computeDcf in
 // scripts/build-showcase.mjs) feeds every modeling preview. The table is
-// shown once, in Build; Learn walks through its first year; the Modeling
-// panel quotes its result. Numbers are always shown at their final value
+// shown once, in the Build card; Learn walks through its first year; the
+// Modeling panel quotes its result. Numbers are always shown at their final value
 // (no count-up), so a preview never shows a number the model didn't produce.
 
 const DCF_PRICE = `$${SHOWCASE.dcf.impliedSharePrice.toFixed(2)}`;
@@ -166,7 +166,7 @@ export function ModelingPreview({ cycle, still }) {
           </motion.li>
         ))}
       </ul>
-      <p className="pv-caption">{DCF_CAPTION} The full table is under Build, below.</p>
+      <p className="pv-caption">{DCF_CAPTION}</p>
     </div>
   );
 }
