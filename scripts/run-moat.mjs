@@ -110,13 +110,13 @@ for (const co of companies) {
   if (!sm) log("  (no summary)");
   else {
     log("  Where an advantage could come from:");
-    const parts = (x) => (x.parts?.length ? `\n        [touches ${x.parts.map((q) => `${q.name} ${Math.round(q.share * 100)}%`).join(", ")}; reach ${x.reach}; weight ${x.weight.toFixed(2)}]` : `\n        [reach ${x.reach}; weight ${x.weight?.toFixed(2)}]`);
+    const parts = (x) => (x.parts?.length ? `\n        [touches ${x.parts.map((q) => `${q.name} ${Math.round(q.share * 100)}%`).join(", ")}; reach ${x.reach}; weight ${x.weight.toFixed(2)}]` : `\n        [${x.named === false ? "names no part of the business; ranked last; " : ""}reach ${x.reach}; weight ${x.weight?.toFixed(2)}]`);
     for (const a of sm.advantages) for (const x of a.sentences) log(`    ${MOAT_TYPES.find((t) => t.id === a.type).name}: ${x.text}${parts(x)}\n        ${cite(x.quotes)}`);
     log("  What could weaken it:");
     for (const x of sm.threats) log(`    ${x.text}${parts(x)}\n        ${cite(x.quotes)}`);
     log(`  No clear sign of: ${sm.noSign.map((id) => MOAT_TYPES.find((t) => t.id === id).name).join(", ") || "(none)"}`);
     log(`  Generic competition statements left out: ${sm.generic.length}; sentences dropped by the checks: ${sm.dropped}; dropped as too small a part of revenue: ${sm.small ?? 0}`);
-    if (r.segments) log(`  Revenue breakdown used: ${[...(r.segments.segments.length >= 2 ? r.segments.segments : []), ...r.segments.products.slice(0, 8)].map((x) => `${x.name} ${Math.round(x.share * 100)}%`).join("; ")}`);
+    if (r.segments) log(`  Revenue breakdown used (${r.segments.basis === "net" ? "revenue less transaction-based expenses" : "revenue"}): ${[...(r.segments.segments.length >= 2 ? r.segments.segments : []), ...r.segments.products.slice(0, 8)].map((x) => `${x.name} ${Math.round(x.share * 100)}%`).join("; ")}`);
     else log("  Revenue breakdown: not tagged in the 10-K");
   }
   if (jsonDir) {
