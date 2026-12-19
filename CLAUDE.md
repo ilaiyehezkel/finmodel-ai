@@ -14,5 +14,5 @@ These apply in every session.
 - If tests fail, don't push; report the failure.
 
 ## User-facing text
-- Never use the word "Claude" in any user-facing text (UI copy, pages, exports, emails, error messages).
+- Never use the word "Claude" in any user-facing text (UI copy, pages, exports, emails, error messages). Exception: the Terms of Service and Privacy Policy pages (`app/terms/`, `app/privacy/`) may name Claude and Anthropic, because they must say who processes user data.
 - Never use "undervalued", "overvalued", "buy", "sell", ratings, or price targets as recommendations. Describe what the model shows (for example, a model value compared with the market price) without telling anyone what to do.
