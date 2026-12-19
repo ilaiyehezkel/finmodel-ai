@@ -104,7 +104,7 @@ export default function FootballField({ results, currentPrice }) {
               textAnchor={x(currentPrice) > W - 90 ? "end" : x(currentPrice) < LABEL + 90 ? "start" : "middle"}
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, delay: rows.length * 0.12 + 0.4 }}
             >
-              Current price {fmtPrice(currentPrice)}
+              Closing price {fmtPrice(currentPrice)}
             </motion.text>
           </g>
         )}
@@ -118,7 +118,7 @@ export default function FootballField({ results, currentPrice }) {
         </div>
       )}
       <table className="sr-only">
-        <caption>Estimated share price range for each method{Number.isFinite(currentPrice) ? `; current price ${fmtPrice(currentPrice)}` : ""}</caption>
+        <caption>Estimated share price range for each method{Number.isFinite(currentPrice) ? `; closing price ${fmtPrice(currentPrice)}` : ""}</caption>
         <thead><tr><th scope="col">Method</th><th scope="col">Low</th><th scope="col">Base</th><th scope="col">High</th><th scope="col">Full range of scenarios</th><th scope="col">Fit</th></tr></thead>
         <tbody>
           {rows.map((r) => (
@@ -131,7 +131,7 @@ export default function FootballField({ results, currentPrice }) {
           ))}
         </tbody>
       </table>
-      <p className="chart-key">Bars run from the low to the high estimate; the light tick marks the base estimate; the dashed blue line is the current price.{anyFull ? " For methods with a sensitivity grid, the bar runs from the 25th to the 75th percentile of the scenarios, and the faint thinner band behind it is the full range of scenarios (lowest to highest)." : ""} Under each method: how well it suits this company&apos;s numbers (filled dot: best fit, half-filled: use with caution, slashed: doesn&apos;t fit).</p>
+      <p className="chart-key">Bars run from the low to the high estimate; the light tick marks the base estimate; the dashed blue line is the previous trading day&apos;s closing price.{anyFull ? " For methods with a sensitivity grid, the bar runs from the 25th to the 75th percentile of the scenarios, and the faint thinner band behind it is the full range of scenarios (lowest to highest)." : ""} Under each method: how well it suits this company&apos;s numbers (filled dot: best fit, half-filled: use with caution, slashed: doesn&apos;t fit).</p>
     </div>
   );
 }

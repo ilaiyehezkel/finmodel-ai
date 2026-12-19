@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import useDialogFocus from "../../components/useDialogFocus";
 import { AnimatePresence, motion } from "framer-motion";
-import { money } from "../../../lib/valuation/wording";
 
 function useCompanySearch(q) {
   const [results, setResults] = useState([]);
@@ -90,7 +89,6 @@ export default function CompanySearch({ onSelect, autoFocus = false, size = "nor
                 <span className="cmd-ticker">{r.ticker}</span>
                 <span className="cmd-name">{r.name}</span>
                 <span className="cmd-sector">{r.sector}</span>
-                <span className="cmd-cap">{r.market_cap ? money(r.market_cap) : "—"}</span>
               </motion.li>
             ))}
           </motion.ul>

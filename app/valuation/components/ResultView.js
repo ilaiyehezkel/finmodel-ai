@@ -42,7 +42,7 @@ export function Ledger({ inputs }) {
 // The result of one method. The top (fit, range hero) is unchanged; below
 // it, plain-language meaning, the key stats strip and the growth the price
 // implies, then tabs: Summary (default), Assumptions, Sensitivity, Sources.
-export default function ResultView({ result, company, peers, actions, editor, sourcesUsed }) {
+export default function ResultView({ result, company, actions, editor, sourcesUsed }) {
   const implied = useMemo(() => (company ? impliedGrowth10(company) : null), [company]);
   const stats = useMemo(() => (company ? keyStats(company) : null), [company]);
   if (!result) return editor || null;
@@ -65,7 +65,7 @@ export default function ResultView({ result, company, peers, actions, editor, so
   const grid = sensitivityGrid(result);
   const used = new Set(); // each finance term gets its tooltip once per page
   const tabs = [
-    { id: "summary", label: "Summary", content: <SummaryTab result={result} peers={peers} used={used} /> },
+    { id: "summary", label: "Summary", content: <SummaryTab result={result} used={used} /> },
     { id: "assumptions", label: "Assumptions", content: <>{editor}<Ledger inputs={result.inputs} /></> },
     { id: "sensitivity", label: "Sensitivity", content: <SensitivityTab result={result} grid={grid} /> },
     { id: "sources", label: "Sources", content: <><Sources sources={result.sources} />{sourcesUsed}</> },
@@ -99,7 +99,7 @@ export default function ResultView({ result, company, peers, actions, editor, so
   );
 }
 
-function SummaryTab({ result, peers, used }) {
+function SummaryTab({ result, used }) {
   return (
     <>
       <MainInputs inputs={result.inputs} />
@@ -119,7 +119,7 @@ function SummaryTab({ result, peers, used }) {
         </section>
       )}
       {result.benchmark && result.method !== "reverse-dcf" && (
-        <PeerStrip ticker={result.ticker} method={result.method} benchmark={result.benchmark} initialPeers={peers} />
+        <PeerStrip ticker={result.ticker} benchmark={result.benchmark} />
       )}
       <p className="muted">Every input is in the Assumptions tab. To see how the range moves when the main rates change, open Sensitivity.</p>
     </>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { modelLabel } from "../../../lib/ai/config";
 
 const usd = (x) => (x == null ? "—" : `$${x < 1 ? x.toFixed(4) : x.toFixed(2)}`);
+const usd2 = (x) => (x == null ? "—" : `$${x.toFixed(2)}`);
 const pct = (x) => `${(x * 100).toFixed(1)}%`;
 const when = (t) => (t ? new Date(t).toLocaleString() : "—");
 const STATUS_COLORS = { ok: "#3fb950", succeeded: "#3fb950", warn: "#d29922", partial: "#d29922", running: "#8b949e", fail: "#f85149", failed: "#f85149" };
@@ -44,7 +45,7 @@ export default function StatusClient() {
 
   if (error) return <p className="muted">{error}</p>;
   if (!data) return <p className="muted">Loading…</p>;
-  const { jobs, health, spend, aiStatus, issuesToken, emailSignups } = data;
+  const { jobs, health, spend, aiStatus, issuesToken, emailSignups, narwhal } = data;
   const maxDay = Math.max(...spend.byDay.map((d) => d.usd), 0.0001);
 
   return (
@@ -68,6 +69,25 @@ export default function StatusClient() {
         Email updates list: <strong>{emailSignups == null ? "not set up yet" : `${emailSignups.toLocaleString()} ${emailSignups === 1 ? "signup" : "signups"}`}</strong>
         <span className="muted"> (export with scripts/email-signups.mjs)</span>
       </p>
+
+      <h2>Narwhal API (public share prices)</h2>
+      {narwhal ? (
+        <>
+          <p>
+            {narwhal.current.month}: <strong>{usd2(narwhal.current.usd)}</strong> of the {usd2(narwhal.capUsd)} limit ({pct(narwhal.share)}),
+            {" "}{narwhal.current.prices.toLocaleString()} prices in {narwhal.current.requests.toLocaleString()} requests.
+            {" "}Balance Narwhal last reported: {narwhal.current.balanceUsd == null ? "not yet" : usd2(narwhal.current.balanceUsd)}.
+          </p>
+          <p className="muted">
+            {narwhal.stopped
+              ? "The limit is reached: no prices are fetched until the free credit renews on the 1st (00:00 UTC). Pages show the last saved close with its date."
+              : `Free credit: ${usd2(narwhal.freeUsd)} a month at ${usd2(narwhal.pricePerThousandUsd)} per 1,000 prices. Fetching stops at ${usd2(narwhal.capUsd)} or when the balance would fall below ${usd2(narwhal.floorUsd)}. No credit is ever bought.`}
+          </p>
+          {narwhal.history.length > 0 && (
+            <Table head={["Month", "Used", "Prices", "Requests", "Stopped"]} rows={narwhal.history.map((h) => [h.month, usd2(h.usd), h.prices.toLocaleString(), h.requests.toLocaleString(), h.stoppedAt ? when(h.stoppedAt) : "—"])} />
+          )}
+        </>
+      ) : <p className="muted">Not set up yet (apply migration 20261224000000_narwhal_prices.sql).</p>}
 
       <h2>Jobs</h2>
       <Table

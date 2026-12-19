@@ -48,7 +48,8 @@ export async function GET(req) {
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
     const db = adminClient();
     const [tenK, row] = await Promise.all([latestTenK(db, company.cik), readMoatRow(db, company.cik)]);
-    const numbers = await loadNumbers(company, { reader: supabase, db, tenK, row });
+    // company_metrics is server-only: read with the secret key.
+    const numbers = await loadNumbers(company, { reader: db || supabase, db, tenK, row });
     return NextResponse.json({ numbers, evidence: clientEvidence(row?.evidence), stale: evidenceStale(row, tenK), latestTenK: tenK });
   } catch {
     return NextResponse.json({ error: "Couldn't load the moat page. Please try again." }, { status: 500 });

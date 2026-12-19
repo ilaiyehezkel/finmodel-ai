@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Sparkline from "./Sparkline";
 import { AnimatedNumber, EASE } from "../../components/motionKit";
 import { money, price as fmtPrice, pct } from "../../../lib/valuation/wording";
+import { PriceDateNote, priceLabel } from "./PriceSource";
 
 const ok = (v) => typeof v === "number" && Number.isFinite(v);
 
@@ -16,12 +17,8 @@ export function companySeries(fy = []) {
   };
 }
 
-function asOf(t) {
-  if (!t) return "—";
-  return new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
-}
-
-// Name, ticker, sector and industry, current price with its time, market
+// Name, ticker, sector and industry, the previous trading day's close (Narwhal
+// API) with its date and the required "Data by Narwhal API" link, market
 // cap, and 10-year sparklines of revenue, operating margin and free cash flow.
 export default function CompanyStrip({ company, onChange, extra }) {
   const s = companySeries(company.fy);
@@ -40,9 +37,9 @@ export default function CompanyStrip({ company, onChange, extra }) {
       </div>
       <dl className="co-figs">
         <div>
-          <dt>Price</dt>
+          <dt>{priceLabel(company)}</dt>
           <dd className="num num--lg">{Number.isFinite(company.price) ? <AnimatedNumber value={company.price} from={0} duration={0.6} format={fmtPrice} /> : fmtPrice(company.price)}</dd>
-          <dd className="co-asof">as of {asOf(company.priceTime)}{company.priceStale ? " · more than two trading days old" : ""}</dd>
+          <dd className="co-asof"><PriceDateNote company={company} /></dd>
         </div>
         <div>
           <dt>Market cap</dt>
