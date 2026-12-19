@@ -110,9 +110,65 @@ meaningless.
 
 ## Prices
 
-Latest quote per company from Finnhub (`/quote`, the `c` price and `t` time),
-fetched at 55 calls per minute (the free tier allows 60). SEC share-class
-tickers like `BRK-B` are sent as `BRK.B`.
+Two sources, kept apart:
+
+- **Finnhub (admin use only).** The nightly pipeline stores the latest quote
+  per company (`/quote`, the `c` price and `t` time) in `prices`, and the
+  multiples built on it in `company_metrics` and `sector_stats`, fetched at 55
+  calls per minute (the free tier allows 60). SEC share-class tickers like
+  `BRK-B` are sent as `BRK.B`. No public page shows these: `loadCompany`
+  removes every price-based column before anything reaches a page.
+- **Narwhal API (public pages).** See below.
+
+### Public prices (Narwhal API)
+
+`lib/market/narwhal.js`, `lib/market/narwhalStore.js`, `lib/valuation/marketPrices.js`;
+tables in migration `20261224000000_narwhal_prices.sql`. The plan and the test
+behind the choice are in `docs/price-source-test.md`.
+
+- **When:** only when someone opens a company (`/api/valuation/company`,
+  `/peers`, `/assumptions` call `loadCompany` with the Narwhal service). The
+  ticker tape and company search show no prices.
+- **Which price:** the previous trading day's close, never a live price,
+  labelled "Closing price on [date]". From the batch item
+  (`GET /v1/equities/prices?ids=…`): when the market is closed and the price
+  is from an earlier day, that price and its New York date (it matched the
+  official close for all 200 companies in the test); when there's a session
+  today (pre, open, post, or closed after it), `previous_close`, dated the
+  trading day before today (`lib/market/tradingDays.js`, NYSE holidays). A
+  pre/open/post item with no trade yet today is ambiguous and not used.
+- **Listing ids:** `XNAS:` or `XNYS:` plus the ticker with a dot (`XNYS:BRK.B`,
+  `XNAS:GOOG`), so share classes are exact; an id that isn't found is retried
+  once as a bare ticker (free). The canonical id Narwhal returns is saved and
+  used next time. Other listed share classes (GOOG next to GOOGL) are priced
+  in the same batch, from `company_metrics.market_cap_detail`.
+- **Saved:** `narwhal_prices`, one close per ticker. A company's own price is
+  reused for 1 day, a peer's for 7 days. Up to 50 ids per request.
+- **What's rebuilt from it:** price, market cap, P/E, EV/EBITDA, EV/Sales,
+  dividend yield and the market-cap check (key stats, price vs range, reverse
+  DCF); the P/E, EV/EBITDA and EV/Sales statistics of the industry (or the
+  sector when the industry has fewer than 8 usable companies; banks and
+  insurers only need P/E), the custom peer groups and the peer lists
+  (price-to-book included). Peers that couldn't give any statistic (no
+  profit, revenue or book value) aren't priced. Statistics are only shown
+  when at least 90% of the wanted peers have a price; otherwise the
+  comparison methods say the peers' prices couldn't all be loaded.
+- **Hard stop:** every request reserves its cost first (`narwhal_reserve`,
+  atomic): refused when the month (UTC, when the free credit renews) would
+  pass $9.50, or the balance Narwhal last reported (`X-Narwhal-Balance`) would
+  fall below $0.50. Unbilled ids are refunded after the request
+  (`narwhal_settle`, from `X-Narwhal-Cost`); a 402 stops the month. Nothing
+  can buy credit. Past the stop, the last saved close is shown with its date
+  and "Prices update again next month"; if the ledger can't be read, nothing
+  is fetched. Usage is on `/admin/status`.
+- **Rate limit (measured 2026-12-19 on free credit):** a burst of 8 requests,
+  refilled at about one a second; a refused request pushes the reset later.
+  Requests go one at a time and wait for `X-RateLimit-Reset`; one page load
+  spends at most about 20 seconds fetching, and the rest is fetched next time.
+- **Attribution:** on free credit, Narwhal's terms require a visible "Data by
+  Narwhal API" link to https://narwhalapi.com on every page that shows their
+  data. Every valuation page has it (`ValuationShell`), next to the price too;
+  the Excel sources line names it.
 
 ## Sector and industry statistics (`sector_stats`)
 

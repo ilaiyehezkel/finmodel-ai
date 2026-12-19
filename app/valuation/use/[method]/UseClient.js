@@ -14,6 +14,8 @@ import { getSupabaseBrowserClient } from "../../../../lib/supabase/client";
 import { CompanySkeleton, SkeletonLines } from "../../components/Skeleton";
 import CompanySearch, { CommandPalette } from "../../components/CompanySearch";
 import { price as fmtPrice } from "../../../../lib/valuation/wording";
+import { PriceDateNote, priceLabel } from "../../components/PriceSource";
+import { MIN_INDUSTRY_COMPANIES } from "../../../../lib/market/sectors";
 import ResultView from "../../components/ResultView";
 import AssumptionEditor, { DdmEditor, JpbEditor } from "../../components/AssumptionEditor";
 import SignInPrompt from "../../components/SignInPrompt";
@@ -33,13 +35,13 @@ const RUN = { dcf: runDcf, "reverse-dcf": runReverseDcf, "forward-pe": runForwar
 
 // What each method asks the AI for, in plain words.
 const PLAN_TEXT = {
-  dcf: (n) => `This method needs a few guesses about the next five years: how fast sales grow, how much profit is kept, what the company's money costs each year (the discount rate) and growth after that. FinModel can suggest them from ${n}'s own history, its industry, and its latest forecasts and news. It names a source for each.`,
+  dcf: (n) => `This method needs a few guesses about the next five years: how fast sales grow, how much profit is kept, what the company's money costs each year (the discount rate) and growth after that. FinModel can suggest them from ${n}'s own history, its industry, and its latest forecasts. It names a source for each.`,
   ddm: (n) => `This method needs three assumptions: how fast the dividend grows for five years, how fast it grows after that, and the cost of equity (the yearly return shareholders expect). FinModel can suggest them from ${n}'s dividend history and latest forecasts. It names a source for each.`,
   "total-payout": (n) => `This method needs three assumptions: how fast the cash returned to shareholders (dividends plus buybacks) grows for five years, how fast it grows after that, and the cost of equity. FinModel can suggest them from ${n}'s payout history and latest forecasts. It names a source for each.`,
   "justified-pb": (n) => `This method needs two assumptions: the cost of equity (the yearly return shareholders expect) and how fast book value grows. ${n}'s return on equity (profit on shareholders' money) comes from its reports. It moves toward the typical level in its industry over 10 years. FinModel can suggest the two rates and names a source for each.`,
 };
 const SOURCE_TEXT = {
-  dcf: ["Suggested by AI, from the company's history, industry, forecasts and news.", "Based on the company's own history (no AI)."],
+  dcf: ["Suggested by AI, from the company's history, industry and forecasts.", "Based on the company's own history (no AI)."],
   ddm: ["Suggested by AI, from the company's dividend history and forecasts.", "Based on the company's own dividend history (no AI)."],
   "total-payout": ["Suggested by AI, from the company's payout history and forecasts.", "Based on the company's own payout history (no AI)."],
   "justified-pb": ["Suggested by AI, from the company's return on equity and forecasts.", "Based on the company's own return on equity (no AI)."],
@@ -79,9 +81,11 @@ export default function UseClient({ method }) {
 
   useEffect(() => {
     if (!company || method !== "pb" || !company.is_financial) return;
-    Promise.all(["industry", "sector"].map((level) =>
-      fetch(`/api/valuation/peers?ticker=${encodeURIComponent(company.ticker)}&method=pb&level=${level}`).then((r) => r.json())))
-      .then(([ind, sec]) => setPeers({ industry: ind.peers || [], sector: sec.peers || [] }))
+    // The sector list only when the industry has too few companies: each
+    // peer's price is bought from Narwhal.
+    const load = (level) => fetch(`/api/valuation/peers?ticker=${encodeURIComponent(company.ticker)}&method=pb&level=${level}`).then((r) => r.json()).then((d) => d.peers || []);
+    load("industry")
+      .then(async (industry) => setPeers({ industry, sector: industry.length >= MIN_INDUSTRY_COMPANIES ? [] : await load("sector") }))
       .catch(() => setPeers({ industry: [], sector: [] }));
   }, [company, method]);
 
@@ -174,7 +178,7 @@ export default function UseClient({ method }) {
           {planBusy ? "Suggesting assumptions…" : "Suggest assumptions (uses AI, 1 message)"}
         </button>
       </div>
-      {planBusy && <ProgressLine text="Reading the latest forecasts and news, then suggesting rates" />}
+      {planBusy && <ProgressLine text="Reading the latest forecasts, then suggesting rates" />}
       {planError && <div className="val-error">{planError}</div>}
     </section>
   );
@@ -250,7 +254,7 @@ export default function UseClient({ method }) {
           <span className="co-line-name">{company.name}</span>
           <span className="mono co-line-ticker">{company.ticker}</span>
           <span className="co-line-meta">{company.sector} · {company.industry}{company.is_financial ? " · Bank or insurer" : ""}</span>
-          <span className="co-line-price">Price <span className="num">{fmtPrice(company.price)}</span>{company.priceStale ? " · more than two trading days old" : ""}</span>
+          <span className="co-line-price">{priceLabel(company)} <span className="num">{fmtPrice(company.price)}</span> <span className="co-asof"><PriceDateNote company={company} /></span></span>
           <button className="text-btn" onClick={() => router.push(`/valuation/use/${method}`)}>Change company</button>
         </div>
       )}

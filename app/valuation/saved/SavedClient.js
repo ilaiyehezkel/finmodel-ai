@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { listSaved, deleteSaved } from "../../../lib/valuation/saved";
-import { price } from "../../../lib/valuation/wording";
+import { price, closingPriceLabel } from "../../../lib/valuation/wording";
 import { getSupabaseBrowserClient } from "../../../lib/supabase/client";
 import FootballField from "../components/FootballField";
 import { Ledger } from "../components/ResultView";
@@ -31,7 +31,7 @@ function SavedItem({ row, onDelete }) {
         </div>
         <div className="saved-figs">
           {!isSummary && r.kind !== "growth" && <span className="num">{price(r.low)} – {price(r.high)}</span>}
-          <span className="muted">Price then <span className="num">{price(r.price)}</span> · saved {new Date(row.created_at).toLocaleDateString()}</span>
+          <span className="muted">{r.priceDate ? closingPriceLabel(r.priceDate) : "Price then"} <span className="num">{price(r.price)}</span> · saved {new Date(row.created_at).toLocaleDateString()}</span>
         </div>
         <div className="saved-actions">
           <button className="text-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? "Hide" : "Show"}</button>

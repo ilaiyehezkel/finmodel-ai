@@ -7,13 +7,15 @@ import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage"
 import { loadCompany } from "../../../../lib/valuation/data";
 import { proposeFor, PROPOSAL_KINDS } from "../../../../lib/valuation/assumptions";
 import { loadGuidanceSources } from "../../../../lib/valuation/guidanceStore";
+import { narwhalPriceService } from "../../../../lib/market/narwhalStore";
 
 // The AI suggests forward rates for one kind of method: "dcf" (DCF, reverse
 // DCF and Model Forward P/E), "ddm", "total-payout" or "justified-pb".
 // Counts as one AI message toward the daily limit. The company data is
 // loaded here on the server, so the AI only ever sees real figures and never
-// supplies any. Short excerpts from the latest earnings release, 10-K/10-Q
-// and news headlines inform the rates; each rate cites its source.
+// supplies any. Short excerpts from the latest earnings release and 10-K/10-Q
+// inform the rates; each rate cites its source. No Finnhub news: Finnhub is
+// for admin use only. The price is Narwhal API's previous close.
 export const maxDuration = 60;
 
 export async function POST(req) {
@@ -31,7 +33,7 @@ export async function POST(req) {
     return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
   try {
-    const company = await loadCompany(supabase, body?.ticker || "");
+    const company = await loadCompany(supabase, body?.ticker || "", { prices: narwhalPriceService() });
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
     const kind = Object.hasOwn(PROPOSAL_KINDS, body?.kind) ? body.kind : "dcf";
     const hasKey = !!process.env.ANTHROPIC_API_KEY;

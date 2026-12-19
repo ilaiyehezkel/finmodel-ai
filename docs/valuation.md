@@ -19,7 +19,7 @@ both the database and the app use it:
   The pipeline writes with the service role, which bypasses RLS.
 - App: `lib/valuationAccess.js` calls it. `app/valuation/layout.js` shows a "Valuation is coming
   soon" page to everyone else, and every `/api/valuation` route returns 403
-  (`code: "valuation_unavailable"`); the tape route returns tickers without prices. Any error
+  (`code: "valuation_unavailable"`); the tape route returns tickers only (never prices). Any error
   counts as no access.
 
 To give someone access, run in the Supabase SQL editor:
@@ -32,10 +32,13 @@ tickers ranked by SEC revenue, so nothing on it is derived from market prices
 
 ## Data
 
-- Company, metrics, peer statistics and prices come from the Phase 2 tables (`companies`,
-  `company_metrics`, `financials`, `prices`, `sector_stats`), read as the signed-in user.
-- **Price** is the price market cap was calculated with (`company_metrics.price`), so
-  price × shares stays consistent.
+- Company, metrics and peer statistics come from the Phase 2 tables (`companies`,
+  `company_metrics`, `financials`, `sector_stats`), read as the signed-in user.
+- **Price** is the previous trading day's close from Narwhal API, fetched when the company is
+  opened ("Closing price on [date]", with the "Data by Narwhal API" link). Market cap, the
+  multiples and the P/E, EV/EBITDA and EV/Sales peer statistics are rebuilt from Narwhal
+  closes, so price × shares stays consistent. The stored Finnhub price and everything built on
+  it are for admin use only and never reach a page. See `docs/market-data.md`, "Public prices".
 - **Price-equivalent shares** = market cap ÷ price. For multi-class companies and ADSs this
   converts every class into units of the listed share.
 
@@ -249,8 +252,10 @@ excerpts (`lib/valuation/guidance.js`, cached by `lib/valuation/guidanceStore.js
 
 - the latest earnings release (EX-99.1 of the latest 8-K with Item 2.02),
 - outlook and guidance passages from the MD&A of the latest 10-K or 10-Q,
-- up to 6 Finnhub headlines from the last 30 days that name the company (ticker, or the
-  company name in the first four words), excluding analyst calls.
+- Finnhub headlines only when asked for (`{ news: true }`), which no public page does:
+  Finnhub is for admin use only. When asked: up to 6 headlines from the last 30 days that
+  name the company (ticker, or the company name in the first four words), excluding
+  analyst calls.
 
 Only sentences about outlook, guidance, growth, margins, capital spending, dividends,
 buybacks and major events are kept (at most 5 per filing, 1,200 characters). Excerpts are

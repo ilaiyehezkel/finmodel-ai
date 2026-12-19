@@ -1643,7 +1643,7 @@ a.history-btn { text-decoration: none; }
 .cmd--hero .cmd-input { padding: 16px 0; font-size: 17px; }
 .cmd-kbd { font-family: var(--mono); font-size: 11px; color: var(--text-2); border: 1px solid var(--border-2); border-radius: 3px; padding: 1px 6px; }
 .cmd-results { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); list-style: none; background: var(--panel); border: 1px solid var(--text); border-radius: 4px; overflow: hidden; }
-.cmd-results li { display: grid; grid-template-columns: 72px 1fr auto 90px; gap: 14px; padding: 10px 14px; cursor: pointer; font-size: 13px; border-bottom: 1px solid var(--border); }
+.cmd-results li { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 10px 14px; cursor: pointer; font-size: 13px; border-bottom: 1px solid var(--border); }
 .cmd-results li.is-active { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--accent); }
 .cmd-ticker { font-family: var(--mono); }
 .cmd-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -25,7 +25,7 @@ export function RangeBar({ low, base, high, current, fullLow, fullHigh, compact 
   const left = pos(low), right = pos(high);
   return (
     <div className={`rbar ${compact ? "rbar--compact" : ""}`} role="img"
-      aria-label={`Estimated range ${fmtPrice(low)} to ${fmtPrice(high)}, base ${fmtPrice(base)}${full ? `; full range of scenarios ${fmtPrice(fullLow)} to ${fmtPrice(fullHigh)}` : ""}; current price ${fmtPrice(current)}`}>
+      aria-label={`Estimated range ${fmtPrice(low)} to ${fmtPrice(high)}, base ${fmtPrice(base)}${full ? `; full range of scenarios ${fmtPrice(fullLow)} to ${fmtPrice(fullHigh)}` : ""}; closing price ${fmtPrice(current)}`}>
       <div className="rbar-track" />
       {full && (
         <motion.div
@@ -60,7 +60,7 @@ export function RangeBar({ low, base, high, current, fullLow, fullHigh, compact 
           animate={{ left: `${pos(current)}%`, opacity: 1 }}
           transition={reduce ? { duration: 0.3, delay: 0.4 } : { duration: 0.45, delay: 0.55, ease: EASE }}
         >
-          {!compact && <span className="rbar-price-label">Current price <span className="num">{fmtPrice(current)}</span></span>}
+          {!compact && <span className="rbar-price-label">Closing price <span className="num">{fmtPrice(current)}</span></span>}
         </motion.div>
       )}
     </div>
