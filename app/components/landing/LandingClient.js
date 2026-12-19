@@ -112,9 +112,9 @@ function ModelingPanel({ n, total }) {
 }
 
 // Headline that fades up one line at a time on load.
-function Headline({ lines }) {
+function Headline({ lines, long = false }) {
   return (
-    <h1 className="display">
+    <h1 className={long ? "display display--long" : "display"}>
       {lines.map((l, i) => (
         <motion.span
           key={l} className="hl-line"
@@ -185,9 +185,13 @@ export default function LandingClient({ valuationOpen = false }) {
               <div className="wrap">
                 {authError && <p className="landing-notice" role="alert">Sign-in didn&apos;t complete. Please try again.</p>}
                 <div className="hero">
-                  <Headline lines={valuationOpen ? ["What is a business", "worth, and why?"] : ["Build a financial model", "by describing a business."]} />
+                  <Headline long={!valuationOpen} lines={valuationOpen ? ["What is a business", "worth, and why?"] : ["Build a financial model by describing a business."]} />
                   <motion.div className="hero-side" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.35 }}>
-                    <p className="lead">Work out what US companies may be worth from their own reports, or build a financial model by describing a business in your own words. Every number shows where it came from.</p>
+                    <p className="lead">
+                      {valuationOpen
+                        ? "Work out what US companies may be worth from their own reports, or build a financial model by describing a business in your own words. Every number shows where it came from."
+                        : "Describe a business in your own words and get a full financial model. Every number shows where it came from. Valuation tools are coming soon."}
+                    </p>
                     <div className="home-cta-row">
                       <button className="btn btn--primary" onClick={() => setStage("modeling")}>Build a model</button>
                       <a className="btn" href="/valuation">{valuationOpen ? "Value a company" : "Valuation (coming soon)"}</a>
@@ -203,7 +207,7 @@ export default function LandingClient({ valuationOpen = false }) {
                   <h2 className="section-title">Two ways in</h2>
                   <span className="muted">Shown with real data: {SHOWCASE.company.name}</span>
                 </div>
-                <div className="choices">
+                <div className="choices choices--stack">
                   {(valuationOpen ? ["valuation", "modeling"] : ["modeling", "valuation"]).map((key, i) => (key === "valuation" ? (
                     <Panel
                       key={key}

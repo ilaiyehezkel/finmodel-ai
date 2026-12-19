@@ -56,20 +56,38 @@ function PreviewTape({ items = [], active }) {
   );
 }
 
+// True on phone-width screens, where the chart puts each method's name above
+// its bar so the bars and labels stay readable.
+function useNarrow(maxWidth = 600) {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${maxWidth}px)`);
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, [maxWidth]);
+  return narrow;
+}
+
 export function ValuationPreview({ cycle, still, active, tape }) {
+  const narrow = useNarrow();
   const rows = SHOWCASE.field;
   // No share price on the public home page (market prices aren't shown publicly).
   const values = rows.flatMap((r) => [r.low, r.high]);
   const pad = (Math.max(...values) - Math.min(...values)) * 0.06;
   const lo = 0; // start at $0 so short bars (DDM) still read against the axis
   const hi = Math.max(...values) + pad;
-  const W = 640, L = 150, R = 16, TOP = 24, ROW = rows.length <= 4 ? 56 : 34, AXIS = 26;
+  // Narrow: names sit above the bars, so the bars use the full width.
+  const W = narrow ? 340 : 640, L = narrow ? 8 : 150, R = 16, TOP = narrow ? 8 : 24, AXIS = 26;
+  const ROW = narrow ? 50 : rows.length <= 4 ? 56 : 34;
   const H = TOP + rows.length * ROW + AXIS;
   const x = (v) => L + ((v - lo) / (hi - lo)) * (W - L - R);
   return (
     <div className="pv" aria-hidden="true">
       <PreviewTape items={tape} active={active} />
-      <svg viewBox={`0 0 ${W} ${H}`} className="pv-svg" preserveAspectRatio="xMidYMid meet">
+      <p className="pv-label">{co.name} ({co.ticker}) · value per share by method</p>
+      <svg viewBox={`0 0 ${W} ${H}`} className="pv-svg pv-svg--field" preserveAspectRatio="xMinYMin meet">
         {niceTicks(lo, hi).map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={TOP - 8} y2={H - AXIS} stroke={RULE} />
@@ -77,11 +95,12 @@ export function ValuationPreview({ cycle, still, active, tape }) {
           </g>
         ))}
         {rows.map((r, i) => {
-          const y = TOP + i * ROW + ROW / 2;
+          const y = TOP + i * ROW + ROW / 2 + (narrow ? 8 : 0);
+          const ly = narrow ? y - 16 : y;
           return (
             <g key={`${cycle}-${r.method}`}>
-              {r.fit && <g style={{ color: INK }}><FitGlyph label={r.fit.label} cx={7} cy={y} r={4} /></g>}
-              <text x={20} y={y + 4.5} fill={INK} fontSize="13.5" fontFamily="var(--sans)">{r.methodName}</text>
+              {r.fit && <g style={{ color: INK }}><FitGlyph label={r.fit.label} cx={narrow ? 12 : 7} cy={ly} r={4} /></g>}
+              <text x={narrow ? 22 : 20} y={ly + 4.5} fill={INK} fontSize="13.5" fontFamily="var(--sans)">{r.methodName}</text>
               <motion.rect
                 x={x(r.low)} y={y - 7} height={14} rx={7} width={Math.max(3, x(r.high) - x(r.low))} fill={BAR}
                 style={{ originX: 0, transformBox: "fill-box" }}
@@ -139,7 +158,7 @@ function DcfTable({ cycle, still, rowDelay, highlight = null, rows = SHOWCASE.dc
 const DCF_YEARS = SHOWCASE.dcf.years.length === 10 ? "ten" : "five";
 const DCF_CAPTION = `${co.name} (${co.ticker}): ${DCF_YEARS} years projected from SEC figures, starting at ${(SHOWCASE.dcf.assumptions.growthY1 * 100).toFixed(1)}% revenue growth with a ${(SHOWCASE.dcf.assumptions.wacc * 100).toFixed(1)}% discount rate (Damodaran industry data).`;
 
-// The four model types, appearing one by one. The DCF line quotes the same
+// The four model types, all shown at once. The DCF line quotes the same
 // result as the Build and Learn previews.
 const MODEL_TYPES = [
   ["DCF", `${co.name}: ${DCF_PRICE} implied value per share`],
@@ -148,22 +167,16 @@ const MODEL_TYPES = [
   ["Cap table", "Who owns what after each funding round"],
 ];
 
-export function ModelingPreview({ cycle, still }) {
+export function ModelingPreview() {
   return (
     <div className="pv" aria-hidden="true">
-      <ul className="pv-learn">
+      <ul className="pv-types">
         {MODEL_TYPES.map(([label, value], i) => (
-          <motion.li
-            key={`${cycle}-${label}`}
-            className="is-shown"
-            initial={still ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, delay: 0.15 + i * 0.3, ease: EASE }}
-          >
+          <li key={label}>
             <span className="counter">{two(i + 1)}</span>
-            <span>{label}</span>
-            <span className="pv-learn-val">{value}</span>
-          </motion.li>
+            <span className="pv-types-name">{label}</span>
+            <span className="pv-types-what">{value}</span>
+          </li>
         ))}
       </ul>
       <p className="pv-caption">{DCF_CAPTION}</p>

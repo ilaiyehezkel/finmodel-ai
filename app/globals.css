@@ -2385,7 +2385,43 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .mode-card-title { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
 .mode-card-line { color: var(--text-2); font-size: 14px; line-height: 1.5; }
 .mode-card-preview { display: flex; flex-direction: column; min-width: 0; overflow-x: auto; border-top: 1px solid var(--border); padding-top: 12px; }
-.mode-card .pv-table { font-size: 11px; }
-.mode-card .pv-table th, .mode-card .pv-table td { padding: 5px 3px; }
+@container (max-width: 760px) {
+  .mode-card .pv-table { font-size: 11px; }
+  .mode-card .pv-table th, .mode-card .pv-table td { padding: 5px 3px; }
+}
 .mode-card .pv-learn li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 6px; padding: 6px 4px; font-size: 12.5px; }
 .mode-card .pv-foot { font-size: 12px; }
+
+/* Home "Two ways in": panels stacked full width at every size, each at its
+   natural height. */
+.choices--stack { grid-template-columns: minmax(0, 1fr); }
+.choices--stack .choice { min-height: 0; }
+.choices--stack .choice + .choice { border-left: 1px solid var(--border); }
+.choices--stack .choice-preview { flex: none; overflow: visible; }
+.choices--stack .choice-line { max-width: 64ch; }
+.choices--stack .pv { flex: none; }
+/* Valuation chart: right under the ticker row, at a readable size. */
+.pv-label { margin: 0; font-size: 12.5px; color: var(--text-2); }
+.choices--stack .pv-tape + .pv-label { margin-top: -4px; }
+.pv-svg--field { flex: none; width: 100%; max-width: 760px; height: auto; }
+/* Model types list (Modeling panel). */
+.pv-types { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.pv-types li { display: grid; grid-template-columns: 36px minmax(110px, 160px) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 9px 4px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.pv-types-name { color: var(--text); font-weight: 500; }
+.pv-types-what { color: var(--text-2); }
+@media (max-width: 520px) { .pv-types li { grid-template-columns: 28px minmax(0, 1fr); } .pv-types-what { grid-column: 2; } }
+/* A one-sentence headline: a little smaller and wider so it wraps naturally. */
+.home-hero .display--long { max-width: 18ch; font-size: clamp(40px, 4.6vw, 64px); }
+/* One rule above the model types, not two. */
+.choice-preview > .pv > .pv-types:first-child { border-top: 0; }
+.choice-preview > .pv > .pv-types li:first-child { padding-top: 0; }
+/* Build and Learn cards keep their own height. */
+.mode-cards { align-items: start; }
+.mode-card .counter { white-space: normal; }
+@media (max-width: 600px) {
+  .choice { padding: 22px 16px; }
+  .mode-card { padding: 14px 12px; }
+  .mode-card .pv-table { font-size: 10.5px; }
+  .mode-card .pv-table th, .mode-card .pv-table td { padding: 5px 2px; }
+  .mode-card .pv-num { font-size: 22px; }
+}
