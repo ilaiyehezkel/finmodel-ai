@@ -2221,6 +2221,8 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .moat-top-col { min-width: 0; }
 .moat-top-note, .moat-top .rpt-progress { grid-column: 1 / -1; margin: 0; }
 .moat-src-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55; }
+.moat-src-sub { list-style: disc; margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.moat-parts { display: block; font-size: 12.5px; color: var(--muted, #8b939c); margin-top: 2px; }
 .moat-cite { font-size: 13px; white-space: nowrap; }
 .moat-backup { margin-top: 28px; }
 .moat-backup > .muted { margin: 6px 0 0; font-size: 14px; }

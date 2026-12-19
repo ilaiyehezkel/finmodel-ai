@@ -11,7 +11,9 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { adminClient, latestTenK, readMoatRow, loadNumbers, estimateEvidence, runEvidence } from "../lib/valuation/moatStore.js";
 import { setRunCap } from "../lib/ai/runCap.js";
-import { headlineFacts, fmt, capPct } from "../lib/valuation/moat.js";
+import { headlineFacts, fmt, capPct, exMeaningless, NOT_MEANINGFUL } from "../lib/valuation/moat.js";
+import { discountRates } from "../lib/valuation/discountRates.js";
+import { secGetter } from "../lib/valuation/promiseStore.js";
 import { byType } from "../lib/valuation/moatEvidence.js";
 import { MOAT_TYPES } from "../lib/valuation/moatContent.js";
 
@@ -28,11 +30,24 @@ const p1 = (v) => (typeof v === "number" && Number.isFinite(v) ? fmt.pct1(v) : "
 const companies = [];
 for (const t of tickers) {
   const { data: co } = await db.from("companies").select("cik, ticker, name, industry, sector, is_financial").eq("ticker", t).maybeSingle();
-  if (!co) { log(`${t}: not found`); continue; }
-  companies.push(co);
+  if (co) { companies.push(co); continue; }
+  // Not in our database: find it at the SEC and read its 10-K only (the
+  // numbers need our stored financials).
+  const list = await secGetter(process.env.SEC_USER_AGENT)("https://www.sec.gov/files/company_tickers.json");
+  const hit = Object.values(list || {}).find((x) => x.ticker === t);
+  if (!hit) { log(`${t}: not found`); continue; }
+  log(`${t}: not in our database; found at the SEC (CIK ${hit.cik_str}). Reading its 10-K only.`);
+  companies.push({ cik: hit.cik_str, ticker: t, name: hit.title, industry: "Capital Markets", is_financial: false, notInDb: true });
 }
 
 for (const co of companies) {
+  if (co.notInDb) {
+    const r = discountRates({ ...co, m: {} });
+    log(`\n════ ${co.ticker} · ${co.name} ════`);
+    log(`Cost of capital used: ${p1(r.wacc)}: ${r.reasons.wacc}`);
+    log("(Not in our database, so there are no stored financials: no return on capital, margins or headline facts.)");
+    continue;
+  }
   const tenK = await latestTenK(db, co.cik);
   const n = await loadNumbers(co, { reader: db, db, tenK, row: await readMoatRow(db, co.cik) });
   co.numbers = n;
@@ -49,7 +64,8 @@ for (const co of companies) {
   const s = n.returns.summary;
   if (s) log(`Years above: ${s.beat} of ${s.usable} (avg spread ${p1(s.avgSpread)})`);
   log("Return on capital, with goodwill | without goodwill and acquired intangibles:");
-  for (const y of n.returns.years) log(`  ${y.fiscalYear}: ${p1(fin ? y.roe : y.roic)} | ${capPct(fin ? y.roeExGoodwill : y.roicExGoodwill)}${y.exUnreliable ? ` (${y.exUnreliable})` : ""}`);
+  for (const y of n.returns.years) log(`  ${y.fiscalYear}: ${p1(fin ? y.roe : y.roic)} | ${exMeaningless(y, fin ? "roeExGoodwill" : "roicExGoodwill") ? "not meaningful" : capPct(fin ? y.roeExGoodwill : y.roicExGoodwill)}`);
+  if (n.returns.years.some((y) => exMeaningless(y, fin ? "roeExGoodwill" : "roicExGoodwill"))) log(`  (not meaningful: ${NOT_MEANINGFUL})`);
   if (n.clearing) log(`Clearing money held for members (left out of cash and capital): ${fmt.money(n.clearing.held)}; own cash ${fmt.money(n.clearing.own)}`);
   log(`Peers: ${n.peers.group?.level} ${n.peers.group?.name}; gross median ${p1(n.peers.gross?.median)} (${n.peers.gross?.n || 0}), operating median ${p1(n.peers.operating?.median)} (${n.peers.operating?.n || 0})`);
   log(`  operating-margin peers: ${(n.peers.operating?.peers || []).map((p) => p.ticker).join(", ")}`);
@@ -85,7 +101,7 @@ let total = 0;
 for (const co of companies) {
   log(`\n════ ${co.ticker} evidence ════`);
   let r;
-  try { r = await runEvidence(co, { db, log: (m) => log(`  · ${m}`) }); } catch (err) { if (err.code === "ai_run_cap") { log(`  ✗ ${err.message}`); process.exitCode = 1; break; } throw err; }
+  try { r = await runEvidence(co, { db, save: !co.notInDb, log: (m) => log(`  · ${m}`) }); } catch (err) { if (err.code === "ai_run_cap") { log(`  ✗ ${err.message}`); process.exitCode = 1; break; } throw err; }
   total += r.cost?.usd || 0;
   log(`  AI cost: $${(r.cost?.usd || 0).toFixed(4)}`);
   const sm = r.summary;
@@ -94,11 +110,14 @@ for (const co of companies) {
   if (!sm) log("  (no summary)");
   else {
     log("  Where an advantage could come from:");
-    for (const a of sm.advantages) for (const x of a.sentences) log(`    ${MOAT_TYPES.find((t) => t.id === a.type).name}: ${x.text}\n        ${cite(x.quotes)}`);
+    const parts = (x) => (x.parts?.length ? `\n        [touches ${x.parts.map((q) => `${q.name} ${Math.round(q.share * 100)}%`).join(", ")}; reach ${x.reach}; weight ${x.weight.toFixed(2)}]` : `\n        [reach ${x.reach}; weight ${x.weight?.toFixed(2)}]`);
+    for (const a of sm.advantages) for (const x of a.sentences) log(`    ${MOAT_TYPES.find((t) => t.id === a.type).name}: ${x.text}${parts(x)}\n        ${cite(x.quotes)}`);
     log("  What could weaken it:");
-    for (const x of sm.threats) log(`    ${x.text}\n        ${cite(x.quotes)}`);
+    for (const x of sm.threats) log(`    ${x.text}${parts(x)}\n        ${cite(x.quotes)}`);
     log(`  No clear sign of: ${sm.noSign.map((id) => MOAT_TYPES.find((t) => t.id === id).name).join(", ") || "(none)"}`);
-    log(`  Generic competition statements left out: ${sm.generic.length}; sentences dropped by the checks: ${sm.dropped}`);
+    log(`  Generic competition statements left out: ${sm.generic.length}; sentences dropped by the checks: ${sm.dropped}; dropped as too small a part of revenue: ${sm.small ?? 0}`);
+    if (r.segments) log(`  Revenue breakdown used: ${[...(r.segments.segments.length >= 2 ? r.segments.segments : []), ...r.segments.products.slice(0, 8)].map((x) => `${x.name} ${Math.round(x.share * 100)}%`).join("; ")}`);
+    else log("  Revenue breakdown: not tagged in the 10-K");
   }
   if (jsonDir) {
     mkdirSync(jsonDir, { recursive: true });

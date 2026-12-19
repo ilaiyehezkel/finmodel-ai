@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { MOAT_TYPES, MOAT_NOTE, NO_EVIDENCE, FINANCIAL_NOTE, SECTIONS, moatType } from "../../../lib/valuation/moatContent";
-import { headlineFacts, trendText, fmt, capPct, GOODWILL_EXPLAINED } from "../../../lib/valuation/moat";
+import { headlineFacts, trendText, fmt, capPct, GOODWILL_EXPLAINED, NOT_MEANINGFUL, exMeaningless } from "../../../lib/valuation/moat";
 import { pageSummary } from "../../../lib/valuation/moatSummary";
 import { byType, changeText, SHOWN_PER_SIDE } from "../../../lib/valuation/moatEvidence";
 import { TYPE_CHOICES, OVERALL_CHOICES, MAX_NOTE, loadMoatView, saveMoatView, viewOutdated, hasView } from "../../../lib/valuation/moatViews";
@@ -182,6 +182,13 @@ function showQuote(e, id) {
   }, 0);
 }
 
+// The parts of the business a sentence touches, with their share of revenue
+// (from the 10-K's revenue breakdown).
+function Parts({ parts }) {
+  if (!parts?.length) return null;
+  return <span className="moat-parts">{parts.length === 1 ? "Part of the business" : "Parts of the business"}: {parts.map((x) => `${x.name} (${Math.round(x.share * 100)}% of revenue)`).join(", ")}</span>;
+}
+
 function QuoteLinks({ ids, items }) {
   const byId = new Map(items.map((it) => [it.id, it]));
   return (
@@ -221,8 +228,10 @@ export function Advantages({ evidence, loaded, reading, progress, readError, rea
           <ul className="moat-src-list">
             {p.advantages.map((a) => (
               <li key={a.type}>
-                <strong>{moatType(a.type).name}:</strong>{" "}
-                {a.sentences.map((x, i) => <span key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /> </span>)}
+                <strong>{moatType(a.type).name}</strong>
+                <ul className="moat-src-sub">
+                  {a.sentences.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} /></li>)}
+                </ul>
               </li>
             ))}
           </ul>
@@ -232,7 +241,7 @@ export function Advantages({ evidence, loaded, reading, progress, readError, rea
         <h2 className="section-label">What could weaken it</h2>
         {p.threats.length ? (
           <ul className="moat-src-list">
-            {p.threats.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /></li>)}
+            {p.threats.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} /></li>)}
           </ul>
         ) : <p className="muted">The annual reports don&apos;t name a specific threat.</p>}
       </div>
@@ -377,7 +386,7 @@ export function Numbers({ n }) {
                 <td>{y.fiscalYear}</td>
                 {fin ? <><td className="num">{fmt.money(y.netIncome)}</td><td className="num">{fmt.money(y.avgEquity)}</td></> : <><td className="num">{fmt.money(y.nopat)}</td><td className="num">{fmt.money(y.investedCapital)}</td></>}
                 <td className="num">{ok(y[key]) ? <>{fmt.pct1(y[key])}{y.note ? "†" : ""}</> : <span className="muted" title={y.unreliable}>not shown</span>}</td>
-                {hasEx && <td className="num">{ok(y[exKey]) ? capPct(y[exKey]) : <span className="muted" title={y.exUnreliable || ""}>not shown</span>}</td>}
+                {hasEx && <td className="num">{exMeaningless(y, exKey) ? <span className="muted" title={NOT_MEANINGFUL}>not meaningful</span> : ok(y[exKey]) ? capPct(y[exKey]) : <span className="muted">not shown</span>}</td>}
                 {!fin && <td className="num">{fmt.pct0(y.taxRate)}{y.taxSource === "fallback" ? "*" : ""}</td>}
               </tr>
             ))}
@@ -385,8 +394,7 @@ export function Numbers({ n }) {
         </table>
       </div>
       {s?.skipped.length > 0 && <ul className="muted">{s.skipped.map((x) => <li key={x.year}>{x.year} not shown: {x.why}.</li>)}</ul>}
-      {hasEx && n.returns.years.some((y) => y.exUnreliable && ok(y[key])) && <p className="muted">Without goodwill, some years aren&apos;t shown: goodwill and other bought intangibles were larger than all the money invested, so almost nothing is left to measure against.</p>}
-      {hasEx && n.returns.years.some((y) => ok(y[exKey]) && y[exKey] > 1) && <p className="muted">&quot;Over 100%&quot; means the business needs very little money of its own once goodwill is left out, so the exact figure says little.</p>}
+      {hasEx && n.returns.years.some((y) => ok(y[key]) && exMeaningless(y, exKey)) && <p className="muted">Without goodwill, &quot;not meaningful&quot;: {NOT_MEANINGFUL} Either the return is over 100%, or goodwill and other bought intangibles are larger than all the money invested.</p>}
       {n.returns.years.some((y) => y.note) && <ul className="muted">{n.returns.years.filter((y) => y.note).map((y) => <li key={y.end}>† {y.fiscalYear} {y.note}.</li>)}</ul>}
       {!fin && n.returns.years.some((y) => y.taxSource === "fallback") && <p className="muted">* The tax rate that year was missing or looked wrong, so 21% is used.</p>}
       {!fin && <p className="muted">NOPAT is operating profit after tax. The tax rate is what the company actually paid, kept between 0% and 35%. Money invested (invested capital) is shareholders&apos; money plus debt plus long-term rent owed on leases, minus the company&apos;s own cash and short-term investments. It is the average of the start and end of each year.{n.returns.years.some((y) => y.leaseInterest > 0) ? ` Because leases count as money invested, the interest part of rent (lease amounts at the start of the year × ${fmt.pct1(n.leaseDebtCost)}, the company's borrowing rate before tax) is added back to operating profit.` : ""}{hasEx ? " Without goodwill, goodwill and other bought intangibles (such as customer lists and brands that came with a purchase) are taken out of money invested, and the yearly write-down of those intangibles (amortization) is added back to profit." : ""}</p>}
