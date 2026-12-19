@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { AnimatedNumber, EASE } from "../motionKit";
+import { EASE } from "../motionKit";
 import { FitGlyph } from "../../valuation/components/FitBadge";
 import SHOWCASE from "./showcase.json";
 
@@ -20,6 +20,7 @@ const INK = "#1B1B1B";
 const MUTED = "#55524C";
 const RULE = "#E4E1DA";
 
+const two = (n) => String(n).padStart(2, "0");
 const usd = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 const dateText = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const co = SHOWCASE.company;
@@ -101,9 +102,15 @@ export function ValuationPreview({ cycle, still, active, tape }) {
   );
 }
 
-// ── Modeling: the company's five-year DCF, filling in row by row ──
+// ── Modeling: one DCF calculation (SHOWCASE.dcf, from computeDcf in
+// scripts/build-showcase.mjs) feeds every modeling preview. The table is
+// shown once, in Build; Learn walks through its first year; the Modeling
+// panel quotes its result. Numbers are always shown at their final value
+// (no count-up), so a preview never shows a number the model didn't produce.
 
-function DcfTable({ cycle, still, rowDelay, count = true, highlight = null, rows = SHOWCASE.dcf.rows }) {
+const DCF_PRICE = `$${SHOWCASE.dcf.impliedSharePrice.toFixed(2)}`;
+
+function DcfTable({ cycle, still, rowDelay, highlight = null, rows = SHOWCASE.dcf.rows }) {
   return (
     <table className="pv-table">
       <thead>
@@ -120,7 +127,7 @@ function DcfTable({ cycle, still, rowDelay, count = true, highlight = null, rows
           >
             <td>{label}</td>
             {vals.map((v, j) => (
-              <td key={j}>{count && !still ? <CountFrom value={v} delay={rowDelay(i)} /> : v.toFixed(1)}</td>
+              <td key={j}>{v.toFixed(1)}</td>
             ))}
           </motion.tr>
         ))}
@@ -129,23 +136,37 @@ function DcfTable({ cycle, still, rowDelay, count = true, highlight = null, rows
   );
 }
 
-function CountFrom({ value, delay }) {
-  const [go, setGo] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setGo(true), delay * 1000); return () => clearTimeout(t); }, [delay]);
-  return <AnimatedNumber value={go ? value : 0} from={0} format={(v) => v.toFixed(1)} duration={0.6} />;
-}
-
 const DCF_YEARS = SHOWCASE.dcf.years.length === 10 ? "ten" : "five";
 const DCF_CAPTION = `${co.name} (${co.ticker}): ${DCF_YEARS} years projected from SEC figures, starting at ${(SHOWCASE.dcf.assumptions.growthY1 * 100).toFixed(1)}% revenue growth with a ${(SHOWCASE.dcf.assumptions.wacc * 100).toFixed(1)}% discount rate (Damodaran industry data).`;
+
+// The four model types, appearing one by one. The DCF line quotes the same
+// result as the Build and Learn previews.
+const MODEL_TYPES = [
+  ["DCF", `${co.name}: ${DCF_PRICE} implied value per share`],
+  ["LBO", "Returns from buying a business with debt"],
+  ["Unit economics", "What each customer brings in and costs"],
+  ["Cap table", "Who owns what after each funding round"],
+];
 
 export function ModelingPreview({ cycle, still }) {
   return (
     <div className="pv" aria-hidden="true">
-      <DcfTable cycle={cycle} still={still} rowDelay={(i) => 0.15 + i * 0.35} />
-      <div className="pv-foot">
-        <span>{DCF_CAPTION}</span>
-        <span className="pv-num">${SHOWCASE.dcf.impliedSharePrice.toFixed(2)}</span>
-      </div>
+      <ul className="pv-learn">
+        {MODEL_TYPES.map(([label, value], i) => (
+          <motion.li
+            key={`${cycle}-${label}`}
+            className="is-shown"
+            initial={still ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, delay: 0.15 + i * 0.3, ease: EASE }}
+          >
+            <span className="counter">{two(i + 1)}</span>
+            <span>{label}</span>
+            <span className="pv-learn-val">{value}</span>
+          </motion.li>
+        ))}
+      </ul>
+      <p className="pv-caption">{DCF_CAPTION} The full table is under Build, below.</p>
     </div>
   );
 }
@@ -161,10 +182,10 @@ export function BuildPreview({ cycle, still }) {
         transition={{ duration: 0.3, ease: EASE }}
         style={{ display: "flex", flexDirection: "column", gap: 14 }}
       >
-        <DcfTable cycle={cycle} still rowDelay={() => 0} count={false} />
+        <DcfTable cycle={cycle} still rowDelay={() => 0} />
         <div className="pv-foot">
           <span>Implied value per share, every table filled in at once</span>
-          <span className="pv-num">${SHOWCASE.dcf.impliedSharePrice.toFixed(2)}</span>
+          <span className="pv-num">{DCF_PRICE}</span>
         </div>
       </motion.div>
     </div>
@@ -185,7 +206,6 @@ const LEARN_STEPS = [
   ["Present value", `$${first("Present value")?.toFixed(1)}B`],
 ];
 export const LEARN_STEP_MS = 650;
-const two = (n) => String(n).padStart(2, "0");
 
 export function LearnPreview({ cycle, still }) {
   const [step, setStep] = useState(LEARN_STEPS.length - 1);

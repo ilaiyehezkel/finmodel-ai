@@ -123,7 +123,7 @@ export default function LandingClient({ valuationOpen = false }) {
               <div className="wrap">
                 {authError && <p className="landing-notice" role="alert">Sign-in didn&apos;t complete. Please try again.</p>}
                 <div className="hero">
-                  <Headline lines={["What is a business", "worth, and why?"]} />
+                  <Headline lines={valuationOpen ? ["What is a business", "worth, and why?"] : ["Build a financial model", "by describing a business."]} />
                   <motion.div className="hero-side" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.35 }}>
                     <p className="lead">Work out what US companies may be worth from their own reports, or build a financial model by describing a business in your own words. Every number shows where it came from.</p>
                     <div className="home-cta-row">
@@ -142,26 +142,31 @@ export default function LandingClient({ valuationOpen = false }) {
                   <span className="muted">Shown with real data: {SHOWCASE.company.name}</span>
                 </div>
                 <div className="choices">
-                  <Panel
-                    n={1} total={2}
-                    title="Valuation"
-                    tag={valuationOpen ? null : "Coming soon"}
-                    line="Estimate what a company on the stock market may be worth, with eleven common methods and its own reports."
-                    cta="Open valuation"
-                    href="/valuation"
-                    period={4200}
-                    Preview={ValuationPreview}
-                    previewProps={{ tape: TAPE }}
-                  />
-                  <Panel
-                    n={2} total={2}
-                    title="Modeling"
-                    line="Describe a business in your own words and get a financial model of it: a DCF, an LBO, unit economics or a cap table."
-                    cta="Choose how to build"
-                    onClick={() => setStage("modeling")}
-                    period={4600}
-                    Preview={ModelingPreview}
-                  />
+                  {(valuationOpen ? ["valuation", "modeling"] : ["modeling", "valuation"]).map((key, i) => (key === "valuation" ? (
+                    <Panel
+                      key={key}
+                      n={i + 1} total={2}
+                      title="Valuation"
+                      tag={valuationOpen ? null : "Coming soon"}
+                      line="Estimate what a company on the stock market may be worth, with eleven common methods and its own reports."
+                      cta="Open valuation"
+                      href="/valuation"
+                      period={4200}
+                      Preview={ValuationPreview}
+                      previewProps={{ tape: TAPE }}
+                    />
+                  ) : (
+                    <Panel
+                      key={key}
+                      n={i + 1} total={2}
+                      title="Modeling"
+                      line="Describe a business in your own words and get a financial model of it: a DCF, an LBO, unit economics or a cap table."
+                      cta="Choose how to build"
+                      onClick={() => setStage("modeling")}
+                      period={4600}
+                      Preview={ModelingPreview}
+                    />
+                  )))}
                 </div>
               </div>
             </section>
