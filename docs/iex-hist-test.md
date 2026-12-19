@@ -2,16 +2,18 @@
 
 Test only. Nothing here is shown to users, Finnhub stays the price source, and no job runs it.
 
-## Status: not run on real data yet
+## Status: paused
 
-The download list behind IEX's market data page (`iextrading.com/api/1.0/hist`) answers automated requests with 403 Forbidden, and the page links to an IEX account sign-in. The TOPS files need to be downloaded by someone signed in to IEX, or the download links saved from that page.
+IEX's market data page now says HIST data isn't available for direct download. We've asked IEX by email how to get it. Until they answer, the test is paused: the script stays in the repository but isn't run.
+
+(Before that notice, the download list behind the page, `iextrading.com/api/1.0/hist`, already answered automated requests with 403 Forbidden.)
 
 The script is built and checked:
 
 - `node scripts/iex-hist-test.mjs --self-test` decodes a small pcap and pcapng file end to end (gzip, pcap or pcapng, Ethernet, IPv4, UDP, IEX-TP, TOPS trade reports), skips extended-hours trades, and maps our tickers to IEX symbols (BRK-B → BRK.B).
 - A run against a one-day sample file loaded all 4,075 companies, ranked them by market value, and wrote the full report.
 
-## How to run it
+## How to run it (once IEX makes the files available)
 
 1. Download the TOPS files (`*TOPS*.pcap.gz`) for the last 10 trading days from IEX's market data page into one folder. Or save their download links in a text file, one per line.
 2. Run, from the project folder:
