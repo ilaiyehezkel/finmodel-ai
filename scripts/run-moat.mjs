@@ -111,9 +111,12 @@ for (const co of companies) {
   else {
     log("  Where an advantage could come from:");
     const parts = (x) => (x.parts?.length ? `\n        [touches ${x.parts.map((q) => `${q.name} ${Math.round(q.share * 100)}%`).join(", ")}; reach ${x.reach}; weight ${x.weight.toFixed(2)}]` : `\n        [${x.named === false ? "names no part of the business; ranked last; " : ""}reach ${x.reach}; weight ${x.weight?.toFixed(2)}]`);
-    for (const a of sm.advantages) for (const x of a.sentences) log(`    ${MOAT_TYPES.find((t) => t.id === a.type).name}: ${x.text}${parts(x)}\n        ${cite(x.quotes)}`);
+    for (const a of sm.advantages) for (const x of a.sentences) log(`    ${MOAT_TYPES.find((t) => t.id === a.type).name}: ${x.text}${x.coverage ? ` (from the ${x.coverage} segment's own summary)` : ""}${parts(x)}\n        ${cite(x.quotes)}`);
     log("  What could weaken it:");
     for (const x of sm.threats) log(`    ${x.text}${parts(x)}\n        ${cite(x.quotes)}`);
+    for (const w of sm.rewritten || []) log(`  Grounding: “${w.before}” claimed ${w.problems.join(", ")} → ${w.after ? `rewritten: “${w.after}”` : "dropped"}`);
+    if (sm.ungrounded?.length) log(`  Still not backed by its quotes after the rewrite, dropped: ${sm.ungrounded.map((u) => `“${u.text}” (${u.problems.join(", ")})`).join("; ")}`);
+    if (sm.covered?.length) log(`  Segments added by their own summary call: ${sm.covered.join(", ")}`);
     log(`  No clear sign of: ${sm.noSign.map((id) => MOAT_TYPES.find((t) => t.id === id).name).join(", ") || "(none)"}`);
     log(`  Generic competition statements left out: ${sm.generic.length}; sentences dropped by the checks: ${sm.dropped}; dropped as too small a part of revenue: ${sm.small ?? 0}`);
     if (r.segments) log(`  Revenue breakdown used (${r.segments.basis === "net" ? "revenue less transaction-based expenses" : "revenue"}): ${[...(r.segments.segments.length >= 2 ? r.segments.segments : []), ...r.segments.products.slice(0, 8)].map((x) => `${x.name} ${Math.round(x.share * 100)}%`).join("; ")}`);
