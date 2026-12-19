@@ -20,7 +20,7 @@ import SignInPrompt from "../../components/SignInPrompt";
 import useSignedIn from "../../components/useSignedIn";
 import useCompany from "../../components/useCompany";
 import { downloadResult } from "../../components/download";
-import { ProgressLine } from "../../components/report";
+import { ProgressLine, Glossed } from "../../components/report";
 
 // Methods whose assumptions the AI can suggest. DCF, reverse DCF and Model
 // Forward P/E share one set; the payout and book-value methods have their own.
@@ -168,7 +168,7 @@ export default function UseClient({ method }) {
   const plan_ = activePlan;
   const aiOffer = editable && plan_.source !== "ai" && (
     <section className="plan-card">
-      <p>These assumptions start from {company.name}&apos;s own history (no AI). {PLAN_TEXT[kind](company.name)}</p>
+      <p>These assumptions start from {company.name}&apos;s own history (no AI). <Glossed text={PLAN_TEXT[kind](company.name)} /></p>
       <div className="action-bar">
         <button className="btn btn--primary" onClick={askAI} disabled={planBusy}>
           {planBusy ? "Suggesting assumptions…" : "Suggest assumptions (uses AI, 1 message)"}

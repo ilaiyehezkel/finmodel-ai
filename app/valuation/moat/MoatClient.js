@@ -16,7 +16,7 @@ import useSignedIn from "../components/useSignedIn";
 import useCompany from "../components/useCompany";
 import useCachedJson from "../components/useCachedJson";
 import { SkeletonLines } from "../components/Skeleton";
-import { MetricStrip, Tabs, ProgressLine } from "../components/report";
+import { MetricStrip, Tabs, ProgressLine, Glossed } from "../components/report";
 import { businessTiles, moatReturns } from "../../../lib/valuation/grades";
 import { readProgress } from "../../../lib/progressStream";
 
@@ -111,6 +111,7 @@ export default function MoatClient() {
   const name = company?.name || ticker;
   const n = data?.numbers;
   const ev = data?.evidence;
+  const used = new Set(); // each finance term gets its tooltip once per page
   return (
     <>
       <CommandPalette onSelect={choose} />
@@ -118,7 +119,7 @@ export default function MoatClient() {
         <a className="back-link" href={`/valuation${q}`}>← All methods</a>
         <div className="eyebrow">Moat</div>
         <h1 className="display display--md">{name} <span className="mono co-ticker">{ticker}</span></h1>
-        <p className="lead">{MOAT_NOTE}</p>
+        <p className="lead"><Glossed text={MOAT_NOTE} used={used} /></p>
       </header>
 
       {loadError && <p className="val-error">{loadError}</p>}
@@ -128,8 +129,8 @@ export default function MoatClient() {
       <section className="moat-backup" aria-labelledby="moat-numbers-title">
         <h2 id="moat-numbers-title" className="section-label">Do the numbers back it up?</h2>
         <p className="muted">A lasting advantage usually shows up in the numbers: profits well above what the money costs, and margins that hold steady for years.</p>
-        {n ? <ul className="rpt-facts">{headlineFacts(n).map((f) => <li key={f}>{f}.</li>)}</ul> : !loadError && <SkeletonLines lines={3} label="Loading the numbers" />}
-        {n && !n.isFinancial && <p className="muted moat-gw-explain">{GOODWILL_EXPLAINED.with} {GOODWILL_EXPLAINED.without}</p>}
+        {n ? <ul className="rpt-facts">{headlineFacts(n).map((f) => <li key={f}><Glossed text={`${f}.`} used={used} /></li>)}</ul> : !loadError && <SkeletonLines lines={3} label="Loading the numbers" />}
+        {n && !n.isFinancial && <p className="muted moat-gw-explain"><Glossed text={`${GOODWILL_EXPLAINED.with} ${GOODWILL_EXPLAINED.without}`} used={used} /></p>}
         {company && <MetricStrip title="Business numbers" tiles={businessTiles(company, n ? moatReturns(n) : {})} />}
       </section>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CODE_TEXT } from "../../../lib/valuation/capital";
+import { Glossed } from "../components/report";
 
 // Capital allocation and insider trades, from SEC data (no AI). Facts with a
 // short note on why each matters; nothing is labeled good or bad.
@@ -55,7 +56,7 @@ function Body({ r, all, setAll }) {
     <>
       <div className="mt-cap-block">
         <h3 className="mt-cap-title">Share count</h3>
-        <p>{r.shares?.text || "There isn't enough data on the number of shares for this company."}</p>
+        <p><Glossed text={r.shares?.text || "There isn't enough data on the number of shares for this company."} /></p>
         {r.years.length > 0 && (
           <div className="mt-table-wrap">
             <table className="mt-table">

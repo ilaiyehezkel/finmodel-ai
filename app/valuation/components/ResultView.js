@@ -11,7 +11,7 @@ import { ledgerSections } from "../../../lib/valuation/ledger";
 import { EASE, TweenText } from "../../components/motionKit";
 import { keyStats } from "../../../lib/valuation/grades";
 import { impliedGrowth10, impliedGrowthLine, impliedGrowthTip, meaningSentences, sensitivityGrid } from "../../../lib/valuation/meaning";
-import { MetricStrip, InfoTip, Tabs } from "./report";
+import { MetricStrip, InfoTip, Tabs, Glossed } from "./report";
 
 function FitLine({ fit }) {
   if (!fit) return null;
@@ -63,8 +63,9 @@ export default function ResultView({ result, company, peers, actions, editor, so
   const isGrowth = result.kind === "growth";
   const meaning = meaningSentences(result);
   const grid = sensitivityGrid(result);
+  const used = new Set(); // each finance term gets its tooltip once per page
   const tabs = [
-    { id: "summary", label: "Summary", content: <SummaryTab result={result} peers={peers} /> },
+    { id: "summary", label: "Summary", content: <SummaryTab result={result} peers={peers} used={used} /> },
     { id: "assumptions", label: "Assumptions", content: <>{editor}<Ledger inputs={result.inputs} /></> },
     { id: "sensitivity", label: "Sensitivity", content: <SensitivityTab result={result} grid={grid} /> },
     { id: "sources", label: "Sources", content: <><Sources sources={result.sources} />{sourcesUsed}</> },
@@ -78,11 +79,11 @@ export default function ResultView({ result, company, peers, actions, editor, so
       <section className="rpt-meaning" aria-label="What this means">
         <h2 className="section-label">What this means</h2>
         {meaning.map((t) => (
-          <motion.p key={t} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: EASE }}>{t}</motion.p>
+          <motion.p key={t} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: EASE }}><Glossed text={t} used={used} /></motion.p>
         ))}
         {implied && result.method !== "reverse-dcf" && (
           <p className="rpt-implied">
-            <span>{impliedGrowthLine(implied)}</span>
+            <span><Glossed text={impliedGrowthLine(implied)} used={used} /></span>
             <InfoTip text={impliedGrowthTip(implied)} label="What the implied growth means" />
           </p>
         )}
@@ -98,14 +99,14 @@ export default function ResultView({ result, company, peers, actions, editor, so
   );
 }
 
-function SummaryTab({ result, peers }) {
+function SummaryTab({ result, peers, used }) {
   return (
     <>
       <MainInputs inputs={result.inputs} />
       {result.warnings?.length > 0 && (
         <div className="note-block" role="note">
           {result.warnings.map((w, i) => (
-            <p key={i}><strong>{w.kind === "note" ? "Note" : "Worth knowing"}</strong> {w.text}{w.detail ? ` ${w.detail}` : ""}</p>
+            <p key={i}><strong>{w.kind === "note" ? "Note" : "Worth knowing"}</strong> <Glossed text={`${w.text}${w.detail ? ` ${w.detail}` : ""}`} used={used} /></p>
           ))}
         </div>
       )}
