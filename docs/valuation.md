@@ -37,15 +37,18 @@ tickers ranked by SEC revenue, so nothing on it is derived from market prices
 - **Price** is the previous trading day's close from Narwhal API, fetched when the company is
   opened ("Closing price on [date]", with the "Data by Narwhal API" link). Market cap, the
   multiples and the P/E, EV/EBITDA and EV/Sales peer statistics are rebuilt from Narwhal
-  closes, so price × shares stays consistent. The stored Finnhub price and everything built on
+  closes, so price × shares stays consistent. Peer groups for those statistics are at most the
+  20 largest peers by SEC revenue. The stored Finnhub price and everything built on
   it are for admin use only and never reach a page. See `docs/market-data.md`, "Public prices".
 - **Price-equivalent shares** = market cap ÷ price. For multi-class companies and ADSs this
   converts every class into units of the listed share.
 
 ## Comparison methods (no AI, free)
 
-Peer group: the company's industry when at least 8 companies have a valid value for the
-multiple, otherwise its sector (`resolveBenchmark`). Percentiles use linear interpolation
+Peer group: the 20 largest companies by SEC revenue in the company's industry when at least 8
+of its companies have a valid value for the multiple, otherwise the 20 largest in its sector
+(`resolveBenchmark`), the company itself left out. Price-to-book (banks and insurers) is built
+the same way on the server. Percentiles use linear interpolation
 (Excel `PERCENTILE.INC`). Only positive multiples are included.
 
 | Method | Multiple | Applied to | Equity value |

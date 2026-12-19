@@ -11,11 +11,10 @@ import { defaultsFor } from "../../../../lib/valuation/assumptions";
 import { useAgreement } from "../../../components/Agreement";
 import { saveResult, RUNS_KEY, addRun } from "../../../../lib/valuation/saved";
 import { getSupabaseBrowserClient } from "../../../../lib/supabase/client";
-import { CompanySkeleton, SkeletonLines } from "../../components/Skeleton";
+import { CompanySkeleton } from "../../components/Skeleton";
 import CompanySearch, { CommandPalette } from "../../components/CompanySearch";
 import { price as fmtPrice } from "../../../../lib/valuation/wording";
 import { PriceDateNote, priceLabel } from "../../components/PriceSource";
-import { MIN_INDUSTRY_COMPANIES } from "../../../../lib/market/sectors";
 import ResultView from "../../components/ResultView";
 import AssumptionEditor, { DdmEditor, JpbEditor } from "../../components/AssumptionEditor";
 import SignInPrompt from "../../components/SignInPrompt";
@@ -57,7 +56,6 @@ export default function UseClient({ method }) {
   const meta = METHOD_BY_ID[method];
   const { ready, user } = useSignedIn();
   const { company, error, loading } = useCompany(ticker, !!user);
-  const [peers, setPeers] = useState(null);       // price-to-book peer lists
   const [plan, setPlan] = useState(null);         // { assumptions, reasons, source, notice }
   const [planBusy, setPlanBusy] = useState(false);
   const [planError, setPlanError] = useState(null);
@@ -79,15 +77,6 @@ export default function UseClient({ method }) {
     setSaveState(null);
   }, [company, method]);
 
-  useEffect(() => {
-    if (!company || method !== "pb" || !company.is_financial) return;
-    // The sector list only when the industry has too few companies: each
-    // peer's price is bought from Narwhal.
-    const load = (level) => fetch(`/api/valuation/peers?ticker=${encodeURIComponent(company.ticker)}&method=pb&level=${level}`).then((r) => r.json()).then((d) => d.peers || []);
-    load("industry")
-      .then(async (industry) => setPeers({ industry, sector: industry.length >= MIN_INDUSTRY_COMPANIES ? [] : await load("sector") }))
-      .catch(() => setPeers({ industry: [], sector: [] }));
-  }, [company, method]);
 
   const updatePlan = (next) => {
     setPlan(next);
@@ -122,14 +111,13 @@ export default function UseClient({ method }) {
     const avail = methodAvailability(company, method);
     if (!avail.ok) return unavailableResult(company, method, avail.reason);
     if (COMPARISON[method]) {
-      if (method === "pb" && !peers) return null;
-      return runComparison(company, method, { peers });
+      return runComparison(company, method);
     }
     if (method === "cycle-pe") return runCyclePe(company);
     if (!activePlan) return null;
     const r = RUN[method](company, activePlan);
     return activePlan.citations ? { ...r, extra: { ...r.extra, citations: activePlan.citations } } : r;
-  }, [company, method, peers, activePlan, blocked]);
+  }, [company, method, activePlan, blocked]);
 
   // Keep the latest run per method for the summary view.
   useEffect(() => {
@@ -267,9 +255,8 @@ export default function UseClient({ method }) {
         </section>
       )}
 
-      {company && method === "pb" && !peers && company.is_financial && <SkeletonLines lines={3} label="Loading similar companies" />}
 
-      <ResultView result={result} company={company} peers={method === "pb" && result?.benchmark ? peers?.[result.benchmark.level] : undefined} actions={actions} editor={editor} sourcesUsed={sourcesUsed} />
+      <ResultView result={result} company={company} actions={actions} editor={editor} sourcesUsed={sourcesUsed} />
     </>
   );
 }

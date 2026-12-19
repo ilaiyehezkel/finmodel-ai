@@ -58,62 +58,52 @@ has 2) and XOM (Integrated Oil & Gas has 2).
 - **Banks and insurers** have no enterprise-value methods, so only their P/E peers are priced.
   Before this fix, BRK-B bought the whole Financials sector (619 prices); now it buys 113.
 
+## Cost after the cuts (estimate, no new test)
+
+Since the test, peer groups are at most the 20 largest peers by SEC revenue, peer prices are
+saved 30 days (a company's own price still 1 day), and price-to-book is built on the server.
+Estimated from the database with the same selection code (`topPeers`, `levelsNeeded`), using
+the test's prices of $0.002 each; nothing was called.
+
+- **Cost per new company opened, nothing saved yet:** 21 prices ($0.042) for the median
+  company and 90% of them (the company, any other listed share class, and 20 peers); at most
+  36 ($0.072) when the industry and sector are both priced. With its peers already saved: 1
+  price ($0.002), 2 for a company with two listed classes. The test's 10 companies would now
+  cost at most about $0.43 from cold, against $2.25 before.
+- **How many new companies the free credit covers per month** (the cap is $9.50, 4,750
+  prices):
+  - if no two companies shared peers: about 220 (4,750 ÷ 21.3);
+  - in practice peers are shared: once the peers of every company are saved (below, 1,075
+    prices), each further company costs 1 price, so about 3,600 more opens (one price per
+    company per day it's opened).
+- **Every company's peers kept fresh: about $2.15 a month.** The peer groups of all 4,075
+  companies use 1,075 different tickers, each bought once per 30 days.
+- **Every company's own price kept fresh daily** (not needed, for scale): 4,075 a day, about
+  $250 a month.
+
 ## What would change if valuation opened to everyone
 
-### Code and database changes needed
+### Done on this branch
 
-1. **Remove the allowlist gate:** the check in `app/valuation/layout.js`, `valuationBlocked()` in
-   `lib/valuationGate.js` (used by every `/api/valuation` route), and the
-   `can_use_valuation()` read policies on the market tables
-   (`20261214000000_valuation_allowlist.sql`). Then every signed-in user can read `companies`,
-   `financials`, `company_metrics` and `sector_stats` directly through the Supabase API, not
-   just through our pages.
-2. **Hide the Finnhub data first.** Today any allowlisted user can read the stored Finnhub
-   prices directly: the `prices` table, the price columns of `company_metrics` (`price`,
-   `market_cap`, `pe`, `ev_ebitda`, `ev_sales`, `dividend_yield`, …) and the P/E and EV rows of
-   `sector_stats`. The pages never show them, but before opening:
-   - make `prices` admin-only;
-   - move those columns out of `company_metrics`, or revoke them by column and change
-     `loadCompany`'s `select("*")` to a column list;
-   - filter those `sector_stats` rows with a policy.
-3. **Signed-out visitors:** the API routes require sign-in. Opening to signed-out visitors as
-   well would also make Narwhal prices fetchable without an account.
-4. **Narwhal's terms** say our backend "must not let others fetch the data from it". Once open,
-   anyone with an account could script `/api/valuation/company` to collect prices. There is a
-   per-user rate limit (`rateLimited(user, "api")`), but it may need to be tighter, or prices
-   could leave the JSON for pages that don't show them.
+- The stored Finnhub tables (`prices`, `company_metrics`, `sector_stats`) are server-only once
+  migration `20261225000000_server_only_finnhub_and_company_views.sql` is applied: no user,
+  allowlisted or not, can read them through the database API. The routes read them with the
+  secret key after their checks.
+- Company price endpoints (`/api/valuation/company`, `/assumptions`) need sign-in and allow 30
+  different companies an hour per user. They return one company and its peer statistics
+  (low / median / high, with the peers' names and SEC revenue). The peer list endpoint is
+  removed; no endpoint returns peer prices or peer multiples.
 
-### Cost and limits under public use
+### Still needed to open
 
-- **Every usable peer priced once: $6.31** (3,156 tickers; 3,119 of the 4,075 companies could
-  give a peer statistic).
-- **Keeping all peers within 7 days: about $28 a month** (4.4 refreshes a month), plus own
-  prices at $0.002 per company per day opened.
-- **So the $9.50 cap would be reached within about 10 days** if visitors open a wide spread of
-  companies. After that, for the rest of the month:
-  - companies opened before show their last saved close with its date and "Prices update again
-    next month";
-  - companies never opened that month show no price, and their comparison methods are
-    unavailable;
-  - nothing is bought.
-- **Rate limit:** one request a second is shared by all visitors. A first open of a large
-  sector (about 15–20 requests) takes about 20 seconds, and several visitors doing that at once
-  will often see "couldn't all be loaded right now".
-- **The attribution link** is required only on free credit. It's on every valuation page now
-  either way.
+1. **Remove the allowlist gate:** the check in `app/valuation/layout.js`,
+   `valuationBlocked()` in `lib/valuationGate.js`, and the `can_use_valuation()` read policies
+   on `companies`, `financials`, `filings` and `xbrl_tags` (SEC data only now).
+2. **Signed-out visitors:** the API routes need sign-in, so "everyone" means everyone with an
+   account. Letting signed-out visitors open companies would need another per-visitor limit.
+3. **Rate limit at Narwhal:** one request a second, shared by all visitors. A cold company is
+   now 1–2 requests (21 ids fit in one batch), so this matters much less than before.
+4. **Cost:** within the free credit for about 3,600 company opens a month once peers are
+   saved; past $9.50 prices freeze for the month as described in `docs/market-data.md`.
 
-### Levers if you open it (your call; none are applied)
-
-- **Paid Narwhal credit:**
-  - about $28 a month keeps all peers within 7 days;
-  - it removes the attribution requirement;
-  - the documented limit rises to 500 requests a minute.
-  - That means changing the "never buy credit" rule and the $9.50 cap in
-    `lib/market/narwhal.js`.
-- **A longer peer limit:** 30 days instead of 7 would cost about $6.31 a month for peers. Own
-  prices stay at 1 day.
-- **A nightly batch for all companies:** 3,156 prices a night, about $195 a month. That only
-  makes sense on paid credit.
-
-Before opening, apply migration `20261224000000_narwhal_prices.sql` (needed now too, see below)
-and check `/admin/status` for a few days of real usage.
+Apply migration `20261225000000` before opening, and check `/admin/status` for real usage.

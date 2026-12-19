@@ -8,6 +8,8 @@ import { loadCompany } from "../../../../lib/valuation/data";
 import { proposeFor, PROPOSAL_KINDS } from "../../../../lib/valuation/assumptions";
 import { loadGuidanceSources } from "../../../../lib/valuation/guidanceStore";
 import { narwhalPriceService } from "../../../../lib/market/narwhalStore";
+import { marketReader } from "../../../../lib/valuation/marketReader";
+import { companyLimited } from "../../../../lib/companyLimit";
 
 // The AI suggests forward rates for one kind of method: "dcf" (DCF, reverse
 // DCF and Model Forward P/E), "ddm", "total-payout" or "justified-pb".
@@ -32,8 +34,11 @@ export async function POST(req) {
   } catch {
     return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
+  const db = marketReader(supabase);
+  const tooMany = await companyLimited(db === supabase ? null : db, user, body?.ticker || "");
+  if (tooMany) return tooMany;
   try {
-    const company = await loadCompany(supabase, body?.ticker || "", { prices: narwhalPriceService() });
+    const company = await loadCompany(db, body?.ticker || "", { prices: narwhalPriceService() });
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
     const kind = Object.hasOwn(PROPOSAL_KINDS, body?.kind) ? body.kind : "dcf";
     const hasKey = !!process.env.ANTHROPIC_API_KEY;

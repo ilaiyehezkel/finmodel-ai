@@ -117,7 +117,9 @@ Two sources, kept apart:
   multiples built on it in `company_metrics` and `sector_stats`, fetched at 55
   calls per minute (the free tier allows 60). SEC share-class tickers like
   `BRK-B` are sent as `BRK.B`. No public page shows these: `loadCompany`
-  removes every price-based column before anything reaches a page.
+  removes every price-based column before anything reaches a page, and
+  `prices`, `company_metrics` and `sector_stats` are server-only (migration
+  `20261225000000`): routes read them with the secret key after their checks.
 - **Narwhal API (public pages).** See below.
 
 ### Public prices (Narwhal API)
@@ -126,9 +128,15 @@ Two sources, kept apart:
 tables in migration `20261224000000_narwhal_prices.sql`. The plan and the test
 behind the choice are in `docs/price-source-test.md`.
 
-- **When:** only when someone opens a company (`/api/valuation/company`,
-  `/peers`, `/assumptions` call `loadCompany` with the Narwhal service). The
-  ticker tape and company search show no prices.
+- **When:** only when someone opens a company (`/api/valuation/company` and
+  `/assumptions` call `loadCompany` with the Narwhal service). The ticker tape
+  and company search show no prices.
+- **Scraping:** those routes need sign-in and the allowlist, and allow each
+  user 30 different companies an hour (`lib/companyViews.js`: server memory
+  plus `public.note_company_view`; reopening a company doesn't count). They
+  return the one company and its peer statistics (low / median / high, and
+  the peers' names and SEC revenue). No endpoint returns peer prices or peer
+  multiples.
 - **Which price:** the previous trading day's close, never a live price,
   labelled "Closing price on [date]". From the batch item
   (`GET /v1/equities/prices?ids=…`): when the market is closed and the price
@@ -143,16 +151,19 @@ behind the choice are in `docs/price-source-test.md`.
   used next time. Other listed share classes (GOOG next to GOOGL) are priced
   in the same batch, from `company_metrics.market_cap_detail`.
 - **Saved:** `narwhal_prices`, one close per ticker. A company's own price is
-  reused for 1 day, a peer's for 7 days. Up to 50 ids per request.
+  reused for 1 day, a peer's for 30 days. Up to 50 ids per request.
 - **What's rebuilt from it:** price, market cap, P/E, EV/EBITDA, EV/Sales,
   dividend yield and the market-cap check (key stats, price vs range, reverse
-  DCF); the P/E, EV/EBITDA and EV/Sales statistics of the industry (or the
-  sector when the industry has fewer than 8 usable companies; banks and
-  insurers only need P/E), the custom peer groups and the peer lists
-  (price-to-book included). Peers that couldn't give any statistic (no
-  profit, revenue or book value) aren't priced. Statistics are only shown
-  when at least 90% of the wanted peers have a price; otherwise the
-  comparison methods say the peers' prices couldn't all be loaded.
+  DCF); the peer statistics (P/E, EV/EBITDA, EV/Sales; P/E and price-to-book
+  for banks and insurers) and the custom peer groups.
+- **Peer groups:** at most the 20 largest companies by SEC revenue (last 12
+  months) in the industry, or in the sector when the industry has fewer than
+  8 usable companies; companies without a revenue figure (many banks and
+  insurers) come after those with one, by book value. No price is needed to
+  pick them. The company itself is left out. Peers that couldn't give any
+  statistic (no profit, revenue or book value) aren't picked. Statistics are
+  only shown when at least 90% of the picked peers have a price; otherwise
+  the comparison methods say the peers' prices couldn't all be loaded.
 - **Hard stop:** every request reserves its cost first (`narwhal_reserve`,
   atomic): refused when the month (UTC, when the free credit renews) would
   pass $9.50, or the balance Narwhal last reported (`X-Narwhal-Balance`) would

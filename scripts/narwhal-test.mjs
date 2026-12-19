@@ -15,7 +15,7 @@
 
 import { createStore } from "../lib/market/store.js";
 import { createNarwhalClient, createPriceService, createMemoryStore, usageMonth, PRICE_COST_MICRO } from "../lib/market/narwhal.js";
-import { loadCompany, loadPeers } from "../lib/valuation/data.js";
+import { loadCompany } from "../lib/valuation/data.js";
 
 const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
@@ -64,8 +64,6 @@ for (const t of list) {
   const t0 = Date.now();
   const c = await loadCompany(store.sb, t, { prices: svc });
   if (!c) { console.log(`${t}: not found`); continue; }
-  // Banks and insurers: the price-to-book page also lists industry peers.
-  if (c.is_financial && c.price) await loadPeers(store.sb, c, "pb", "industry", { prices: svc });
   const used = (await spent()) - s0;
   const pe = c.stats.find((s) => s.metric === "pe" && s.level === "industry") || c.stats.find((s) => s.metric === "pe");
   const row = {
