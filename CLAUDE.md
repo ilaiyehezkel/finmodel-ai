@@ -6,6 +6,9 @@ These apply in every session.
 - Never read, print, or modify `.env.local`.
 - Never log, print, or echo any API key or secret, in code, terminal output, commits, or reports. (Running npm scripts that load `.env.local` via `--env-file` is fine; just don't open or show the file.)
 
+## Real database
+- Never create, change or delete users, allowlist entries or other rows in the real database without asking first.
+
 ## AI spend
 - Before any AI run estimated to cost more than $1, stop and show the cost estimate (for the pipeline: `npm run pipeline:estimate`). Wait for approval before running it.
 

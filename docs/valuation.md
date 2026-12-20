@@ -88,14 +88,36 @@ dollar amount or banned wording, falls back to the history default.
 
 History defaults (no AI; also used when the daily limit is reached):
 - projection length: 5 years, or 10 when the 5-year revenue CAGR is above 8% and the company
-  isn't flagged cyclical (`flags` in `lib/valuation/traits.js`): for a cyclical company fast
-  5-year growth may only be a rebound from a trough, so it keeps 5 years
-- 5 years: growth starts at the 5-year revenue CAGR (clamped −10% to 30%) and moves linearly to 3% by year 5
-- 10 years: growth starts at the 5-year CAGR (clamped to 30%), moves linearly to the
-  industry's median revenue growth by year 5 (latest year, `sector_stats`, sector when the
-  industry has fewer than 8 companies; kept between terminal growth and the starting rate;
-  halfway to terminal growth when no median exists), then linearly to terminal growth by year 10
-- EBITDA margin and D&A % from the last 12 months
+  isn't a cycle company (below): fast 5-year growth may only be a rebound from a trough
+- starting growth (December 2026, every company): the company's own recent growth, never the
+  industry's. Sales over the last 12 months against the 12 months before, from the last 8
+  quarters in `financials` (each about 3 months apart, the last ending where the TTM row
+  ends; `recentGrowth`, `compute.js`, loaded as `c.recentGrowth`); else the latest fiscal
+  year against the one before (10-K); 5% only when neither exists. Kept between −10% and
+  30%. Growth then moves in equal steps to the industry's median revenue growth by year 5
+  (latest year, `sector_stats`, sector when the industry is small; halfway to terminal
+  growth when no median exists). The median can be above or below the start: Honeywell
+  (3.9%) rises toward its industry's 15.4%, UnitedHealth (3.3%) toward 12.2%. A 10-year
+  projection then eases to terminal growth by year 10; a 5-year one hands over to terminal
+  growth after year 5. The old rule started from the 5-year CAGR, so UnitedHealth was
+  modelled at 11.7% while its last 12 months grew 3.3%. The Assumptions tab shows the
+  starting point and its source ("Starting growth (year 1)"; `extra.growthStart`). Guidance
+  in filings isn't read as a number (it is free text, used only as context for AI-proposed
+  rates), so it doesn't set the start.
+- cycle companies (`isCycleCompany`): the Energy sector (oil, gas, coal, oil services),
+  Chemicals, Metals & Mining, and any company flagged cyclical by its own history (`flags`,
+  `lib/valuation/traits.js`). With at least 7 fiscal years (`CYCLE_MIN_YEARS`, up to the
+  last 10; `cycleAverages`):
+  - growth: the trend through the yearly sales (least squares through the logarithm of
+    sales), held for all 5 years, so neither a low year such as 2020 nor a high latest year
+    sets it
+  - starting sales: that trend line's sales at the end of the last 12 months, not the last
+    12 months' actual sales (shown next to it), so the projection starts from neither a
+    peak nor a low
+  - EBITDA margin: the average of each year's (operating income + D&A) ÷ sales over the
+    same years
+  With fewer than 7 years, the ordinary rule with 5 years.
+- EBITDA margin (except cycle companies) and D&A % from the last 12 months
 - capex (`capexRate`): the average of capex ÷ revenue over the last 3 years up to the latest
   filing: the last 12 months and the two fiscal years before the latest one's (the last 3
   fiscal years when the 12 months end at the fiscal year end; fewer when that's all there
@@ -149,6 +171,12 @@ growth for 10 years, with the margins, spending and discount rate shown here. Sa
 a year over the last five years." Y is the reverse DCF with the DCF's own assumptions
 (`priceGap`, `compute.js`). The line never says which number is right.
 
+When more than 75% of the DCF's value is the present value of the terminal value
+(`FAR_FUTURE_SHARE`; `farFuture`, `compute.js`), the result carries `extra.terminalShare`
+and `extra.rateSensitivity`, and the page shows under the range: "Most of this value (N%)
+comes from years far in the future, so small changes in the discount rate move it a lot.
+With the discount rate 1 point lower the base would be $A at X%; 1 point higher, $B at Y%."
+
 ### Return on invested capital
 
 One definition everywhere (`lib/market/investedCapital.js`): the Management page tile, the
@@ -159,7 +187,11 @@ not spare cash, and operating cash, 2% of the year's sales (McKinsey's *Valuatio
 convention), stays in. Subtracting all cash gave Costco 136% at 2026-11-22: $23.2B of cash,
 $13.3B of it a declared special dividend, left $6.8B of capital. With the rule it is 35%
 (latest balance sheet) and 29.6% for fiscal 2026 on the Moat page. Capital of zero or less
-→ no return (not meaningful), on every page. The loader recomputes `roic` with the current
+→ no return (not meaningful), on every page. Every figure names its period: "last 12
+months" (12 months of profit ÷ the latest balance sheet: the Management tile, the Moat strip
+before its numbers are in, the DCF's terminal reinvestment reason) or "fiscal 2026" (that
+year's profit ÷ the average of its start and end: the Moat page), with the difference
+explained in the tile's rule (`returnTile`, `PERIOD_RULE`, `grades.js`). The loader recomputes `roic` with the current
 rule, so a stored figure from an older rule isn't shown before the next refresh.
 
 ### Comparison strip
@@ -261,6 +293,28 @@ FinModel's projection, not an analyst forecast:
 The range applies the peer P/E percentiles to that EPS.
 
 ## One-time items
+
+Earnings for P/E (`lib/market/coreEarnings.js`, December 2026), the same rule for the
+company and every peer behind the peer P/E (custom groups too, so it also feeds Model
+Forward P/E and cycle-average P/E peer multiples):
+- operating earnings = (operating income − interest expense) × (1 − tax rate); tax rate =
+  income tax ÷ (net income + income tax), 0–35%, else 21% (dividing by operating income
+  would count the tax on a one-time gain as tax on the business: Alphabet 34% vs 18%)
+- net income more than 50% away from operating earnings (`ONE_TIME_SHARE`) → one-time items;
+  operating earnings replace net income (`withCoreEarnings` clears EPS, so P/E = market cap
+  ÷ operating earnings). Otherwise net income is kept.
+- not checked: no operating income line (banks, insurers); operating earnings under 2% of
+  sales (`MIN_OPERATING_MARGIN`; interest on cash can't be told from a gain: Marqeta). With
+  no interest expense figure, operating earnings are an upper bound, so only net income
+  far above them is caught (Honeywell).
+- found among the 33 test companies and MA's peers: FIS (net income $3.46B, operating
+  earnings $1.28B: a gain on its Worldpay stake; P/E 3.6 → 9.7), Alphabet ($235.7B vs
+  $126.1B: gains on equity investments), Honeywell ($7.05B vs $3.45B). The P/E page names
+  the figure used and why. Peers' income tax and interest expense come from their TTM
+  `financials` rows (`coreRows`, `data.js`), read only for the 20 peers that are priced.
+
+The warnings below (on the result page) still compare net income with operating income
+after tax:
 
 - operating income after tax = operating income × (1 − effective tax rate)
 - net income > 1.5× that → large gains outside the main business (P/E may look lower)
