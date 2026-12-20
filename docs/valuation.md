@@ -69,7 +69,15 @@ DCF, reverse DCF, Model Forward P/E, EV/EBITDA and EV/Sales for banks and insure
 
 `lib/dcf.js`, with the real latest figures as the base year:
 - base revenue = revenue, last 12 months
-- net debt = total debt − cash (latest balance sheet)
+- net debt = total debt − (cash and investments − cash owed to shareholders) on the latest
+  balance sheet. Cash owed = dividends declared but not yet paid (`dividends_payable`), plus
+  dividends that went ex-dividend after the balance sheet date and on or before the price
+  date (from the financials.dev dividend list; only those declared after the balance sheet
+  date when the company reports dividends payable, so nothing is counted twice). Costco's
+  $13.3B special dividend: declared 2026-11-10, owed on the 2026-11-22 balance sheet,
+  ex-dividend 2026-11-24, so the closing price no longer includes it but the cash still
+  did. The same cash figure is used by the EV/EBITDA and EV/Sales bridges
+  (`cashForValuation`, `lib/valuation/basics.js`).
 - shares = price-equivalent shares
 
 Forward rates: Claude proposes revenue growth (one rate per projection year), EBITDA margin, WACC and terminal
@@ -90,7 +98,12 @@ History defaults (no AI; also used when the daily limit is reached):
 - EBITDA margin, D&A % and CapEx % from the last 12 months; when CapEx is above D&A, the
   default is halfway between the two
 - tax = income tax ÷ (net income + income tax), 0–35%, else 21%
-- working capital 1% of revenue
+- working capital: 10% of each year's extra revenue (`nwcBasis: "growth"`): the stock and
+  unpaid customer bills a growing business must fund. A company that stops growing ties up
+  no more. Until December 2026 this was 1% of *total* revenue every year, which charged a
+  company for growth it wasn't having (Costco: about $3.1B a year against $9.5B of actual
+  free cash flow). Modeling keeps the old basis (`nwcBasis: "revenue"`, the default in
+  `lib/dcf.js`); the Excel export writes the matching formula for each.
 - WACC from Damodaran's industry data adjusted for the company's debt (see "Discount rates");
   9% only when that isn't available
 - terminal growth 2.5%, never above WACC − 2 points
@@ -782,3 +795,52 @@ everything and stops before reading filings if the estimated AI cost is
 over $1.
 
 The tracker's history, point-in-time scores, accuracy check and export are described in `docs/dataset.md`.
+
+## Checks and red flags
+
+Every company is checked when its valuation page loads (`lib/valuation/checks.js`, run by
+`attachChecks` in `lib/valuation/data.js` and `makeResult` in `compute.js`). Each flag has a
+code, a severity and the methods it applies to:
+
+- **note**: the result is shown with a "Check this result" box saying what looks unusual
+  and why.
+- **hide**: the method isn't shown; its card says why. Used only when an input is clearly
+  broken, never for a judgment call.
+
+| Code | When | Severity |
+|---|---|---|
+| `far_from_price` | A method's base value is under 25% or over 400% of the closing price | note |
+| `dcf_cash_flow_gap` | DCF year-1 free cash flow under half or over double the last 12 months' actual | note |
+| `second_source_fcf` / `_cash` / `_debt` / `_shares` | FinModel's SEC figure and financials.dev differ by more than 1%, same period only. A blank there isn't compared. | note; hide over 25% |
+| `shares_vs_cover` | Price-equivalent shares more than 2% from the latest cover page (single class) | note; hide over 25% |
+| `shares_vs_10k` | Latest cover page more than 2% from the 10-K cover page; over 30% reads as a split | note |
+| `figures_out_of_date` | The company's latest 10-K/10-Q period is more than 45 days after our figures (SEC company facts lag for some joint filers) | note |
+| `debt_missing` | No debt on the latest balance sheet: hide when the last 10-K showed debt, note otherwise; dropped when financials.dev covers the same date | hide / note |
+| `cash_negative`, `debt_negative`, `capex_negative`, `da_negative`, `dividend_negative`, `shares_not_positive`, `revenue_missing`, `cash_missing`, `shares_missing` | Impossible or missing inputs | hide |
+| `capex_missing` | No capital spending for the last 12 months (DCF and reverse DCF) | hide |
+| (EV/EBITDA, EV/Sales) | The middle peer multiple values the business below its net debt: the method is unavailable with that reason, never a $0 value | — |
+| `equity_not_positive` | Book value zero or negative (price-to-book methods) | hide |
+
+**Second source.** financials.dev (`lib/market/financialsDev.js`), free plan: the TTM row
+and the dividend list, fetched at most once per filing (key: TTM period end and balance
+sheet date) and saved in `second_source_snapshots`; dividends refresh every 3 days. At most
+200 calls a day (the plan allows 250) and 10 a minute. A 404 is saved and not retried for
+that filing; "too many requests" is retried later. With no key, no table or the cap
+reached, the comparison is skipped.
+
+**Logging.** Every flag raised on a page load is upserted into `valuation_flags`
+(`lib/valuation/flagStore.js`) and shown on /admin/status under "Valuation red flags"; a
+flag no longer raised gets `cleared_at`. Run `scripts/check-valuations.mjs` to check a list
+of companies from the command line (default: the test set plus KO, MSFT, MA; `--log` writes
+the flags, `--fetch-prices` buys missing closes from Narwhal).
+
+**Verified test set.** `lib/valuation/goldenSet.json`: 30 companies (retail, technology,
+banks, insurers, utilities, REITs, energy, industrials, healthcare, a money-losing company,
+negative equity, a recent IPO, share classes, a large special dividend), each with its
+latest 10-K's revenue, operating income, net income, operating cash flow, capex, cash,
+short-term investments, total debt, cover-page shares and dividends, read from the filing
+and checked line by line against the balance sheet where sources disagreed.
+`goldenSet.test.js` runs with every `npm test` (it reads the database when `.env.local` is
+present) and fails when a stored figure is more than 0.5% off. Documented exceptions:
+`knownGaps` (Realty Income's revolver, tagged only with a dimension) and
+`acceptedRestatements` (Honeywell's cash, restated after the spin-off).

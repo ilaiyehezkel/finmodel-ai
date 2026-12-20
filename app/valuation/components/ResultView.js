@@ -18,6 +18,18 @@ function FitLine({ fit }) {
   return <div className="result-fit"><FitBadge fit={fit} /><span>{fit.reason}</span></div>;
 }
 
+// Red flags (lib/valuation/checks.js): shown above the range, before anyone
+// reads the number, saying what looks unusual and why.
+export function FlagBlock({ flags }) {
+  if (!flags?.length) return null;
+  return (
+    <div className="note-block flag-block" role="note" aria-label="Check this result">
+      <strong>Check this result</strong>
+      {flags.map((f) => <p key={f.code}>{f.message}</p>)}
+    </div>
+  );
+}
+
 // Inputs as a ledger: one block per section, label left, value right.
 export function Ledger({ inputs }) {
   return (
@@ -74,6 +86,7 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
     <article className="result">
       {kicker}
       <FitLine fit={result.fit} />
+      <FlagBlock flags={result.flags} />
       {isGrowth ? <GrowthHero result={result} /> : <RangeHero low={result.low} base={result.base} high={result.high} current={result.price} fullLow={result.fullLow} fullHigh={result.fullHigh} />}
 
       <section className="rpt-meaning" aria-label="What this means">

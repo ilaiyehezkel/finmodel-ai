@@ -1940,6 +1940,7 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .surface--editorial .plan-card { border: 1px solid var(--border); }
 .plan-card .btn, .plan-card .btn--primary { align-self: flex-start; }
 .note-block { border-left: 2px solid var(--border-2); }
+.flag-block { border-left-color: var(--warn, #d29922); background: var(--panel); padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0; max-width: 75ch; }
 
 /* Result */
 .result { gap: 32px; }

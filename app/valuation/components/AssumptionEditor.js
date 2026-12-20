@@ -85,7 +85,7 @@ export default function AssumptionEditor({ assumptions, reasons, citations = {},
         <PctField label="Tax rate" value={assumptions.taxRate} onChange={set("taxRate")} note={reasons?.taxRate} cite={citations["taxRate"]} />
         <PctField label="Wear on equipment, D&A (% of sales)" value={assumptions.daPct} onChange={set("daPct")} note={reasons?.daPct} cite={citations["daPct"]} />
         <PctField label="Spending on equipment, capex (% of sales)" value={assumptions.capexPct} onChange={set("capexPct")} note={reasons?.capexPct} cite={citations["capexPct"]} />
-        <PctField label="Extra cash tied up day to day, working capital (% of sales)" value={assumptions.nwcPct} onChange={set("nwcPct")} note={reasons?.nwcPct} cite={citations["nwcPct"]} />
+        <PctField label="Extra cash tied up day to day, working capital (% of each year's extra sales)" value={assumptions.nwcPct} onChange={set("nwcPct")} note={reasons?.nwcPct} cite={citations["nwcPct"]} />
       </div>
     </EditorShell>
   );

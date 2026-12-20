@@ -1,0 +1,1008 @@
+{
+ "_about": "Verified test set: key figures of each company's latest 10-K (as of 2026-12-20), read from the filing's own XBRL facts (by accession), checked against FinModel's stored fiscal-year row and financials.dev's annual row, every disagreement settled by reading the balance sheet (notes). Values in USD; dividends_per_share in USD per share; null = not reported in the 10-K. total_debt = short-term borrowings + current maturities + long-term debt as shown on the balance sheet (finance leases only when the balance sheet puts them in those lines). sharesCover = the 10-K cover page count, all classes added up as reported. Built with scripts/build-golden-set.mjs; checked by lib/valuation/goldenSet.test.js (0.5% tolerance).",
+ "asOf": "2026-12-20",
+ "tolerance": 0.005,
+ "companies": [
+  {
+   "ticker": "COST",
+   "cik": 909832,
+   "name": "COSTCO WHOLESALE CORP /NEW",
+   "category": "Retail; large special dividend",
+   "form": "10-K",
+   "accession": "0000909832-26-000093",
+   "filed": "2026-10-07",
+   "periodEnd": "2026-08-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+   "values": {
+    "revenue": 303154000000,
+    "operating_income": 11685000000,
+    "net_income": 9226000000,
+    "operating_cash_flow": 15817000000,
+    "capex": 6435000000,
+    "cash": 20207000000,
+    "short_term_investments": 1094000000,
+    "total_debt": 6162000000,
+    "dividends_paid": 2458000000,
+    "dividends_per_share": 5.54
+   },
+   "sharesCover": {
+    "total": 443129349,
+    "asOf": "2026-09-29",
+    "classes": [
+     443129349
+    ]
+   }
+  },
+  {
+   "ticker": "WMT",
+   "cik": 104169,
+   "name": "Walmart Inc.",
+   "category": "Retail",
+   "form": "10-K",
+   "accession": "0000104169-26-000055",
+   "filed": "2026-03-13",
+   "periodEnd": "2026-01-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+   "values": {
+    "revenue": 713163000000,
+    "operating_income": 29825000000,
+    "net_income": 21893000000,
+    "operating_cash_flow": 41565000000,
+    "capex": 26642000000,
+    "cash": 10727000000,
+    "short_term_investments": null,
+    "total_debt": 44762000000,
+    "dividends_paid": 7507000000,
+    "dividends_per_share": 0.94
+   },
+   "sharesCover": {
+    "total": 7972402501,
+    "asOf": "2026-03-11",
+    "classes": [
+     7972402501
+    ]
+   }
+  },
+  {
+   "ticker": "HD",
+   "cik": 354950,
+   "name": "HOME DEPOT, INC.",
+   "category": "Retail",
+   "form": "10-K",
+   "accession": "0001628280-26-019436",
+   "filed": "2026-03-18",
+   "periodEnd": "2026-02-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm",
+   "values": {
+    "revenue": 164683000000,
+    "operating_income": 20890000000,
+    "net_income": 14156000000,
+    "operating_cash_flow": 16325000000,
+    "capex": 3679000000,
+    "cash": 1389000000,
+    "short_term_investments": null,
+    "total_debt": 55772000000,
+    "dividends_paid": 9152000000,
+    "dividends_per_share": 9.2
+   },
+   "sharesCover": {
+    "total": 996011466,
+    "asOf": "2026-03-04",
+    "classes": [
+     996011466
+    ]
+   },
+   "notes": {
+    "total_debt": "Short-term borrowings (commercial paper) $4,464M + current installments $4,967M + long-term debt $46,341M (both including finance leases, as on the balance sheet)."
+   }
+  },
+  {
+   "ticker": "AAPL",
+   "cik": 320193,
+   "name": "Apple Inc.",
+   "category": "Technology",
+   "form": "10-K",
+   "accession": "0000320193-26-000026",
+   "filed": "2026-11-03",
+   "periodEnd": "2026-09-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+   "values": {
+    "revenue": 478834000000,
+    "operating_income": 158063000000,
+    "net_income": 132175000000,
+    "operating_cash_flow": 145097000000,
+    "capex": 9041000000,
+    "cash": 36305000000,
+    "short_term_investments": 20417000000,
+    "total_debt": 80111000000,
+    "dividends_paid": 15721000000,
+    "dividends_per_share": 1.06
+   },
+   "sharesCover": {
+    "total": 14532182000,
+    "asOf": "2026-10-23",
+    "classes": [
+     14532182000
+    ]
+   }
+  },
+  {
+   "ticker": "NVDA",
+   "cik": 1045810,
+   "name": "NVIDIA CORP",
+   "category": "Technology",
+   "form": "10-K",
+   "accession": "0001045810-26-000021",
+   "filed": "2026-02-25",
+   "periodEnd": "2026-01-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "values": {
+    "revenue": 215938000000,
+    "operating_income": 130387000000,
+    "net_income": 120067000000,
+    "operating_cash_flow": 102718000000,
+    "capex": 6042000000,
+    "cash": 10605000000,
+    "short_term_investments": null,
+    "total_debt": 8468000000,
+    "dividends_paid": 974000000,
+    "dividends_per_share": 0.04
+   },
+   "sharesCover": {
+    "total": 24300000000,
+    "asOf": "2026-02-20",
+    "classes": [
+     24300000000
+    ]
+   }
+  },
+  {
+   "ticker": "ORCL",
+   "cik": 1341439,
+   "name": "ORACLE CORP",
+   "category": "Technology",
+   "form": "10-K",
+   "accession": "0001193125-26-277521",
+   "filed": "2026-06-22",
+   "periodEnd": "2026-05-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+   "values": {
+    "revenue": 67357000000,
+    "operating_income": 20606000000,
+    "net_income": 17087000000,
+    "operating_cash_flow": 31977000000,
+    "capex": 55663000000,
+    "cash": 31289000000,
+    "short_term_investments": 605000000,
+    "total_debt": 129541000000,
+    "dividends_paid": 5787000000,
+    "dividends_per_share": 2
+   },
+   "sharesCover": {
+    "total": 2880471000,
+    "asOf": "2026-06-12",
+    "classes": [
+     2880471000
+    ]
+   }
+  },
+  {
+   "ticker": "GOOGL",
+   "cik": 1652044,
+   "name": "Alphabet Inc.",
+   "category": "Share classes (A, B, C)",
+   "form": "10-K",
+   "accession": "0001652044-26-000018",
+   "filed": "2026-02-05",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+   "values": {
+    "revenue": 402836000000,
+    "operating_income": 129039000000,
+    "net_income": 132170000000,
+    "operating_cash_flow": 164713000000,
+    "capex": 91447000000,
+    "cash": 30708000000,
+    "short_term_investments": 96135000000,
+    "total_debt": 48543000000,
+    "dividends_paid": 10049000000,
+    "dividends_per_share": 0.83
+   },
+   "sharesCover": {
+    "total": 12097000000,
+    "asOf": "2026-01-28",
+    "classes": [
+     5822000000,
+     837000000,
+     5438000000
+    ],
+    "note": "Cover page in millions: Class A 5,822M, Class B 837M, Class C 5,438M. Read from the 10-K cover text (the XBRL cover facts are per class, with dimensions)."
+   },
+   "notes": {
+    "total_debt": "Long-term debt $46,547M + current portion $1,996M; commercial paper $0. The LongTermDebt element ($49,085M) is larger than the balance-sheet lines."
+   }
+  },
+  {
+   "ticker": "BRK-B",
+   "cik": 1067983,
+   "name": "BERKSHIRE HATHAWAY INC",
+   "category": "Share classes (A, B); insurer",
+   "form": "10-K",
+   "accession": "0001193125-26-083899",
+   "filed": "2026-03-02",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+   "values": {
+    "revenue": 371444000000,
+    "operating_income": null,
+    "net_income": 66968000000,
+    "operating_cash_flow": 45969000000,
+    "capex": 20927000000,
+    "cash": 51877000000,
+    "short_term_investments": null,
+    "total_debt": null,
+    "dividends_paid": null,
+    "dividends_per_share": null
+   },
+   "sharesCover": {
+    "total": 1390116959,
+    "asOf": "2026-01-31",
+    "classes": [
+     511820,
+     1389605139
+    ],
+    "note": "Class A 511,820 + Class B 1,389,605,139 (one Class A converts into 1,500 Class B). Read from the 10-K cover text (the XBRL cover facts are per class, with dimensions)."
+   },
+   "notes": {
+    "cash": "Cash and cash equivalents: $52,569M with restricted cash less $692M restricted cash and cash equivalents.",
+    "operating_income": "Not reported by banks and insurers."
+   }
+  },
+  {
+   "ticker": "JPM",
+   "cik": 19617,
+   "name": "JPMORGAN CHASE & CO",
+   "category": "Bank",
+   "form": "10-K",
+   "accession": "0001628280-26-008131",
+   "filed": "2026-02-13",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+   "values": {
+    "revenue": 182447000000,
+    "operating_income": null,
+    "net_income": 57048000000,
+    "operating_cash_flow": -147782000000,
+    "capex": null,
+    "cash": 21742000000,
+    "short_term_investments": null,
+    "total_debt": 499982000000,
+    "dividends_paid": 16625000000,
+    "dividends_per_share": 5.8
+   },
+   "sharesCover": {
+    "total": 2697032375,
+    "asOf": "2026-01-31",
+    "classes": [
+     2697032375
+    ]
+   },
+   "notes": {
+    "total_debt": "Short-term borrowings $64,776M + long-term debt $435,206M. Not used by any method for banks.",
+    "operating_income": "Not reported by banks and insurers."
+   }
+  },
+  {
+   "ticker": "BAC",
+   "cik": 70858,
+   "name": "BANK OF AMERICA CORP /DE/",
+   "category": "Bank",
+   "form": "10-K",
+   "accession": "0000070858-26-000157",
+   "filed": "2026-02-25",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm",
+   "values": {
+    "revenue": 113097000000,
+    "operating_income": null,
+    "net_income": 30509000000,
+    "operating_cash_flow": 12613000000,
+    "capex": null,
+    "cash": 28595000000,
+    "short_term_investments": null,
+    "total_debt": 365904000000,
+    "dividends_paid": 9563000000,
+    "dividends_per_share": 1.08
+   },
+   "sharesCover": {
+    "total": 7176682170,
+    "asOf": "2026-02-24",
+    "classes": [
+     7176682170
+    ]
+   },
+   "notes": {
+    "total_debt": "Short-term borrowings $48,088M (includes commercial paper of $20,400M) + long-term debt $317,816M. Not used by any method for banks.",
+    "operating_income": "Not reported by banks and insurers."
+   },
+   "knownGaps": {
+    "total_debt": {
+     "finmodel": 338216000000,
+     "why": "FinModel adds commercial paper ($20,400M) to long-term debt; the balance-sheet short-term borrowings line ($48,088M, tagged OtherShortTermBorrowings) includes it. Bank debt isn't used by any method."
+    }
+   }
+  },
+  {
+   "ticker": "WFC",
+   "cik": 72971,
+   "name": "WELLS FARGO & COMPANY/MN",
+   "category": "Bank",
+   "form": "10-K",
+   "accession": "0000072971-26-000133",
+   "filed": "2026-02-24",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/72971/000007297126000133/wfc-20251231_d2.htm",
+   "values": {
+    "revenue": 83699000000,
+    "operating_income": null,
+    "net_income": 21338000000,
+    "operating_cash_flow": -19001000000,
+    "capex": null,
+    "cash": 39182000000,
+    "short_term_investments": null,
+    "total_debt": 193035000000,
+    "dividends_paid": 5434000000,
+    "dividends_per_share": 1.7
+   },
+   "sharesCover": {
+    "total": 3085635641,
+    "asOf": "2026-02-13",
+    "classes": [
+     3085635641
+    ]
+   },
+   "notes": {
+    "operating_income": "Not reported by banks and insurers."
+   }
+  },
+  {
+   "ticker": "PGR",
+   "cik": 80661,
+   "name": "PROGRESSIVE CORP/OH/",
+   "category": "Insurer",
+   "form": "10-K",
+   "accession": "0000080661-26-000086",
+   "filed": "2026-03-02",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000086/pgr-20251231.htm",
+   "values": {
+    "revenue": 87671000000,
+    "operating_income": null,
+    "net_income": 11308000000,
+    "operating_cash_flow": 17548000000,
+    "capex": 348000000,
+    "cash": 125000000,
+    "short_term_investments": 10005000000,
+    "total_debt": 6897000000,
+    "dividends_paid": 2871000000,
+    "dividends_per_share": 13.9
+   },
+   "sharesCover": {
+    "total": 585906353,
+    "asOf": "2026-01-31",
+    "classes": [
+     585906353
+    ]
+   },
+   "notes": {
+    "operating_income": "Not reported by banks and insurers."
+   }
+  },
+  {
+   "ticker": "TRV",
+   "cik": 86312,
+   "name": "TRAVELERS COMPANIES, INC.",
+   "category": "Insurer",
+   "form": "10-K",
+   "accession": "0000086312-26-000065",
+   "filed": "2026-02-12",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/86312/000008631226000065/trv-20251231.htm",
+   "values": {
+    "revenue": 48828000000,
+    "operating_income": null,
+    "net_income": 6288000000,
+    "operating_cash_flow": 10606000000,
+    "capex": null,
+    "cash": 842000000,
+    "short_term_investments": 5716000000,
+    "total_debt": 9267000000,
+    "dividends_paid": 979000000,
+    "dividends_per_share": null
+   },
+   "sharesCover": {
+    "total": 216237902,
+    "asOf": "2026-02-05",
+    "classes": [
+     216237902
+    ]
+   },
+   "notes": {
+    "short_term_investments": "Short-term securities (OtherShortTermInvestments).",
+    "operating_income": "Not reported by banks and insurers."
+   }
+  },
+  {
+   "ticker": "NEE",
+   "cik": 753308,
+   "name": "NEXTERA ENERGY INC",
+   "category": "Utility",
+   "form": "10-K",
+   "accession": "0000753308-26-000015",
+   "filed": "2026-02-13",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000015/nee-20251231.htm",
+   "values": {
+    "revenue": 27412000000,
+    "operating_income": 8280000000,
+    "net_income": 6835000000,
+    "operating_cash_flow": 12485000000,
+    "capex": null,
+    "cash": 2812000000,
+    "short_term_investments": null,
+    "total_debt": 95619000000,
+    "dividends_paid": 4680000000,
+    "dividends_per_share": 2.27
+   },
+   "sharesCover": {
+    "total": 2083521964,
+    "asOf": "2026-01-31",
+    "classes": [
+     2083521964
+    ]
+   },
+   "notes": {
+    "revenue": "Total operating revenues (RegulatedAndUnregulatedOperatingRevenue); RevenueFromContractWithCustomer ($25,800M) leaves out non-contract revenue.",
+    "total_debt": "Commercial paper $1,955M + other short-term debt $608M + current maturities $3,500M + long-term debt $89,556M."
+   }
+  },
+  {
+   "ticker": "DUK",
+   "cik": 1326160,
+   "name": "Duke Energy CORP",
+   "category": "Utility",
+   "form": "10-K",
+   "accession": "0001326160-26-000014",
+   "filed": "2026-02-26",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000014/duk-20251231.htm",
+   "values": {
+    "revenue": 32237000000,
+    "operating_income": 8626000000,
+    "net_income": 4968000000,
+    "operating_cash_flow": 12330000000,
+    "capex": 14024000000,
+    "cash": 245000000,
+    "short_term_investments": null,
+    "total_debt": 89836000000,
+    "dividends_paid": 3300000000,
+    "dividends_per_share": 4.22
+   },
+   "sharesCover": {
+    "total": 777670866,
+    "asOf": "2026-01-31",
+    "classes": [
+     777670866
+    ]
+   },
+   "notes": {
+    "revenue": "Total operating revenues (RegulatedAndUnregulatedOperatingRevenue); contract revenue alone is $31,741M."
+   }
+  },
+  {
+   "ticker": "O",
+   "cik": 726728,
+   "name": "REALTY INCOME CORP",
+   "category": "REIT",
+   "form": "10-K",
+   "accession": "0000726728-26-000011",
+   "filed": "2026-02-25",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672826000011/o-20251231.htm",
+   "values": {
+    "revenue": 5749377000,
+    "operating_income": null,
+    "net_income": 1058590000,
+    "operating_cash_flow": 3994754000,
+    "capex": null,
+    "cash": 434842000,
+    "short_term_investments": null,
+    "total_debt": 28794737000,
+    "dividends_paid": 2920895000,
+    "dividends_per_share": 3.217
+   },
+   "sharesCover": {
+    "total": 932440218,
+    "asOf": "2026-02-20",
+    "classes": [
+     932440218
+    ]
+   },
+   "notes": {
+    "total_debt": "Revolving credit facilities and commercial paper $2,023,414K + term loans $1,701,615K + mortgages $37,761K + notes $25,031,947K (balance sheet, in thousands)."
+   },
+   "knownGaps": {
+    "total_debt": {
+     "finmodel": 27288123000,
+     "why": "The revolving-credit part of the 'revolving credit facilities and commercial paper' line ($1,506,614K) is tagged only with a dimension, so it isn't in the SEC company facts FinModel reads. FinModel has notes + term loans + commercial paper + mortgages; 5.2% low."
+    }
+   }
+  },
+  {
+   "ticker": "PLD",
+   "cik": 1045609,
+   "name": "Prologis, Inc.",
+   "category": "REIT",
+   "form": "10-K",
+   "accession": "0001193125-26-051453",
+   "filed": "2026-02-13",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045609/000119312526051453/pld-20251231.htm",
+   "values": {
+    "revenue": 8790127000,
+    "operating_income": 4357864000,
+    "net_income": 3328231000,
+    "operating_cash_flow": 5008434000,
+    "capex": null,
+    "cash": 1145647000,
+    "short_term_investments": null,
+    "total_debt": 35037073000,
+    "dividends_paid": 3764745000,
+    "dividends_per_share": 0.03
+   },
+   "sharesCover": {
+    "total": 929559000,
+    "asOf": "2026-02-11",
+    "classes": [
+     929559000
+    ]
+   }
+  },
+  {
+   "ticker": "XOM",
+   "cik": 2115436,
+   "name": "ExxonMobil Holdings Corp",
+   "category": "Energy; new holding company (predecessor CIK 34088)",
+   "form": "10-K",
+   "accession": "0000034088-26-000045",
+   "filed": "2026-02-18",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+   "values": {
+    "revenue": 332238000000,
+    "operating_income": 41871000000,
+    "net_income": 28844000000,
+    "operating_cash_flow": 51970000000,
+    "capex": 28358000000,
+    "cash": 10681000000,
+    "short_term_investments": null,
+    "total_debt": 43534000000,
+    "dividends_paid": 17231000000,
+    "dividends_per_share": 4
+   },
+   "sharesCover": {
+    "total": 4166763453,
+    "asOf": "2026-01-31",
+    "classes": [
+     4166763453
+    ]
+   },
+   "filerCik": 34088,
+   "notes": {
+    "operating_income": "Not reported (no operating income line). Pretax income $41,268M + interest expense $603M, FinModel's derivation, checked against the 10-K."
+   }
+  },
+  {
+   "ticker": "CVX",
+   "cik": 93410,
+   "name": "CHEVRON CORP",
+   "category": "Energy",
+   "form": "10-K",
+   "accession": "0000093410-26-000078",
+   "filed": "2026-02-24",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+   "values": {
+    "revenue": 189031000000,
+    "operating_income": 20960000000,
+    "net_income": 12299000000,
+    "operating_cash_flow": 33939000000,
+    "capex": 17347000000,
+    "cash": 6293000000,
+    "short_term_investments": 0,
+    "total_debt": 40758000000,
+    "dividends_paid": 12751000000,
+    "dividends_per_share": 6.84
+   },
+   "sharesCover": {
+    "total": 1995385539,
+    "asOf": "2026-02-06",
+    "classes": [
+     1995385539
+    ]
+   },
+   "notes": {
+    "operating_income": "Not reported. Pretax income $19,743M + interest expense $1,217M, FinModel's derivation, checked against the 10-K.",
+    "cash": "Cash and cash equivalents on the balance sheet: $7,285M with restricted cash less $992M restricted (current $174M + noncurrent $818M).",
+    "total_debt": "Short-term debt $977M + long-term debt $39,781M (Chevron reclassifies $9,941M of short-term obligations, including commercial paper, as long-term)."
+   }
+  },
+  {
+   "ticker": "CAT",
+   "cik": 18230,
+   "name": "CATERPILLAR INC",
+   "category": "Industrial",
+   "form": "10-K",
+   "accession": "0000018230-26-000008",
+   "filed": "2026-02-13",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+   "values": {
+    "revenue": 67589000000,
+    "operating_income": 11151000000,
+    "net_income": 8884000000,
+    "operating_cash_flow": 11739000000,
+    "capex": 2821000000,
+    "cash": 9980000000,
+    "short_term_investments": null,
+    "total_debt": 43330000000,
+    "dividends_paid": 2749000000,
+    "dividends_per_share": 5.94
+   },
+   "sharesCover": {
+    "total": 465287332,
+    "asOf": "2025-12-31",
+    "classes": [
+     465287332
+    ]
+   },
+   "notes": {
+    "total_debt": "Short-term borrowings $5,514M + long-term debt due within one year $7,120M (tagged only by segment; equals LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths) + long-term debt $30,696M."
+   }
+  },
+  {
+   "ticker": "HON",
+   "cik": 773840,
+   "name": "HONEYWELL INTERNATIONAL INC",
+   "category": "Industrial",
+   "form": "10-K",
+   "accession": "0000773840-26-000013",
+   "filed": "2026-02-17",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm",
+   "values": {
+    "revenue": 37442000000,
+    "operating_income": 8127000000,
+    "net_income": 4729000000,
+    "operating_cash_flow": 6408000000,
+    "capex": 986000000,
+    "cash": 12487000000,
+    "short_term_investments": 443000000,
+    "total_debt": 34580000000,
+    "dividends_paid": 2976000000,
+    "dividends_per_share": 4.58
+   },
+   "sharesCover": {
+    "total": 635675701,
+    "asOf": "2026-01-23",
+    "classes": [
+     635675701
+    ]
+   },
+   "notes": {
+    "total_debt": "Commercial paper and other short-term borrowings $5,893M + current maturities $1,546M + long-term debt $27,141M. HON's DebtLongtermAndShorttermCombinedAmount ($28,687M) leaves out the short-term borrowings."
+   },
+   "acceptedRestatements": {
+    "cash": {
+     "value": 12273000000,
+     "why": "Restated in HON's Q3 2026 10-Q (0000773840-26-000143) after the spin-off; FinModel keeps the latest filed figure for each date."
+    }
+   }
+  },
+  {
+   "ticker": "UNP",
+   "cik": 100885,
+   "name": "UNION PACIFIC CORP",
+   "category": "Industrial",
+   "form": "10-K",
+   "accession": "0000100885-26-000037",
+   "filed": "2026-02-06",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+   "values": {
+    "revenue": 24510000000,
+    "operating_income": 9846000000,
+    "net_income": 7138000000,
+    "operating_cash_flow": 9290000000,
+    "capex": 3791000000,
+    "cash": 1266000000,
+    "short_term_investments": null,
+    "total_debt": 31814000000,
+    "dividends_paid": 3236000000,
+    "dividends_per_share": 5.44
+   },
+   "sharesCover": {
+    "total": 593391460,
+    "asOf": "2026-01-30",
+    "classes": [
+     593391460
+    ]
+   }
+  },
+  {
+   "ticker": "JNJ",
+   "cik": 200406,
+   "name": "JOHNSON & JOHNSON",
+   "category": "Healthcare",
+   "form": "10-K",
+   "accession": "0000200406-26-000016",
+   "filed": "2026-02-11",
+   "periodEnd": "2025-12-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+   "values": {
+    "revenue": 94193000000,
+    "operating_income": 33552000000,
+    "net_income": 26804000000,
+    "operating_cash_flow": 24530000000,
+    "capex": 4832000000,
+    "cash": 19709000000,
+    "short_term_investments": 393000000,
+    "total_debt": 47938000000,
+    "dividends_paid": 12381000000,
+    "dividends_per_share": 5.14
+   },
+   "sharesCover": {
+    "total": 2409898936,
+    "asOf": "2026-02-06",
+    "classes": [
+     2409898936
+    ]
+   },
+   "notes": {
+    "operating_income": "Not reported. Pretax income $32,581M + interest expense $971M, FinModel's derivation, checked against the 10-K.",
+    "total_debt": "Loans and notes payable $8,500M (DebtCurrent, includes the $2,000M current portion) + long-term debt $39,438M."
+   }
+  },
+  {
+   "ticker": "UNH",
+   "cik": 731766,
+   "name": "UNITEDHEALTH GROUP INC",
+   "category": "Healthcare",
+   "form": "10-K",
+   "accession": "0000731766-26-000062",
+   "filed": "2026-03-02",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm",
+   "values": {
+    "revenue": 447567000000,
+    "operating_income": 18964000000,
+    "net_income": 12056000000,
+    "operating_cash_flow": 19697000000,
+    "capex": 3622000000,
+    "cash": 24365000000,
+    "short_term_investments": 3756000000,
+    "total_debt": 78389000000,
+    "dividends_paid": 7916000000,
+    "dividends_per_share": 8.73
+   },
+   "sharesCover": {
+    "total": 907675839,
+    "asOf": "2026-02-20",
+    "classes": [
+     907675839
+    ]
+   },
+   "notes": {
+    "total_debt": "Short-term borrowings and current maturities $6,069M + long-term debt $72,320M."
+   }
+  },
+  {
+   "ticker": "LLY",
+   "cik": 59478,
+   "name": "ELI LILLY & Co",
+   "category": "Healthcare",
+   "form": "10-K",
+   "accession": "0000059478-26-000013",
+   "filed": "2026-02-12",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+   "values": {
+    "revenue": 65179000000,
+    "operating_income": 26626000000,
+    "net_income": 20640000000,
+    "operating_cash_flow": 16813000000,
+    "capex": 7841000000,
+    "cash": 7268000000,
+    "short_term_investments": null,
+    "total_debt": 42503000000,
+    "dividends_paid": 5384000000,
+    "dividends_per_share": 6.23
+   },
+   "sharesCover": {
+    "total": 943357420,
+    "asOf": "2026-02-09",
+    "classes": [
+     943357420
+    ]
+   },
+   "notes": {
+    "operating_income": "Not reported. Pretax income $25,731M + interest expense $895M, FinModel's derivation, checked against the 10-K.",
+    "capex": "Purchases of property and equipment (tagged PaymentsToAcquireOtherPropertyPlantAndEquipment)."
+   }
+  },
+  {
+   "ticker": "RIVN",
+   "cik": 1874178,
+   "name": "Rivian Automotive, Inc. / DE",
+   "category": "Money-losing",
+   "form": "10-K",
+   "accession": "0001874178-26-000008",
+   "filed": "2026-02-12",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000008/rivn-20251231.htm",
+   "values": {
+    "revenue": 5387000000,
+    "operating_income": -3585000000,
+    "net_income": -3646000000,
+    "operating_cash_flow": -779000000,
+    "capex": 1710000000,
+    "cash": 3579000000,
+    "short_term_investments": 2503000000,
+    "total_debt": 4440000000,
+    "dividends_paid": null,
+    "dividends_per_share": null
+   },
+   "sharesCover": {
+    "total": 1240989789,
+    "asOf": "2026-01-29",
+    "classes": [
+     1237077289,
+     3912500
+    ],
+    "note": "Class A 1,237,077,289 + Class B 3,912,500. Read from the 10-K cover text (the XBRL cover facts are per class, with dimensions)."
+   }
+  },
+  {
+   "ticker": "MCD",
+   "cik": 63908,
+   "name": "MCDONALDS CORP",
+   "category": "Negative equity",
+   "form": "10-K",
+   "accession": "0000063908-26-000035",
+   "filed": "2026-02-24",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+   "values": {
+    "revenue": 26885000000,
+    "operating_income": 12393000000,
+    "net_income": 8563000000,
+    "operating_cash_flow": 10551000000,
+    "capex": 3365000000,
+    "cash": 774000000,
+    "short_term_investments": null,
+    "total_debt": 40698000000,
+    "dividends_paid": 5115000000,
+    "dividends_per_share": 7.17
+   },
+   "sharesCover": {
+    "total": 710398642,
+    "asOf": "2026-01-31",
+    "classes": [
+     710398642
+    ]
+   },
+   "notes": {
+    "total_debt": "Current maturities $725M + long-term debt $39,973M (commercial paper of $798M is classified within long-term debt)."
+   }
+  },
+  {
+   "ticker": "CRWV",
+   "cik": 1769628,
+   "name": "CoreWeave, Inc.",
+   "category": "Recent IPO (March 2025); money-losing",
+   "form": "10-K",
+   "accession": "0001769628-26-000104",
+   "filed": "2026-03-02",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+   "values": {
+    "revenue": 5131000000,
+    "operating_income": -46000000,
+    "net_income": -1167000000,
+    "operating_cash_flow": 3058000000,
+    "capex": 10309000000,
+    "cash": 3127000000,
+    "short_term_investments": 34000000,
+    "total_debt": 21373000000,
+    "dividends_paid": null,
+    "dividends_per_share": 0
+   },
+   "sharesCover": {
+    "total": 525688133,
+    "asOf": "2026-01-31",
+    "classes": [
+     419028081,
+     106660052,
+     0
+    ],
+    "note": "Class A 419,028,081 + Class B 106,660,052 + Class C 0. Read from the 10-K cover text (the XBRL cover facts are per class, with dimensions)."
+   },
+   "notes": {
+    "dividends_per_share": "No dividends."
+   }
+  },
+  {
+   "ticker": "PG",
+   "cik": 80424,
+   "name": "PROCTER & GAMBLE Co",
+   "category": "Consumer staples",
+   "form": "10-K",
+   "accession": "0000080424-26-000103",
+   "filed": "2026-08-04",
+   "periodEnd": "2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm",
+   "values": {
+    "revenue": 87032000000,
+    "operating_income": 19748000000,
+    "net_income": 16046000000,
+    "operating_cash_flow": 19556000000,
+    "capex": 4409000000,
+    "cash": 9942000000,
+    "short_term_investments": null,
+    "total_debt": 34138000000,
+    "dividends_paid": 10232000000,
+    "dividends_per_share": 4.2589
+   },
+   "sharesCover": {
+    "total": 2324433060,
+    "asOf": "2026-07-31",
+    "classes": [
+     2324433060
+    ]
+   }
+  },
+  {
+   "ticker": "VZ",
+   "cik": 732712,
+   "name": "VERIZON COMMUNICATIONS INC",
+   "category": "Telecom",
+   "form": "10-K",
+   "accession": "0000732712-26-000007",
+   "filed": "2026-02-17",
+   "periodEnd": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+   "values": {
+    "revenue": 138191000000,
+    "operating_income": 29259000000,
+    "net_income": 17174000000,
+    "operating_cash_flow": 37137000000,
+    "capex": 17011000000,
+    "cash": 19048000000,
+    "short_term_investments": null,
+    "total_debt": 158150000000,
+    "dividends_paid": 11481000000,
+    "dividends_per_share": 2.735
+   },
+   "sharesCover": {
+    "total": 4217684168,
+    "asOf": "2026-01-30",
+    "classes": [
+     4217684168
+    ]
+   },
+   "notes": {
+    "capex": "Capital expenditures, including capitalized software (tagged PaymentsToAcquireOtherProductiveAssets)."
+   }
+  }
+ ]
+}

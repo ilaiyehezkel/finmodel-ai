@@ -6,6 +6,7 @@
 //   node pipeline/run.mjs weekly   [--limit 100]
 //   node pipeline/run.mjs estimate
 //   node pipeline/run.mjs spotcheck [--tickers AAPL,MSFT]
+//   node pipeline/run.mjs refresh   --tickers AAPL,MSFT   (SEC data only: no prices, no sector stats)
 //
 // Locally, load the environment with `node --env-file=.env.local ...` (see
 // package.json). Needs NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY,
@@ -174,7 +175,7 @@ async function processCompany(sec, listing, getFacts) {
   const cls = applySectorOverride(SECTOR_OVERRIDES, listing.cik, classifySubmission(sub));
   if (!cls.include) return { excluded: { ticker: listing.ticker, name: sub.name, reason: cls.reason } };
   let cf = await getFacts(listing.cik);
-  let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
+  let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
   // Combine with predecessor companies' history (e.g. a new holding company).
   const fiscalYears = extracted.periods.filter((p) => p.type === "FY").length;
@@ -202,7 +203,7 @@ async function processCompany(sec, listing, getFacts) {
     if (!preds.ciks.length) preds.source = null;
     if (predFacts.length) {
       cf = mergeCompanyFacts(cf || { cik: listing.cik, facts: {} }, predFacts);
-      extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial });
+      extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled });
     }
   }
 
@@ -275,6 +276,9 @@ async function saveCompanies(store, batch) {
       shares_src: s ? store.filingId(s.accn) : null, shares_tag: s ? store.tagId(s.tag) : null,
       share_classes: s?.classes ?? null,
       ads_ratio: s?.adsRatio ?? null,
+      shares_10k: c.extracted.sharesOutstanding10k?.value ?? null,
+      shares_10k_as_of: c.extracted.sharesOutstanding10k?.asOf ?? null,
+      shares_10k_accn: c.extracted.sharesOutstanding10k?.accn ?? null,
       public_float: c.publicFloat?.value ?? null, public_float_as_of: c.publicFloat?.asOf ?? null,
       predecessor_ciks: c.predecessors?.ciks.length ? c.predecessors.ciks : null,
       predecessor_source: c.predecessors?.source ?? null,
@@ -517,6 +521,22 @@ async function runSample() {
   printCoverage(included);
   console.log("\nStorage estimate for the full universe:");
   printEstimate(estimateStorage({ companies: 5500, sample: included }));
+}
+
+// Re-reads SEC data for the named companies only (financials, balance
+// sheet, cover page) and saves it. No prices, no sector statistics, nothing
+// removed: safe to run on the live database for a few companies after an
+// extraction fix. Peer statistics pick the new figures up on the next nightly run.
+async function runRefresh() {
+  if (!opts.tickers) throw new Error("refresh needs --tickers A,B");
+  const { sec, store } = clients({ needFinnhub: false });
+  const wanted = opts.tickers.split(",").map((t) => t.trim().toUpperCase());
+  const known = await store.readAll("companies", "cik, ticker, name, exchange, share_classes", (q) => q.in("ticker", wanted));
+  const missing = wanted.filter((t) => !known.some((c) => c.ticker === t));
+  if (missing.length) log(`Not in the database (skipped): ${missing.join(", ")}`);
+  const runId = await store.startRun("refresh", { tickers: wanted });
+  const { included } = await refreshCompanies({ sec, store }, known, (cik) => sec.companyFacts(cik), "refresh");
+  await store.finishRun(runId, { ...finalStatus(included.length), details: { tickers: wanted } });
 }
 
 async function runNightly() {
@@ -862,7 +882,7 @@ function isoAdd(iso, days) {
 // ── Main ─────────────────────────────────────────────────────────
 
 const MODES = {
-  sample: runSample, nightly: runNightly, weekly: runWeekly, estimate: runEstimate, spotcheck: runSpotCheck,
+  sample: runSample, nightly: runNightly, weekly: runWeekly, estimate: runEstimate, spotcheck: runSpotCheck, refresh: runRefresh,
   predecessors: runPredecessorScan,
 };
 

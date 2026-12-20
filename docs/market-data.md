@@ -79,7 +79,7 @@ items are taken at that date.
 | Gross profit | Reported `GrossProfit`; otherwise revenue − cost of revenue (`CostOfRevenue`, `CostOfGoodsAndServicesSold`, `CostOfGoodsSold` or `CostOfServices`) for the same period |
 | Operating income | Reported `OperatingIncomeLoss`; otherwise pretax income (`IncomeLossFromContinuingOperationsBeforeIncomeTaxes…`) + interest expense for the same period. Not derived for banks and insurers. Both derivations are marked as derived, with both inputs stored. |
 | D&A | First reported of the D&A tags; otherwise `Depreciation` + `AmortizationOfIntangibleAssets` |
-| Total debt | First option whose required lines are reported at that date: (1) `DebtLongtermAndShorttermCombinedAmount`; (2) `LongTermDebt` + short-term; (3) `LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities` + short-term; (4) `LongTermDebtNoncurrent` + `DebtCurrent`; (5) `LongTermDebtNoncurrent` + `LongTermDebtCurrent` + short-term; (6) `LongTermDebtAndCapitalLeaseObligations` + its current part + short-term; (7) `LongTermNotesPayable` + `NotesPayableCurrent` + short-term; (8) `NotesPayable`. "Short-term" = `ShortTermBorrowings`, or `CommercialPaper` when short-term borrowings aren't reported. An optional line that isn't reported adds nothing. |
+| Total debt | The options in `DEBT_OPTIONS` (`concepts.js`), in order; each is required lines plus optional groups (the first reported tag of each group is added; a group with `unless` is skipped when any of those tags is reported). In short: (1) `DebtLongtermAndShorttermCombinedAmount`; (2) `LongTermDebtNoncurrent` + `DebtCurrent`; (3) the lease-inclusive long-term and current lines + short-term; (4) `LongTermDebt` + short-term; (5) the lease-inclusive total including current maturities + short-term; (6) `LongTermDebtNoncurrent` + current maturities + short-term + other short-term borrowings; (7) `LongTermDebtAndCapitalLeaseObligations` + its current part, else `LongTermDebtCurrent`, else `DebtCurrent` when nothing more specific is reported + short-term; then notes payable forms (`LongTermNotesPayable`, `LongTermNotesAndLoans`, REIT notes + loans + commercial paper + secured debt + lines of credit). "Short-term" = `ShortTermBorrowings`, or `CommercialPaper` when short-term borrowings aren't reported. `pickDebt` then checks the first choice against the balance-sheet lines: a combined figure is replaced when the lines add up to more than 0.5% more (Honeywell and Walmart tag long-term debt alone with it); a `LongTermDebt` footnote total is replaced by its noncurrent + current lines when those are more than 0.5% smaller (Alphabet). |
 | Shares outstanding (for market cap) | The latest cover-page `dei:EntityCommonStockSharesOutstanding`, else the latest `CommonStockSharesOutstanding`. The SEC's companyfacts data drops facts broken down by share class, so this count is missing or years old for multi-class companies. Then (and for companies with several listed classes, or incorporated outside the US) the latest 10-K/10-Q's own XBRL cover page is read: every share class with its count and trading symbol, and any ADS ratio. Totals and non-class figures on that axis ("fully diluted shares", "exchangeable units"), preferred stock and warrants aren't counted. A companyfacts count more than 400 days older than the latest balance sheet is treated as missing. |
 
 ## Derived metrics (`company_metrics`)
@@ -253,12 +253,36 @@ days old, count as handled.
 
 ## Known limitations
 
+- Figures tagged only with a dimension (a segment or a class) aren't in the SEC company
+  facts: Realty Income's revolver, Caterpillar's debt in its 10-Qs, NextEra's capital
+  spending, per-class cover counts (read from the filing itself instead). The valuation
+  checks flag these (`debt_missing`, `capex_missing`).
+- Company facts for some joint filers (NextEra, Duke, Prologis) lag their latest 10-Q by
+  months; the `figures_out_of_date` check says so on the valuation page.
+- TTM after a spin-off can mix a restated prior-year YTD with an unrestated fiscal year
+  (Honeywell 2026); the second-source check catches the result.
+
 - Companies that report in a currency other than USD have no fundamentals.
 - Market cap for companies with several share classes multiplies one class's
   price by the total share count.
 - Banks don't report gross profit or operating income, so those stay empty.
 
 ## Cash and investments
+
+Cash: when a company reports only cash *including* restricted cash
+(`CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents`), the restricted part
+(`RestrictedCashAndCashEquivalents`, or current + noncurrent restricted cash) is taken out,
+stored as derived. Chevron 2025: $7,285M − $992M = $6,293M, the balance-sheet line.
+
+Dividends payable: `DividendsPayableCurrentAndNoncurrent`, then `DividendsPayableCurrent`
+(latest balance sheet, `financials.dividends_payable`, `company_metrics.dividends_payable`).
+Cash already owed to shareholders; the valuation takes it out of cash.
+
+10-K cover shares: `companies.shares_10k` (+ `_as_of`, `_accn`): the cover-page count of the
+latest 10-K, for the share check. Empty when that 10-K tags its count only per class.
+
+Refreshing a few companies without touching prices or sector statistics:
+`node --env-file=.env.local pipeline/run.mjs refresh --tickers COST,KO`.
 
 Short-term investments use, in order: ShortTermInvestments, MarketableSecuritiesCurrent,
 AvailableForSaleSecuritiesDebtSecuritiesCurrent, OtherShortTermInvestments. When none is

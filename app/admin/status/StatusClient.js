@@ -89,6 +89,24 @@ export default function StatusClient() {
         </>
       ) : <p className="muted">Not set up yet (apply migration 20261224000000_narwhal_prices.sql).</p>}
 
+      <h2>Valuation red flags</h2>
+      {data.valuationFlags ? (
+        <>
+          <p className="muted">
+            {data.valuationFlags.open} open flags on {data.valuationFlags.companies} companies ({data.valuationFlags.hidden} hide a method).
+            Raised when a company is opened; every method is run on its default assumptions.
+            Second-source calls today: {data.secondSourceCallsToday ?? "—"} of 200 (financials.dev free plan: 250).
+          </p>
+          {data.valuationFlags.byCode.length > 0 && <Table head={["Flag", "Open"]} rows={data.valuationFlags.byCode.map((f) => [f.code, f.n])} />}
+          {data.valuationFlags.rows.length ? (
+            <Table
+              head={["Company", "Method", "Flag", "Effect", "Message", "Last seen", "Cleared"]}
+              rows={data.valuationFlags.rows.map((f) => [f.ticker, f.method || "data", f.code, f.severity === "hide" ? "hidden" : "note", f.message, when(f.last_seen), f.cleared_at ? when(f.cleared_at) : "—"])}
+            />
+          ) : <p className="muted">No flags yet.</p>}
+        </>
+      ) : <p className="muted">Not set up yet (apply migration 20261226000000_valuation_checks.sql).</p>}
+
       <h2>Jobs</h2>
       <Table
         head={["Job", "Status", "Started", "Finished", "Companies updated", "Errors"]}
