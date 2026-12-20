@@ -126,7 +126,8 @@ History defaults (no AI; also used when the daily limit is reached):
   NOPAT(year N) × (1 + g) × (1 − g ÷ ROIC) ÷ (WACC − g): growing g a year takes reinvesting
   g ÷ ROIC of after-tax operating profit, instead of carrying the last year's capex and
   working capital forever. ROIC = FinModel's (`company_metrics.roic`: after-tax operating
-  income ÷ (debt + equity − cash and investments)), capped at 25%; the WACC when it isn't
+  income ÷ (debt + equity − cash beyond operating cash; see "Return on invested capital"
+  below)), capped at 25%; the WACC when it isn't
   available or isn't above g (new investment then earns what it costs, so growth adds no
   value). Shown and editable on the Assumptions tab.
 - stock-based compensation is a real cost: it is inside the EBITDA margin (an operating
@@ -140,11 +141,35 @@ year's cash flow. It is discounted from the last year. The Excel export has one 
 year, a capex % row with the easing formula, and the return-on-capital input in the
 terminal value formula.
 
-When the DCF base is under half the closing price (`DCF_GAP_RATIO`), the result carries
-`extra.priceGap`, and the page shows right under the range: "This DCF base is X% of the
-closing price. The current price assumes about Y% yearly sales growth for 10 years, with the
-margins, spending and discount rate shown here. Sales grew Z% a year over the last five
-years." Y is the reverse DCF with the DCF's own assumptions (`priceGap`, `compute.js`).
+When the DCF base is under half the closing price (`DCF_GAP_RATIO`) or more than double it
+(`DCF_GAP_HIGH_RATIO`), the result carries `extra.priceGap` (with `direction` "below" or
+"above"), and the page shows right under the range: "This DCF base is X% of the closing
+price" (or "N times the closing price"). "The current price assumes about Y% yearly sales
+growth for 10 years, with the margins, spending and discount rate shown here. Sales grew Z%
+a year over the last five years." Y is the reverse DCF with the DCF's own assumptions
+(`priceGap`, `compute.js`). The line never says which number is right.
+
+### Return on invested capital
+
+One definition everywhere (`lib/market/investedCapital.js`): the Management page tile, the
+DCF's terminal reinvestment, sector statistics, and the Moat page (which also adds operating
+leases and averages the start and end of each fiscal year). Invested capital = equity + debt
+− cash and investments beyond what the business needs: dividends declared but unpaid are
+not spare cash, and operating cash, 2% of the year's sales (McKinsey's *Valuation*
+convention), stays in. Subtracting all cash gave Costco 136% at 2026-11-22: $23.2B of cash,
+$13.3B of it a declared special dividend, left $6.8B of capital. With the rule it is 35%
+(latest balance sheet) and 29.6% for fiscal 2026 on the Moat page. Capital of zero or less
+→ no return (not meaningful), on every page. The loader recomputes `roic` with the current
+rule, so a stored figure from an older rule isn't shown before the next refresh.
+
+### Comparison strip
+
+Every result page has "How this compares with the other methods" (`lib/valuation/compare.js`,
+`MethodCompare.js`): each method's base on its default assumptions (the page's own result
+with the assumptions shown), its fit, and the closing price. Methods that don't apply
+(no fit label, or Doesn't fit with no number) are left out. When the highest base is at
+least twice the lowest (`DISAGREE_RATIO`), one sentence says methods answer different
+questions and can give very different numbers. It never says which is right.
 
 ### Debt and leases
 
@@ -418,6 +443,26 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
   fit; otherwise Best fit.
 - **Short history** turns any Best fit into caution for DCF, reverse DCF, Model Forward P/E,
   DDM and cycle-average P/E.
+
+Then, when the company is loaded (`lib/valuation/fitAdjust.js`, over the labels above):
+
+- **Utilities and REITs building more than they bring in**: industry Utilities or REITs and
+  capital spending over the last 12 months above positive operating cash flow
+  (`buildingCashDrain`, `compute.js`) → DCF and reverse DCF Doesn't fit, with no number, and
+  the reason in plain words (a utility earns a return regulators set on what it builds; a
+  REIT is valued from rents and property values; a sales-based cash flow forecast captures
+  neither). Before: Duke $118 and NextEra $7 from the same kind of figures.
+- **DCF with no positive value** on the default assumptions → caution (never Best fit), with
+  why: an operating loss, capital spending above operating cash, or debt the cash flow
+  doesn't cover.
+- **Peer multiples** (P/E, Model Forward P/E, cycle-average P/E, EV/EBITDA, EV/Sales, P/B):
+  Best fit → caution when the company's operating margin or latest sales growth is above the
+  90th percentile of the peers the multiple comes from, or below the 10th, and at least 5
+  points from their median (`PEER_OUTLIER_MIN_GAP`; in a group of 6 the 10th percentile is
+  almost the lowest peer). The peers are the same priced companies the multiple uses
+  (`profile` on each peer statistic). Reason, for example: "It keeps 59% of its revenue as
+  operating profit, compared with an operating margin of 13% for the typical similar
+  company, so a typical peer's P/E likely understates it."
 
 ## Peer groups for small, unusual industries
 
@@ -791,8 +836,9 @@ guidance_excerpts (`mx1:<accession>`).
 - ROIC = NOPAT ÷ average invested capital. NOPAT = operating income × (1 −
   tax rate); the effective rate is clamped to 0–35%, or 21% when missing or
   distorted (pretax loss, or a raw rate below −10% or above 60%). Invested
-  capital = equity + debt + operating lease liabilities − cash − short-term
-  investments, averaged over the start and end of the year. With leases in
+  capital = equity + debt + operating lease liabilities − cash and investments
+  beyond operating cash (2% of sales) and dividends declared but unpaid
+  (lib/market/investedCapital.js), averaged over the start and end of the year. With leases in
   invested capital, the interest part of lease cost is added back to
   operating income before tax: start-of-year lease liabilities × the
   company's pre-tax cost of debt (`debtCostPreTax` from `discountRates`).

@@ -13,6 +13,7 @@ import { keyStats } from "../../../lib/valuation/grades";
 import { impliedGrowth10, impliedGrowthLine, impliedGrowthTip, meaningSentences, sensitivityGrid } from "../../../lib/valuation/meaning";
 import { MetricStrip, InfoTip, Tabs, Glossed } from "./report";
 import { priceGapSentence } from "../../../lib/valuation/compute";
+import MethodCompare from "./MethodCompare";
 
 function FitLine({ fit }) {
   if (!fit) return null;
@@ -67,6 +68,7 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
         <FitLine fit={result.fit} />
         <h2 className="result-headline">This method can&apos;t be calculated for {result.companyName} right now.</h2>
         <p className="result-summary">{result.reason}</p>
+        <MethodCompare company={company} result={result} />
         {actions}
         {editor}
         <Disclaimer />
@@ -77,8 +79,8 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
   const meaning = meaningSentences(result);
   const grid = sensitivityGrid(result);
   const used = new Set(); // each finance term gets its tooltip once per page
-  // A DCF base under half the price: the growth the price implies, with
-  // this DCF's own assumptions, right under the range.
+  // A DCF base under half the price or over double it: the growth the
+  // price implies, with this DCF's own assumptions, right under the range.
   const gap = priceGapSentence(result.extra?.priceGap);
   const tabs = [
     { id: "summary", label: "Summary", content: <SummaryTab result={result} used={used} /> },
@@ -106,6 +108,8 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
           </p>
         )}
       </section>
+
+      <MethodCompare company={company} result={result} />
 
       {stats && <MetricStrip title="Key stats" tiles={stats} legendNote="Only the debt tile is about the business itself, so it's the only one coloured. Numbers based on the share price are never coloured." />}
 

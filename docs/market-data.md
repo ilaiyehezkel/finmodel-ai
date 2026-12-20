@@ -100,7 +100,7 @@ meaningless.
 | Operating margin | operating income ÷ revenue | revenue ≤ 0 |
 | Net margin | net income ÷ revenue | revenue ≤ 0 |
 | Effective tax rate | income tax ÷ (net income + income tax), limited to 0–100% | pre-tax income ≤ 0 |
-| ROIC | operating income × (1 − effective tax rate) ÷ (total debt + total equity − cash and investments) | financial company; invested capital ≤ 0 |
+| ROIC | operating income × (1 − effective tax rate) ÷ (total debt + total equity − cash and investments beyond operating cash, 2% of TTM revenue, and dividends payable; lib/market/investedCapital.js) | financial company; invested capital ≤ 0 |
 | Revenue growth | latest FY revenue ÷ prior FY revenue − 1 | the two years aren't consecutive; prior revenue ≤ 0 |
 | Market cap | Σ over share classes of shares × price. A listed class uses its own price (GOOG and GOOGL, BRK-A and BRK-B); an unlisted class (Alphabet B, Meta B, Visa B/C, Mastercard B) uses the primary class's price × its conversion ratio (1:1 unless `pipeline/share-adjustments.json` gives one, e.g. Visa's). For ADSs, ordinary shares ÷ the ADS ratio from the cover page. How it was built is stored in `market_cap_detail`. | no shares outstanding |
 | Cash and investments | cash + short-term investments + long-term marketable securities (latest balance sheet; missing investment lines count as 0) | cash missing |
