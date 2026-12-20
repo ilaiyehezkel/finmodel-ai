@@ -1,0 +1,13 @@
+{
+  "_about": "Companies that tag a figure FinModel needs only with their own extension tags, which the SEC company facts API leaves out. 'debt': tags read from the latest 10-K or 10-Q and added up as total debt, used only if they reproduce the last fiscal-year debt from the 10-K within 1% (lib/market/filingDebt.js). 'capex': tags read from the latest 10-K (three years) and 10-Q (year to date, with last year's comparison) as capital spending (lib/market/extensionFacts.js).",
+  "1769628": {
+    "ticker": "CRWV",
+    "debt": ["crwv:RecourseDebtCurrent", "crwv:RecourseDebtNonCurrent", "crwv:NonRecourseDebtCurrent", "crwv:NonRecourseDebtNonCurrent"],
+    "note": "CoreWeave 10-Q 2026-09-30 balance sheet: debt, current and non-current, recourse and non-recourse ($9,183M + $32,417M + $1,389M + $3,884M = $46,873M)."
+  },
+  "753308": {
+    "ticker": "NEE",
+    "capex": ["nee:CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases"],
+    "note": "NextEra's cash flow statement total for capital expenditures of FPL and NEER, independent power and other investments, and nuclear fuel purchases (2025 10-K: $24,606M; FPL $8,935M + NEER $15,669M in the segment note)."
+  }
+}

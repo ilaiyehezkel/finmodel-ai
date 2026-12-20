@@ -79,6 +79,7 @@ items are taken at that date.
 | Gross profit | Reported `GrossProfit`; otherwise revenue − cost of revenue (`CostOfRevenue`, `CostOfGoodsAndServicesSold`, `CostOfGoodsSold` or `CostOfServices`) for the same period |
 | Operating income | Reported `OperatingIncomeLoss`; otherwise pretax income (`IncomeLossFromContinuingOperationsBeforeIncomeTaxes…`) + interest expense for the same period. Not derived for banks and insurers. Both derivations are marked as derived, with both inputs stored. |
 | D&A | First reported of the D&A tags; otherwise `Depreciation` + `AmortizationOfIntangibleAssets` |
+| Capex | `PaymentsToAcquirePropertyPlantAndEquipment`, then the productive-asset tags; for real estate companies, spending on property: development + acquisitions + capital improvements + leasing costs and tenant improvements (Prologis 2025: $2,781M + $1,801M + $562M; Realty Income: $4,648M + $132M). Loans and stakes in other companies aren't capex. NextEra: its own tag (`pipeline/extension-tags.json`). |
 | Total debt | The options in `DEBT_OPTIONS` (`concepts.js`), in order; each is required lines plus optional groups (the first reported tag of each group is added; a group with `unless` is skipped when any of those tags is reported). In short: (1) `DebtLongtermAndShorttermCombinedAmount`; (2) `LongTermDebtNoncurrent` + `DebtCurrent`; (3) the lease-inclusive long-term and current lines + short-term; (4) `LongTermDebt` + short-term; (5) the lease-inclusive total including current maturities + short-term; (6) `LongTermDebtNoncurrent` + current maturities + short-term + other short-term borrowings; (7) `LongTermDebtAndCapitalLeaseObligations` + its current part, else `LongTermDebtCurrent`, else `DebtCurrent` when nothing more specific is reported + short-term; then notes payable forms (`LongTermNotesPayable`, `LongTermNotesAndLoans`, REIT notes + loans + commercial paper + secured debt + lines of credit). "Short-term" = `ShortTermBorrowings`, or `CommercialPaper` when short-term borrowings aren't reported. `pickDebt` then checks the first choice against the balance-sheet lines: a combined figure is replaced when the lines add up to more than 0.5% more (Honeywell and Walmart tag long-term debt alone with it); a `LongTermDebt` footnote total is replaced by its noncurrent + current lines when those are more than 0.5% smaller (Alphabet). |
 | Shares outstanding (for market cap) | The latest cover-page `dei:EntityCommonStockSharesOutstanding`, else the latest `CommonStockSharesOutstanding`. The SEC's companyfacts data drops facts broken down by share class, so this count is missing or years old for multi-class companies. Then (and for companies with several listed classes, or incorporated outside the US) the latest 10-K/10-Q's own XBRL cover page is read: every share class with its count and trading symbol, and any ADS ratio. Totals and non-class figures on that axis ("fully diluted shares", "exchangeable units"), preferred stock and warrants aren't counted. A companyfacts count more than 400 days older than the latest balance sheet is treated as missing. |
 
@@ -254,11 +255,62 @@ days old, count as handled.
 ## Known limitations
 
 - Figures tagged only with a dimension (a segment or a class) aren't in the SEC company
-  facts: Realty Income's revolver, Caterpillar's debt in its 10-Qs, NextEra's capital
-  spending, per-class cover counts (read from the filing itself instead). The valuation
-  checks flag these (`debt_missing`, `capex_missing`).
-- Company facts for some joint filers (NextEra, Duke, Prologis) lag their latest 10-Q by
-  months; the `figures_out_of_date` check says so on the valuation page.
+  facts. Debt is then read from the filing itself (below); Realty Income's revolver and
+  per-class cover counts are other examples. The valuation checks flag what is still
+  missing (`debt_missing`, `capex_missing`).
+
+## Filings missing from company facts (`lib/market/lateFilings.js`)
+
+In December 2026, 74 companies' stored figures stopped at least a quarter before their
+latest 10-Q. Two causes:
+- Joint filers (52): a parent and its subsidiaries file one combined report (NextEra with
+  Florida Power & Light, Duke Energy with its utilities, Prologis with Prologis LP, most
+  utilities and REITs with an operating partnership). Since 2026 the API files that
+  report's figures under a subsidiary's CIK (NextEra's Q3 2026 10-Q is under FPL, CIK
+  37634), so the parent's company facts stop although it keeps filing.
+- Delay: Citigroup's 2026 10-Qs and reports filed in December weren't in the API weeks later.
+
+The pipeline compares the company's own 10-K and 10-Q accession numbers (submissions) with
+the accessions in its company facts. Each filing newer than the newest one there (at most
+4) is read from its own XBRL instance (`…_htm.xml`, `lib/market/xbrlInstance.js`) and merged.
+Only whole-company facts are kept, as in the API: checked on NextEra's Q3 2026 10-Q, the
+instance gives the same 436 facts the API filed under FPL. A combined filing's
+whole-company figures are the parent's (subsidiaries' carry a legal-entity dimension).
+Nine more were only waiting for a refresh. `figures_out_of_date` still flags any company
+whose latest filing couldn't be read.
+
+## Debt read from the filing (`lib/market/filingDebt.js`)
+
+167 companies had no debt on their latest balance sheet while their last 10-K had some
+(Caterpillar, GM, T-Mobile, Con Edison, CoreWeave…): their 10-Q tags each debt line only
+by business or counterparty, which company facts leaves out. When the latest balance sheet
+has no debt and the last fiscal year has some, the pipeline reads the latest filing: for
+each `DEBT_OPTIONS` line without a whole-company figure, the members of one dimension are
+added up (single-dimension facts only; the dimension with the largest total, so a partial
+one such as variable interest entities isn't taken for the whole), then the usual debt
+rules apply. The result is used only if the same reading of the filing's year-end
+comparison column matches the 10-K's year-end debt within 1%; otherwise debt stays missing
+and the methods that need it are hidden. Caterpillar 2026-09-30: $10.6B machinery + $21.6B
+Cat Financial long-term, $0.04B + $8.1B current, $4.9B Cat Financial short-term = $45.2B
+(year-end check: exact). GM, Lennar and Baxter don't pass the check and stay missing.
+
+`pipeline/extension-tags.json` lists companies that tag a figure only with their own
+extension tags (never guessed): CoreWeave's recourse and non-recourse debt (added up as
+total debt, with the same check) and NextEra's capex line
+(`nee:CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases`, read from the
+latest 10-K's three years and the latest 10-Q, `lib/market/extensionFacts.js`).
+
+Finance leases are added to debt when the company keeps them outside its debt lines; see
+"Debt and leases" in `docs/valuation.md`.
+
+TTM flows (= FY + YTD − last year's YTD) take last year's YTD as reported up to the 10-K the
+full year comes from, not a later restatement: Honeywell's Q3 2026 10-Q restated 9M 2025
+without the spun-off Aerospace business while its 2025 10-K still included it, and
+subtracting the restated figure left Aerospace's nine months inside the TTM.
+
+`LongTermDebt` is noncurrent plus current: a short-term line equal to the difference is that
+current part, not more debt (T-Mobile 2025: $86.28B = $81.15B + $5.14B tagged as short-term
+borrowings; adding it again gave $91.42B).
 - TTM after a spin-off can mix a restated prior-year YTD with an unrestated fiscal year
   (Honeywell 2026); the second-source check catches the result.
 

@@ -12,6 +12,7 @@ import { EASE, TweenText } from "../../components/motionKit";
 import { keyStats } from "../../../lib/valuation/grades";
 import { impliedGrowth10, impliedGrowthLine, impliedGrowthTip, meaningSentences, sensitivityGrid } from "../../../lib/valuation/meaning";
 import { MetricStrip, InfoTip, Tabs, Glossed } from "./report";
+import { priceGapSentence } from "../../../lib/valuation/compute";
 
 function FitLine({ fit }) {
   if (!fit) return null;
@@ -76,6 +77,9 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
   const meaning = meaningSentences(result);
   const grid = sensitivityGrid(result);
   const used = new Set(); // each finance term gets its tooltip once per page
+  // A DCF base under half the price: the growth the price implies, with
+  // this DCF's own assumptions, right under the range.
+  const gap = priceGapSentence(result.extra?.priceGap);
   const tabs = [
     { id: "summary", label: "Summary", content: <SummaryTab result={result} used={used} /> },
     { id: "assumptions", label: "Assumptions", content: <>{editor}<Ledger inputs={result.inputs} /></> },
@@ -88,13 +92,14 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
       <FitLine fit={result.fit} />
       <FlagBlock flags={result.flags} />
       {isGrowth ? <GrowthHero result={result} /> : <RangeHero low={result.low} base={result.base} high={result.high} current={result.price} fullLow={result.fullLow} fullHigh={result.fullHigh} />}
+      {gap && <p className="rpt-implied rpt-gap"><Glossed text={gap} used={used} /></p>}
 
       <section className="rpt-meaning" aria-label="What this means">
         <h2 className="section-label">What this means</h2>
         {meaning.map((t) => (
           <motion.p key={t} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: EASE }}><Glossed text={t} used={used} /></motion.p>
         ))}
-        {implied && result.method !== "reverse-dcf" && (
+        {implied && result.method !== "reverse-dcf" && !gap && (
           <p className="rpt-implied">
             <span><Glossed text={impliedGrowthLine(implied)} used={used} /></span>
             <InfoTip text={impliedGrowthTip(implied)} label="What the implied growth means" />

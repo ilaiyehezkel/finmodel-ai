@@ -36,6 +36,9 @@ import { methodFit } from "../lib/valuation/fit.js";
 import { moatExtras, fyRowsFromPeriods } from "../lib/valuation/moat.js";
 import { EXTRAS_KEY, computeNumbers, saveNumbers } from "../lib/valuation/moatStore.js";
 import { writeExcerpts } from "../lib/valuation/promiseStore.js";
+import { lateFilingFacts } from "../lib/market/lateFilings.js";
+import { debtFromFiling, financeLeaseLocation, leasesInsideDebt, removeAddedFinanceLeases } from "../lib/market/filingDebt.js";
+import { extensionFacts } from "../lib/market/extensionFacts.js";
 import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings, olderPagesToCheck, pickVerifiedPredecessor } from "../lib/market/successors.js";
 
 // Manual predecessor links (always used; automatic detection fills the gaps).
@@ -44,6 +47,8 @@ const MANUAL_LINKS = loadManualLinks(JSON.parse(readFileSync(new URL("./predeces
 const SECTOR_OVERRIDES = loadSectorOverrides(JSON.parse(readFileSync(new URL("./sector-overrides.json", import.meta.url), "utf8")));
 // ADS ratios and unlisted share-class conversion rates for market cap.
 const SHARE_ADJUSTMENTS = loadShareAdjustments(JSON.parse(readFileSync(new URL("./share-adjustments.json", import.meta.url), "utf8")));
+// Figures some companies tag only with their own extension tags (debt, capex).
+const EXTENSION_TAGS = JSON.parse(readFileSync(new URL("./extension-tags.json", import.meta.url), "utf8"));
 // A companyfacts share count older than this (vs. the latest balance sheet) is stale.
 const STALE_SHARES_DAYS = 400;
 // Fiscal years of history the pipeline keeps; fewer means a predecessor may help.
@@ -105,6 +110,15 @@ function fundamentalsFrom(extracted, isFinancial) {
 // payout ratio, dividend growth and 10 years of dividend history.
 function fitFields(extracted, isFinancial) {
   const traits = companyTraits({ ...rowsFromPeriods(extracted.periods), isFinancial });
+  // Fiscal year-end non-cash working capital and sales, for the DCF's
+  // working capital assumption (lib/valuation/assumptions.js). Kept with
+  // the traits: it needs no column of its own.
+  traits.workingCapital = (extracted.workingCapital || []).slice(-6).map(({ end, revenue, nwc }) => ({ end, revenue, nwc }));
+  // Finance leases added to the latest balance sheet's debt (xbrl.js
+  // withFinanceLeases), so the second-source check can compare borrowings
+  // with a source that leaves them out.
+  const bsDebt = extracted.balanceSheet?.total_debt;
+  traits.financeLeases = bsDebt?.financeLeases > 0 ? { date: extracted.balanceSheet.date, value: bsDebt.financeLeases } : null;
   return {
     payout_ratio: traits.payoutRatio,
     dividend_growth_5y: traits.dividendGrowth5y,
@@ -169,12 +183,92 @@ async function sharesForMarketCap(sec, listing, sub, extracted) {
   return stale ? null : sh;
 }
 
+// Debt the company facts API can't give (lib/market/filingDebt.js): the
+// latest balance sheet has none although the last 10-K had some, because
+// the filing tags it only by business (Caterpillar and Cat Financial) or
+// with the company's own tags (pipeline/extension-tags.json). Read from the
+// filing itself and checked against the 10-K's year-end debt.
+async function debtFromLatestFiling(sec, listing, sub, extracted) {
+  const bs = extracted.balanceSheet;
+  if (!bs || bs.total_debt) return;
+  const fy = extracted.periods.filter((p) => p.type === "FY" && p.values.total_debt?.value > 0).at(-1);
+  if (!fy) return;
+  const filing = latestPeriodicFiling(sub);
+  const r = sub.filings.recent;
+  const reportDate = filing ? r.reportDate[r.accessionNumber.indexOf(filing.accession)] : null;
+  if (!filing || reportDate !== bs.date) return;
+  try {
+    const xml = await sec.document(instanceUrl(listing.cik, filing.accession, filing.primaryDocument));
+    const res = debtFromFiling(xml, {
+      filing, balanceSheetDate: bs.date, fyEnd: fy.end, fyDebt: fy.values.total_debt.value,
+      extensionTags: EXTENSION_TAGS[String(listing.cik)]?.debt ?? null,
+    });
+    if (res.value === null) { log(`${listing.ticker}: debt not in company facts at ${bs.date}; not read from the filing either (${res.reason})`); return; }
+    const entry = {
+      value: res.value, tag: res.tag, accn: filing.accession, form: filing.form, filed: filing.filed,
+      derived: `read from the filing: ${res.how}; checked against the ${fy.end} 10-K debt (${(res.check * 100).toFixed(2)}%)`,
+      inputs: Object.entries(res.lines).map(([, value]) => ({ value, start: null, end: bs.date, accn: filing.accession, form: filing.form, filed: filing.filed })),
+    };
+    bs.total_debt = entry;
+    for (const p of extracted.periods) if (p.type !== "FY" && p.end === bs.date && !p.values.total_debt) p.values.total_debt = entry;
+    log(`${listing.ticker}: debt at ${bs.date} read from the filing: $${(res.value / 1e9).toFixed(2)}B (${res.how})`);
+  } catch (err) {
+    recordError("debt from filing", listing.ticker, err);
+  }
+}
+
+// Finance leases are debt (lib/market/xbrl.js adds them when the debt lines
+// FinModel reads don't include them). Before keeping that, the latest 10-K's
+// own statement of where its finance lease liabilities sit is read: when it
+// names a debt line (Duke Energy: long-term debt), they're already counted
+// and are taken back out.
+async function financeLeasesCheck(sec, listing, sub, extracted) {
+  const added = [extracted.balanceSheet, ...extracted.periods.map((p) => p.values)].some((v) => v?.total_debt?.financeLeases > 0);
+  if (!added) return;
+  const r = sub.filings.recent;
+  const k = r.form.findIndex((f) => /^10-K/.test(f));
+  if (k < 0 || !r.primaryDocument[k]) return;
+  try {
+    const xml = await sec.document(instanceUrl(listing.cik, r.accessionNumber[k], r.primaryDocument[k]));
+    const lines = financeLeaseLocation(xml);
+    if (leasesInsideDebt(lines)) {
+      removeAddedFinanceLeases(extracted);
+      log(`${listing.ticker}: finance leases already inside its debt lines (${lines.join(", ")}), not added again`);
+    }
+  } catch (err) {
+    recordError("finance lease location", listing.ticker, err);
+  }
+}
+
 async function processCompany(sec, listing, getFacts) {
   const sub = await sec.submissions(listing.cik);
   if (!sub) throw new Error("no SEC submissions data");
   const cls = applySectorOverride(SECTOR_OVERRIDES, listing.cik, classifySubmission(sub));
   if (!cls.include) return { excluded: { ticker: listing.ticker, name: sub.name, reason: cls.reason } };
   let cf = await getFacts(listing.cik);
+  // 10-K and 10-Q filings missing from the company facts API (joint filers,
+  // SEC delays): read from each filing's own XBRL (lib/market/lateFilings.js).
+  if (cf) {
+    try {
+      const late = await lateFilingFacts(sec, listing.cik, sub, cf);
+      if (late.add.length) {
+        cf = mergeCompanyFacts(cf, late.add);
+        log(`${listing.ticker}: ${late.read.length} filing(s) missing from SEC company facts read from the filing itself (${late.read.join(", ")})`);
+      }
+    } catch (err) {
+      recordError("late filings", listing.ticker, err);
+    }
+    // Figures tagged only with the company's own tags (pipeline/extension-tags.json).
+    const ext = EXTENSION_TAGS[String(listing.cik)];
+    if (ext) {
+      try {
+        const add = await extensionFacts(sec, listing.cik, sub, ext);
+        if (add.length) cf = mergeCompanyFacts(cf, add);
+      } catch (err) {
+        recordError("extension tags", listing.ticker, err);
+      }
+    }
+  }
   let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
   // Combine with predecessor companies' history (e.g. a new holding company).
@@ -206,6 +300,9 @@ async function processCompany(sec, listing, getFacts) {
       extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled });
     }
   }
+
+  await debtFromLatestFiling(sec, listing, sub, extracted);
+  await financeLeasesCheck(sec, listing, sub, extracted);
 
   // No XBRL financial statements at all (royalty trusts, bond-only listings):
   // not an operating company we can value.

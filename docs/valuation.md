@@ -95,22 +95,79 @@ History defaults (no AI; also used when the daily limit is reached):
   industry's median revenue growth by year 5 (latest year, `sector_stats`, sector when the
   industry has fewer than 8 companies; kept between terminal growth and the starting rate;
   halfway to terminal growth when no median exists), then linearly to terminal growth by year 10
-- EBITDA margin, D&A % and CapEx % from the last 12 months; when CapEx is above D&A, the
-  default is halfway between the two
+- EBITDA margin and D&A % from the last 12 months
+- capex (`capexRate`): the average of capex ÷ revenue over the last 3 years up to the latest
+  filing: the last 12 months and the two fiscal years before the latest one's (the last 3
+  fiscal years when the 12 months end at the fiscal year end; fewer when that's all there
+  is; D&A when nothing has it), for years 1–5. Fiscal years alone lag by up to a year:
+  Alphabet spent 33.9% of sales in the 12 months to 2026-09-30, 16.1% averaged over its
+  2023–2025 fiscal years. In a 10-year projection it then eases in a straight line to D&A by
+  year 10 (`capexFade` in `lib/dcf.js`). This replaced (December 2026) the rule that set
+  capex halfway between the last 12 months and D&A for every year, which understated
+  heavy spenders (Alphabet's year-1 cash flow came out at more than twice its actual).
 - tax = income tax ÷ (net income + income tax), 0–35%, else 21%
-- working capital: 10% of each year's extra revenue (`nwcBasis: "growth"`): the stock and
-  unpaid customer bills a growing business must fund. A company that stops growing ties up
-  no more. Until December 2026 this was 1% of *total* revenue every year, which charged a
-  company for growth it wasn't having (Costco: about $3.1B a year against $9.5B of actual
-  free cash flow). Modeling keeps the old basis (`nwcBasis: "revenue"`, the default in
-  `lib/dcf.js`); the Excel export writes the matching formula for each.
+- working capital (`workingCapitalRate`): the company's own history. Non-cash working
+  capital at each 10-K year end = current assets − cash − short-term investments −
+  (current liabilities − debt due within a year − dividends payable)
+  (`workingCapitalHistory`, `lib/market/xbrl.js`, stored by the pipeline in
+  `company_metrics.traits.workingCapital`, no column of its own). Rate = its change over
+  the last 3 to 5 years ÷ the change in revenue over the same years (the yearly ratios
+  averaged with each year weighted by how much revenue moved, so a flat year can't swing
+  it), kept between −10% and +20% of each year's extra revenue (`nwcBasis: "growth"`).
+  10% when there are fewer than 4 year ends with current assets and liabilities (banks,
+  insurers, most REITs) or revenue moved less than 5% over the window. Negative for
+  businesses paid before they pay suppliers (Costco). Shown and editable on the
+  Assumptions tab with the years it came from. Modeling keeps 1% of total revenue
+  (`nwcBasis: "revenue"`, the default in `lib/dcf.js`).
 - WACC from Damodaran's industry data adjusted for the company's debt (see "Discount rates");
   9% only when that isn't available
 - terminal growth 2.5%, never above WACC − 2 points
+- terminal reinvestment (`terminalRoic`): the terminal value is
+  NOPAT(year N) × (1 + g) × (1 − g ÷ ROIC) ÷ (WACC − g): growing g a year takes reinvesting
+  g ÷ ROIC of after-tax operating profit, instead of carrying the last year's capex and
+  working capital forever. ROIC = FinModel's (`company_metrics.roic`: after-tax operating
+  income ÷ (debt + equity − cash and investments)), capped at 25%; the WACC when it isn't
+  available or isn't above g (new investment then earns what it costs, so growth adds no
+  value). Shown and editable on the Assumptions tab.
+- stock-based compensation is a real cost: it is inside the EBITDA margin (an operating
+  expense) and is not added back. The DCF explanation page says so.
+- the growth rule is the same for every company; nothing is tuned for one company.
 
 `lib/dcf.js` projects as many years as there are growth rates (5 or 10; anything else is
-treated as 5, so Modeling is unchanged). The terminal value uses the last year's cash flow
-and is discounted from that year. The Excel export has one column per year.
+treated as 5, so Modeling is unchanged). With `terminalRoic` the terminal value starts from
+the last year's after-tax operating profit as above; without it (Modeling), from the last
+year's cash flow. It is discounted from the last year. The Excel export has one column per
+year, a capex % row with the easing formula, and the return-on-capital input in the
+terminal value formula.
+
+When the DCF base is under half the closing price (`DCF_GAP_RATIO`), the result carries
+`extra.priceGap`, and the page shows right under the range: "This DCF base is X% of the
+closing price. The current price assumes about Y% yearly sales growth for 10 years, with the
+margins, spending and discount rate shown here. Sales grew Z% a year over the last five
+years." Y is the reverse DCF with the DCF's own assumptions (`priceGap`, `compute.js`).
+
+### Debt and leases
+
+Total debt is borrowings plus finance leases. Operating lease liabilities are never debt:
+their rent is an operating expense, so it is already inside EBITDA, operating cash flow and
+the DCF's free cash flow; counting the lease liability as debt too would subtract it twice.
+Finance leases are debt because their cost sits below EBITDA (depreciation and interest) and
+their repayments are financing cash flows, so free cash flow never pays for them.
+
+No `DEBT_OPTIONS` tag includes operating leases, and none of the 33 test companies had them
+in debt (December 2026). Finance leases were mixed: counted for the companies whose debt
+lines include them (`LongTermDebtAndCapitalLeaseObligations…`: Home Depot, Honeywell,
+Caterpillar, Chevron, Coca-Cola, Union Pacific, Verizon, ExxonMobil, JPMorgan; Duke inside
+its long-term debt lines) and left out for those that keep them under other liabilities:
+Microsoft $71.0B (data-center leases, against $35.5B of borrowings), Oracle $10.5B, Walmart
+$6.8B, Alphabet $3.7B, Apple $1.5B, McDonald's $2.4B (10-K), Costco $1.4B (10-K), NextEra
+$1.1B (10-K), CoreWeave $0.65B, Realty Income $0.17B, Rivian $0.10B. `withFinanceLeases`
+(`lib/market/xbrl.js`) now adds the reported finance lease liability when the chosen debt
+lines have no lease tag and no lease-inclusive debt line is reported; the pipeline then
+reads the latest 10-K's own statement of where the liability sits
+(`FinanceLeaseLiability…StatementOfFinancialPositionExtensibleList`) and takes it back out
+when that names a debt line (Duke). The second-source check compares borrowings alone when
+financials.dev leaves the leases out (`traits.financeLeases`).
 
 Low / high = the 25th / 75th percentile of all 25 prices in the 5×5 sensitivity grid
 (WACC ±2 points, terminal growth ±1 point; `gridRange`); the lowest and highest cells are
@@ -161,7 +218,8 @@ rate and its explanation and is asked to start from it.
 
 ## Reverse DCF
 
-Bisection on a constant 5-year growth rate g in [−50%, 100%] until the DCF price equals the
+Bisection on a constant growth rate g held for 10 years (`REVERSE_YEARS`; 5 until December
+2026) in [−50%, 100%] until the DCF price equals the
 current price (100 iterations, tolerance 1e-6 × price). If the price is outside what the
 limits can reach, the result says "more than" / "less than" the limit. Skipped when the
 steady-state free cash flow margin is not positive, because then growth doesn't raise value.

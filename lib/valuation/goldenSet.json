@@ -21,7 +21,7 @@
     "capex": 6435000000,
     "cash": 20207000000,
     "short_term_investments": 1094000000,
-    "total_debt": 6162000000,
+    "total_debt": 7575000000,
     "dividends_paid": 2458000000,
     "dividends_per_share": 5.54
    },
@@ -31,6 +31,9 @@
     "classes": [
      443129349
     ]
+   },
+   "notes": {
+    "total_debt": "Borrowings $6,162M. Plus finance lease liability $1,413M (10-K, outside the debt lines; FinModel counts finance leases as debt)."
    }
   },
   {
@@ -51,7 +54,7 @@
     "capex": 26642000000,
     "cash": 10727000000,
     "short_term_investments": null,
-    "total_debt": 44762000000,
+    "total_debt": 51523000000,
     "dividends_paid": 7507000000,
     "dividends_per_share": 0.94
    },
@@ -61,6 +64,9 @@
     "classes": [
      7972402501
     ]
+   },
+   "notes": {
+    "total_debt": "Borrowings $44,762M. Plus finance lease liability $6,761M (10-K, outside the debt lines; FinModel counts finance leases as debt)."
    }
   },
   {
@@ -114,7 +120,7 @@
     "capex": 9041000000,
     "cash": 36305000000,
     "short_term_investments": 20417000000,
-    "total_debt": 80111000000,
+    "total_debt": 81567000000,
     "dividends_paid": 15721000000,
     "dividends_per_share": 1.06
    },
@@ -124,6 +130,9 @@
     "classes": [
      14532182000
     ]
+   },
+   "notes": {
+    "total_debt": "Borrowings $80,111M. Plus finance lease liability $1,456M (10-K, outside the debt lines; FinModel counts finance leases as debt)."
    }
   },
   {
@@ -174,7 +183,7 @@
     "capex": 55663000000,
     "cash": 31289000000,
     "short_term_investments": 605000000,
-    "total_debt": 129541000000,
+    "total_debt": 137242000000,
     "dividends_paid": 5787000000,
     "dividends_per_share": 2
    },
@@ -184,6 +193,9 @@
     "classes": [
      2880471000
     ]
+   },
+   "notes": {
+    "total_debt": "Borrowings $129,541M. Plus finance lease liability $7,701M (10-K, outside the debt lines; FinModel counts finance leases as debt)."
    }
   },
   {
@@ -204,7 +216,7 @@
     "capex": 91447000000,
     "cash": 30708000000,
     "short_term_investments": 96135000000,
-    "total_debt": 48543000000,
+    "total_debt": 51043000000,
     "dividends_paid": 10049000000,
     "dividends_per_share": 0.83
    },
@@ -219,7 +231,7 @@
     "note": "Cover page in millions: Class A 5,822M, Class B 837M, Class C 5,438M. Read from the 10-K cover text (the XBRL cover facts are per class, with dimensions)."
    },
    "notes": {
-    "total_debt": "Long-term debt $46,547M + current portion $1,996M; commercial paper $0. The LongTermDebt element ($49,085M) is larger than the balance-sheet lines."
+    "total_debt": "Long-term debt $46,547M + current portion $1,996M; commercial paper $0. The LongTermDebt element ($49,085M) is larger than the balance-sheet lines. Plus finance lease liability $2,500M (10-K, outside the debt lines; FinModel counts finance leases as debt)."
    }
   },
   {
@@ -447,10 +459,10 @@
     "operating_income": 8280000000,
     "net_income": 6835000000,
     "operating_cash_flow": 12485000000,
-    "capex": null,
+    "capex": 24606000000,
     "cash": 2812000000,
     "short_term_investments": null,
-    "total_debt": 95619000000,
+    "total_debt": 96762000000,
     "dividends_paid": 4680000000,
     "dividends_per_share": 2.27
    },
@@ -463,7 +475,8 @@
    },
    "notes": {
     "revenue": "Total operating revenues (RegulatedAndUnregulatedOperatingRevenue); RevenueFromContractWithCustomer ($25,800M) leaves out non-contract revenue.",
-    "total_debt": "Commercial paper $1,955M + other short-term debt $608M + current maturities $3,500M + long-term debt $89,556M."
+    "total_debt": "Commercial paper $1,955M + other short-term debt $608M + current maturities $3,500M + long-term debt $89,556M. Plus finance lease liability $1,143M (10-K, outside the debt lines; FinModel counts finance leases as debt).",
+    "capex": "Capital expenditures, independent power and other investments and nuclear fuel purchases (nee: extension tag, cash flow statement total; FPL $8,935M + NEER $15,669M in the segment note)."
    }
   },
   {
@@ -496,7 +509,8 @@
     ]
    },
    "notes": {
-    "revenue": "Total operating revenues (RegulatedAndUnregulatedOperatingRevenue); contract revenue alone is $31,741M."
+    "revenue": "Total operating revenues (RegulatedAndUnregulatedOperatingRevenue); contract revenue alone is $31,741M.",
+    "total_debt": "Long-term debt $80,108M + current maturities $7,104M + short-term borrowings $2,624M = $89,836M (DebtAndCapitalLeaseObligations). Its finance leases ($576M) are inside the long-term debt lines (10-K: FinanceLeaseLiabilityStatementOfFinancialPositionExtensibleList = LongTermDebtCurrent, LongTermDebtNoncurrent)."
    }
   },
   {
@@ -514,10 +528,10 @@
     "operating_income": null,
     "net_income": 1058590000,
     "operating_cash_flow": 3994754000,
-    "capex": null,
+    "capex": 4779673000,
     "cash": 434842000,
     "short_term_investments": null,
-    "total_debt": 28794737000,
+    "total_debt": 28916171000,
     "dividends_paid": 2920895000,
     "dividends_per_share": 3.217
    },
@@ -529,7 +543,8 @@
     ]
    },
    "notes": {
-    "total_debt": "Revolving credit facilities and commercial paper $2,023,414K + term loans $1,701,615K + mortgages $37,761K + notes $25,031,947K (balance sheet, in thousands)."
+    "total_debt": "Revolving credit facilities and commercial paper $2,023,414K + term loans $1,701,615K + mortgages $37,761K + notes $25,031,947K (balance sheet, in thousands). Plus finance lease liability $121.434M (10-K, outside the debt lines; FinModel counts finance leases as debt).",
+    "capex": "Acquisitions of real estate $4,647,873K + improvements to real estate $131,800K (cash flow statement). Loans receivable ($1,613,276K) aren't capex."
    },
    "knownGaps": {
     "total_debt": {
@@ -553,7 +568,7 @@
     "operating_income": 4357864000,
     "net_income": 3328231000,
     "operating_cash_flow": 5008434000,
-    "capex": null,
+    "capex": 5143984000,
     "cash": 1145647000,
     "short_term_investments": null,
     "total_debt": 35037073000,
@@ -566,6 +581,9 @@
     "classes": [
      929559000
     ]
+   },
+   "notes": {
+    "capex": "Development $2,781,260K + real estate acquisitions $1,800,527K + leasing costs and tenant improvements $562,197K (cash flow statement)."
    }
   },
   {
@@ -858,7 +876,7 @@
     "capex": 1710000000,
     "cash": 3579000000,
     "short_term_investments": 2503000000,
-    "total_debt": 4440000000,
+    "total_debt": 4534000000,
     "dividends_paid": null,
     "dividends_per_share": null
    },
@@ -870,6 +888,9 @@
      3912500
     ],
     "note": "Class A 1,237,077,289 + Class B 3,912,500. Read from the 10-K cover text (the XBRL cover facts are per class, with dimensions)."
+   },
+   "notes": {
+    "total_debt": "Borrowings $4,440M. Plus finance lease liability $94M (10-K, outside the debt lines; FinModel counts finance leases as debt)."
    }
   },
   {
@@ -890,7 +911,7 @@
     "capex": 3365000000,
     "cash": 774000000,
     "short_term_investments": null,
-    "total_debt": 40698000000,
+    "total_debt": 43050000000,
     "dividends_paid": 5115000000,
     "dividends_per_share": 7.17
    },
@@ -902,7 +923,7 @@
     ]
    },
    "notes": {
-    "total_debt": "Current maturities $725M + long-term debt $39,973M (commercial paper of $798M is classified within long-term debt)."
+    "total_debt": "Current maturities $725M + long-term debt $39,973M (commercial paper of $798M is classified within long-term debt). Plus finance lease liability $2,352M (10-K, outside the debt lines; FinModel counts finance leases as debt)."
    }
   },
   {
@@ -923,7 +944,7 @@
     "capex": 10309000000,
     "cash": 3127000000,
     "short_term_investments": 34000000,
-    "total_debt": 21373000000,
+    "total_debt": 21627000000,
     "dividends_paid": null,
     "dividends_per_share": 0
    },
@@ -938,7 +959,8 @@
     "note": "Class A 419,028,081 + Class B 106,660,052 + Class C 0. Read from the 10-K cover text (the XBRL cover facts are per class, with dimensions)."
    },
    "notes": {
-    "dividends_per_share": "No dividends."
+    "dividends_per_share": "No dividends.",
+    "total_debt": "Borrowings $21,373M. Plus finance lease liability $254M (10-K, outside the debt lines; FinModel counts finance leases as debt)."
    }
   },
   {
