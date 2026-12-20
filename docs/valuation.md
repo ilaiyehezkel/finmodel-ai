@@ -96,8 +96,12 @@ History defaults (no AI; also used when the daily limit is reached):
   year against the one before (10-K); 5% only when neither exists. Kept between −10% and
   30%. Growth then moves in equal steps to the industry's median revenue growth by year 5
   (latest year, `sector_stats`, sector when the industry is small; halfway to terminal
-  growth when no median exists). The median can be above or below the start: Honeywell
-  (3.9%) rises toward its industry's 15.4%, UnitedHealth (3.3%) toward 12.2%. A 10-year
+  growth when no median exists). The median only pulls growth down, never above the
+  company's own start (`target = min(median, start)`, December 2026): when the median is
+  higher, growth stays at the start through year 5. Honeywell (3.9%) and UnitedHealth
+  (3.3%) stay at their own rate instead of rising toward 15.4% (Aerospace & Defense) and
+  12.2% (Managed Health Care). The industry medians are latest-fiscal-year growth across
+  every listed company in the industry, small ones included. A 10-year
   projection then eases to terminal growth by year 10; a 5-year one hands over to terminal
   growth after year 5. The old rule started from the 5-year CAGR, so UnitedHealth was
   modelled at 11.7% while its last 12 months grew 3.3%. The Assumptions tab shows the
@@ -309,8 +313,12 @@ Forward P/E and cycle-average P/E peer multiples):
   far above them is caught (Honeywell).
 - found among the 33 test companies and MA's peers: FIS (net income $3.46B, operating
   earnings $1.28B: a gain on its Worldpay stake; P/E 3.6 → 9.7), Alphabet ($235.7B vs
-  $126.1B: gains on equity investments), Honeywell ($7.05B vs $3.45B). The P/E page names
-  the figure used and why. Peers' income tax and interest expense come from their TTM
+  $126.1B: gains on equity investments), Honeywell ($7.05B vs $3.45B). Every place that
+  shows the adjusted figure says so in plain words with the source (`oneTimeHeadline`,
+  `oneTimeNote`, `wording.js`): "Earnings exclude a one-time gain of $2.18B", on the P/E
+  method's earnings row and "This company's P/E" row, the Valuation page's P/E tile, the
+  cycle-average P/E's trailing P/E row, and the peer list ("1 of these companies' P/E
+  uses earnings without a one-time item: FIS (…)"; `oneTime` on each peer member). Peers' income tax and interest expense come from their TTM
   `financials` rows (`coreRows`, `data.js`), read only for the 20 peers that are priced.
 
 The warnings below (on the result page) still compare net income with operating income

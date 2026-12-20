@@ -17,6 +17,8 @@ export default function PeerStrip({ ticker, benchmark }) {
   const [open, setOpen] = useState(false);
   if (!benchmark) return null;
   const peers = benchmark.peers || [];
+  // P/E peers whose earnings had one-time items taken out (lib/market/coreEarnings.js).
+  const adjusted = benchmark.metric === "pe" ? peers.filter((p) => typeof p.oneTime === "number" && p.ticker !== ticker) : [];
   return (
     <section className="peers">
       <div className="ledger-head">
@@ -29,6 +31,11 @@ export default function PeerStrip({ ticker, benchmark }) {
         <div><dt>Middle</dt><dd className="num">{multiple(benchmark.median)}</dd></div>
         <div><dt>High</dt><dd className="num">{multiple(benchmark.p75)}</dd></div>
       </dl>
+      {adjusted.length > 0 && (
+        <p className="muted peers-onetime">
+          {adjusted.length === 1 ? "1 of these companies' P/E uses" : `${adjusted.length} of these companies' P/Es use`} earnings without a one-time item, the same rule as this company&apos;s: {adjusted.map((p) => `${p.ticker} (earnings exclude a one-time ${p.oneTime >= 0 ? "gain" : "charge"} of ${money(Math.abs(p.oneTime))})`).join(", ")}. Source: their 10-K and 10-Q filings with the SEC.
+        </p>
+      )}
       {peers.length > 0 && (
         <>
           <ul className="peers-strip" aria-label="Some of the similar companies, largest by revenue first">
