@@ -22,7 +22,7 @@ import {
   shareCountMismatch, loadShareAdjustments, MAX_MARKET_CAP_TO_FLOAT, incorporatedOutsideUS, symbolCandidates,
 } from "../lib/market/shareClasses.js";
 import { createFinnhubClient } from "../lib/market/finnhub.js";
-import { parseTickersExchange, pickListings, classifySubmission, recentFilings, hasFinancialStatements } from "../lib/market/universe.js";
+import { parseTickersExchange, pickListings, classifySubmission, recentFilings, hasFinancialStatements, BDC_GROUP } from "../lib/market/universe.js";
 import { extractFinancials, latestPublicFloat } from "../lib/market/xbrl.js";
 import { fundamentalMetrics, priceMetrics } from "../lib/market/metrics.js";
 import { computeGroupStats, loadSectorOverrides, applySectorOverride } from "../lib/market/sectors.js";
@@ -33,6 +33,7 @@ import { estimateStorage } from "../lib/market/estimate.js";
 import { readFileSync } from "node:fs";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
 import { reportedFfo } from "../lib/market/ffo.js";
+import { supplementalPeriods, withSupplementalShares } from "../lib/market/supplementalDividends.js";
 import { methodFit } from "../lib/valuation/fit.js";
 import { moatExtras, fyRowsFromPeriods } from "../lib/valuation/moat.js";
 import { EXTRAS_KEY, computeNumbers, saveNumbers } from "../lib/valuation/moatStore.js";
@@ -359,6 +360,18 @@ async function processCompany(sec, listing, getFacts) {
 
   await debtFromLatestFiling(sec, listing, sub, extracted);
   await financeLeasesCheck(sec, listing, sub, extracted);
+
+  // A business development company's supplemental and special dividends,
+  // when its latest 10-K and 10-Q separate them from the regular dividend
+  // (lib/market/supplementalDividends.js): the dividend rules judge the
+  // regular part against net investment income.
+  if (cls.industry === BDC_GROUP.industry && Array.isArray(extracted.profitInputs)) {
+    try {
+      extracted.profitInputs = withSupplementalShares(extracted.profitInputs, await supplementalPeriods(sec, listing.cik, sub));
+    } catch (err) {
+      recordError("supplemental dividends", listing.ticker, err);
+    }
+  }
 
   // No XBRL financial statements at all (royalty trusts, bond-only listings):
   // not an operating company we can value.

@@ -448,6 +448,13 @@ total debt, with the same check) and NextEra's capex line
 (`nee:CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases`, read from the
 latest 10-K's three years and the latest 10-Q, `lib/market/extensionFacts.js`).
 
+Two more figures are read from the filings' own XBRL rather than company facts, for one
+industry each: a REIT's reported funds from operations (latest 10-K, `lib/market/ffo.js`)
+and a business development company's split of dividends into regular and supplemental or
+special (latest 10-K and the 10-Q after it, `lib/market/supplementalDividends.js`; two
+extra SEC requests per BDC). Both are kept on `traits.profitInputs`; see "Which profit" in
+`docs/valuation.md`.
+
 Finance leases are added to debt when the company keeps them outside its debt lines; see
 "Debt and leases" in `docs/valuation.md`.
 

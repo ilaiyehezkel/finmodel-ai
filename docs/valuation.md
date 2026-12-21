@@ -555,10 +555,39 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
     gains or impairments is flipped back (`xbrl.js` `alignSigns`; Camden's 2026 10-Qs).
     A REIT whose 3-year D&A is under 5% of its dividends owns little property (mortgage
     REITs, VICI's leases): its FFO is its net income, and it's described as net income.
-    FFO isn't checked against cash flow: a gain tagged only with the company's own tags
-    stays in it (Americold's third quarter of 2026).
+    **Backstop**: when FFO is more than 1.5 times operating cash flow over the last 12
+    months or over the last three fiscal years (or FFO is positive and operating cash
+    flow isn't), FFO isn't trusted: both checks (12 months and 3 years) use **operating
+    cash flow** instead (`traits.js` `ffoAboveCashFlow`, `FFO_MAX_CASH_MULTIPLE`). A gain
+    tagged only with the company's own tags stays in FFO (Americold's $683M in the third
+    quarter of 2026: $1.08B of FFO against $354.5M of cash flow); income booked before
+    the cash arrives does too (Safehold, Medical Properties Trust), and cash flow is the
+    conservative figure for those. The reason says "Its dividends are compared with
+    operating cash flow (the cash its business brought in), used instead of funds from
+    operations because its funds from operations is more than 1.5 times that cash, which
+    can mean a one-time gain is included", and every result gets the note
+    `ffo_above_cash_flow` (below). A mortgage originator's operating cash flow includes
+    the loans it makes to sell (Rithm, Redwood Trust), so it can be negative; the rule
+    still applies.
   - **Business development companies** → **net investment income** (`NetInvestmentIncome`,
     else `InvestmentIncomeOperatingAfterExpenseAndTax`), which they pay dividends from.
+    **Supplemental and special dividends** (paid from gains or income above the regular
+    rate, on top of the regular dividend: Main Street Capital's $0.30 a quarter) are
+    treated like special dividends: only the regular dividend is compared with net
+    investment income, in the 12-month and the 3-year check, and the DDM starts from the
+    regular dividend per share. The split comes from the latest 10-K's and 10-Q's own
+    XBRL (`lib/market/supplementalDividends.js`): dividend facts on a member named
+    supplemental, special or spillover (`DividendsAxis`, the distribution-type axis), or
+    on a company tag with that in its name, for a period of at least 80 days, not declared
+    after the period. A year's share is its supplemental ÷ total; the 12 months are the
+    latest fiscal year + the year to date − the same part of the year before, all three
+    split. A period the filings don't split is judged whole (nothing is assumed), and
+    companies that describe supplementals only in the text aren't split. The reason
+    says what was left out: "Over the last 12 months it also paid $110.9M in supplemental
+    or special dividends on top of its regular $286.3M. They come from gains on its
+    investments or income above the regular rate and change from year to year, so they're
+    treated like special dividends: only the regular dividend is compared with net
+    investment income and used as the starting dividend."
   - Everyone else → net income.
 
   The REIT and BDC figures come from the pipeline (`traits.profitInputs`, with a `ttm`
@@ -1064,6 +1093,7 @@ code, a severity and the methods it applies to:
 | `debt_missing` | No debt on the latest balance sheet: hide when the last 10-K showed debt, note otherwise; dropped when financials.dev covers the same date | hide / note |
 | `cash_negative`, `debt_negative`, `capex_negative`, `da_negative`, `dividend_negative`, `shares_not_positive`, `revenue_missing`, `cash_missing`, `shares_missing` | Impossible or missing inputs | hide |
 | `capex_missing` | No capital spending for the last 12 months (DCF and reverse DCF), unless a spin-off's recast figures give it for the latest year-to-date | hide |
+| `ffo_above_cash_flow` | A REIT's funds from operations more than 1.5 times its operating cash flow over the last 12 months or three years (`traits.ffoAboveCashFlow`): "Check this result: this company's reported profits are far above the cash its business brought in, which can mean a one-time gain is included.", with both figures; the dividend checks use operating cash flow | note (every method) |
 | `spin_off_not_recast` | A large business spun off or sold in the last 3 years (sales restated 20%+ lower, discontinued operations reported) and no recast figures for the years before: "Check this result: this company recently split off a large business, so its past figures may not compare.", with the restating filing and the sales before and after | note (every method) |
 | (EV/EBITDA, EV/Sales) | The middle peer multiple values the business below its net debt: the method is unavailable with that reason, never a $0 value | — |
 | `equity_not_positive` | Book value zero or negative (price-to-book methods) | hide |
