@@ -8,7 +8,7 @@ stale-data rules in `staleness.js`). Keep this file in sync with the code.
 
 A company is included when all of these hold:
 
-- Listed on the **NYSE or Nasdaq** in the SEC's `company_tickers_exchange.json`
+- Listed on the **NYSE, Nasdaq or Texas Stock Exchange (TXSE)** in the SEC's `company_tickers_exchange.json`
   (OTC and other venues are excluded). One row per company: the first plain
   ticker (letters only) is the primary one, else the first share-class ticker
   (e.g. `BRK-B`). Companies with **only preferred shares listed** (tickers
@@ -51,14 +51,26 @@ companies, because debt and cash are part of their operating business.
   December 31), neither of which is a year or quarter. For additive figures the two are
   added into one period when they come from the same filing, the second starts the day
   after the first ends, neither is a 3-, 6-, 9- or 12-month period itself, together they
-  span one, and the filing doesn't give that period directly (`combinedStubs` in
-  `xbrl.js`). The value is marked derived ("predecessor + successor periods (…)") and
+  span one, the filing doesn't give that period directly, and **the filing itself labels
+  the first piece predecessor and the second successor** (`predecessorPeriods.js`: each
+  word within 400 characters of that piece's date in the filing's text; `combinedStubs` in
+  `xbrl.js`). Dates alone never combine: Oramed's 2021 change of fiscal year end looks the
+  same. If the filing can't be read, the stored figures stay. The value is marked derived ("predecessor + successor periods (…)") and
   the company page says which year adds two periods. Per-share figures and share
   counts aren't combined (the share bases differ), so that year has no EPS.
 - **Restatements:** when a period is reported more than once, the most
   recently filed value is used.
 - **Tags:** each item has an ordered list of XBRL tags (`concepts.js`). For
-  each period the first tag with a value is used, and stored with the value.
+  each period the first tag with a value is used, and stored with the value. For
+  revenue, a zero never beats another revenue tag's figure for the same period
+  (Flowserve tags `Revenues` as $0 beside $4.7B of contract revenue).
+- **Partnership distributions** (`distributions.js`): a partnership (named as one, with
+  partners' capital in its accounts) pays distributions, not dividends. Its total is the
+  cash paid to limited partners, else the cash flow statement's distribution line when
+  another figure for the year agrees within 10%, else the statement of partners' capital
+  less payments to preferred and minority owners. It's checked against distributions per
+  unit × units; when the two are far apart the wrong one is dropped, and with no total,
+  per unit × units stands in.
 - **Missing stays missing:** nothing is estimated. A value is only calculated
   from other reported values with the formulas below, and is then marked as
   derived (the `derived` column says how).
@@ -449,7 +461,8 @@ total debt, with the same check) and NextEra's capex line
 latest 10-K's three years and the latest 10-Q, `lib/market/extensionFacts.js`).
 
 Two more figures are read from the filings' own XBRL rather than company facts, for one
-industry each: a REIT's reported funds from operations (latest 10-K, `lib/market/ffo.js`)
+industry each: a REIT's reported funds from operations and its gains on property sales
+under its own tags (latest 10-K and 10-Q, `lib/market/ffo.js`)
 and a business development company's split of dividends into regular and supplemental or
 special (latest 10-K and the 10-Q after it, `lib/market/supplementalDividends.js`; two
 extra SEC requests per BDC). Both are kept on `traits.profitInputs`; see "Which profit" in

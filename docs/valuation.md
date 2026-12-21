@@ -548,7 +548,11 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
     D&A is the usual figure, else the one hotel REITs tag as an operating cost
     (`CostOfGoodsAndServicesSoldDepreciationAndAmortization`). Gains: the first of
     `GainsLossesOnSalesOfInvestmentRealEstate`, `GainLossOnSaleOfProperties`, … reported
-    (`concepts.js` `PROPERTY_SALE_GAINS`). Impairments: `ImpairmentOfRealEstate`, else
+    (`concepts.js` `PROPERTY_SALE_GAINS`), else the REIT's own tag read from its latest 10-K
+    and 10-Q (`ffo.js` `reitOwnFacts`; Prologis, whose standard tag stops in 2017). One line
+    for gains less impairments replaces both (`GAINS_NET_OF_IMPAIRMENTS`); gains on a change
+    of control are added (`CONTROL_GAINS`). Over 12 months a missing piece counts as zero.
+    Development gains stay in, as Nareit has it. Impairments: `ImpairmentOfRealEstate`, else
     long-lived asset impairments, else the Schedule III write-downs, else
     `AssetImpairmentCharges` less any goodwill impairment (`REAL_ESTATE_IMPAIRMENTS`).
     A filing whose comparatives are the exact negatives of earlier filings' figures for
@@ -597,6 +601,15 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
     treated like special dividends: only the regular dividend is compared with net
     investment income and used as the starting dividend."
   - Everyone else → net income.
+  - **Pipelines and midstream** (`lib/valuation/midstream.js`: SIC 4600-4699 and 4922, less
+    HF Sinclair, plus a short list filed under other codes, such as ONEOK and Cheniere) →
+    net income **and operating cash flow minus capital spending** (`traits.js`
+    `midstreamCash`), because depreciation on long-lived pipelines makes net income
+    understate the cash available. Over the last 12 months: neither covers the dividends →
+    DDM Doesn't fit; the cash covers them but net income doesn't → **Use with caution, never
+    higher**. A Best fit (DDM or Total Payout) needs both to cover them, over the 12 months
+    and the three years; otherwise caution. The reason gives both comparisons. Where cash
+    flow or capital spending isn't reported (Antero Midstream), net income alone is used.
 
   The REIT and BDC figures come from the pipeline (`traits.profitInputs`, with a `ttm`
   row for the 12 months); until a company is refreshed with them neither check is made

@@ -32,9 +32,10 @@ import { createStore } from "../lib/market/store.js";
 import { estimateStorage } from "../lib/market/estimate.js";
 import { readFileSync } from "node:fs";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
-import { reportedFfo } from "../lib/market/ffo.js";
+import { reitOwnFacts } from "../lib/market/ffo.js";
 import { supplementalPeriods, withSupplementalShares } from "../lib/market/supplementalDividends.js";
 import { MORTGAGE_REITS } from "../lib/valuation/mortgageReits.js";
+import { isMidstream } from "../lib/valuation/midstream.js";
 import { methodFit } from "../lib/valuation/fit.js";
 import { moatExtras, fyRowsFromPeriods } from "../lib/valuation/moat.js";
 import { EXTRAS_KEY, computeNumbers, saveNumbers } from "../lib/valuation/moatStore.js";
@@ -46,6 +47,7 @@ import { loadRecasts, applyRecast, recastYtd } from "../lib/market/recasts.js";
 import { detectSpinOff } from "../lib/market/spinoffs.js";
 import { bankOfCanadaRates, toUsd, currencyName } from "../lib/market/currency.js";
 import { RateLimiter, limitedGet } from "../lib/market/http.js";
+import { withPredecessorPairs } from "../lib/market/predecessorPeriods.js";
 import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings, olderPagesToCheck, pickVerifiedPredecessor } from "../lib/market/successors.js";
 
 // Manual predecessor links (always used; automatic detection fills the gaps).
@@ -106,7 +108,7 @@ function clients({ needStore = true, needFinnhub = true } = {}) {
 
 // ── Companies: classify, extract, derive ─────────────────────────
 
-function fundamentalsFrom(extracted, isFinancial, industry = null, cik = null) {
+function fundamentalsFrom(extracted, isFinancial, industry = null, cik = null, sic = null) {
   const fys = extracted.periods.filter((p) => p.type === "FY");
   const shares = extracted.sharesOutstanding;
   return {
@@ -119,14 +121,14 @@ function fundamentalsFrom(extracted, isFinancial, industry = null, cik = null) {
     }),
     shares_outstanding: shares?.value ?? null,
     shares_as_of: shares?.asOf ?? null,
-    ...fitFields(extracted, isFinancial, industry, cik),
+    ...fitFields(extracted, isFinancial, industry, cik, sic),
   };
 }
 
 // Traits and method fit labels (fixed rules, lib/valuation/fit.js), plus
 // payout ratio, dividend growth and 10 years of dividend history.
-function fitFields(extracted, isFinancial, industry = null, cik = null) {
-  const traits = companyTraits({ ...rowsFromPeriods(extracted.periods), isFinancial, industry, profitInputs: extracted.profitInputs ?? null, mortgageReit: MORTGAGE_REITS.has(Number(cik)) });
+function fitFields(extracted, isFinancial, industry = null, cik = null, sic = null) {
+  const traits = companyTraits({ ...rowsFromPeriods(extracted.periods), isFinancial, industry, profitInputs: extracted.profitInputs ?? null, mortgageReit: MORTGAGE_REITS.has(Number(cik)), midstream: isMidstream({ cik, sic }) });
   // Fiscal year-end non-cash working capital and sales, for the DCF's
   // working capital assumption (lib/valuation/assumptions.js). Kept with
   // the traits: it needs no column of its own.
@@ -300,14 +302,14 @@ async function processCompany(sec, listing, getFacts) {
       }
     }
   }
-  // A REIT's funds from operations, when its latest 10-K tags it with its
-  // own tags (lib/market/ffo.js).
+  // A REIT's funds from operations and property gains, when its latest 10-K
+  // or 10-Q tags them with its own tags (lib/market/ffo.js).
   if (cf && cls.industry === "REITs") {
     try {
-      const add = await reportedFfo(sec, listing.cik, sub);
+      const add = await reitOwnFacts(sec, listing.cik, sub);
       if (add.length) cf = mergeCompanyFacts(cf, add);
     } catch (err) {
-      recordError("reported FFO", listing.ticker, err);
+      recordError("REIT own tags", listing.ticker, err);
     }
   }
   // Filings in another currency (Enbridge, Imperial Oil: Canadian dollars),
@@ -327,6 +329,14 @@ async function processCompany(sec, listing, getFacts) {
     recastInfo = { accn: entry.accn, form: entry.form || "8-K", filed: entry.filed, newBasisFrom: entry.newBasisFrom, event: entry.event ?? null, ytd: recastYtd(cf, entry) };
     log(`${listing.ticker}: recast figures from ${entry.form || "8-K"} ${entry.accn} (pipeline/recasts.json)`);
   }
+  // A year split into a predecessor's and a successor's part is added
+  // together only when the filing labels the two that way.
+  const checkSplitYears = async (facts, ciks) => {
+    const r = await withPredecessorPairs(sec, ciks, facts, { sub });
+    if (r.rejected.length) log(`${listing.ticker}: not combined, the filing doesn't label them predecessor and successor: ${r.rejected.map((p) => `${p.start} to ${p.cut} and ${p.next} to ${p.end} (${p.accn})`).join("; ")}`);
+    return r.cf;
+  };
+  if (cf) cf = await checkSplitYears(cf, [listing.cik]);
   let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
   // Combine with predecessor companies' history (e.g. a new holding company).
@@ -354,7 +364,7 @@ async function processCompany(sec, listing, getFacts) {
     preds.ciks = predFacts.map((p) => p.cik);
     if (!preds.ciks.length) preds.source = null;
     if (predFacts.length) {
-      cf = mergeCompanyFacts(cf || { cik: listing.cik, facts: {} }, predFacts);
+      cf = await checkSplitYears(mergeCompanyFacts(cf || { cik: listing.cik, facts: {} }, predFacts), [listing.cik, ...preds.ciks]);
       extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled });
     }
   }
@@ -686,7 +696,7 @@ async function runSample() {
   for (const t of wanted) {
     if (byTicker.has(t)) { chosen.push(byTicker.get(t)); continue; }
     const raw = rows.find((r) => r.ticker === t);
-    notListed.push({ ticker: t, reason: raw ? `listed on ${raw.exchange || "no exchange"}, not NYSE/Nasdaq (or not its primary ticker)` : "not in the SEC ticker list" });
+    notListed.push({ ticker: t, reason: raw ? `listed on ${raw.exchange || "no exchange"}, not NYSE/Nasdaq/TXSE (or not its primary ticker)` : "not in the SEC ticker list" });
   }
 
   const { included, excluded } = await refreshCompanies({ sec, store }, chosen, (cik) => sec.companyFacts(cik), "sample");
@@ -794,7 +804,7 @@ async function runWeekly() {
   try {
     const listings = [...pickListings(parseTickersExchange(await sec.tickersExchange())).values()];
     const limited = opts.limit ? listings.slice(0, Number(opts.limit)) : listings;
-    log(`Weekly run: ${limited.length} NYSE/Nasdaq listings. Downloading SEC bulk companyfacts…`);
+    log(`Weekly run: ${limited.length} NYSE/Nasdaq/TXSE listings. Downloading SEC bulk companyfacts…`);
     await downloadBulkCompanyFacts(sec, zip);
     log("Download complete.");
 
@@ -836,7 +846,7 @@ async function runPredecessorScan() {
     const only = new Set(opts.ciks.split(",").map(Number));
     list = list.filter((l) => only.has(l.cik));
   }
-  log(`Scanning ${list.length} NYSE/Nasdaq listings for successor filings…`);
+  log(`Scanning ${list.length} NYSE/Nasdaq/TXSE listings for successor filings…`);
   let included = 0;
   const results = [];
   let i = 0;
