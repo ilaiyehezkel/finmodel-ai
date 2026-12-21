@@ -534,30 +534,41 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
   value with the share paid no more than 25 points above it (TFS Financial: $1.17 a share
   against $0.36 of profit per share; $61.7M paid against $100.7M of profit; 18% public).
   The reason gives the figures.
-  **Which profit** (`traits.js` `profitMeasureFor`, `dividendsVsProfit3`):
+  **Which profit**, for this check and for the payout ratio above (dividends ÷ profit over
+  the last 12 months, "paying out more than it earns", the 25% and 30% payout limits)
+  alike (`traits.js` `profitMeasureFor`, `dividendsVsProfit3`, `ttmProfit`):
   - **REITs** (industry REITs: SIC 6798, plus REITs with another SIC code listed in
-    `pipeline/sector-overrides.json`) → **funds from operations**: net income +
-    depreciation and amortization − gains (losses) on property sales, year by year. A
-    REIT's net income is cut by depreciation on buildings that usually hold their value.
+    `pipeline/sector-overrides.json`) → **funds from operations** as Nareit defines it:
+    net income + real estate depreciation and amortization + impairment write-downs of
+    real estate − gains (losses) on property sales, year by year and for the 12 months.
+    A REIT's net income is cut by depreciation on buildings that usually hold their value.
     The company's own FFO is used for a year its latest 10-K tags it (`lib/market/ffo.js`:
     an extension tag named `FundsFromOperations`, for the whole company or its single
     segment; only Farmland Partners does today, the rest give it only in the text).
     D&A is the usual figure, else the one hotel REITs tag as an operating cost
     (`CostOfGoodsAndServicesSoldDepreciationAndAmortization`). Gains: the first of
     `GainsLossesOnSalesOfInvestmentRealEstate`, `GainLossOnSaleOfProperties`, … reported
-    (`concepts.js` `PROPERTY_SALE_GAINS`). Impairments aren't added back. A REIT whose
-    3-year D&A is under 5% of its dividends owns little property (mortgage REITs, VICI's
-    leases): its FFO is its net income, and it's described as net income.
+    (`concepts.js` `PROPERTY_SALE_GAINS`). Impairments: `ImpairmentOfRealEstate`, else
+    long-lived asset impairments, else the Schedule III write-downs, else
+    `AssetImpairmentCharges` less any goodwill impairment (`REAL_ESTATE_IMPAIRMENTS`).
+    A filing whose comparatives are the exact negatives of earlier filings' figures for
+    gains or impairments is flipped back (`xbrl.js` `alignSigns`; Camden's 2026 10-Qs).
+    A REIT whose 3-year D&A is under 5% of its dividends owns little property (mortgage
+    REITs, VICI's leases): its FFO is its net income, and it's described as net income.
+    FFO isn't checked against cash flow: a gain tagged only with the company's own tags
+    stays in it (Americold's third quarter of 2026).
   - **Business development companies** → **net investment income** (`NetInvestmentIncome`,
     else `InvestmentIncomeOperatingAfterExpenseAndTax`), which they pay dividends from.
   - Everyone else → net income.
 
-  The REIT and BDC figures come from the pipeline (`traits.profitInputs`); until a
-  company is refreshed with them the 3-year check isn't made for it. The reason names
-  the measure in plain words: "Its dividends are compared with funds from operations
-  (net income plus depreciation and amortization, minus gains on property sales), the
-  usual profit measure for property companies." A REIT's or BDC's Best fit (DDM, Total
-  Payout) adds the same sentence with the 3-year figures.
+  The REIT and BDC figures come from the pipeline (`traits.profitInputs`, with a `ttm`
+  row for the 12 months); until a company is refreshed with them neither check is made
+  (its payout ratio "can't be measured"). Reasons name the measure in plain words: "Its
+  dividends are compared with funds from operations (net income plus real estate
+  depreciation, amortization and write-downs, minus gains on property sales), the usual
+  profit measure for property companies." A REIT's or BDC's Best fit (DDM, Total Payout)
+  adds the same sentence with the 3-year figures; the DDM's payout line reads "Payout
+  ratio (dividends ÷ funds from operations)".
 - **Total Payout Model**: buybacks not reported, 3-year payout ≤ 0, or unprofitable → Doesn't
   fit; payout over 150% of profit, cyclical, a payout missing in any of the last 5 years, or a
   year in them without figures → caution; steady payouts (variation under 0.35) with consistent profit → Best fit,
