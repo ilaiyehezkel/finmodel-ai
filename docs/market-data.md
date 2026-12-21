@@ -430,7 +430,19 @@ Each value keeps its source filing and tag, like every other figure.
   CommonStockDividendsPerShareCashPaid. Quarterly values come from 10-Qs; Q4 = full year −
   9-month YTD when not reported (marked derived).
 - Total dividends paid: PaymentsOfDividendsCommonStock, PaymentsOfDividends,
-  PaymentsOfOrdinaryDividends.
+  PaymentsOfOrdinaryDividends. They are the same cash-flow line, so when no single tag
+  has both the full year and the year-to-date (Costco: the year as
+  PaymentsOfDividendsCommonStock, quarters as PaymentsOfDividends), the TTM takes the
+  year from one tag and both year-to-date figures from another — only when nothing is
+  negative, the year is at least last year's year-to-date, and the year's tag, where it
+  also reports last year's year-to-date, agrees within 2% (BNY and Venture Global's
+  PaymentsOfDividends include preferred dividends; they aren't combined). A negative
+  dividends-paid TTM (a sign error: Crown Castle's 2025 10-K) isn't used. When the
+  latest TTM doesn't end on the TTM row's date, the preferred TTM that does is used.
+  DividendsCash and PaymentsOfCapitalDistribution aren't read: the first is dividends
+  declared (Costco's quarter with its $30 special declared shows $13.97B), the second
+  includes preferred dividends (Public Storage). Without a dividends-paid TTM, the app
+  uses dividends per share × shares.
 - Both are stored in `financials` with source filing and tag. 10 years of annual and
   quarterly dividends per share, each with its filing, are kept in
   `company_metrics.dividend_history` (financials keeps 8 quarters for every field).
