@@ -6,6 +6,72 @@
       "ticker": "XOM",
       "predecessor_ciks": [34088],
       "note": "Exxon Mobil Corp (CIK 34088, file no. 001-02256) completed a redomiciliation reorganization into ExxonMobil Holdings Corp on 2026-07-01 (8-K12B, accession 0001193125-26-291990)."
+    },
+    {
+      "successor_cik": 1711269,
+      "ticker": "EVRG",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): the 2018 merger filing cites Great Plains Energy (CIK 1143068), whose figures don't match Evergy's; Evergy has 10 years of its own figures."
+    },
+    {
+      "successor_cik": 1883685,
+      "ticker": "DKNG",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): the 2022 holding-company filing cites CIK 205716, which has no XBRL figures to check; DraftKings has 6 years of its own figures."
+    },
+    {
+      "successor_cik": 2042694,
+      "ticker": "PRMB",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): Primo Brands' history is BlueTriton's (the accounting acquirer in the 2024 merger); Primo Water (CIK 884713) is the acquired company, and its figures don't match."
+    },
+    {
+      "successor_cik": 1789832,
+      "ticker": "HESM",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): Hess Midstream Partners LP (CIK 1619739) was restructured in 2019; only 11 of 23 periods match, and Hess Midstream LP already reports from 2017."
+    },
+    {
+      "successor_cik": 2143673,
+      "ticker": "UROY",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): Uranium Royalty Corp.'s earlier filer (CIK 1711570) reported under IFRS on Form 40-F, so there are no US GAAP figures to combine."
+    },
+    {
+      "successor_cik": 2111860,
+      "ticker": "XTND",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): Xtend AI Robotics was formed in a 2026 business combination (S-4, then 8-K12B item 2.01); JFB Construction Holdings (CIK 2024306) is one party, not the reporting predecessor."
+    },
+    {
+      "successor_cik": 2136387,
+      "ticker": "REAX",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): Real REMAX Group was formed in a 2026 business combination (S-4, then 8-K12B item 2.01); RE/MAX Holdings (CIK 1581091) is one party, and its figures don't match."
+    },
+    {
+      "successor_cik": 1808898,
+      "ticker": "BNTC",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): Benitec Biopharma Ltd (CIK 1552795) reported under IFRS on Form 20-F, so there are no US GAAP figures to combine."
+    },
+    {
+      "successor_cik": 2094256,
+      "ticker": "CLYD",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): Clywedog Therapeutics Holdings was formed in a 2026 business combination (S-4, then 8-K12B item 2.01); Barinthus Biotherapeutics (CIK 1828185) is one party, and only 4 of 8 periods match."
+    },
+    {
+      "successor_cik": 1831096,
+      "ticker": "GEG",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): Great Elm Capital Group (CIK 1082506) restated its figures for discontinued operations; only 11 of 18 periods match, and Great Elm Group reports from fiscal 2020."
+    },
+    {
+      "successor_cik": 1348952,
+      "ticker": "ELC",
+      "predecessor_ciks": [],
+      "note": "Not combined (checked 2026-12-20): ELC is a listed Entergy Louisiana bond, not common stock; the cited CIK 44570 is the old Entergy Louisiana filer."
     }
   ]
 }

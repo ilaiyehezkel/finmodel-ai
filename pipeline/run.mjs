@@ -437,6 +437,10 @@ async function refreshCompanies({ sec, store }, listings, getFacts, label) {
 
 // ── Prices, metrics, stats, flags ────────────────────────────────
 
+// A share-class symbol of digits only is an exchange code outside the US
+// (Hong Kong, Tokyo), which no US quote service has.
+const isForeignListingCode = (symbol) => /^\d+$/.test(String(symbol || "").trim());
+
 // Market cap and the checks around it for one company.
 async function valueCompany(c, quote, { sec, store, getQuote }) {
   const adj = SHARE_ADJUSTMENTS.get(c.cik);
@@ -446,8 +450,15 @@ async function valueCompany(c, quote, { sec, store, getQuote }) {
   const compute = async () => {
     if (classes) {
       const quotes = new Map([[normalizeSymbol(c.ticker), quote.price]]);
+      // Classes not quoted on their own (priced at the primary listing by
+      // marketCapFromClasses): the only class with a symbol is the company's
+      // own traded class even when the cover page still shows an old ticker
+      // (NTH Cycle's Class A as "KCAC", the SPAC's ticker); an all-digit
+      // symbol is a listing outside the US (Zai Lab's Hong Kong "9688").
+      const ownClass = classes.filter((cl) => cl.symbol).length === 1;
       for (const cl of classes) {
         if (!cl.symbol || normalizeSymbol(cl.symbol) === normalizeSymbol(c.ticker)) continue;
+        if (ownClass || isForeignListingCode(cl.symbol)) continue;
         const p = await getQuote(cl.symbol);
         if (p) quotes.set(normalizeSymbol(cl.symbol), p);
       }

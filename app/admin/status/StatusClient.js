@@ -125,8 +125,8 @@ export default function StatusClient() {
 
       <h2>Jobs</h2>
       <Table
-        head={["Job", "Status", "Started", "Finished", "Companies updated", "Errors"]}
-        rows={jobs.map((j) => [j.label, <Pill key="s" status={j.run?.status} />, when(j.run?.started_at), when(j.run?.finished_at), j.run?.companies_updated ?? "—", j.run?.error_count ?? "—"])}
+        head={["Job", "Schedule", "Status", "Started", "Finished", "Companies updated", "Errors"]}
+        rows={jobs.map((j) => [j.label, j.schedule ?? "—", <Pill key="s" status={j.run?.status} />, when(j.run?.started_at), when(j.run?.finished_at), j.run?.companies_updated ?? "—", j.run?.error_count ?? "—"])}
       />
 
       <h2>Health checks</h2>

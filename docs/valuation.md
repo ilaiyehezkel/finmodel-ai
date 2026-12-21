@@ -453,21 +453,31 @@ The range applies the peer P/E percentiles to profit at the average margin.
 
 Every method gets **Best fit**, **Use with caution** or **Doesn't fit**, with a one-sentence
 reason, from fixed rules over measured traits. No AI. Computed in the pipeline
-(`company_metrics.traits`, `company_metrics.method_fit`) and, for companies not yet
-refreshed, in the app with the same code (`lib/valuation/traits.js`, `lib/valuation/fit.js`).
+(`company_metrics.traits`, `company_metrics.method_fit`) and again in the app with the same
+code (`lib/valuation/traits.js`, `lib/valuation/fit.js`) from the stored yearly rows, so a
+rule change applies before the next refresh (`lib/valuation/data.js`; the stored traits that
+need the filings themselves, such as the spin-off and recast, are kept).
 
-### Traits (fiscal years with revenue, up to the last 10)
+### Traits (fiscal years with figures, up to the last 10)
+
+The fiscal years used: rows with revenue, operating income or net income. A year without
+any of them (for example the years before a spin-off that the recast doesn't cover) is
+**unknown**: never a loss, a year without a dividend, or a year without cash returned. A
+"fiscal year" ending less than 300 days after the previous one is a transition period
+(a change of fiscal year end, e.g. BRT's three months to December 2018) and isn't counted.
+"Last 5 years" means the last 5 fiscal years counted back from the newest one with figures,
+so a missing year shortens the list instead of reaching further back.
 
 | Trait | Formula |
 |---|---|
-| History | number of fiscal years with revenue |
-| Profitable | operating income > 0 (net income where no operating income is reported, e.g. most banks and insurers) over the last 12 months, and in how many of the last 5 fiscal years. Non-operating gains and losses don't count. |
+| History | number of fiscal years with figures in the last 10, and how many years in that span have none |
+| Profitable | operating income > 0 (net income where no operating income is reported, e.g. most banks and insurers) over the last 12 months; and, of the last 5 fiscal years, how many have a profit figure, how many a profit and how many a loss. Non-operating gains and losses don't count. |
 | Margins | operating and net margin, last 12 months; average net margin over 10 years |
 | Margin swing | standard deviation of yearly operating margin (at least 5 years) |
-| Revenue declines | years with revenue down more than 10%; worst yearly change |
+| Revenue declines | years with revenue down more than 10%, and years with revenue up; worst yearly change (only between consecutive fiscal years, so a gap isn't read as one year's change) |
 | Capital intensity | capital spending ÷ revenue, average of the last 3 fiscal years |
-| Growth | revenue growth per year over 3 and 5 years |
-| Dividends | fiscal years with a dividend (last 3, last 10); cuts of more than 10% per share; payout ratio = dividends paid ÷ net income (last 12 months); 5- and 10-year growth of dividends per share |
+| Growth | revenue growth per year over 3 and 5 fiscal years (unknown when the starting year is missing) |
+| Dividends | fiscal years with a dividend and fiscal years with figures (last 3, last 10); cuts of more than 10% per share; payout ratio = dividends paid ÷ net income (last 12 months; when only dividends per share are reported, dividends per share × shares); 5- and 10-year growth of dividends per share |
 
 Dividends per share are adjusted for stock splits: a drop of more than 40% per share while
 total dividends paid fell less than 20% is treated as a split, and earlier years are
@@ -478,12 +488,12 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
 | Flag | Rule |
 |---|---|
 | Short history | fewer than 5 fiscal years |
-| Cyclical | not short history, average 10-year net margin > 0, and either (margin swing ≥ 4 points and a year with revenue down ≥ 15%) or 3+ years with revenue down more than 10% |
+| Cyclical | not short history, average 10-year net margin > 0, and either (margin swing ≥ 4 points and a year with revenue down ≥ 15%) or 3+ years with revenue down more than 10% and at least one year with revenue up (declines alone are a shrinking business, not a cycle) |
 | Unsteady margins | not cyclical, margin swing ≥ 6 points |
 | Unprofitable | operating loss over the last 12 months |
 | High growth | 3-year revenue growth ≥ 20% a year |
 | Early growth | unprofitable, or high growth with operating margin (net margin for banks and insurers) under 5% |
-| Consistent profit | profitable in each of the last 5 fiscal years and the last 12 months |
+| Consistent profit | profit figures for each of the last 5 fiscal years, a profit in each, and in the last 12 months |
 | Dividend payer | dividends in each of the last 3 fiscal years and payout under 100% |
 | Mature dividend payer | dividend payer, consistent profit, not cyclical, not high growth, dividends in 8+ of 10 years, payout ≥ 30% |
 | Capital heavy | capital spending ≥ 15% of revenue |
@@ -491,33 +501,38 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
 ### Rules (checked in this order for each method)
 
 - **Price-to-book** (banks and insurers only): Best fit.
-- **Trailing P/E**: unprofitable → Doesn't fit; net loss (even with operating profit) → Doesn't fit; cyclical → caution; profitable in fewer than
-  4 of 5 years → caution; unsteady margins → caution; high growth → caution; else Best fit.
+- **Trailing P/E**: unprofitable → Doesn't fit; net loss (even with operating profit) → Doesn't fit; cyclical → caution; a loss in 2+ of the last 5 years → caution;
+  profit figures for fewer than 4 of the last 5 years → caution, saying so ("There are yearly
+  profit figures for only three of the last five years ... too few years to tell"); unsteady
+  margins → caution; high growth → caution; else Best fit.
 - **Model Forward P/E**: bank/insurer → Doesn't fit; unprofitable with no operating profit →
-  Doesn't fit; cyclical, early or high growth, uneven profits or unsteady margins → caution;
-  else Best fit.
+  Doesn't fit; cyclical, early or high growth, a loss in 2+ of the last 5 years, profit
+  figures for fewer than 4 of them, or unsteady margins → caution; else Best fit.
 - **Cycle-average P/E**: fewer than 7 years → Doesn't fit; average margin ≤ 0 → Doesn't fit;
   cyclical → Best fit; otherwise caution.
 - **EV/EBITDA**: bank/insurer → Doesn't fit; EBITDA ≤ 0 → Doesn't fit; operating loss →
   caution; capital heavy → caution; otherwise Best fit.
 - **EV/Sales**: bank/insurer → Doesn't fit; early growth → Best fit; otherwise caution.
 - **DCF**: bank/insurer → Doesn't fit; unprofitable, cyclical, high growth, unsteady margins
-  or short history → caution; consistent profit → Best fit; otherwise caution.
+  or short history → caution; consistent profit → Best fit; otherwise caution, with the reason:
+  a loss year, years without profit figures, or no profit figure for the last 12 months.
 - **Reverse DCF**: bank/insurer → Doesn't fit; early growth → Best fit; cyclical → caution;
   otherwise Best fit.
-- **DDM**: not paid in each of the last 3 years, dividends ≥ profit, or payout under 25% (most value reaches shareholders through buybacks) → Doesn't fit;
+- **DDM**: not paid in each of the last 3 years (years without figures are said to be
+  missing, not counted as years without a dividend), dividends ≥ profit, or payout under 25% (most value reaches shareholders through buybacks) → Doesn't fit;
   bank/insurer or mature dividend payer → Best fit; otherwise caution (cyclical, payout
   25–30%, or a short or uneven record). A Best fit becomes caution when dividends were
   under 60% of cash returned (dividends + buybacks) over the last 3 years: "Returns most of
   its cash through buybacks, which a dividend model misses."
 - **Total Payout Model**: buybacks not reported, 3-year payout ≤ 0, or unprofitable → Doesn't
-  fit; payout over 150% of profit, cyclical, or a payout missing in any of the last 5 years →
-  caution; steady payouts (variation under 0.35) with consistent profit → Best fit; otherwise
+  fit; payout over 150% of profit, cyclical, a payout missing in any of the last 5 years, or a
+  year in them without figures → caution; steady payouts (variation under 0.35) with consistent profit → Best fit; otherwise
   caution.
 - **Justified P/B** (banks and insurers only): fewer than 3 years of ROE or ROE ≤ 0 → Doesn't
   fit; otherwise Best fit.
 - **Short history** turns any Best fit into caution for DCF, reverse DCF, Model Forward P/E,
-  DDM and cycle-average P/E.
+  DDM and cycle-average P/E. The reason names the cause it knows: figures only since a
+  spin-off's recast, years missing from the last ten, or simply few years of results.
 
 Then, when the company is loaded (`lib/valuation/fitAdjust.js`, over the labels above):
 
@@ -992,11 +1007,11 @@ code, a severity and the methods it applies to:
 
 | Code | When | Severity |
 |---|---|---|
-| `far_from_price` | A method's base value is under 25% or over 400% of the closing price | note |
+| `far_from_price` | A method's base value is under 25% or over 400% of the closing price; not for a method labelled Doesn't fit (its reason already explains the gap) | note |
 | `dcf_cash_flow_gap` | DCF year-1 free cash flow under half or over double the last 12 months' actual | note |
-| `second_source_fcf` / `_cash` / `_debt` / `_shares` | FinModel's SEC figure and financials.dev differ by more than 1%, same period only. A blank there isn't compared. | note; hide over 25% |
+| `second_source_fcf` / `_cash` / `_debt` / `_shares` | FinModel's SEC figure and financials.dev differ by more than 1%, same period only. A blank there isn't compared. Free cash flow isn't compared when the two sources' sales for the same 12 months are more than 10% apart (one still includes a business spun off or sold, e.g. Honeywell's recast figures). Debt is compared without finance leases when that is closer (Microsoft). A share count a whole split ratio apart is put on the new basis first. | note; hide over 25% |
 | `shares_vs_cover` | Price-equivalent shares more than 2% from the latest cover page (single class) | note; hide over 25% |
-| `shares_vs_10k` | Latest cover page more than 2% from the 10-K cover page; over 30% reads as a split | note |
+| `shares_vs_10k` | Latest cover page more than 2% from the 10-K cover page. The pipeline puts the 10-K count on the newest basis when the filings confirm a split (`lib/market/splits.js`); and a change over 30% within 3% of a whole split ratio (2-for-1, 1-for-12, ...) that leaves less than 2% once applied isn't flagged (a split, with the price and the cover count both from after it). Otherwise the change is reported as filed | note |
 | `figures_out_of_date` | The company's latest 10-K/10-Q period is more than 45 days after our figures (SEC company facts lag for some joint filers) | note |
 | `debt_missing` | No debt on the latest balance sheet: hide when the last 10-K showed debt, note otherwise; dropped when financials.dev covers the same date | hide / note |
 | `cash_negative`, `debt_negative`, `capex_negative`, `da_negative`, `dividend_negative`, `shares_not_positive`, `revenue_missing`, `cash_missing`, `shares_missing` | Impossible or missing inputs | hide |
