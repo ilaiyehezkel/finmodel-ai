@@ -106,7 +106,7 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
           <motion.p key={t} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: EASE }}><Glossed text={t} used={used} /></motion.p>
         ))}
         {implied && result.method !== "reverse-dcf" && !gap && (
-          <p className="rpt-implied">
+          <p className="rpt-implied rpt-implied--tip">
             <span><Glossed text={impliedGrowthLine(implied)} used={used} /></span>
             <InfoTip text={impliedGrowthTip(implied)} label="What the implied growth means" />
           </p>

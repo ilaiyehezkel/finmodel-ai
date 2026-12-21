@@ -1402,7 +1402,10 @@ a.history-btn { text-decoration: none; }
 
 /* ── Glossary terms (Learn mode) ─────────────────────────────── */
 
+/* Glossary terms always sit inline inside the sentence around them. */
+.glossed { display: inline; }
 .gloss {
+  display: inline;
   position: relative;
   border-bottom: 1px dotted var(--text-2);
   cursor: help;
@@ -2325,7 +2328,8 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 
 .rpt-meaning { margin: 28px 0 0; max-width: 68ch; }
 .rpt-meaning p { margin: 6px 0 0; line-height: 1.55; }
-.rpt-implied { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14.5px; }
+.rpt-implied { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; }
+.rpt-implied--tip { display: flex; align-items: center; gap: 8px; }
 
 .rpt-progress { display: flex; align-items: center; gap: 9px; margin: 10px 0 0; font-size: 13.5px; color: var(--text-2); }
 .rpt-progress-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: rpt-pulse 1.2s ease-in-out infinite; }
