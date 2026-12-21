@@ -244,6 +244,77 @@ recently filed value wins (normally the successor's restated comparative).
 Every value keeps the CIK of the company that filed it. `companies` records
 `predecessor_ciks` and whether the link was manual or detected.
 
+## Stock splits (`lib/market/splits.js`)
+
+Every filing reports share counts and per-share figures on the basis of its own date. After a
+split, later filings restate the periods they repeat, but older fiscal years and the 10-K cover
+page stay on the old basis. Before extraction, every share count (unit `shares`) and per-share
+figure (`USD/shares`: EPS, dividends per share) is put on the newest filing's basis:
+
+1. **Found** from the weighted-average share counts (diluted, else basic): a period reported in
+   two filings with counts a whole ratio apart (2, 3, 4, … or 1/2, 1/3, …, within 3%) is a split
+   between them.
+2. A filing that repeats no period of a newer one is compared with the next newer filing's
+   latest count. A whole-ratio jump counts only if step 1 found a split with the same ratio, so
+   a merger that doubled the share count isn't taken for a split.
+3. Counts × factor, per-share figures ÷ factor. Predecessor companies' figures are left alone.
+
+Market cap and the DCF use the latest cover-page count, so they were already on the new basis.
+The fix is for history: EPS, dividends per share, diluted shares, the 10-K cover count
+(`shares_10k`) and the twelve-month EPS summed across a split. Found among the 33 test
+companies: Honeywell 1-for-2 (2026), Walmart 3-for-1 (2024), Nvidia 10-for-1 (2024) and
+4-for-1 (2021), Apple 4-for-1 (2020) and 7-for-1 (2014), NextEra 4-for-1 (2020), Mastercard
+10-for-1 (2014), Union Pacific 2-for-1 (2014), Coca-Cola 2-for-1 (2012), Duke 1-for-3 (2012).
+
+## Spin-offs and recast figures (`lib/market/spinoffs.js`, `lib/market/recasts.js`)
+
+After a company spins off or sells a large business, its next 10-Qs and 10-K report the
+remaining business ("continuing operations") only for the periods they cover. Older periods keep
+the old, larger company, so a mix would halve sales overnight and corrupt margins, growth and
+the last twelve months.
+
+**Detection** (every company, every run): in the last 3 years a filing restated an earlier
+period's sales at least 20% below what was first reported (same XBRL tag and period), and the
+company reported discontinued operations in that time. Stored in `company_metrics.traits.spinOff`
+with the restating filing, the period and the sales before and after.
+
+**Recast figures exist** when the company's latest 10-K was filed on or after the restating
+filing (the fiscal years used are on the new basis), or `pipeline/recasts.json` lists the
+company's recast figures from another filing, usually an 8-K with recast segment results or pro
+forma statements. A recast entry:
+
+- drops every fact of the listed tags filed before `newBasisFrom` (the first periodic report
+  on the new basis);
+- maps tags to their continuing-operations versions for filings on the new basis
+  (`replaceTags`: net income → income from continuing operations, operating cash flow →
+  continuing operations' cash flow, EPS → EPS from continuing operations);
+- adds the recast values with the 8-K as their source. A value worked out from cited figures
+  (Honeywell's Q2 2026: the Q3 10-Q's nine months less Q1 and Q3) says how in its note.
+
+A metric with no recast figure for a period is then missing for it, not mixed. Cash flow is the
+usual gap: a recast 8-K rarely has one, so until the next 10-K the only cash flow figures for
+the remaining business are the latest year-to-date (`traits.recast.ytd`). The DCF then takes
+D&A and capital spending as shares of sales over those months (`lib/valuation/checks.js`
+`recastShares`).
+
+**Without recast figures** every result gets "Check this result: this company recently split
+off a large business, so its past figures may not compare." (flag `spin_off_not_recast`), and a
+DCF Best fit becomes Use with caution (`lib/valuation/fitAdjust.js`).
+
+**Industry after a spin-off.** The SEC industry code (SIC) can still describe the business that
+left. `pipeline/sector-overrides.json` then sets what the company does now: Honeywell (SIC 3724,
+aircraft engines) is "Industrial Automation" in Industrials since its Aerospace spin-off; no
+other company is in that industry, so its peers are the Industrials sector.
+
+**Honeywell** (`pipeline/recasts.json`): Aerospace spun off on 2026-06-29, the same day as a
+1-for-2 reverse split. The 8-K that day (0000773840-26-000084) has recast net sales and segment
+profit by quarter for 2024–Q1 2026 (Exhibit 99.2) and pro forma statements of operations for
+2023–2025 and Q1 2026 (Exhibit 99.3; recast = "As Reported" + "Aerospace Discontinued
+Operations", without the pro forma transaction adjustments). The Q3 2026 10-Q (2026-10-22) is
+the first on the new basis. Twelve months to 2026-09-30: sales $20.25B (FY2025 recast $19.95B +
+nine months 2026 $15.00B − nine months 2025 restated $14.70B), against $21.86B when old and new
+quarters were mixed. Remove the entry once Honeywell's 2026 10-K restates 2024 and 2025.
+
 ## Daily filing index
 
 Each nightly run records `processedThrough` (in `pipeline_runs.details`): every

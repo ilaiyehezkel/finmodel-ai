@@ -39,6 +39,8 @@ import { writeExcerpts } from "../lib/valuation/promiseStore.js";
 import { lateFilingFacts } from "../lib/market/lateFilings.js";
 import { debtFromFiling, financeLeaseLocation, leasesInsideDebt, removeAddedFinanceLeases } from "../lib/market/filingDebt.js";
 import { extensionFacts } from "../lib/market/extensionFacts.js";
+import { loadRecasts, applyRecast, recastYtd } from "../lib/market/recasts.js";
+import { detectSpinOff } from "../lib/market/spinoffs.js";
 import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings, olderPagesToCheck, pickVerifiedPredecessor } from "../lib/market/successors.js";
 
 // Manual predecessor links (always used; automatic detection fills the gaps).
@@ -49,6 +51,8 @@ const SECTOR_OVERRIDES = loadSectorOverrides(JSON.parse(readFileSync(new URL("./
 const SHARE_ADJUSTMENTS = loadShareAdjustments(JSON.parse(readFileSync(new URL("./share-adjustments.json", import.meta.url), "utf8")));
 // Figures some companies tag only with their own extension tags (debt, capex).
 const EXTENSION_TAGS = JSON.parse(readFileSync(new URL("./extension-tags.json", import.meta.url), "utf8"));
+// Recast figures after a spin-off, from filings outside XBRL (lib/market/recasts.js).
+const RECASTS = loadRecasts(JSON.parse(readFileSync(new URL("./recasts.json", import.meta.url), "utf8")));
 // A companyfacts share count older than this (vs. the latest balance sheet) is stale.
 const STALE_SHARES_DAYS = 400;
 // Fiscal years of history the pipeline keeps; fewer means a predecessor may help.
@@ -119,6 +123,10 @@ function fitFields(extracted, isFinancial) {
   // with a source that leaves them out.
   const bsDebt = extracted.balanceSheet?.total_debt;
   traits.financeLeases = bsDebt?.financeLeases > 0 ? { date: extracted.balanceSheet.date, value: bsDebt.financeLeases } : null;
+  // A large spin-off or sale in the last 3 years (lib/market/spinoffs.js),
+  // and the recast figures used for it (lib/market/recasts.js).
+  traits.spinOff = extracted.spinOff ?? null;
+  traits.recast = extracted.recast ?? null;
   return {
     payout_ratio: traits.payoutRatio,
     dividend_growth_5y: traits.dividendGrowth5y,
@@ -269,6 +277,16 @@ async function processCompany(sec, listing, getFacts) {
       }
     }
   }
+  // Spin-offs: detected on the filings as reported, then any recast figures
+  // from pipeline/recasts.json replace the old company's.
+  const recasts = cf ? RECASTS.get(Number(listing.cik)) || [] : [];
+  const spinOff = cf ? detectSpinOff(cf, { today: isoDay(new Date()), latest10kFiled: cls.last10kFiled, hasRecast: recasts.length > 0 }) : null;
+  let recastInfo = null;
+  for (const entry of recasts) {
+    cf = applyRecast(cf, entry);
+    recastInfo = { accn: entry.accn, form: entry.form || "8-K", filed: entry.filed, newBasisFrom: entry.newBasisFrom, event: entry.event ?? null, ytd: recastYtd(cf, entry) };
+    log(`${listing.ticker}: recast figures from ${entry.form || "8-K"} ${entry.accn} (pipeline/recasts.json)`);
+  }
   let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
   // Combine with predecessor companies' history (e.g. a new holding company).
@@ -310,6 +328,9 @@ async function processCompany(sec, listing, getFacts) {
     return { excluded: { ticker: listing.ticker, name: sub.name, reason: "no XBRL financial data (e.g. a royalty trust or bond-only listing)" } };
   }
 
+  extracted.spinOff = spinOff;
+  extracted.recast = recastInfo;
+  if (extracted.splits?.length) log(`${listing.ticker}: share counts and per-share figures put on the latest basis across ${extracted.splits.map((x) => `a ${x.ratio >= 1 ? `${+x.ratio.toFixed(3)}-for-1 split` : `1-for-${+(1 / x.ratio).toFixed(3)} reverse split`} (between filings of ${x.before} and ${x.after})`).join(", ")}`);
   extracted.sharesOutstanding = await sharesForMarketCap(sec, listing, sub, extracted);
   // Figures the Moat page needs beyond the financials table (small; the
   // company facts themselves aren't kept).

@@ -724,6 +724,34 @@
     "cash": {
      "value": 12273000000,
      "why": "Restated in HON's Q3 2026 10-Q (0000773840-26-000143) after the spin-off; FinModel keeps the latest filed figure for each date."
+    },
+    "revenue": {
+     "value": 19945000000,
+     "why": "Recast without Honeywell Aerospace (spun off 2026-06-29), from HON's 8-K of 2026-06-29 (0000773840-26-000084, pipeline/recasts.json) Exhibit 99.3: as reported $37,442M less $17,497M of Aerospace."
+    },
+    "operating_income": {
+     "value": 3507000000,
+     "why": "Recast without Honeywell Aerospace: total segment profit from continuing operations in HON's 8-K of 2026-06-29 (0000773840-26-000084, pipeline/recasts.json) Exhibit 99.2, the figure HON tags as operating income in its 10-Qs on the new basis."
+    },
+    "net_income": {
+     "value": 1041000000,
+     "why": "Recast without Honeywell Aerospace: net income from continuing operations attributable to Honeywell in HON's 8-K of 2026-06-29 (0000773840-26-000084, pipeline/recasts.json) Exhibit 99.3, $4,461M as reported less $3,420M of Aerospace."
+    },
+    "operating_cash_flow": {
+     "value": null,
+     "why": "Not shown after the spin-off: no recast full-year 2025 cash flow without Aerospace exists until HON's 2026 10-K, and the 10-K's figure includes Aerospace."
+    },
+    "capex": {
+     "value": null,
+     "why": "Not shown after the spin-off: no recast full-year 2025 capital spending without Aerospace exists until HON's 2026 10-K, and the 10-K's figure includes Aerospace."
+    },
+    "dividends_per_share": {
+     "value": 9.16,
+     "why": "The 10-K's $4.58 on the basis after HON's 1-for-2 reverse stock split of 2026-06-29 (lib/market/splits.js)."
+    },
+    "shares_cover": {
+     "value": 317837850.5,
+     "why": "The 10-K cover's 635,675,701 shares on the basis after HON's 1-for-2 reverse stock split of 2026-06-29 (lib/market/splits.js)."
     }
    }
   },

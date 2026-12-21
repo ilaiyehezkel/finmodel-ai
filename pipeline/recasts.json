@@ -1,0 +1,64 @@
+{
+  "_about": "Recast figures for companies that spun off or sold a large business, from filings outside their XBRL 10-Ks and 10-Qs (usually an 8-K). Applied by lib/market/recasts.js before the financials are extracted. Values in USD millions unless `units` says otherwise. Every XBRL fact of the listed tags filed before newBasisFrom (the first periodic report on the new basis) is dropped as describing the old company; replaceTags maps a tag to its continuing-operations counterpart for filings on the new basis. A row [start, end, value, note] with a note was worked out from the cited figures; the note says how. Remove an entry once the company's own 10-K covers the same years on the new basis.",
+  "recasts": [
+    {
+      "cik": 773840,
+      "ticker": "HON",
+      "event": "Spin-off of Honeywell Aerospace on 2026-06-29 (and a 1-for-2 reverse stock split the same day); Aerospace reported as discontinued operations from the quarter ended 2026-09-30.",
+      "accn": "0000773840-26-000084",
+      "form": "8-K",
+      "filed": "2026-06-29",
+      "newBasisFrom": "2026-10-22",
+      "source": "Honeywell's 8-K filed 2026-06-29: Exhibit 99.2 (supplemental segment information recast for Aerospace as discontinued operations: net sales and segment profit from continuing operations by quarter, 2024 to Q1 2026) and Exhibit 99.3 (unaudited pro forma statements of operations; the recast figure is the 'As Reported' column plus the 'Aerospace Discontinued Operations' column, without the pro forma transaction adjustments). Q2 2026: the Q3 2026 10-Q's nine months less Q1 (this 8-K) and Q3 (the 10-Q).",
+      "values": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": [
+          ["2023-01-01", "2023-12-31", 19407], ["2024-01-01", "2024-12-31", 19281], ["2025-01-01", "2025-12-31", 19945],
+          ["2024-01-01", "2024-03-31", 4494], ["2024-04-01", "2024-06-30", 4686], ["2024-07-01", "2024-09-30", 4913], ["2024-10-01", "2024-12-31", 5188],
+          ["2025-01-01", "2025-03-31", 4756], ["2025-04-01", "2025-06-30", 5018], ["2025-07-01", "2025-09-30", 4929], ["2025-10-01", "2025-12-31", 5242],
+          ["2026-01-01", "2026-03-31", 4823], ["2026-04-01", "2026-06-30", 5187, "9M 2026 $15,004M − Q1 $4,823M − Q3 $4,994M"]
+        ],
+        "OperatingIncomeLoss": [
+          ["2024-01-01", "2024-12-31", 3327], ["2025-01-01", "2025-12-31", 3507],
+          ["2024-01-01", "2024-03-31", 715], ["2024-04-01", "2024-06-30", 747], ["2024-07-01", "2024-09-30", 880], ["2024-10-01", "2024-12-31", 985],
+          ["2025-01-01", "2025-03-31", 793], ["2025-04-01", "2025-06-30", 904], ["2025-07-01", "2025-09-30", 866], ["2025-10-01", "2025-12-31", 944],
+          ["2026-01-01", "2026-03-31", 944], ["2026-04-01", "2026-06-30", 985, "9M 2026 $2,991M − Q1 $944M − Q3 $1,062M"]
+        ],
+        "CostOfGoodsAndServicesSold": [
+          ["2023-01-01", "2023-12-31", 12192], ["2024-01-01", "2024-12-31", 11507], ["2025-01-01", "2025-12-31", 12065],
+          ["2026-01-01", "2026-03-31", 2896], ["2026-04-01", "2026-06-30", 3142, "9M 2026 $9,014M − Q1 $2,896M − Q3 $2,976M"]
+        ],
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest": [
+          ["2023-01-01", "2023-12-31", 2028], ["2024-01-01", "2024-12-31", 1881], ["2025-01-01", "2025-12-31", 1304],
+          ["2026-01-01", "2026-03-31", -97], ["2026-04-01", "2026-06-30", 6732, "9M 2026 $7,474M − Q1 −$97M − Q3 $839M"]
+        ],
+        "IncomeTaxExpenseBenefit": [
+          ["2023-01-01", "2023-12-31", 804], ["2024-01-01", "2024-12-31", 585], ["2025-01-01", "2025-12-31", 291],
+          ["2026-01-01", "2026-03-31", -118], ["2026-04-01", "2026-06-30", 1436, "9M 2026 $1,378M − Q1 −$118M − Q3 $60M"]
+        ],
+        "InterestExpenseNonoperating": [
+          ["2023-01-01", "2023-12-31", 582], ["2024-01-01", "2024-12-31", 797], ["2025-01-01", "2025-12-31", 1000],
+          ["2026-01-01", "2026-03-31", 272], ["2026-04-01", "2026-06-30", 164, "9M 2026 $579M − Q1 $272M − Q3 $143M"]
+        ],
+        "NetIncomeLoss": [
+          ["2023-01-01", "2023-12-31", 1236], ["2024-01-01", "2024-12-31", 1302], ["2025-01-01", "2025-12-31", 1041],
+          ["2026-01-01", "2026-03-31", 55], ["2026-04-01", "2026-06-30", 5303, "9M 2026 $6,125M − Q1 $55M − Q3 $767M (income from continuing operations attributable to Honeywell)"]
+        ]
+      },
+      "replaceTags": {
+        "NetIncomeLoss": "IncomeLossFromContinuingOperations",
+        "NetCashProvidedByUsedInOperatingActivities": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+        "EarningsPerShareDiluted": "IncomeLossFromContinuingOperationsPerDilutedShare"
+      },
+      "dropOldBasis": [
+        "Revenues", "SalesRevenueNet", "SalesRevenueGoodsNet", "SalesRevenueServicesNet", "GrossProfit",
+        "CostOfGoodsSold", "CostOfServices", "NonoperatingIncomeExpense",
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+        "IncomeLossFromContinuingOperations", "IncomeLossFromContinuingOperationsPerDilutedShare",
+        "NetIncomeLossAvailableToCommonStockholdersBasic", "ProfitLoss", "EarningsPerShareBasicAndDiluted",
+        "DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation", "AmortizationOfIntangibleAssets",
+        "PaymentsToAcquirePropertyPlantAndEquipment", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+        "InterestAndDebtExpense", "AssetsCurrent", "LiabilitiesCurrent"
+      ]
+    }
+  ]
+}

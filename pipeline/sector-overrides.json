@@ -1,5 +1,5 @@
 {
-  "_about": "Industry and sector overrides by CIK, for companies whose SIC code puts them in the wrong peer group. Applied before sector statistics are computed. Doesn't change the is_financial flag. Sectors must be one of the 11 in lib/market/sectors.js.",
+  "_about": "Industry and sector overrides by CIK, for companies whose SIC code puts them in the wrong peer group, including a company whose SIC code still describes a business it spun off (use what it does now). Applied before sector statistics are computed. Doesn't change the is_financial flag. Sectors must be one of the 11 in lib/market/sectors.js.",
   "overrides": [
     {
       "cik": 104169,
@@ -196,6 +196,13 @@
       "industry": "Aerospace & Defense",
       "sector": "Industrials",
       "reason": "SIC 7370 (computer services); launch vehicles, spacecraft and satellite services"
+    },
+    {
+      "cik": 773840,
+      "ticker": "HON",
+      "industry": "Industrial Automation",
+      "sector": "Industrials",
+      "reason": "SIC 3724 (aircraft engines) no longer fits: Honeywell spun off Honeywell Aerospace on 2026-06-29 and now sells building, process and industrial automation. No other company is in this industry, so its peers are the Industrials sector."
     }
   ]
 }

@@ -131,6 +131,11 @@ History defaults (no AI; also used when the daily limit is reached):
   year 10 (`capexFade` in `lib/dcf.js`). This replaced (December 2026) the rule that set
   capex halfway between the last 12 months and D&A for every year, which understated
   heavy spenders (Alphabet's year-1 cash flow came out at more than twice its actual).
+- After a spin-off with recast figures but no twelve months of cash flow for the remaining
+  business yet (`docs/market-data.md`, "Spin-offs and recast figures"): D&A % and capex % are
+  the shares of sales over the latest year-to-date on the new basis, and the EBITDA margin is
+  the last 12 months' operating margin plus that D&A %. Honeywell, 9 months to 2026-09-30:
+  D&A 4.7%, capex 2.5%, operating margin 19.4%.
 - tax = income tax ÷ (net income + income tax), 0–35%, else 21%
 - working capital (`workingCapitalRate`): the company's own history. Non-cash working
   capital at each 10-K year end = current assets − cash − short-term investments −
@@ -517,6 +522,10 @@ Then, when the company is loaded (`lib/valuation/fitAdjust.js`, over the labels 
 - **DCF with no positive value** on the default assumptions → caution (never Best fit), with
   why: an operating loss, capital spending above operating cash, or debt the cash flow
   doesn't cover.
+- **Spin-off without recast figures** (`traits.spinOff`, `docs/market-data.md`, "Spin-offs
+  and recast figures"): a DCF Best fit → caution: "Check this result: this company recently
+  split off a large business, so its past figures may not compare. The DCF projects from those
+  figures."
 - **Peer multiples** (P/E, Model Forward P/E, cycle-average P/E, EV/EBITDA, EV/Sales, P/B):
   Best fit → caution when the company's operating margin or latest sales growth is above the
   90th percentile of the peers the multiple comes from, or below the 10th, and at least 5
@@ -983,7 +992,8 @@ code, a severity and the methods it applies to:
 | `figures_out_of_date` | The company's latest 10-K/10-Q period is more than 45 days after our figures (SEC company facts lag for some joint filers) | note |
 | `debt_missing` | No debt on the latest balance sheet: hide when the last 10-K showed debt, note otherwise; dropped when financials.dev covers the same date | hide / note |
 | `cash_negative`, `debt_negative`, `capex_negative`, `da_negative`, `dividend_negative`, `shares_not_positive`, `revenue_missing`, `cash_missing`, `shares_missing` | Impossible or missing inputs | hide |
-| `capex_missing` | No capital spending for the last 12 months (DCF and reverse DCF) | hide |
+| `capex_missing` | No capital spending for the last 12 months (DCF and reverse DCF), unless a spin-off's recast figures give it for the latest year-to-date | hide |
+| `spin_off_not_recast` | A large business spun off or sold in the last 3 years (sales restated 20%+ lower, discontinued operations reported) and no recast figures for the years before: "Check this result: this company recently split off a large business, so its past figures may not compare.", with the restating filing and the sales before and after | note (every method) |
 | (EV/EBITDA, EV/Sales) | The middle peer multiple values the business below its net debt: the method is unavailable with that reason, never a $0 value | — |
 | `equity_not_positive` | Book value zero or negative (price-to-book methods) | hide |
 
