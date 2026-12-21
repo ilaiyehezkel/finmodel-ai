@@ -41,6 +41,8 @@ import { debtFromFiling, financeLeaseLocation, leasesInsideDebt, removeAddedFina
 import { extensionFacts } from "../lib/market/extensionFacts.js";
 import { loadRecasts, applyRecast, recastYtd } from "../lib/market/recasts.js";
 import { detectSpinOff } from "../lib/market/spinoffs.js";
+import { bankOfCanadaRates, toUsd, currencyName } from "../lib/market/currency.js";
+import { RateLimiter, limitedGet } from "../lib/market/http.js";
 import { detectPredecessor, loadManualLinks, mergeCompanyFacts, successorFilings, olderPagesToCheck, pickVerifiedPredecessor } from "../lib/market/successors.js";
 
 // Manual predecessor links (always used; automatic detection fills the gaps).
@@ -54,6 +56,10 @@ const EXTENSION_TAGS = JSON.parse(readFileSync(new URL("./extension-tags.json", 
 // Recast figures after a spin-off, from filings outside XBRL (lib/market/recasts.js).
 const RECASTS = loadRecasts(JSON.parse(readFileSync(new URL("./recasts.json", import.meta.url), "utf8")));
 // A companyfacts share count older than this (vs. the latest balance sheet) is stale.
+// Exchange rates for companies that file in another currency
+// (lib/market/currency.js), fetched only when one is processed.
+const FX = bankOfCanadaRates({ fetchJson: (url) => limitedGet(url, { limiter: new RateLimiter(500) }) });
+
 const STALE_SHARES_DAYS = 400;
 // Fiscal years of history the pipeline keeps; fewer means a predecessor may help.
 const HISTORY_YEARS = 12;
@@ -127,6 +133,11 @@ function fitFields(extracted, isFinancial) {
   // and the recast figures used for it (lib/market/recasts.js).
   traits.spinOff = extracted.spinOff ?? null;
   traits.recast = extracted.recast ?? null;
+  // Figures converted from another currency (lib/market/currency.js): the
+  // page says so.
+  traits.currency = extracted.currency
+    ? { from: extracted.currency.from, reporting: extracted.currency.reporting, source: extracted.currency.source, basis: extracted.currency.basis }
+    : null;
   return {
     payout_ratio: traits.payoutRatio,
     dividend_growth_5y: traits.dividendGrowth5y,
@@ -277,6 +288,13 @@ async function processCompany(sec, listing, getFacts) {
       }
     }
   }
+  // Filings in another currency (Enbridge, Imperial Oil: Canadian dollars),
+  // converted to dollars at the period-end exchange rate.
+  let currency = null;
+  if (cf) {
+    ({ cf, currency } = await toUsd(cf, FX));
+    if (currency) log(`${listing.ticker}: ${currency.converted} figures converted from ${currency.from.map(currencyName).join(" and ")} (${currency.source}, period-end rates)${currency.missingRates.length ? `; no rate for ${currency.missingRates.join(", ")}` : ""}`);
+  }
   // Spin-offs: detected on the filings as reported, then any recast figures
   // from pipeline/recasts.json replace the old company's.
   const recasts = cf ? RECASTS.get(Number(listing.cik)) || [] : [];
@@ -296,7 +314,7 @@ async function processCompany(sec, listing, getFacts) {
     const predFacts = [];
     const fetched = [];
     for (const pc of preds.ciks) {
-      const pcf = await getFacts(pc);
+      const pcf = (await toUsd(await getFacts(pc), FX)).cf;
       if (pcf) fetched.push({ cik: pc, cf: pcf });
     }
     if (preds.source === "manual") {
@@ -330,6 +348,7 @@ async function processCompany(sec, listing, getFacts) {
 
   extracted.spinOff = spinOff;
   extracted.recast = recastInfo;
+  extracted.currency = currency;
   if (extracted.splits?.length) log(`${listing.ticker}: share counts and per-share figures put on the latest basis across ${extracted.splits.map((x) => `a ${x.ratio >= 1 ? `${+x.ratio.toFixed(3)}-for-1 split` : `1-for-${+(1 / x.ratio).toFixed(3)} reverse split`} (between filings of ${x.before} and ${x.after})`).join(", ")}`);
   extracted.sharesOutstanding = await sharesForMarketCap(sec, listing, sub, extracted);
   // Figures the Moat page needs beyond the financials table (small; the
@@ -533,6 +552,18 @@ async function refreshPrices({ finnhub, store, sec }, companies, { fetchQuotes =
     } else {
       const p = stored.get(c.cik);
       quote = p ? { price: p.price, time: p.price_time } : null;
+      // A company added by this run has no stored price yet: quoted now,
+      // so it doesn't wait for the next nightly run (NACB, TLWR and AASE,
+      // added by the weekly run of 2026-12-20, had none for two days).
+      if (!quote && finnhub) {
+        try {
+          quote = await finnhub.quote(c.ticker);
+          if (!quote) recordError("price", c.ticker, "no price from Finnhub");
+        } catch (err) {
+          recordError("price", c.ticker, err);
+        }
+        if (quote) prices.push({ cik: c.cik, price: quote.price, price_time: quote.time, fetched_at: new Date().toISOString(), is_stale: isPriceStale(quote.time) });
+      }
     }
     if (quote && fetchQuotes) {
       prices.push({ cik: c.cik, price: quote.price, price_time: quote.time, fetched_at: new Date().toISOString(), is_stale: isPriceStale(quote.time) });

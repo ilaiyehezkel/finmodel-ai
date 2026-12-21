@@ -5,6 +5,7 @@ import Sparkline from "./Sparkline";
 import { AnimatedNumber, EASE } from "../../components/motionKit";
 import { money, price as fmtPrice, pct } from "../../../lib/valuation/wording";
 import { PriceDateNote, priceLabel } from "./PriceSource";
+import { dataNotes } from "../../../lib/valuation/dataNotes";
 
 const ok = (v) => typeof v === "number" && Number.isFinite(v);
 
@@ -30,6 +31,12 @@ export default function CompanyStrip({ company, onChange, extra }) {
           <span className="co-ticker">{company.ticker}</span>
         </div>
         <div className="co-meta">{company.sector} · {company.industry}{company.is_financial ? " · Bank or insurer" : ""}</div>
+        {dataNotes(company).map((n) => (
+          <details key={n.text} className="co-meta co-note">
+            <summary>{n.text}</summary>
+            <p>{n.detail}</p>
+          </details>
+        ))}
         <div className="co-actions">
           {onChange && <button className="text-btn" onClick={onChange}>Change company</button>}
           {extra}

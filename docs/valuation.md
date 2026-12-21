@@ -524,9 +524,20 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
   25–30%, or a short or uneven record). A Best fit becomes caution when dividends were
   under 60% of cash returned (dividends + buybacks) over the last 3 years: "Returns most of
   its cash through buybacks, which a dividend model misses."
+  A Best fit also becomes caution when, over the last 3 fiscal years, dividends exceeded
+  net income (each year's cash actually paid; dividends per share × shares only for a
+  year without that figure, since it overstates companies whose large holders waive
+  their dividends), or when dividends are **waived**: the dividend per share × all shares
+  is more than net income over the last 12 months but the cash paid is less, per share ×
+  shares is 1.3 to 20 times the cash paid in the 12 months and in each of the last fiscal
+  years with both figures, and the 10-K cover's public float is at most 60% of the market
+  value with the share paid no more than 25 points above it (TFS Financial: $1.17 a share
+  against $0.36 of profit per share; $61.7M paid against $100.7M of profit; 18% public).
+  The reason gives the figures.
 - **Total Payout Model**: buybacks not reported, 3-year payout ≤ 0, or unprofitable → Doesn't
   fit; payout over 150% of profit, cyclical, a payout missing in any of the last 5 years, or a
-  year in them without figures → caution; steady payouts (variation under 0.35) with consistent profit → Best fit; otherwise
+  year in them without figures → caution; steady payouts (variation under 0.35) with consistent profit → Best fit,
+  unless dividends paid exceeded net income over the last 3 fiscal years (then caution); otherwise
   caution.
 - **Justified P/B** (banks and insurers only): fewer than 3 years of ROE or ROE ≤ 0 → Doesn't
   fit; otherwise Best fit.
@@ -571,7 +582,9 @@ different from its sector, so (`lib/valuation/peers.js`):
   the company itself:
   1. a hand-picked group in `lib/valuation/peerGroups.js` that lists the company or its
      industry (payment networks and processors; warehouse clubs and discount
-     stores; software companies; freight railroads). Valuation multiples use
+     stores; software companies; financial data, credit research and exchanges for S&P Global
+     and Moody's, whose other peers (MSCI, FactSet, ICE, CME …) keep their own groups;
+     freight railroads). Valuation multiples use
      a group only when it has at least 5 valid peers; the Moat page's lower
      minimum (3, for industry margin medians) doesn't apply here;
   2. companies with the same 4-digit SIC code;

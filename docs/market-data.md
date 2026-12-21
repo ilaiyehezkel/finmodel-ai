@@ -19,19 +19,42 @@ A company is included when all of these hold:
 - It is not a **blank check company** (SIC 6770), **fund or ETF** (SIC 6221,
   6722, 6726, or "ETF"/"ETN" in the name), or **asset-backed trust
   certificates** (SIC 6189).
+- It still files 10-Ks and 10-Qs. Left out: a company that **became a registered fund**
+  (N-CSR reports after its last 10-K or 10-Q, Ellington Credit); one that **deregistered**
+  (Form 15 after its last 10-K or 10-Q, and its next one past due, Qwest); and one
+  **acquired and delisted** (the exchange's Form 25 within 5 days of an 8-K reporting the
+  completed deal (item 2.01) and the delisting (item 3.01), without item 5.06, which marks
+  a SPAC merger whose company trades on: Organon, MarketAxess, Iridium in December 2026).
 - It has **XBRL financial statements**. Royalty trusts and bond-only listings
   file 10-Ks without them and can't be valued, so they're excluded.
 
 `is_financial` = SIC 6000–6199 (banks and other lenders) or 6300–6411
 (insurers), except 6324 (health plans such as UnitedHealth, which are Health
-Care companies). Enterprise value, EV multiples and ROIC are left empty for these
+Care companies), or a business development company.
+
+**Business development companies** (Ares Capital, Main Street, Golub) file their
+10-K and 10-Q under an Investment Company Act number starting `814-` and usually
+have no SIC code. A company with such a filing and no SIC code (or a financial
+one) is in the industry "Business Development Companies", sector Financials, and
+is financial (`isBdc` in `universe.js`). Enterprise value, EV multiples and ROIC are left empty for these
 companies, because debt and cash are part of their operating business.
 
 ## Fundamentals (SEC XBRL companyfacts)
 
-- **USD only** (EPS in USD per share, share counts in shares). Values in other
-  currencies are not converted; they're missing.
+- **In US dollars** (EPS in USD per share, share counts in shares). Companies
+  that file their 10-K and 10-Q in another currency are converted first (see
+  "Filings in another currency" below); a third currency inside a filing stays unused.
 - **Only 10-K and 10-Q values** (and their amendments and transition reports).
+- **Predecessor and successor periods:** after fresh-start accounting (a company
+  leaving bankruptcy) or a new basis after a change of control, one filing can report
+  a year in two pieces (Diebold Nixdorf 2023: January 1 to August 11 and August 12 to
+  December 31), neither of which is a year or quarter. For additive figures the two are
+  added into one period when they come from the same filing, the second starts the day
+  after the first ends, neither is a 3-, 6-, 9- or 12-month period itself, together they
+  span one, and the filing doesn't give that period directly (`combinedStubs` in
+  `xbrl.js`). The value is marked derived ("predecessor + successor periods (…)") and
+  the company page says which year adds two periods. Per-share figures and share
+  counts aren't combined (the share bases differ), so that year has no EPS.
 - **Restatements:** when a period is reported more than once, the most
   recently filed value is used.
 - **Tags:** each item has an ordered list of XBRL tags (`concepts.js`). For
@@ -200,7 +223,11 @@ behind the choice are in `docs/price-source-test.md`.
   values are always excluded.
 - **Which group to compare against:** a company's industry when that
   industry has at least 8 companies with valid data for the metric, otherwise
-  its sector (`resolveBenchmark`).
+  its sector (`resolveBenchmark`). Honeywell's "Industrial Automation" has no
+  other company, so it's compared with the Industrials sector. The weekly
+  health check follows the same rule (and the custom groups in
+  docs/valuation.md for an industry unlike its sector) before it reports a
+  company without a peer group.
 
 ## Share-count check
 
@@ -215,9 +242,41 @@ mostly owned by insiders, or a misreported float.
 - **Price:** stale when the quote is more than 2 trading days old (weekdays,
   excluding NYSE holidays).
 - **Filing overdue:** the next period end is 3 months after the latest 10-K or
-  10-Q period. It's due 90 days later if that's the fiscal year end (10-K),
+  10-Q period, or the fiscal year end when that comes within 120 days (a 16-week fourth
+  quarter: Bridgford Foods). It's due 90 days later if that's the fiscal year end (10-K),
   otherwise 45 days later (10-Q): the SEC's longest deadlines. It's overdue
   5 days after that.
+- **New companies** added by the weekly run (which otherwise reuses stored prices) are
+  quoted in that run, so they don't wait for the next nightly run without a price. The
+  health check lists companies without any price separately from old prices.
+
+## Filings in another currency (`lib/market/currency.js`)
+
+Enbridge, Canadian Pacific Kansas City, Imperial Oil, Canopy Growth, NexMetals Mining
+and New Horizon Aircraft file their 10-K and 10-Q in Canadian dollars; Sono Group filed
+some in euros. Before any other step their company facts are converted to dollars:
+
+- Each periodic filing's **reporting currency** is the currency of most of its monetary
+  facts (`CAD`, `CAD/shares` …). A filing in dollars is left alone.
+- In a filing in another currency, every fact in that currency is converted and the
+  filing's dollar facts for the same tag are dropped; dollar facts for tags it reports
+  only in dollars stay.
+- **Rate:** the exchange rate on each period's end date (the latest business day on or
+  before it, at most 10 days back), for balance sheet items and the year's or quarter's
+  flows alike. Each piece of a TTM keeps its own period-end rate.
+- **Source:** the Bank of Canada's daily exchange rates (Valet API): `FXUSDCAD` from
+  2017, its legacy noon rate `IEXE0101` before that. Another currency goes through the
+  Canadian dollar: USD per EUR = `FXEURCAD` ÷ `FXUSDCAD`. A fact whose date has no rate
+  is left out, never estimated; a failed download fails the company for that run, so
+  its stored figures stay.
+- Each converted fact keeps the original value, rate and date (`fx`), and
+  `company_metrics.traits.currency` records the currencies; the company page shows
+  "Figures converted from Canadian dollars" with the rate rule.
+- **Tagging mistakes:** a filing tagged in another currency whose figures a later
+  filing repeats exactly in dollars is a mistake, not another currency (Coda Octopus's
+  January 2026 10-K, tagged in euros and refiled as a 10-K/A in dollars). Only a later
+  filing corrects it: New Horizon Aircraft's April 2024 10-Q was tagged in dollars and
+  its later filings give the same figures in Canadian dollars, which are right.
 
 ## Predecessor companies
 
@@ -394,7 +453,6 @@ borrowings; adding it again gave $91.42B).
 - TTM after a spin-off can mix a restated prior-year YTD with an unrestated fiscal year
   (Honeywell 2026); the second-source check catches the result.
 
-- Companies that report in a currency other than USD have no fundamentals.
 - Market cap for companies with several share classes multiplies one class's
   price by the total share count.
 - Banks don't report gross profit or operating income, so those stay empty.

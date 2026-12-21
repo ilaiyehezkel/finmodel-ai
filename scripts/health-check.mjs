@@ -17,6 +17,7 @@ import { postToClaudeFull } from "../lib/claude.js";
 import { isSpendingLimitError } from "../lib/ai/index.js";
 import { DAMODARAN } from "../lib/valuation/discountRates.js";
 import { PEER_GROUPS } from "../lib/valuation/peerGroups.js";
+import { MIN_INDUSTRY_COMPANIES } from "../lib/market/sectors.js";
 import { checkPipeline, checkPrices, checkFilings, checkClassification, checkDamodaran, checkModels, checkAnthropicBilling, checkTokenExpiry, tokenExpiryDate, issueBody } from "../lib/health/checks.js";
 
 const dryRun = process.argv.includes("--dry-run");
@@ -58,7 +59,7 @@ const run = async (id, fn) => {
 };
 
 const { data: runs } = await db.from("pipeline_runs").select("kind, started_at, status").in("kind", ["nightly", "weekly"]).order("started_at", { ascending: false }).limit(60);
-const companies = await all("companies", "cik, ticker, industry, filing_overdue");
+const companies = await all("companies", "cik, ticker, industry, sector, sic, filing_overdue");
 const byCik = new Map(companies.map((c) => [c.cik, c.ticker]));
 
 await run("pipeline", () => checkPipeline(runs || [], now));
@@ -70,10 +71,11 @@ await run("prices", async () => {
 });
 await run("filings", () => checkFilings(companies));
 await run("classification", async () => {
-  const stats = await all("sector_stats", "level, group_name");
-  const industries = new Set(stats.filter((s) => s.level === "industry").map((s) => s.group_name));
+  const stats = await all("sector_stats", "level, group_name, n");
+  const industries = new Set(stats.filter((s) => s.level === "industry" && s.n >= MIN_INDUSTRY_COMPANIES).map((s) => s.group_name));
+  const sectors = new Set(stats.filter((s) => s.level === "sector").map((s) => s.group_name));
   const handPicked = new Set(PEER_GROUPS.flatMap((g) => [...(g.industries || []), ...(g.tickers || [])]));
-  return checkClassification(companies, industries, handPicked);
+  return checkClassification(companies, { industries, sectors }, handPicked);
 });
 await run("damodaran", () => checkDamodaran(DAMODARAN.source.updated, now));
 await run("issues-token", () => checkTokenExpiry(tokenExpiryDate(env), now));

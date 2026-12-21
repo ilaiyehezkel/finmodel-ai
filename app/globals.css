@@ -1683,6 +1683,9 @@ a.history-btn { text-decoration: none; }
 .co-name { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.1; }
 .co-ticker { font-family: var(--mono); color: var(--text-2); }
 .co-meta { color: var(--text-2); font-size: 13px; }
+.co-note { margin-top: 4px; }
+.co-note summary { cursor: pointer; }
+.co-note p { margin: 4px 0 0; max-width: 60ch; line-height: 1.45; }
 .co-actions { display: flex; gap: 18px; margin-top: 10px; }
 .co-figs { display: flex; gap: 36px; }
 .co-figs dt { font-size: 11.5px; color: var(--text-2); text-transform: uppercase; letter-spacing: .08em; }
