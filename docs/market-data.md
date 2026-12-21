@@ -264,11 +264,20 @@ some in euros. Before any other step their company facts are converted to dollar
 - **Rate:** the exchange rate on each period's end date (the latest business day on or
   before it, at most 10 days back), for balance sheet items and the year's or quarter's
   flows alike. Each piece of a TTM keeps its own period-end rate.
-- **Source:** the Bank of Canada's daily exchange rates (Valet API): `FXUSDCAD` from
-  2017, its legacy noon rate `IEXE0101` before that. Another currency goes through the
-  Canadian dollar: USD per EUR = `FXEURCAD` ÷ `FXUSDCAD`. A fact whose date has no rate
-  is left out, never estimated; a failed download fails the company for that run, so
-  its stored figures stay.
+- **Source**, quoted directly against the dollar where possible:
+  - Canadian dollars: the Bank of Canada's daily exchange rates (Valet API): `FXUSDCAD`
+    from 2017, its legacy noon rate `IEXE0101` before that.
+  - Euros: the European Central Bank's euro reference rates, US dollars per euro
+    (`EXR/D.USD.EUR.SP00.A`, `data-api.ecb.europa.eu`). Until 2026-12-21 euros went
+    through the Canadian dollar (`FXEURCAD` ÷ `FXUSDCAD`); on Sono Group's (SSM) figures
+    the two differ by at most 0.4%. The Federal Reserve's H.10 rates would also do, but
+    neither the Board's download pages nor FRED answer automated requests.
+  - Any other currency (none in the universe today): through the Canadian dollar, USD
+    per unit = `FX{CCY}CAD` ÷ `FXUSDCAD`, and the page says "through the Canadian dollar".
+
+  A fact whose date has no rate is left out, never estimated; a failed download fails
+  the company for that run, so its stored figures stay. `traits.currency.source` names
+  the source used for each currency.
 - Each converted fact keeps the original value, rate and date (`fx`), and
   `company_metrics.traits.currency` records the currencies; the company page shows
   "Figures converted from Canadian dollars" with the rate rule.

@@ -203,6 +203,76 @@
       "industry": "Industrial Automation",
       "sector": "Industrials",
       "reason": "SIC 3724 (aircraft engines) no longer fits: Honeywell spun off Honeywell Aerospace on 2026-06-29 and now sells building, process and industrial automation. No other company is in this industry, so its peers are the Industrials sector."
+    },
+    {
+      "cik": 1042776,
+      "ticker": "PDM",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6512 (operators of nonresidential buildings); a office REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1052752,
+      "ticker": "GTY",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6500 (real estate); a net-lease REIT (convenience and automotive properties) that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1476150,
+      "ticker": "TRNO",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6500 (real estate); a industrial property REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1482512,
+      "ticker": "HPP",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6500 (real estate); a office and studio REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1569187,
+      "ticker": "AHRT",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6500 (real estate); a diversified property REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1611547,
+      "ticker": "UE",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6500 (real estate); a shopping center REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1666291,
+      "ticker": "CMTG",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6500 (real estate); a mortgage REIT (commercial real estate loans) that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1677576,
+      "ticker": "IIPR",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6500 (real estate); a industrial property REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1687229,
+      "ticker": "INVH",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6510 (real estate operators and lessors); a single-family rental home REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 2027317,
+      "ticker": "CURB",
+      "industry": "REITs",
+      "sector": "Real Estate",
+      "reason": "SIC 6500 (real estate); a convenience shopping center REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
     }
   ]
 }

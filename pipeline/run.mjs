@@ -32,6 +32,7 @@ import { createStore } from "../lib/market/store.js";
 import { estimateStorage } from "../lib/market/estimate.js";
 import { readFileSync } from "node:fs";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
+import { reportedFfo } from "../lib/market/ffo.js";
 import { methodFit } from "../lib/valuation/fit.js";
 import { moatExtras, fyRowsFromPeriods } from "../lib/valuation/moat.js";
 import { EXTRAS_KEY, computeNumbers, saveNumbers } from "../lib/valuation/moatStore.js";
@@ -58,7 +59,11 @@ const RECASTS = loadRecasts(JSON.parse(readFileSync(new URL("./recasts.json", im
 // A companyfacts share count older than this (vs. the latest balance sheet) is stale.
 // Exchange rates for companies that file in another currency
 // (lib/market/currency.js), fetched only when one is processed.
-const FX = bankOfCanadaRates({ fetchJson: (url) => limitedGet(url, { limiter: new RateLimiter(500) }) });
+const FX_LIMITER = new RateLimiter(500);
+const FX = bankOfCanadaRates({
+  fetchJson: (url) => limitedGet(url, { limiter: FX_LIMITER }),
+  fetchText: (url) => limitedGet(url, { limiter: FX_LIMITER, as: "text" }),
+});
 
 const STALE_SHARES_DAYS = 400;
 // Fiscal years of history the pipeline keeps; fewer means a predecessor may help.
@@ -99,7 +104,7 @@ function clients({ needStore = true, needFinnhub = true } = {}) {
 
 // ── Companies: classify, extract, derive ─────────────────────────
 
-function fundamentalsFrom(extracted, isFinancial) {
+function fundamentalsFrom(extracted, isFinancial, industry = null) {
   const fys = extracted.periods.filter((p) => p.type === "FY");
   const shares = extracted.sharesOutstanding;
   return {
@@ -112,14 +117,14 @@ function fundamentalsFrom(extracted, isFinancial) {
     }),
     shares_outstanding: shares?.value ?? null,
     shares_as_of: shares?.asOf ?? null,
-    ...fitFields(extracted, isFinancial),
+    ...fitFields(extracted, isFinancial, industry),
   };
 }
 
 // Traits and method fit labels (fixed rules, lib/valuation/fit.js), plus
 // payout ratio, dividend growth and 10 years of dividend history.
-function fitFields(extracted, isFinancial) {
-  const traits = companyTraits({ ...rowsFromPeriods(extracted.periods), isFinancial });
+function fitFields(extracted, isFinancial, industry = null) {
+  const traits = companyTraits({ ...rowsFromPeriods(extracted.periods), isFinancial, industry, profitInputs: extracted.profitInputs ?? null });
   // Fiscal year-end non-cash working capital and sales, for the DCF's
   // working capital assumption (lib/valuation/assumptions.js). Kept with
   // the traits: it needs no column of its own.
@@ -135,6 +140,11 @@ function fitFields(extracted, isFinancial) {
   traits.recast = extracted.recast ?? null;
   // Figures converted from another currency (lib/market/currency.js): the
   // page says so.
+  // Gains on property sales, net investment income and reported funds from
+  // operations per fiscal year: the profit measures REITs' and BDCs'
+  // dividends are compared with (lib/valuation/traits.js). Kept so the
+  // app's recomputed traits can use them too.
+  traits.profitInputs = extracted.profitInputs ?? null;
   traits.currency = extracted.currency
     ? { from: extracted.currency.from, reporting: extracted.currency.reporting, source: extracted.currency.source, basis: extracted.currency.basis }
     : null;
@@ -288,6 +298,16 @@ async function processCompany(sec, listing, getFacts) {
       }
     }
   }
+  // A REIT's funds from operations, when its latest 10-K tags it with its
+  // own tags (lib/market/ffo.js).
+  if (cf && cls.industry === "REITs") {
+    try {
+      const add = await reportedFfo(sec, listing.cik, sub);
+      if (add.length) cf = mergeCompanyFacts(cf, add);
+    } catch (err) {
+      recordError("reported FFO", listing.ticker, err);
+    }
+  }
   // Filings in another currency (Enbridge, Imperial Oil: Canadian dollars),
   // converted to dollars at the period-end exchange rate.
   let currency = null;
@@ -360,7 +380,7 @@ async function processCompany(sec, listing, getFacts) {
     company: {
       ...listing, name: sub.name || listing.name, cls, extracted, publicFloat,
       predecessors: preds,
-      fund: fundamentalsFrom(extracted, cls.isFinancial),
+      fund: fundamentalsFrom(extracted, cls.isFinancial, cls.industry),
       status: filingStatus({ lastPeriodEnd: cls.lastPeriodEnd, fiscalYearEnd: cls.fiscalYearEnd }),
       filings: recentFilings(sub, REFRESH_FORMS).slice(0, 20),
       moatExtras: moat,

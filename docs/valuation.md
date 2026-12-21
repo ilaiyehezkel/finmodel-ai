@@ -520,7 +520,7 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
   otherwise Best fit.
 - **DDM**: not paid in each of the last 3 years (years without figures are said to be
   missing, not counted as years without a dividend), dividends ≥ profit, or payout under 25% (most value reaches shareholders through buybacks) → Doesn't fit;
-  bank/insurer or mature dividend payer → Best fit; otherwise caution (cyclical, payout
+  bank/insurer (business development companies say so in their own words) or mature dividend payer → Best fit; otherwise caution (cyclical, payout
   25–30%, or a short or uneven record). A Best fit becomes caution when dividends were
   under 60% of cash returned (dividends + buybacks) over the last 3 years: "Returns most of
   its cash through buybacks, which a dividend model misses."
@@ -534,10 +534,34 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
   value with the share paid no more than 25 points above it (TFS Financial: $1.17 a share
   against $0.36 of profit per share; $61.7M paid against $100.7M of profit; 18% public).
   The reason gives the figures.
+  **Which profit** (`traits.js` `profitMeasureFor`, `dividendsVsProfit3`):
+  - **REITs** (industry REITs: SIC 6798, plus REITs with another SIC code listed in
+    `pipeline/sector-overrides.json`) → **funds from operations**: net income +
+    depreciation and amortization − gains (losses) on property sales, year by year. A
+    REIT's net income is cut by depreciation on buildings that usually hold their value.
+    The company's own FFO is used for a year its latest 10-K tags it (`lib/market/ffo.js`:
+    an extension tag named `FundsFromOperations`, for the whole company or its single
+    segment; only Farmland Partners does today, the rest give it only in the text).
+    D&A is the usual figure, else the one hotel REITs tag as an operating cost
+    (`CostOfGoodsAndServicesSoldDepreciationAndAmortization`). Gains: the first of
+    `GainsLossesOnSalesOfInvestmentRealEstate`, `GainLossOnSaleOfProperties`, … reported
+    (`concepts.js` `PROPERTY_SALE_GAINS`). Impairments aren't added back. A REIT whose
+    3-year D&A is under 5% of its dividends owns little property (mortgage REITs, VICI's
+    leases): its FFO is its net income, and it's described as net income.
+  - **Business development companies** → **net investment income** (`NetInvestmentIncome`,
+    else `InvestmentIncomeOperatingAfterExpenseAndTax`), which they pay dividends from.
+  - Everyone else → net income.
+
+  The REIT and BDC figures come from the pipeline (`traits.profitInputs`); until a
+  company is refreshed with them the 3-year check isn't made for it. The reason names
+  the measure in plain words: "Its dividends are compared with funds from operations
+  (net income plus depreciation and amortization, minus gains on property sales), the
+  usual profit measure for property companies." A REIT's or BDC's Best fit (DDM, Total
+  Payout) adds the same sentence with the 3-year figures.
 - **Total Payout Model**: buybacks not reported, 3-year payout ≤ 0, or unprofitable → Doesn't
   fit; payout over 150% of profit, cyclical, a payout missing in any of the last 5 years, or a
   year in them without figures → caution; steady payouts (variation under 0.35) with consistent profit → Best fit,
-  unless dividends paid exceeded net income over the last 3 fiscal years (then caution); otherwise
+  unless dividends paid exceeded profit (by the measure above) over the last 3 fiscal years (then caution); otherwise
   caution.
 - **Justified P/B** (banks and insurers only): fewer than 3 years of ROE or ROE ≤ 0 → Doesn't
   fit; otherwise Best fit.
