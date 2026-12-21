@@ -114,7 +114,7 @@ items are taken at that date.
 | Gross profit | Reported `GrossProfit`; otherwise revenue − cost of revenue (`CostOfRevenue`, `CostOfGoodsAndServicesSold`, `CostOfGoodsSold` or `CostOfServices`) for the same period |
 | Operating income | Reported `OperatingIncomeLoss`; otherwise pretax income (`IncomeLossFromContinuingOperationsBeforeIncomeTaxes…`) + interest expense for the same period. Not derived for banks and insurers. Both derivations are marked as derived, with both inputs stored. |
 | D&A | First reported of the D&A tags; otherwise `Depreciation` + `AmortizationOfIntangibleAssets` |
-| Capex | `PaymentsToAcquirePropertyPlantAndEquipment`, then the productive-asset tags; for real estate companies, spending on property: development + acquisitions + capital improvements + leasing costs and tenant improvements (Prologis 2025: $2,781M + $1,801M + $562M; Realty Income: $4,648M + $132M). Loans and stakes in other companies aren't capex. NextEra: its own tag (`pipeline/extension-tags.json`). |
+| Capex | `PaymentsToAcquirePropertyPlantAndEquipment`, then the productive-asset tags; for real estate companies, spending on property: development + acquisitions + capital improvements + leasing costs and tenant improvements (Prologis 2025: $2,781M + $1,801M + $562M; Realty Income: $4,648M + $132M). Loans and stakes in other companies aren't capex. `PaymentsForCapitalImprovements` (`lib/market/capitalSpending.js`) is used when it's the company's whole capital spending line (Corning, Gartner, Snap-on); for property companies it's added to development, property, land and leasing costs, each once. It isn't used for banks, mortgage lenders, or companies that report more property spending under their own tags. NextEra: its own tag (`pipeline/extension-tags.json`). |
 | Total debt | The options in `DEBT_OPTIONS` (`concepts.js`), in order; each is required lines plus optional groups (the first reported tag of each group is added; a group with `unless` is skipped when any of those tags is reported). In short: (1) `DebtLongtermAndShorttermCombinedAmount`; (2) `LongTermDebtNoncurrent` + `DebtCurrent`; (3) the lease-inclusive long-term and current lines + short-term; (4) `LongTermDebt` + short-term; (5) the lease-inclusive total including current maturities + short-term; (6) `LongTermDebtNoncurrent` + current maturities + short-term + other short-term borrowings; (7) `LongTermDebtAndCapitalLeaseObligations` + its current part, else `LongTermDebtCurrent`, else `DebtCurrent` when nothing more specific is reported + short-term; then notes payable forms (`LongTermNotesPayable`, `LongTermNotesAndLoans`, REIT notes + loans + commercial paper + secured debt + lines of credit). "Short-term" = `ShortTermBorrowings`, or `CommercialPaper` when short-term borrowings aren't reported. `pickDebt` then checks the first choice against the balance-sheet lines: a combined figure is replaced when the lines add up to more than 0.5% more (Honeywell and Walmart tag long-term debt alone with it); a `LongTermDebt` footnote total is replaced by its noncurrent + current lines when those are more than 0.5% smaller (Alphabet). |
 | Shares outstanding (for market cap) | The latest cover-page `dei:EntityCommonStockSharesOutstanding`, else the latest `CommonStockSharesOutstanding`. The SEC's companyfacts data drops facts broken down by share class, so this count is missing or years old for multi-class companies. Then (and for companies with several listed classes, or incorporated outside the US) the latest 10-K/10-Q's own XBRL cover page is read: every share class with its count and trading symbol, and any ADS ratio. Totals and non-class figures on that axis ("fully diluted shares", "exchangeable units"), preferred stock and warrants aren't counted. A companyfacts count more than 400 days older than the latest balance sheet is treated as missing. |
 
@@ -467,6 +467,20 @@ and a business development company's split of dividends into regular and supplem
 special (latest 10-K and the 10-Q after it, `lib/market/supplementalDividends.js`; two
 extra SEC requests per BDC). Both are kept on `traits.profitInputs`; see "Which profit" in
 `docs/valuation.md`.
+
+**Reported FFO** (`lib/market/ffoTables.js`): almost no REIT tags it, so it's read from the
+table in the 10-Q, the 10-Ks, then the earnings releases (8-K item 2.02). A column is used
+only when its net income line equals a tagged net income for exactly one period at one
+scale, which proves the period and the units; rows with different numbers of figures are
+never lined up. The 12 months are the year + the year to date − the same part of last year,
+or four quarters. The shares behind it come from the table's count, FFO per share, tagged
+unit counts, or the split of net income with the partnership. Mortgage REITs aren't read.
+
+**Zeros** (`lib/market/falseZeros.js`): when a filing gives $0 under one tag and a real
+amount under another for the same period, the real amount is used only if other figures in
+the filings support it (common dividends need a common dividend per share, equity needs a
+profit or loss of the company's own, debt needs interest paid). Otherwise the $0 stays:
+restricted cash isn't cash, and preferred dividends aren't common ones.
 
 Finance leases are added to debt when the company keeps them outside its debt lines; see
 "Debt and leases" in `docs/valuation.md`.

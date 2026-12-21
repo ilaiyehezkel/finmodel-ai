@@ -538,13 +538,17 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
   the last 12 months, "paying out more than it earns", the 25% and 30% payout limits)
   alike (`traits.js` `profitMeasureFor`, `dividendsVsProfit3`, `ttmProfit`):
   - **REITs** (industry REITs: SIC 6798, plus REITs with another SIC code listed in
-    `pipeline/sector-overrides.json`) → **funds from operations** as Nareit defines it:
+    `pipeline/sector-overrides.json`) → **funds from operations** as Nareit defines it.
+    **The company's own reported figure comes first**, attributable to common shareholders,
+    never core, adjusted or AFFO (`lib/market/ffoTables.js`, `ffo.js` `reportedFfo`: read
+    from the 10-Q, 10-Ks and earnings releases; see `docs/market-data.md`). When it covers
+    partnership units too and the dividends paid don't, the units' part comes off, one
+    answer per company from its last three years (`traits.js` `dividendsIncludeUnits`;
+    Prologis: 1.02 shares and units per share). Only when no figure can be read is it
+    worked out, and the page and the reason call it **our estimate**:
     net income + real estate depreciation and amortization + impairment write-downs of
     real estate − gains (losses) on property sales, year by year and for the 12 months.
     A REIT's net income is cut by depreciation on buildings that usually hold their value.
-    The company's own FFO is used for a year its latest 10-K tags it (`lib/market/ffo.js`:
-    an extension tag named `FundsFromOperations`, for the whole company or its single
-    segment; only Farmland Partners does today, the rest give it only in the text).
     D&A is the usual figure, else the one hotel REITs tag as an operating cost
     (`CostOfGoodsAndServicesSoldDepreciationAndAmortization`). Gains: the first of
     `GainsLossesOnSalesOfInvestmentRealEstate`, `GainLossOnSaleOfProperties`, … reported
@@ -559,9 +563,9 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
     gains or impairments is flipped back (`xbrl.js` `alignSigns`; Camden's 2026 10-Qs).
     A REIT whose 3-year D&A is under 5% of its dividends owns little property (mortgage
     REITs, VICI's leases): its FFO is its net income, and it's described as net income.
-    **Backstop**: when FFO is more than 1.5 times operating cash flow over the last 12
+    **Backstop, for our estimate only** (a figure the company reports is kept): when FFO is more than 1.5 times operating cash flow over the last 12
     months or over the last three fiscal years (or FFO is positive and operating cash
-    flow isn't), FFO isn't trusted: both checks (12 months and 3 years) use **operating
+    flow isn't), FFO isn't trusted: the checks that rest on the estimate use **operating
     cash flow** instead (`traits.js` `ffoAboveCashFlow`, `FFO_MAX_CASH_MULTIPLE`). A gain
     tagged only with the company's own tags stays in FFO (Americold's $683M in the third
     quarter of 2026: $1.08B of FFO against $354.5M of cash flow); income booked before
@@ -605,20 +609,24 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
     HF Sinclair, plus a short list filed under other codes, such as ONEOK and Cheniere) →
     net income **and operating cash flow minus capital spending** (`traits.js`
     `midstreamCash`), because depreciation on long-lived pipelines makes net income
-    understate the cash available. Over the last 12 months: neither covers the dividends →
-    DDM Doesn't fit; the cash covers them but net income doesn't → **Use with caution, never
-    higher**. A Best fit (DDM or Total Payout) needs both to cover them, over the 12 months
-    and the three years; otherwise caution. The reason gives both comparisons. Where cash
+    understate the cash available. Over the last 12 months, when net income doesn't cover the
+    dividends: operating cash flow doesn't either → DDM Doesn't fit; operating cash flow
+    does → **Use with caution, never higher**, because all capital spending includes new
+    pipelines. When the cash after capital spending falls short, the reason says: "Its
+    operations bring in enough cash to cover the dividend, but not the dividend and its new
+    building projects together, so it relies on borrowing or selling shares for the rest."
+    A Best fit (DDM or Total Payout) needs both to cover them, over the 12 months
+    and the three years; otherwise caution. The reason gives operating cash flow, what's left after capital spending, and profit. Where cash
     flow or capital spending isn't reported (Antero Midstream), net income alone is used.
 
   The REIT and BDC figures come from the pipeline (`traits.profitInputs`, with a `ttm`
   row for the 12 months); until a company is refreshed with them neither check is made
   (its payout ratio "can't be measured"). Reasons name the measure in plain words: "Its
-  dividends are compared with funds from operations (net income plus real estate
+  dividends are compared with funds from operations (our estimate: net income plus real estate
   depreciation, amortization and write-downs, minus gains on property sales), the usual
   profit measure for property companies." A REIT's or BDC's Best fit (DDM, Total Payout)
   adds the same sentence with the 3-year figures; the DDM's payout line reads "Payout
-  ratio (dividends ÷ funds from operations)".
+  ratio (dividends ÷ funds from operations)", with ", our estimate" added when it is one.
 - **Total Payout Model**: buybacks not reported, 3-year payout ≤ 0, or unprofitable → Doesn't
   fit; payout over 150% of profit, cyclical, a payout missing in any of the last 5 years, or a
   year in them without figures → caution; steady payouts (variation under 0.35) with consistent profit → Best fit,
@@ -1114,7 +1122,7 @@ code, a severity and the methods it applies to:
 | `debt_missing` | No debt on the latest balance sheet: hide when the last 10-K showed debt, note otherwise; dropped when financials.dev covers the same date | hide / note |
 | `cash_negative`, `debt_negative`, `capex_negative`, `da_negative`, `dividend_negative`, `shares_not_positive`, `revenue_missing`, `cash_missing`, `shares_missing` | Impossible or missing inputs | hide |
 | `capex_missing` | No capital spending for the last 12 months (DCF and reverse DCF), unless a spin-off's recast figures give it for the latest year-to-date | hide |
-| `ffo_above_cash_flow` | A REIT's funds from operations more than 1.5 times its operating cash flow over the last 12 months or three years (`traits.ffoAboveCashFlow`): "Check this result: this company's reported profits are far above the cash its business brought in, which can mean a one-time gain is included.", with both figures; the dividend checks use operating cash flow | note (every method) |
+| `ffo_above_cash_flow` | Our estimate of a REIT's funds from operations (never a figure it reports) more than 1.5 times its operating cash flow over the last 12 months or three years (`traits.ffoAboveCashFlow`): "Check this result: this company's reported profits are far above the cash its business brought in, which can mean a one-time gain is included.", with both figures; the dividend checks use operating cash flow | note (every method) |
 | `spin_off_not_recast` | A large business spun off or sold in the last 3 years (sales restated 20%+ lower, discontinued operations reported) and no recast figures for the years before: "Check this result: this company recently split off a large business, so its past figures may not compare.", with the restating filing and the sales before and after | note (every method) |
 | (EV/EBITDA, EV/Sales) | The middle peer multiple values the business below its net debt: the method is unavailable with that reason, never a $0 value | — |
 | `equity_not_positive` | Book value zero or negative (price-to-book methods) | hide |

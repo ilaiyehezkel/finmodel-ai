@@ -34,7 +34,7 @@ const sec = createSecClient({ userAgent: process.env.SEC_USER_AGENT });
 const c0 = await loadCompany(store.sb, ticker);
 if (!c0) throw new Error(`No company ${ticker}`);
 // Buyback figures straight from SEC XBRL, in case the weekly refresh hasn't stored them yet.
-const ex = extractFinancials(await sec.companyFacts(c0.cik), { fiscalYearEnd: c0.fiscal_year_end, isFinancial: c0.is_financial });
+const ex = extractFinancials(await sec.companyFacts(c0.cik), { fiscalYearEnd: c0.fiscal_year_end, isFinancial: c0.is_financial, industry: c0.industry, sic: c0.sic });
 const rows = rowsFromPeriods(ex.periods);
 const fy = rows.fy.slice(-11);
 const traits = { ...(c0.traits || {}), ...companyTraits({ fy, ttm: rows.ttm, isFinancial: c0.is_financial, industry: c0.industry, profitInputs: ex.profitInputs, mortgageReit: MORTGAGE_REITS.has(Number(c0.cik)), midstream: isMidstream({ cik: c0.cik, sic: c0.sic }) }) };

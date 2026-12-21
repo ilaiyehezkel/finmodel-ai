@@ -81,7 +81,7 @@ for (const t of tickers) {
   const filled = [];
   if (sec && (!("dividends_payable" in c.m) || !c.shares10k)) {
     const cf = await sec.companyFacts(c.cik);
-    const ex = extractFinancials(cf, { fiscalYearEnd: c.fiscal_year_end, isFinancial: c.is_financial });
+    const ex = extractFinancials(cf, { fiscalYearEnd: c.fiscal_year_end, isFinancial: c.is_financial, industry: c.industry, sic: c.sic });
     if (!("dividends_payable" in c.m)) {
       const bs = ex.balanceSheet;
       c.m.dividends_payable = bs && bs.date === c.m.balance_sheet_date ? bs.dividends_payable?.value ?? null : null;

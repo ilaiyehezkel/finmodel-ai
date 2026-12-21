@@ -32,7 +32,7 @@ import { createStore } from "../lib/market/store.js";
 import { estimateStorage } from "../lib/market/estimate.js";
 import { readFileSync } from "node:fs";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
-import { reitOwnFacts } from "../lib/market/ffo.js";
+import { reitOwnFacts, reportedFfo, withReportedFfo } from "../lib/market/ffo.js";
 import { supplementalPeriods, withSupplementalShares } from "../lib/market/supplementalDividends.js";
 import { MORTGAGE_REITS } from "../lib/valuation/mortgageReits.js";
 import { isMidstream } from "../lib/valuation/midstream.js";
@@ -304,9 +304,15 @@ async function processCompany(sec, listing, getFacts) {
   }
   // A REIT's funds from operations and property gains, when its latest 10-K
   // or 10-Q tags them with its own tags (lib/market/ffo.js).
+  let reitFfo = null;
+  const spending = { industry: cls.industry, sic: cls.sic ?? null, ownPropertyLines: false };
   if (cf && cls.industry === "REITs") {
     try {
-      const add = await reitOwnFacts(sec, listing.cik, sub);
+      const { add, flow, ownPropertyLines } = await reitOwnFacts(sec, listing.cik, sub);
+      // The FFO it reports in the text of its filings. Mortgage REITs are
+      // judged on net income, so theirs isn't read.
+      spending.ownPropertyLines = ownPropertyLines;
+      if (!MORTGAGE_REITS.has(Number(listing.cik))) reitFfo = await reportedFfo(sec, listing.cik, sub, cf, { facts: flow });
       if (add.length) cf = mergeCompanyFacts(cf, add);
     } catch (err) {
       recordError("REIT own tags", listing.ticker, err);
@@ -337,7 +343,7 @@ async function processCompany(sec, listing, getFacts) {
     return r.cf;
   };
   if (cf) cf = await checkSplitYears(cf, [listing.cik]);
-  let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
+  let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled, ...spending }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
   // Combine with predecessor companies' history (e.g. a new holding company).
   const fiscalYears = extracted.periods.filter((p) => p.type === "FY").length;
@@ -365,12 +371,14 @@ async function processCompany(sec, listing, getFacts) {
     if (!preds.ciks.length) preds.source = null;
     if (predFacts.length) {
       cf = await checkSplitYears(mergeCompanyFacts(cf || { cik: listing.cik, facts: {} }, predFacts), [listing.cik, ...preds.ciks]);
-      extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled });
+      extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled, ...spending });
     }
   }
 
   await debtFromLatestFiling(sec, listing, sub, extracted);
   await financeLeasesCheck(sec, listing, sub, extracted);
+
+  if (reitFfo && Array.isArray(extracted.profitInputs)) extracted.profitInputs = withReportedFfo(extracted.profitInputs, reitFfo);
 
   // A business development company's supplemental and special dividends,
   // when its latest 10-K and 10-Q separate them from the regular dividend
