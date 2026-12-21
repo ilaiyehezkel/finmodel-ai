@@ -566,9 +566,16 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
     operating cash flow (the cash its business brought in), used instead of funds from
     operations because its funds from operations is more than 1.5 times that cash, which
     can mean a one-time gain is included", and every result gets the note
-    `ffo_above_cash_flow` (below). A mortgage originator's operating cash flow includes
-    the loans it makes to sell (Rithm, Redwood Trust), so it can be negative; the rule
-    still applies.
+    `ffo_above_cash_flow` (below).
+    **Mortgage REITs and mortgage originators** are judged on net income, like everyone
+    else, and never get the cash flow check (`traits.mortgageLender`): their operating
+    cash flow carries loans they make or buy to pass on, and FFO describes property they
+    don't own. An originator: in one of its last three fiscal years, loans held for sale
+    made, bought or disposed of (`concepts.js` `LOANS_FOR_SALE_TAGS`, the largest of them)
+    of at least 5% of total assets (`ORIGINATOR_MIN_SHARE`; Rithm $63B on $53B of assets,
+    Redwood Trust 8%, also Arbor, Chimera, PennyMac Mortgage, Franklin BSP, Lument). A
+    lender that holds its loans: listed in `lib/valuation/mortgageReits.js` with the
+    reason (ACRE, ADAM, BRSP, BXMT, CMTG, LADR, NREF, STWD, SUNS, TPTS, TRTX).
   - **Business development companies** → **net investment income** (`NetInvestmentIncome`,
     else `InvestmentIncomeOperatingAfterExpenseAndTax`), which they pay dividends from.
     **Supplemental and special dividends** (paid from gains or income above the regular
@@ -582,7 +589,8 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
     after the period. A year's share is its supplemental ÷ total; the 12 months are the
     latest fiscal year + the year to date − the same part of the year before, all three
     split. A period the filings don't split is judged whole (nothing is assumed), and
-    companies that describe supplementals only in the text aren't split. The reason
+    companies that describe supplementals only in the text aren't split (on
+    `docs/later.md`). The reason
     says what was left out: "Over the last 12 months it also paid $110.9M in supplemental
     or special dividends on top of its regular $286.3M. They come from gains on its
     investments or income above the regular rate and change from year to year, so they're

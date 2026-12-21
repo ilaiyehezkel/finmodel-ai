@@ -19,6 +19,7 @@ import { createSecClient } from "../lib/market/sec.js";
 import { extractFinancials } from "../lib/market/xbrl.js";
 import { loadCompany } from "../lib/valuation/data.js";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
+import { MORTGAGE_REITS } from "../lib/valuation/mortgageReits.js";
 import { methodFit } from "../lib/valuation/fit.js";
 import { applyPeerFit } from "../lib/valuation/peers.js";
 import { runDcf, runDdm, runTotalPayout, methodAvailability, dcfBase } from "../lib/valuation/compute.js";
@@ -35,7 +36,7 @@ if (!c0) throw new Error(`No company ${ticker}`);
 const ex = extractFinancials(await sec.companyFacts(c0.cik), { fiscalYearEnd: c0.fiscal_year_end, isFinancial: c0.is_financial });
 const rows = rowsFromPeriods(ex.periods);
 const fy = rows.fy.slice(-11);
-const traits = { ...(c0.traits || {}), ...companyTraits({ fy, ttm: rows.ttm, isFinancial: c0.is_financial, industry: c0.industry, profitInputs: ex.profitInputs }) };
+const traits = { ...(c0.traits || {}), ...companyTraits({ fy, ttm: rows.ttm, isFinancial: c0.is_financial, industry: c0.industry, profitInputs: ex.profitInputs, mortgageReit: MORTGAGE_REITS.has(Number(c0.cik)) }) };
 // Per-share values divide by "price-equivalent" shares (market cap ÷ price),
 // which uses market prices. Replace them with the SEC cover-page count: with
 // one share class and no ADS, price 1 and market cap = shares makes that

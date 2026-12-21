@@ -34,6 +34,7 @@ import { readFileSync } from "node:fs";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
 import { reportedFfo } from "../lib/market/ffo.js";
 import { supplementalPeriods, withSupplementalShares } from "../lib/market/supplementalDividends.js";
+import { MORTGAGE_REITS } from "../lib/valuation/mortgageReits.js";
 import { methodFit } from "../lib/valuation/fit.js";
 import { moatExtras, fyRowsFromPeriods } from "../lib/valuation/moat.js";
 import { EXTRAS_KEY, computeNumbers, saveNumbers } from "../lib/valuation/moatStore.js";
@@ -105,7 +106,7 @@ function clients({ needStore = true, needFinnhub = true } = {}) {
 
 // ── Companies: classify, extract, derive ─────────────────────────
 
-function fundamentalsFrom(extracted, isFinancial, industry = null) {
+function fundamentalsFrom(extracted, isFinancial, industry = null, cik = null) {
   const fys = extracted.periods.filter((p) => p.type === "FY");
   const shares = extracted.sharesOutstanding;
   return {
@@ -118,14 +119,14 @@ function fundamentalsFrom(extracted, isFinancial, industry = null) {
     }),
     shares_outstanding: shares?.value ?? null,
     shares_as_of: shares?.asOf ?? null,
-    ...fitFields(extracted, isFinancial, industry),
+    ...fitFields(extracted, isFinancial, industry, cik),
   };
 }
 
 // Traits and method fit labels (fixed rules, lib/valuation/fit.js), plus
 // payout ratio, dividend growth and 10 years of dividend history.
-function fitFields(extracted, isFinancial, industry = null) {
-  const traits = companyTraits({ ...rowsFromPeriods(extracted.periods), isFinancial, industry, profitInputs: extracted.profitInputs ?? null });
+function fitFields(extracted, isFinancial, industry = null, cik = null) {
+  const traits = companyTraits({ ...rowsFromPeriods(extracted.periods), isFinancial, industry, profitInputs: extracted.profitInputs ?? null, mortgageReit: MORTGAGE_REITS.has(Number(cik)) });
   // Fiscal year-end non-cash working capital and sales, for the DCF's
   // working capital assumption (lib/valuation/assumptions.js). Kept with
   // the traits: it needs no column of its own.
@@ -393,7 +394,7 @@ async function processCompany(sec, listing, getFacts) {
     company: {
       ...listing, name: sub.name || listing.name, cls, extracted, publicFloat,
       predecessors: preds,
-      fund: fundamentalsFrom(extracted, cls.isFinancial, cls.industry),
+      fund: fundamentalsFrom(extracted, cls.isFinancial, cls.industry, listing.cik),
       status: filingStatus({ lastPeriodEnd: cls.lastPeriodEnd, fiscalYearEnd: cls.fiscalYearEnd }),
       filings: recentFilings(sub, REFRESH_FORMS).slice(0, 20),
       moatExtras: moat,
