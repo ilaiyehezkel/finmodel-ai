@@ -2435,3 +2435,12 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .mcompare-name { display: inline-flex; align-items: center; gap: 8px; }
 .mcompare-price { color: var(--text-2); border-bottom: 0; }
 .mcompare-note { font-size: 13px; max-width: 72ch; margin-top: 8px; }
+
+/* "Data by Narwhal API" (PriceSource.js): Narwhal's terms require it to be
+   visible, so it uses the surface's accent colour, underlined, never the
+   browser's default link blue (unreadable on the dark product surface).
+   #7DA3FF on #16181C is 7.2:1; #2F4FA8 on #F7F6F2 6.9:1 (the default
+   #0000EE on #16181C was 1.9:1). */
+.narwhal-credit { color: var(--price); text-decoration: underline; text-underline-offset: 2px; }
+.narwhal-credit:hover { color: var(--accent-hover); }
+.narwhal-credit:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }

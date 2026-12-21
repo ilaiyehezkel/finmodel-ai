@@ -40,6 +40,14 @@ tickers ranked by SEC revenue, so nothing on it is derived from market prices
   closes, so price × shares stays consistent. Peer groups for those statistics are at most the
   20 largest peers by SEC revenue. The stored Finnhub price and everything built on
   it are for admin use only and never reach a page. See `docs/market-data.md`, "Public prices".
+- **Company names** are shown as people write them (`lib/valuation/companyName.js`):
+  "COSTCO WHOLESALE CORP /NEW" → "Costco Wholesale". State and "/NEW" markers and trailing
+  legal forms (Inc, Corp, Co, Ltd, PLC…) go; an all-capitals name is put in title case, with
+  short vowel-less words (AT&T, CSX) and a few known spellings (JPMorgan, NextEra) kept.
+  The SEC's legal name stays in `legalName`; AI prompts keep using it, so cached answers
+  still match.
+- **"Data by Narwhal API"** link: underlined, in the surface's price colour (7.2:1 on the
+  dark product surface, 6.9:1 on the light one), never the browser's default blue.
 - **Price-equivalent shares** = market cap ÷ price. For multi-class companies and ADSs this
   converts every class into units of the listed share.
 

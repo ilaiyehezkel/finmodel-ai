@@ -107,6 +107,22 @@ export default function StatusClient() {
         </>
       ) : <p className="muted">Not set up yet (apply migration 20261226000000_valuation_checks.sql).</p>}
 
+      <h2>Recast figures (pipeline/recasts.json)</h2>
+      {data.recasts?.length ? (
+        <>
+          <p className="muted">
+            Hand-entered figures for companies after a spin-off. Remove an entry once the company files a 10-K after it: that 10-K restates the years on the new basis.
+          </p>
+          {data.recasts.some((r) => r.due) && (
+            <p><strong>Remove from pipeline/recasts.json: {data.recasts.filter((r) => r.due).map((r) => r.ticker).join(", ")}</strong> (a newer 10-K has been filed).</p>
+          )}
+          <Table
+            head={["Company", "Recast filing", "Latest 10-K", "Action"]}
+            rows={data.recasts.map((r) => [r.ticker, `${r.recastFiled} (${r.accn})`, r.latest10k ?? "—", r.due ? "Remove the entry" : "Keep until the next 10-K"])}
+          />
+        </>
+      ) : <p className="muted">No entries.</p>}
+
       <h2>Jobs</h2>
       <Table
         head={["Job", "Status", "Started", "Finished", "Companies updated", "Errors"]}

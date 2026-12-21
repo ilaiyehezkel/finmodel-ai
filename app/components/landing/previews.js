@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { EASE } from "../motionKit";
 import { FitGlyph } from "../../valuation/components/FitBadge";
 import SHOWCASE from "./showcase.json";
+import { displayName } from "../../../lib/valuation/companyName";
 
 // Home page visuals built from real data: SHOWCASE is a dated snapshot
 // (scripts/build-showcase.mjs) of one company's football field and DCF,
@@ -23,7 +24,7 @@ const RULE = "#E4E1DA";
 const two = (n) => String(n).padStart(2, "0");
 const usd = (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 const dateText = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const co = SHOWCASE.company;
+const co = { ...SHOWCASE.company, name: displayName(SHOWCASE.company.name) };
 
 export const SHOWCASE_CAPTION = `${co.name} (${co.ticker}) · SEC financials through ${dateText(SHOWCASE.financialsThrough)}`;
 

@@ -274,14 +274,18 @@ the old, larger company, so a mix would halve sales overnight and corrupt margin
 the last twelve months.
 
 **Detection** (every company, every run): in the last 3 years a filing restated an earlier
-period's sales at least 20% below what was first reported (same XBRL tag and period), and the
+period's sales at least 20% below what was first reported (same period, on the company's main
+revenue line: the first tag in `concepts.js` order reported for that period, as the model reads
+it, never a sub-line), and the
 company reported discontinued operations in that time. Stored in `company_metrics.traits.spinOff`
 with the restating filing, the period and the sales before and after.
 
 **Recast figures exist** when the company's latest 10-K was filed on or after the restating
 filing (the fiscal years used are on the new basis), or `pipeline/recasts.json` lists the
 company's recast figures from another filing, usually an 8-K with recast segment results or pro
-forma statements. A recast entry:
+forma statements. /admin/status lists every entry with the company's latest 10-K and says
+"Remove the entry" once a 10-K was filed after the recast filing: that 10-K restates the
+years on the new basis, and the hand-entered figures would otherwise hide it. A recast entry:
 
 - drops every fact of the listed tags filed before `newBasisFrom` (the first periodic report
   on the new basis);
@@ -296,6 +300,11 @@ usual gap: a recast 8-K rarely has one, so until the next 10-K the only cash flo
 the remaining business are the latest year-to-date (`traits.recast.ytd`). The DCF then takes
 D&A and capital spending as shares of sales over those months (`lib/valuation/checks.js`
 `recastShares`).
+
+A sub-line can shrink far more than the company: Hartford's fee revenue from contracts with
+customers fell 72% when it put Hartford Funds up for sale (2026), while its total revenues fell
+4%; judged on total revenues it isn't caught. Hecla is (its only revenue line, −24% after
+selling the Casa Berardi mine in March 2026).
 
 **Without recast figures** every result gets "Check this result: this company recently split
 off a large business, so its past figures may not compare." (flag `spin_off_not_recast`), and a
