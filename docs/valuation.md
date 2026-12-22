@@ -584,6 +584,14 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
     Redwood Trust 8%, also Arbor, Chimera, PennyMac Mortgage, Franklin BSP, Lument). A
     lender that holds its loans: listed in `lib/valuation/mortgageReits.js` with the
     reason (ACRE, ADAM, BRSP, BXMT, CMTG, LADR, NREF, STWD, SUNS, TPTS, TRTX).
+    **When FFO doesn't cover the dividends** over 12 months but operating cash flow does
+    (after preferred dividends and distributions to partnership units and minority owners,
+    `traits.js` `reitCashCover`), the DDM is **Use with caution**, with both figures; when
+    neither does, Doesn't fit. Dividends under 10% of the most paid in the last three years
+    count as all but stopped (`STOPPED_SHARE`).
+    **Dividends are on common shares only** (`lib/market/commonDividends.js`): FFO is after
+    preferred dividends, so where the filings' line holds both kinds they come off. If the
+    filings don't separate them, the payout can't be measured.
   - **Business development companies** → **net investment income** (`NetInvestmentIncome`,
     else `InvestmentIncomeOperatingAfterExpenseAndTax`), which they pay dividends from.
     **Supplemental and special dividends** (paid from gains or income above the regular

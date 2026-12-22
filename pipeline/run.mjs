@@ -32,6 +32,7 @@ import { createStore } from "../lib/market/store.js";
 import { estimateStorage } from "../lib/market/estimate.js";
 import { readFileSync } from "node:fs";
 import { companyTraits, rowsFromPeriods } from "../lib/valuation/traits.js";
+import { withCommonDividends, dividendPeriods } from "../lib/market/commonDividends.js";
 import { reitOwnFacts, reportedFfo, withReportedFfo } from "../lib/market/ffo.js";
 import { supplementalPeriods, withSupplementalShares } from "../lib/market/supplementalDividends.js";
 import { MORTGAGE_REITS } from "../lib/valuation/mortgageReits.js";
@@ -41,6 +42,8 @@ import { moatExtras, fyRowsFromPeriods } from "../lib/valuation/moat.js";
 import { EXTRAS_KEY, computeNumbers, saveNumbers } from "../lib/valuation/moatStore.js";
 import { writeExcerpts } from "../lib/valuation/promiseStore.js";
 import { lateFilingFacts } from "../lib/market/lateFilings.js";
+import { readStatedSpending, withStatedSpending } from "../lib/market/statedSpending.js";
+import { legalEntityFacts, mergeLegalEntity } from "../lib/market/legalEntity.js";
 import { debtFromFiling, financeLeaseLocation, leasesInsideDebt, removeAddedFinanceLeases } from "../lib/market/filingDebt.js";
 import { extensionFacts } from "../lib/market/extensionFacts.js";
 import { loadRecasts, applyRecast, recastYtd } from "../lib/market/recasts.js";
@@ -291,6 +294,17 @@ async function processCompany(sec, listing, getFacts) {
     } catch (err) {
       recordError("late filings", listing.ticker, err);
     }
+    // Figures tagged only under the company's own name as a legal entity
+    // (Tanger, Cinemark; lib/market/legalEntity.js).
+    try {
+      const own = await legalEntityFacts(sec, listing.cik, sub, cf);
+      if (own.add.length) {
+        cf = mergeLegalEntity(cf, own.add);
+        log(`${listing.ticker}: ${own.read.length} filing(s) tag the company's figures under its legal entity; read from the filing itself`);
+      }
+    } catch (err) {
+      recordError("legal entity", listing.ticker, err);
+    }
     // Figures tagged only with the company's own tags (pipeline/extension-tags.json).
     const ext = EXTENSION_TAGS[String(listing.cik)];
     if (ext) {
@@ -301,14 +315,23 @@ async function processCompany(sec, listing, getFacts) {
         recordError("extension tags", listing.ticker, err);
       }
     }
+    // Property companies' capital spending, line by line from the cash flow
+    // statement (lib/market/statedSpending.js).
+    try {
+      cf = withStatedSpending(cf, await readStatedSpending(sec, listing.cik, sub, cf, { industry: cls.industry, sic: cls.sic ?? null }));
+    } catch (err) {
+      recordError("capital spending", listing.ticker, err);
+    }
   }
   // A REIT's funds from operations and property gains, when its latest 10-K
   // or 10-Q tags them with its own tags (lib/market/ffo.js).
   let reitFfo = null;
+  let reitFlow = null;
   const spending = { industry: cls.industry, sic: cls.sic ?? null, ownPropertyLines: false };
   if (cf && cls.industry === "REITs") {
     try {
       const { add, flow, ownPropertyLines } = await reitOwnFacts(sec, listing.cik, sub);
+      reitFlow = flow;
       // The FFO it reports in the text of its filings. Mortgage REITs are
       // judged on net income, so theirs isn't read.
       spending.ownPropertyLines = ownPropertyLines;
@@ -379,6 +402,11 @@ async function processCompany(sec, listing, getFacts) {
   await financeLeasesCheck(sec, listing, sub, extracted);
 
   if (reitFfo && Array.isArray(extracted.profitInputs)) extracted.profitInputs = withReportedFfo(extracted.profitInputs, reitFfo);
+  // A REIT's dividends on common shares only, where the stored figure also
+  // holds preferred ones (lib/market/commonDividends.js).
+  if (cls.industry === "REITs" && Array.isArray(extracted.profitInputs)) {
+    extracted.profitInputs = withCommonDividends(extracted.profitInputs, cf, dividendPeriods(extracted.periods), { flow: reitFlow || [] });
+  }
 
   // A business development company's supplemental and special dividends,
   // when its latest 10-K and 10-Q separate them from the regular dividend

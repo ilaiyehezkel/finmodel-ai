@@ -114,7 +114,7 @@ items are taken at that date.
 | Gross profit | Reported `GrossProfit`; otherwise revenue − cost of revenue (`CostOfRevenue`, `CostOfGoodsAndServicesSold`, `CostOfGoodsSold` or `CostOfServices`) for the same period |
 | Operating income | Reported `OperatingIncomeLoss`; otherwise pretax income (`IncomeLossFromContinuingOperationsBeforeIncomeTaxes…`) + interest expense for the same period. Not derived for banks and insurers. Both derivations are marked as derived, with both inputs stored. |
 | D&A | First reported of the D&A tags; otherwise `Depreciation` + `AmortizationOfIntangibleAssets` |
-| Capex | `PaymentsToAcquirePropertyPlantAndEquipment`, then the productive-asset tags; for real estate companies, spending on property: development + acquisitions + capital improvements + leasing costs and tenant improvements (Prologis 2025: $2,781M + $1,801M + $562M; Realty Income: $4,648M + $132M). Loans and stakes in other companies aren't capex. `PaymentsForCapitalImprovements` (`lib/market/capitalSpending.js`) is used when it's the company's whole capital spending line (Corning, Gartner, Snap-on); for property companies it's added to development, property, land and leasing costs, each once. It isn't used for banks, mortgage lenders, or companies that report more property spending under their own tags. NextEra: its own tag (`pipeline/extension-tags.json`). |
+| Capex | `PaymentsToAcquirePropertyPlantAndEquipment`, then the productive-asset tags; for real estate companies, spending on property: development + acquisitions + capital improvements + leasing costs and tenant improvements (Prologis 2025: $2,781M + $1,801M + $562M; Realty Income: $4,648M + $132M). Loans and stakes in other companies aren't capex. `PaymentsForCapitalImprovements` (`lib/market/capitalSpending.js`) is used when it's the company's whole capital spending line (Corning, Gartner, Snap-on); for property companies it's added to development, property, land and leasing costs, each once. It isn't used for banks, mortgage lenders, or companies that report more property spending under their own tags. **Read first, for property companies and any company with that tag**: the lines of the cash flow statement itself (`lib/market/statedSpending.js`), property and equipment each once, when the statement's net investing cash flow matches company facts. Loans, joint ventures, companies bought and software aren't counted. The tags are the fallback. NextEra: its own tag (`pipeline/extension-tags.json`). |
 | Total debt | The options in `DEBT_OPTIONS` (`concepts.js`), in order; each is required lines plus optional groups (the first reported tag of each group is added; a group with `unless` is skipped when any of those tags is reported). In short: (1) `DebtLongtermAndShorttermCombinedAmount`; (2) `LongTermDebtNoncurrent` + `DebtCurrent`; (3) the lease-inclusive long-term and current lines + short-term; (4) `LongTermDebt` + short-term; (5) the lease-inclusive total including current maturities + short-term; (6) `LongTermDebtNoncurrent` + current maturities + short-term + other short-term borrowings; (7) `LongTermDebtAndCapitalLeaseObligations` + its current part, else `LongTermDebtCurrent`, else `DebtCurrent` when nothing more specific is reported + short-term; then notes payable forms (`LongTermNotesPayable`, `LongTermNotesAndLoans`, REIT notes + loans + commercial paper + secured debt + lines of credit). "Short-term" = `ShortTermBorrowings`, or `CommercialPaper` when short-term borrowings aren't reported. `pickDebt` then checks the first choice against the balance-sheet lines: a combined figure is replaced when the lines add up to more than 0.5% more (Honeywell and Walmart tag long-term debt alone with it); a `LongTermDebt` footnote total is replaced by its noncurrent + current lines when those are more than 0.5% smaller (Alphabet). |
 | Shares outstanding (for market cap) | The latest cover-page `dei:EntityCommonStockSharesOutstanding`, else the latest `CommonStockSharesOutstanding`. The SEC's companyfacts data drops facts broken down by share class, so this count is missing or years old for multi-class companies. Then (and for companies with several listed classes, or incorporated outside the US) the latest 10-K/10-Q's own XBRL cover page is read: every share class with its count and trading symbol, and any ADS ratio. Totals and non-class figures on that axis ("fully diluted shares", "exchangeable units"), preferred stock and warrants aren't counted. A companyfacts count more than 400 days older than the latest balance sheet is treated as missing. |
 
@@ -481,6 +481,27 @@ amount under another for the same period, the real amount is used only if other 
 the filings support it (common dividends need a common dividend per share, equity needs a
 profit or loss of the company's own, debt needs interest paid). Otherwise the $0 stays:
 restricted cash isn't cash, and preferred dividends aren't common ones.
+
+When a filing gives $0 of debt beside a real debt line, the real line is used if the interest
+paid is at least 1% of it (`xbrl.js` `zeroDebt`). If a later filing left the zero, the
+year's own 10-K is used.
+
+**The parent under its own name** (`lib/market/legalEntity.js`): company facts leaves out
+every figure with a dimension, so a combined report that tags the parent's figures under its
+legal entity (Tanger, Cinemark's balance sheet, CBL, Mid-America and Regency in older years)
+comes out empty. Filings without an income, assets, equity or cash flow figure are read
+directly, and the parent is told from its partnership by the cover page's registrants. A
+predecessor's figures before an IPO aren't used.
+
+**Fiscal years come from annual reports only**: a 10-Q that repeats an old year is ignored
+before the newest version is chosen (Elevance 2020).
+
+**Partial revenue** (`lib/market/partialRevenue.js`): a `Revenues` figure under 25% of the same
+filing's contract revenue is one line of a note, not the total, and is left out (General
+Mills 2024). Not applied to banks or oil and gas producers.
+
+**Secured debt** isn't added to notes payable that already hold it (notes = unsecured +
+secured; Mid-America).
 
 Finance leases are added to debt when the company keeps them outside its debt lines; see
 "Debt and leases" in `docs/valuation.md`.
