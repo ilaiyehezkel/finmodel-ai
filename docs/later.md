@@ -27,3 +27,6 @@ Work decided against for now, kept so it isn't lost.
   Group". `lib/valuation/companyName.js` needs a name list for these.
 - **Years without a debt figure on the Moat page** (2026-12-21). 1,538 companies have at
   least one; those years show no return. Reading older balance sheet pages would fill them.
+- CYRX (Cryoport): $95M of its short-term investments is tagged as equity securities and may be mutual funds that hold bonds. The rule for shares of other companies takes it out of cash.
+- MELI (MercadoLibre): long-term debt securities count at $690M; its notes show about $1,320M by type, but part of the total can't be separated from short-term.
+- Long-term investments whose notes don't show how much is debt securities stay out of cash (LLY $4.0B, S $0.3B, KRYS $0.3B). For KRYS the parts suggest they are debt securities.

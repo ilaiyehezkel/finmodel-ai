@@ -568,7 +568,7 @@
     "operating_income": 4357864000,
     "net_income": 3328231000,
     "operating_cash_flow": 5008434000,
-    "capex": 5143984000,
+    "capex": 5471339000,
     "cash": 1145647000,
     "short_term_investments": null,
     "total_debt": 35037073000,
@@ -583,7 +583,7 @@
     ]
    },
    "notes": {
-    "capex": "Development $2,781,260K + real estate acquisitions $1,800,527K + leasing costs and tenant improvements $562,197K (cash flow statement)."
+    "capex": "Development $2,781,260K + real estate acquisitions $1,800,527K + leasing costs and tenant improvements $562,197K + property improvements $327,355K (cash flow statement). The last line was missing from this set until 2026-12-21."
    }
   },
   {

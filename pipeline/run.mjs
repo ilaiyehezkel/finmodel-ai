@@ -46,6 +46,7 @@ import { readStatedSpending, withStatedSpending } from "../lib/market/statedSpen
 import { legalEntityFacts, mergeLegalEntity } from "../lib/market/legalEntity.js";
 import { debtFromFiling, financeLeaseLocation, leasesInsideDebt, removeAddedFinanceLeases } from "../lib/market/filingDebt.js";
 import { readStatedBalance, applyStatedBalance } from "../lib/market/statedDebt.js";
+import { readSecurities } from "../lib/market/statedSecurities.js";
 import { extensionFacts } from "../lib/market/extensionFacts.js";
 import { loadRecasts, applyRecast, recastYtd } from "../lib/market/recasts.js";
 import { detectSpinOff } from "../lib/market/spinoffs.js";
@@ -415,6 +416,14 @@ async function processCompany(sec, listing, getFacts) {
     const { changed, had, cashRead, ...kept } = applyStatedBalance(extracted, stated, cf);
     extracted.statedBalance = kept;
     if (changed) log(`${listing.ticker}: debt at ${kept.date} added up from the balance sheet: $${(extracted.balanceSheet.total_debt.value / 1e6).toFixed(1)}M (from tags: ${had === null ? "none" : `$${(had / 1e6).toFixed(1)}M`})`);
+    // Marketable securities the tags miss, long-term ones included, without
+    // stakes in other companies (lib/market/statedSecurities.js).
+    try {
+      const sec2 = await readSecurities(sec, listing.cik, extracted, stated, cf, { industry: cls.industry });
+      if (sec2) log(`${listing.ticker}: marketable securities at ${kept.date}: short-term ${sec2.short === null ? "none" : `$${(sec2.short / 1e6).toFixed(1)}M`}, long-term ${sec2.long === null ? "none" : `$${(sec2.long / 1e6).toFixed(1)}M`} (${sec2.how.join(", ")})`);
+    } catch (err) {
+      recordError("marketable securities", listing.ticker, err);
+    }
     if (cashRead) log(`${listing.ticker}: cash at ${kept.date} read from the balance sheet: $${(extracted.balanceSheet.cash.value / 1e6).toFixed(1)}M`);
   }
   await financeLeasesCheck(sec, listing, sub, extracted);
