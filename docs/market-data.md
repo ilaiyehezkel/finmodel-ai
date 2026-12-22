@@ -536,7 +536,8 @@ within a year was left out of its $6,363M.
   debt" line stands for the rows it adds up. Finance leases tagged only in the notes are
   added when no line on the page holds them.
 - **Not debt:** operating leases, supplier credit, accrued interest, deposits, preferred
-  stock, royalty sales (unless the company tags them as debt), what a company may still borrow.
+  stock, royalty sales (unless the company tags them as debt), what a company may still borrow,
+  loans owed by the funds an asset manager runs (Carlyle, Virtus).
 - **Debt listed by business or lender below the total** (Ford, GM, Textron) counts only when
   it is exactly what total liabilities is missing once the other liabilities are added up.
 - **The page replaces a figure from tags only when it is more than 0.5% higher.** A lower
