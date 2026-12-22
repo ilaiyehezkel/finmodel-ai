@@ -270,7 +270,8 @@ it wasn't meant for public policy debates. FinModel credits him on the About pag
 in each method's explanation, and with a source link next to every default rate.
 
 1. Group: the industry he lists the ticker under; else our industry mapped to his
-   (`INDUSTRY_MAP`); a group with fewer than 10 companies is replaced by his US market
+   (`INDUSTRY_MAP`; pipelines, `isMidstream`, use his oil and gas distribution group whatever
+   their SIC code); a group with fewer than 10 companies is replaced by his US market
    average ("Total Market (without financials)", or "Total Market" for banks and insurers).
 2. Debt share D ÷ (D + E), without prices: business value ≈ his industry EV/EBITDA × the
    company's EBITDA (last 12 months, SEC); E ≈ that − debt + cash and investments; capped
@@ -669,6 +670,13 @@ Then, when the company is loaded (`lib/valuation/fitAdjust.js`, over the labels 
   (`profile` on each peer statistic). Reason, for example: "It keeps 59% of its revenue as
   operating profit, compared with an operating margin of 13% for the typical similar
   company, so a typical peer's P/E likely understates it."
+- **Debt that pays for loans to customers** (`lib/valuation/financeArms.js`): DCF, reverse
+  DCF, EV/EBITDA and EV/Sales go from Best fit to caution, never to Doesn't fit. This debt
+  counts as debt like any other, but what customers owe isn't added back. It applies when
+  the balance sheet's own customer-loan lines (`traits.balanceSheet.debtLines`) are 10% or
+  more of total debt, or the company is on the documented list (CIK, amount, date,
+  evidence). Floor plan loans, trade receivable sales, utility bonds and project loans
+  don't count. A method already at caution keeps its own reason and adds this one.
 
 ## Peer groups for small, unusual industries
 
@@ -1052,9 +1060,12 @@ guidance_excerpts (`mx1:<accession>`).
   company's pre-tax cost of debt (`debtCostPreTax` from `discountRates`).
 - Compared with today's cost of capital (`discountRates`, Damodaran) for every
   year. Banks and insurers: return on equity against the cost of equity.
+- A year whose debt couldn't be read shows no return. Years without a debt
+  figure count as debt-free only when the latest balance sheet was read with no
+  debt and no year shows any.
 - A year is left out, with the reason, only when operating income or a
-  balance sheet figure is missing, debt is reported at one end of the year
-  only, or invested capital is zero or negative. Years with acquisitions
+  balance sheet figure is missing, debt couldn't be read at either end of the
+  year, or invested capital is zero or negative. Years with acquisitions
   (cash paid or the rise in goodwill) above 25% of starting invested capital
   are shown with a note ("includes about $51.3B of acquisitions"), and the
   headline counts every year shown. Negative equity is explained.
@@ -1127,7 +1138,7 @@ code, a severity and the methods it applies to:
 | `shares_vs_cover` | Price-equivalent shares more than 2% from the latest cover page (single class) | note; hide over 25% |
 | `shares_vs_10k` | Latest cover page more than 2% from the 10-K cover page. The pipeline puts the 10-K count on the newest basis when the filings confirm a split (`lib/market/splits.js`); and a change over 30% within 3% of a whole split ratio (2-for-1, 1-for-12, ...) that leaves less than 2% once applied isn't flagged (a split, with the price and the cover count both from after it). Otherwise the change is reported as filed | note |
 | `figures_out_of_date` | The company's latest 10-K/10-Q period is more than 45 days after our figures (SEC company facts lag for some joint filers) | note |
-| `debt_missing` | No debt on the latest balance sheet: hide when the last 10-K showed debt, note otherwise; dropped when financials.dev covers the same date | hide / note |
+| `debt_missing` | Debt on the latest balance sheet couldn't be read (stored as null; a balance sheet without debt is stored as 0 and isn't flagged). An older year's debt and the second source don't change this | hide |
 | `cash_negative`, `debt_negative`, `capex_negative`, `da_negative`, `dividend_negative`, `shares_not_positive`, `revenue_missing`, `cash_missing`, `shares_missing` | Impossible or missing inputs | hide |
 | `capex_missing` | No capital spending for the last 12 months (DCF and reverse DCF), unless a spin-off's recast figures give it for the latest year-to-date | hide |
 | `ffo_above_cash_flow` | Our estimate of a REIT's funds from operations (never a figure it reports) more than 1.5 times its operating cash flow over the last 12 months or three years (`traits.ffoAboveCashFlow`): "Check this result: this company's reported profits are far above the cash its business brought in, which can mean a one-time gain is included.", with both figures; the dividend checks use operating cash flow | note (every method) |

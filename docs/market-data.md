@@ -521,6 +521,35 @@ borrowings; adding it again gave $91.42B).
   price by the total share count.
 - Banks don't report gross profit or operating income, so those stay empty.
 
+## Debt and cash added up from the balance sheet page (`lib/market/statedDebt.js`)
+
+For every company that isn't a bank or insurer, the pipeline also reads the latest balance
+sheet as the filing shows it and adds up its debt lines: borrowings, notes, bonds,
+convertible notes, credit lines, mortgages, commercial paper, finance leases, and debt
+backed by loans to customers (securitizations, warehouse lines). Tags alone miss lines:
+Akamai's $7,567.7M of convertible notes had no tag FinModel read, and Adobe's $1,597M due
+within a year was left out of its $6,363M.
+
+- **The page must prove itself.** Its date is the latest balance sheet's and its total
+  assets match company facts within 0.1%. Otherwise it isn't used.
+- **Nothing twice.** A subtotal of the lines above it is dropped, and a "Total short-term
+  debt" line stands for the rows it adds up. Finance leases tagged only in the notes are
+  added when no line on the page holds them.
+- **Not debt:** operating leases, supplier credit, accrued interest, deposits, preferred
+  stock, royalty sales (unless the company tags them as debt), what a company may still borrow.
+- **Debt listed by business or lender below the total** (Ford, GM, Textron) counts only when
+  it is exactly what total liabilities is missing once the other liabilities are added up.
+- **The page replaces a figure from tags only when it is more than 0.5% higher.** A lower
+  page total isn't an error: a current portion can sit in accrued liabilities.
+- **No debt lines at all is $0** (Gentex, BK Technologies, Lisata), whatever an older
+  balance sheet says. A line that mixes debt with something else, or a page that can't be
+  read, leaves debt missing, and the methods that need it are hidden (`debt_missing`).
+- **Cash** missing from the tags is read from the same page (Atlas Energy Solutions).
+
+`traits.balanceSheet` keeps the lines, the status (`read`, `none`, `unread`) and the part
+backed by loans to customers: securitized or warehouse debt, when the page also shows loans
+to customers of at least half that amount.
+
 ## Cash and investments
 
 Cash: when a company reports only cash *including* restricted cash

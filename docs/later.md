@@ -9,3 +9,21 @@ Work decided against for now, kept so it isn't lost.
   amounts from the text would change at least FDUS ($85.1M of dividends against $84.1M of
   net investment income over the 12 months to September 2026); also worth checking
   CSWC, CCAP, BCSF and OBDC. List: `exports/audit-2026-12-21-followup3/1-bdc-supplemental-dividends.csv`.
+- **Industry assignments that don't match the business** (found 2026-12-21, companies over
+  $10B). They change which companies a company is compared with, not a figure of its own:
+  GLW, DECK, HWM, BALL, CCK, WMB, KMI, TRGP, OKE, LNG, VG, DTM, DINO, COP, BKR, FTI, RGLD, TPL,
+  LEN, DPZ, RCL, CCL, EXPE, FLUT, GD, HII, MMM, ROP, KLAC, TER, FDX and FDXF. AESI (oilfield
+  sand, below $10B) is stored as an oil producer. Fix: `pipeline/sector-overrides.json`.
+- **Finance arms below 10% of debt** (2026-12-21). No caution label: TXT ($339M of $3,804M),
+  TOL ($150M of $2,855M), TMUS (3%). CSCO finances customers but gives no separate debt.
+  CPAY and WEX fund card balances with securitized debt; WEX's filing wasn't checked.
+- **Amounts in `lib/valuation/financeArms.js` are dated** (2026-12-21). Balance sheet lines
+  replace them where the filing shows them; the others need a check once a year.
+- **Lennar's debt** (2026-12-21). Its 10-Q shows only the homebuilding debt on the balance
+  sheet, so total debt stays unread between 10-Ks and its DCF hidden.
+- **Debt under a wording that isn't borrowing** (2026-12-21). Royalty sales count only when
+  the company tags them as debt (Alnylam's $1.7B isn't counted, ImmunityBio's $426M is).
+- **Names shown surname first** (2026-12-21): "Schwab Charles", "Horton D R", "Price T Rowe
+  Group". `lib/valuation/companyName.js` needs a name list for these.
+- **Years without a debt figure on the Moat page** (2026-12-21). 1,538 companies have at
+  least one; those years show no return. Reading older balance sheet pages would fill them.

@@ -273,6 +273,27 @@
       "industry": "REITs",
       "sector": "Real Estate",
       "reason": "SIC 6500 (real estate); a convenience shopping center REIT that has elected to be taxed as a REIT (2025 10-K), so it's compared with other REITs and its dividends with funds from operations"
+    },
+    {
+      "cik": 1748790,
+      "ticker": "AMCR",
+      "industry": "Paper & Packaging",
+      "sector": "Materials",
+      "reason": "SIC 3990 (miscellaneous manufacturing); makes flexible and rigid packaging"
+    },
+    {
+      "cik": 1466258,
+      "ticker": "TT",
+      "industry": "Industrial Machinery",
+      "sector": "Industrials",
+      "reason": "SIC 3822 (environmental controls); makes heating and cooling equipment, like Carrier, Johnson Controls and Lennox (SIC 3585)"
+    },
+    {
+      "cik": 1383650,
+      "ticker": "CQP",
+      "industry": "Oil & Gas Midstream",
+      "sector": "Energy",
+      "reason": "SIC 4924 (natural gas distribution); liquefies and exports natural gas and runs a pipeline"
     }
   ]
 }

@@ -45,6 +45,7 @@ import { lateFilingFacts } from "../lib/market/lateFilings.js";
 import { readStatedSpending, withStatedSpending } from "../lib/market/statedSpending.js";
 import { legalEntityFacts, mergeLegalEntity } from "../lib/market/legalEntity.js";
 import { debtFromFiling, financeLeaseLocation, leasesInsideDebt, removeAddedFinanceLeases } from "../lib/market/filingDebt.js";
+import { readStatedBalance, applyStatedBalance } from "../lib/market/statedDebt.js";
 import { extensionFacts } from "../lib/market/extensionFacts.js";
 import { loadRecasts, applyRecast, recastYtd } from "../lib/market/recasts.js";
 import { detectSpinOff } from "../lib/market/spinoffs.js";
@@ -141,6 +142,8 @@ function fitFields(extracted, isFinancial, industry = null, cik = null, sic = nu
   // with a source that leaves them out.
   const bsDebt = extracted.balanceSheet?.total_debt;
   traits.financeLeases = bsDebt?.financeLeases > 0 ? { date: extracted.balanceSheet.date, value: bsDebt.financeLeases } : null;
+  // What the latest balance sheet page says about debt (statedDebt.js).
+  traits.balanceSheet = extracted.statedBalance ?? null;
   // A large spin-off or sale in the last 3 years (lib/market/spinoffs.js),
   // and the recast figures used for it (lib/market/recasts.js).
   traits.spinOff = extracted.spinOff ?? null;
@@ -399,6 +402,21 @@ async function processCompany(sec, listing, getFacts) {
   }
 
   await debtFromLatestFiling(sec, listing, sub, extracted);
+  // Every debt line of the latest balance sheet, and its cash, read from the
+  // page itself (lib/market/statedDebt.js). Banks and insurers aren't valued
+  // on debt.
+  if (extracted.balanceSheet && !cls.isFinancial) {
+    let stated = null;
+    try {
+      stated = await readStatedBalance(sec, listing.cik, sub, cf, extracted.balanceSheet.date);
+    } catch (err) {
+      recordError("balance sheet", listing.ticker, err);
+    }
+    const { changed, had, cashRead, ...kept } = applyStatedBalance(extracted, stated, cf);
+    extracted.statedBalance = kept;
+    if (changed) log(`${listing.ticker}: debt at ${kept.date} added up from the balance sheet: $${(extracted.balanceSheet.total_debt.value / 1e6).toFixed(1)}M (from tags: ${had === null ? "none" : `$${(had / 1e6).toFixed(1)}M`})`);
+    if (cashRead) log(`${listing.ticker}: cash at ${kept.date} read from the balance sheet: $${(extracted.balanceSheet.cash.value / 1e6).toFixed(1)}M`);
+  }
   await financeLeasesCheck(sec, listing, sub, extracted);
 
   if (reitFfo && Array.isArray(extracted.profitInputs)) extracted.profitInputs = withReportedFfo(extracted.profitInputs, reitFfo);
@@ -459,7 +477,7 @@ async function refreshMoat(store, companies, tenKs) {
     try {
       await writeExcerpts(store.sb, c.cik, [{ source_key: EXTRAS_KEY(t.accession), kind: "moat", source: c.moatExtras }]);
       const { data: metrics } = await store.sb.from("company_metrics").select("*").eq("cik", c.cik).maybeSingle();
-      const co = { cik: c.cik, ticker: c.ticker, industry: c.cls.industry, sector: c.cls.sector, is_financial: c.cls.isFinancial };
+      const co = { cik: c.cik, sic: c.cls.sic, ticker: c.ticker, industry: c.cls.industry, sector: c.cls.sector, is_financial: c.cls.isFinancial };
       const numbers = computeNumbers(co, { fy: fyRowsFromPeriods(c.extracted.periods), extras: c.moatExtras, metrics, tenK: t });
       await saveNumbers(store.sb, co, numbers, { markStale: true });
       n++;
