@@ -145,7 +145,7 @@ History defaults (no AI; also used when the daily limit is reached):
 - outside owners (`traits.owners`): minority owners of subsidiaries (book value) are taken out
   of the value with net debt, for every company. In partnerships preferred units are too, and
   the value is divided by units ÷ the common units' share of profit, so the general partner's
-  part isn't given to them. A partnership that reports no income tax is modelled at 0%, so its
+  part isn't given to them. A partnership whose owners pay the tax, and that reports none, is modelled at 0%, so its
   value is before the tax its owners pay themselves.
 - stock in other companies (`traits.ownedStock`) stays out. When it is worth at least 0.5% of
   the price, one line says so: "Not counted: about $X per share of stock it owns in other
@@ -698,6 +698,10 @@ Then, when the company is loaded (`lib/valuation/fitAdjust.js`, over the labels 
 - **A large purchase in the last two years**: DCF, reverse DCF and Forward P/E are at most
   caution, with a reason naming the deal; P/E and EV methods too while the last 12 months
   hold only part of a year of the bought sales.
+- **Partnerships whose owners pay the tax** (`lib/valuation/partnershipTax.js`): the DCF is at
+  most caution: "This partnership doesn't pay income tax itself. Its owners pay it, so this
+  value is before their tax." Known by L.P. in the name, except those taxed as corporations
+  (PAGP, HESM, KRP, SGU, XIFR).
 - **Flagged results**: a result with any "Check this result" flag is never Best fit
   (`cautionFlagged`, `flaggedFit`). The value doesn't change.
 - **Debt that pays for loans to customers** (`lib/valuation/financeArms.js`): DCF, reverse
@@ -1168,7 +1172,7 @@ code, a severity and the methods it applies to:
 | `dcf_cash_flow_gap` | DCF year-1 free cash flow under half or over double the last 12 months' actual | note |
 | `second_source_fcf` / `_cash` / `_debt` / `_shares` | FinModel's SEC figure and financials.dev differ by more than 1%, same period only. A blank there isn't compared. Free cash flow isn't compared when the two sources' sales for the same 12 months are more than 10% apart (one still includes a business spun off or sold, e.g. Honeywell's recast figures). Debt is compared without finance leases when that is closer (Microsoft). A share count a whole split ratio apart is put on the new basis first. | note; hide over 25% |
 | `shares_vs_cover` | Price-equivalent shares more than 2% from the latest cover page (single class) | note; hide over 25% |
-| `shares_vs_10k` | Latest cover page more than 2% from the 10-K cover page. The pipeline puts the 10-K count on the newest basis when the filings confirm a split (`lib/market/splits.js`); and a change over 30% within 3% of a whole split ratio (2-for-1, 1-for-12, ...) that leaves less than 2% once applied isn't flagged (a split, with the price and the cover count both from after it). Otherwise the change is reported as filed | note |
+| `shares_vs_10k` | Latest cover page more than 10% from the 10-K cover page (`SHARE_CHANGE_MAX`) and nothing explains it. Explained, so not flagged: a split; a merger (`traits.deal`); shares issued or bought back covering at least half the change; or the balance sheet showing today's count, or moving the same way (`traits.shareChange`, `lib/market/shareChange.js`) | note |
 | `figures_out_of_date` | The company's latest 10-K/10-Q period is more than 45 days after our figures (SEC company facts lag for some joint filers) | note |
 | `debt_missing` | Debt on the latest balance sheet couldn't be read (stored as null; a balance sheet without debt is stored as 0 and isn't flagged). An older year's debt and the second source don't change this | hide |
 | `cash_negative`, `debt_negative`, `capex_negative`, `da_negative`, `dividend_negative`, `shares_not_positive`, `revenue_missing`, `cash_missing`, `shares_missing` | Impossible or missing inputs | hide |

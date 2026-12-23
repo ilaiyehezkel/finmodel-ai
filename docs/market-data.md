@@ -6,6 +6,13 @@ stale-data rules in `staleness.js`). Keep this file in sync with the code.
 
 ## Universe
 
+**Saves and removals** (`lib/market/removals.js`). Companies are saved 25 at a time; when a
+group fails, each is saved by itself and only the failing one is logged. The weekly run removes
+a company only when it left the SEC's listing file or its filings exclude it, never because
+processing or saving it failed. Names added and removed are in the run's details.
+`weekly-timing` in the Market data workflow times a weekly run without writing anything.
+
+
 A company is included when all of these hold:
 
 - Listed on the **NYSE, Nasdaq or Texas Stock Exchange (TXSE)** in the SEC's `company_tickers_exchange.json`

@@ -82,6 +82,8 @@ import { SAMPLE_TICKERS, SPOT_CHECK } from "../lib/market/sample.js";
 import { splitDocuments, findSplit, pendingSplit, factsAfterSplit, splitText } from "../lib/market/recentSplits.js";
 import { owners } from "../lib/market/partnerships.js";
 import { readDeal } from "../lib/market/deals.js";
+import { shareChange } from "../lib/market/shareChange.js";
+import { universeChanges, saveEach } from "../lib/market/removals.js";
 import { isMemoryMaker } from "../lib/valuation/memoryMakers.js";
 
 const { positionals, values: opts } = parseArgs({
@@ -91,6 +93,7 @@ const { positionals, values: opts } = parseArgs({
     ciks: { type: "string" },
     "dry-run": { type: "boolean", default: false },
     limit: { type: "string" },
+    every: { type: "string" }, // with weekly --dry-run: one listing in N, to time the run
     since: { type: "string" },
   },
 });
@@ -142,6 +145,7 @@ function fitFields(extracted, isFinancial, industry = null, cik = null, sic = nu
   // working capital assumption (lib/valuation/assumptions.js). Kept with
   // the traits: it needs no column of its own.
   traits.workingCapital = (extracted.workingCapital || []).slice(-6).map(({ end, revenue, nwc }) => ({ end, revenue, nwc }));
+  if (extracted.shareChange) traits.shareChange = extracted.shareChange;
   if (isMemoryMaker({ cik })) traits.memoryMaker = true;
   if (isMidstream({ cik, sic })) traits.midstream = true;
   // Finance leases added to the latest balance sheet's debt (xbrl.js
@@ -315,7 +319,7 @@ async function processCompany(sec, listing, getFacts) {
   const sub = await sec.submissions(listing.cik);
   if (!sub) throw new Error("no SEC submissions data");
   const cls = applySectorOverride(SECTOR_OVERRIDES, listing.cik, classifySubmission(sub));
-  if (!cls.include) return { excluded: { ticker: listing.ticker, name: sub.name, reason: cls.reason } };
+  if (!cls.include) return { excluded: { cik: listing.cik, ticker: listing.ticker, name: sub.name, reason: cls.reason } };
   let cf = await getFacts(listing.cik);
   // 10-K and 10-Q filings missing from the company facts API (joint filers,
   // SEC delays): read from each filing's own XBRL (lib/market/lateFilings.js).
@@ -504,7 +508,7 @@ async function processCompany(sec, listing, getFacts) {
   // No XBRL financial statements at all (royalty trusts, bond-only listings):
   // not an operating company we can value.
   if (!hasFinancialStatements(cf)) {
-    return { excluded: { ticker: listing.ticker, name: sub.name, reason: "no XBRL financial data (e.g. a royalty trust or bond-only listing)" } };
+    return { excluded: { cik: listing.cik, ticker: listing.ticker, name: sub.name, reason: "no XBRL financial data (e.g. a royalty trust or bond-only listing)" } };
   }
 
   extracted.spinOff = spinOff;
@@ -523,6 +527,11 @@ async function processCompany(sec, listing, getFacts) {
   } else if (split) {
     extracted.splitUnconfirmed = { effective: split.effective, url: split.url };
     log(`${listing.ticker}: a split around ${split.effective} couldn't be confirmed (${split.url}); per-share results hidden`);
+  }
+  // What explains a share count that moved more than 10% since the 10-K cover.
+  const nowShares = extracted.sharesOutstanding?.value, thenShares = extracted.sharesOutstanding10k?.value;
+  if (cf && nowShares > 0 && thenShares > 0 && Math.abs(nowShares - thenShares) / Math.max(nowShares, thenShares) > 0.1) {
+    extracted.shareChange = shareChange(cf, { yearEnd: extracted.periods.filter((p) => p.type === "FY").at(-1)?.end });
   }
   // Figures the Moat page needs beyond the financials table (small; the
   // company facts themselves aren't kept).
@@ -602,17 +611,13 @@ async function saveCompanies(store, batch) {
 async function refreshCompanies({ sec, store }, listings, getFacts, label) {
   const included = [];
   const excluded = [];
+  const failed = []; // processing or saving failed: never removed
   let batch = [];
   const flush = async () => {
     if (!batch.length || !store) { batch = []; return; }
-    try {
-      await saveCompanies(store, batch);
-    } catch {
-      // One company the database refuses must not keep the rest of its batch
-      // from being saved: each is tried by itself.
-      for (const c of batch) {
-        try { await saveCompanies(store, [c]); } catch (err) { recordError("save", c.ticker, err); }
-      }
+    for (const { company, err } of await saveEach(batch, (b) => saveCompanies(store, b))) {
+      recordError("save", company.ticker, err);
+      failed.push(company);
     }
     batch = [];
   };
@@ -627,12 +632,13 @@ async function refreshCompanies({ sec, store }, listings, getFacts, label) {
       if (batch.length >= 25) await flush();
     } catch (err) {
       recordError("company", listing.ticker, err);
+      failed.push(listing);
     }
     if (i % 100 === 0) log(`${label}: ${i}/${listings.length} companies`);
   }
   await flush();
   log(`${label}: ${included.length} included, ${excluded.length} excluded`);
-  return { included, excluded };
+  return { included, excluded, failed };
 }
 
 // ── Prices, metrics, stats, flags ────────────────────────────────
@@ -936,28 +942,40 @@ async function runNightly() {
 
 async function runWeekly() {
   const { sec, finnhub, store } = clients();
-  const runId = await store.startRun("weekly");
+  if (dryRun && !opts.every && !opts.limit) throw new Error("A weekly dry run needs --every N or --limit N.");
+  const runId = store ? await store.startRun("weekly") : null;
   const zip = join(tmpdir(), `companyfacts-${Date.now()}.zip`);
   try {
     const listings = [...pickListings(parseTickersExchange(await sec.tickersExchange())).values()];
-    const limited = opts.limit ? listings.slice(0, Number(opts.limit)) : listings;
+    const every = dryRun && opts.every ? Math.max(1, Number(opts.every)) : 1;
+    const limited = (opts.limit ? listings.slice(0, Number(opts.limit)) : listings).filter((_, i) => i % every === 0);
     log(`Weekly run: ${limited.length} NYSE/Nasdaq/TXSE listings. Downloading SEC bulk companyfacts…`);
     await downloadBulkCompanyFacts(sec, zip);
     log("Download complete.");
 
-    const { included } = await refreshCompanies({ sec, store }, limited, async (cik) => readCompanyFactsFromZip(zip, cik), "weekly");
+    const existing = store ? await store.readAll("companies", "cik, ticker") : [];
+    const started = Date.now();
+    const { included, excluded, failed } = await refreshCompanies({ sec, store }, limited, async (cik) => readCompanyFactsFromZip(zip, cik), "weekly");
+    if (!store) {
+      const each = (Date.now() - started) / limited.length / 1000;
+      log(`Dry run, nothing written: ${limited.length} listings at ${each.toFixed(2)} s each. All ${listings.length} would take about ${Math.round((each * listings.length) / 60)} minutes after the download.`);
+      return;
+    }
+    let changes = null;
 
     // Remove companies that left the universe (delisted, now foreign, etc.),
     // but only after a healthy full run.
     if (!opts.limit && included.length > 1000) {
-      const keep = new Set(included.map((c) => c.cik));
-      const existing = await store.readAll("companies", "cik");
-      const gone = existing.map((c) => c.cik).filter((cik) => !keep.has(cik));
+      changes = universeChanges({ existing, included, excluded, failed, listed: listings });
+      const gone = changes.removed.map((c) => c.cik);
       for (let i = 0; i < gone.length; i += 200) {
         const { error } = await store.sb.from("companies").delete().in("cik", gone.slice(i, i + 200));
         if (error) recordError("remove companies", null, error);
       }
       log(`Removed ${gone.length} companies no longer in the universe.`);
+      for (const c of changes.removed) log(`  removed ${c.ticker}: ${c.reason}`);
+      log(`Added ${changes.added.length}: ${changes.added.map((c) => c.ticker).join(", ") || "none"}`);
+      if (changes.kept.length) log(`Kept with older figures (failed this time): ${changes.kept.map((c) => c.ticker).join(", ")}`);
     }
 
     const all = await companiesForPricing(store);
@@ -966,7 +984,7 @@ async function runWeekly() {
     await syncSectorOverrides(store, all);
     await store.replaceSectorStats(statsRows(all));
     const flagged = await updateOverdueFlags(store, all);
-    await store.finishRun(runId, { ...finalStatus(included.length), details: { listings: limited.length, overdueFlagsChanged: flagged } });
+    await store.finishRun(runId, { ...finalStatus(included.length - new Set(failed.map((c) => c.cik)).size), details: { listings: limited.length, overdueFlagsChanged: flagged, added: changes?.added ?? [], removed: changes?.removed ?? [], failed: failed.map((c) => c.ticker) } });
   } finally {
     rmSync(zip, { force: true });
   }

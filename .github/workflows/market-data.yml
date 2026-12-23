@@ -13,7 +13,7 @@ on:
       mode:
         description: "Which run"
         type: choice
-        options: [nightly, weekly, sample]
+        options: [nightly, weekly, sample, weekly-timing]
         default: nightly
 
 # Never run two refreshes at once.
@@ -52,4 +52,7 @@ jobs:
             if [ "$SCHEDULE" = "0 9 * * 0" ]; then MODE=weekly; else MODE=nightly; fi
           fi
           echo "Mode: $MODE"
-          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON pipeline/run.mjs "$MODE"
+          # weekly-timing: one listing in 12, nothing written, to see how long
+          # a full weekly run takes here against timeout-minutes above.
+          if [ "$MODE" = "weekly-timing" ]; then set -- weekly --dry-run --every 12; else set -- "$MODE"; fi
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON pipeline/run.mjs "$@"
