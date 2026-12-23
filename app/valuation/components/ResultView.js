@@ -12,7 +12,7 @@ import { EASE, TweenText } from "../../components/motionKit";
 import { keyStats } from "../../../lib/valuation/grades";
 import { impliedGrowth10, impliedGrowthLine, impliedGrowthTip, meaningSentences, sensitivityGrid } from "../../../lib/valuation/meaning";
 import { MetricStrip, InfoTip, Tabs, Glossed } from "./report";
-import { priceGapSentence, farFutureSentence } from "../../../lib/valuation/compute";
+import { priceGapSentence, farFutureSentence, ownedStockSentence } from "../../../lib/valuation/compute";
 import MethodCompare from "./MethodCompare";
 
 function FitLine({ fit }) {
@@ -85,6 +85,7 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
   // Over 75% of a DCF from after the forecast years: one plain line, with
   // the base at a discount rate 1 point lower and higher.
   const far = farFutureSentence(result.extra);
+  const notCounted = ownedStockSentence(result.extra?.ownedStock);
   const tabs = [
     { id: "summary", label: "Summary", content: <SummaryTab result={result} used={used} /> },
     { id: "assumptions", label: "Assumptions", content: <>{editor}<Ledger inputs={result.inputs} /></> },
@@ -97,6 +98,7 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
       <FitLine fit={result.fit} />
       <FlagBlock flags={result.flags} />
       {isGrowth ? <GrowthHero result={result} /> : <RangeHero low={result.low} base={result.base} high={result.high} current={result.price} fullLow={result.fullLow} fullHigh={result.fullHigh} />}
+      {notCounted && <p className="rpt-implied">{notCounted}</p>}
       {far && <p className="rpt-implied rpt-far"><Glossed text={far} used={used} /></p>}
       {gap && <p className="rpt-implied rpt-gap"><Glossed text={gap} used={used} /></p>}
 

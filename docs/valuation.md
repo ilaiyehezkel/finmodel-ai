@@ -116,7 +116,8 @@ History defaults (no AI; also used when the daily limit is reached):
   starting point and its source ("Starting growth (year 1)"; `extra.growthStart`). Guidance
   in filings isn't read as a number (it is free text, used only as context for AI-proposed
   rates), so it doesn't set the start.
-- cycle companies (`isCycleCompany`): the Energy sector (oil, gas, coal, oil services),
+- cycle companies (`isCycleCompany`): the Energy sector (oil, gas, coal, oil services; not
+  pipelines, below), memory chip makers (`lib/valuation/memoryMakers.js`: Micron, Sandisk),
   Chemicals, Metals & Mining, and any company flagged cyclical by its own history (`flags`,
   `lib/valuation/traits.js`). With at least 7 fiscal years (`CYCLE_MIN_YEARS`, up to the
   last 10; `cycleAverages`):
@@ -128,15 +129,37 @@ History defaults (no AI; also used when the daily limit is reached):
     peak nor a low
   - EBITDA margin: the average of each year's (operating income + D&A) ÷ sales over the
     same years
-  With fewer than 7 years, the ordinary rule with 5 years.
+  With fewer than 7 years, the ordinary rule with 5 years. Memory chip makers with fewer
+  than 7 years get no DCF, reverse DCF or Forward P/E: today's profit may be a peak.
+- pipelines and other midstream companies: sales mostly follow the price of the oil and gas
+  they pass on, so growth comes from profit. Year 1 is the lower of the 5-year yearly growth
+  of EBITDA (per share when lower) and what spending supports (terminal growth + capital
+  spending beyond D&A ÷ the capital in the business; `fundedGrowth`), easing to terminal
+  growth by year 5.
+- a purchase that added more than 20% to sales in the last two years (`traits.deal`,
+  `lib/valuation/deals.js`; `docs/market-data.md`, "Large purchases"): growth is the like-for-like
+  rate worked out from the filing's pro forma sales; without it, growth before the deal, held
+  to the industry median. When the last 12 months hold only part of a year of the bought sales,
+  base sales are the filing's combined (pro forma) sales; when it gives none, the DCF, reverse
+  DCF and Forward P/E aren't shown. Averages and trends use the years before the deal.
+- outside owners (`traits.owners`): minority owners of subsidiaries (book value) are taken out
+  of the value with net debt, for every company. In partnerships preferred units are too, and
+  the value is divided by units ÷ the common units' share of profit, so the general partner's
+  part isn't given to them. A partnership that reports no income tax is modelled at 0%, so its
+  value is before the tax its owners pay themselves.
+- stock in other companies (`traits.ownedStock`) stays out. When it is worth at least 0.5% of
+  the price, one line says so: "Not counted: about $X per share of stock it owns in other
+  companies."
 - EBITDA margin (except cycle companies) and D&A % from the last 12 months
 - capex (`capexRate`): the average of capex ÷ revenue over the last 3 years up to the latest
   filing: the last 12 months and the two fiscal years before the latest one's (the last 3
   fiscal years when the 12 months end at the fiscal year end; fewer when that's all there
   is; D&A when nothing has it), for years 1–5. Fiscal years alone lag by up to a year:
   Alphabet spent 33.9% of sales in the 12 months to 2026-09-30, 16.1% averaged over its
-  2023–2025 fiscal years. In a 10-year projection it then eases in a straight line to D&A by
-  year 10 (`capexFade` in `lib/dcf.js`). This replaced (December 2026) the rule that set
+  2023–2025 fiscal years. In a 10-year projection it then eases in a straight line toward D&A by
+  year 10 (`capexFade` in `lib/dcf.js`), but never below D&A plus what that year's growth
+  needs (`growthCapexPct`: after-tax operating profit × growth ÷ return on capital, less the
+  working capital already charged), so spending can't fall to upkeep while sales still grow. This replaced (December 2026) the rule that set
   capex halfway between the last 12 months and D&A for every year, which understated
   heavy spenders (Alphabet's year-1 cash flow came out at more than twice its actual).
 - After a spin-off with recast figures but no twelve months of cash flow for the remaining
@@ -152,7 +175,9 @@ History defaults (no AI; also used when the daily limit is reached):
   `company_metrics.traits.workingCapital`, no column of its own). Rate = its change over
   the last 3 to 5 years ÷ the change in revenue over the same years (the yearly ratios
   averaged with each year weighted by how much revenue moved, so a flat year can't swing
-  it), kept between −10% and +20% of each year's extra revenue (`nwcBasis: "growth"`).
+  it), kept between −10% and +20% of each year's extra revenue (`nwcBasis: "growth"`); up to
+  40% when sales at least doubled over those years, because the measure is then a solid one
+  (Super Micro: 34.7%).
   10% when there are fewer than 4 year ends with current assets and liabilities (banks,
   insurers, most REITs) or revenue moved less than 5% over the window. Negative for
   businesses paid before they pay suppliers (Costco). Shown and editable on the
@@ -670,6 +695,11 @@ Then, when the company is loaded (`lib/valuation/fitAdjust.js`, over the labels 
   (`profile` on each peer statistic). Reason, for example: "It keeps 59% of its revenue as
   operating profit, compared with an operating margin of 13% for the typical similar
   company, so a typical peer's P/E likely understates it."
+- **A large purchase in the last two years**: DCF, reverse DCF and Forward P/E are at most
+  caution, with a reason naming the deal; P/E and EV methods too while the last 12 months
+  hold only part of a year of the bought sales.
+- **Flagged results**: a result with any "Check this result" flag is never Best fit
+  (`cautionFlagged`, `flaggedFit`). The value doesn't change.
 - **Debt that pays for loans to customers** (`lib/valuation/financeArms.js`): DCF, reverse
   DCF, EV/EBITDA and EV/Sales go from Best fit to caution, never to Doesn't fit. This debt
   counts as debt like any other, but what customers owe isn't added back. It applies when
@@ -1133,6 +1163,8 @@ code, a severity and the methods it applies to:
 | Code | When | Severity |
 |---|---|---|
 | `far_from_price` | A method's base value is under 25% or over 400% of the closing price; not for a method labelled Doesn't fit (its reason already explains the gap) | note |
+| `dcf_far_above_price` | DCF base more than 5 times the closing price (`DCF_HIDE_RATIO`, `lib/valuation/checkedDcf.js`). Shown again once the company is added to `CHECKED_DCF` there with what was checked. Low results stay visible | hide |
+| `split_unconfirmed` | A split since the latest filing whose ratio, date or share count couldn't be confirmed from the notice | hide (per-share methods) |
 | `dcf_cash_flow_gap` | DCF year-1 free cash flow under half or over double the last 12 months' actual | note |
 | `second_source_fcf` / `_cash` / `_debt` / `_shares` | FinModel's SEC figure and financials.dev differ by more than 1%, same period only. A blank there isn't compared. Free cash flow isn't compared when the two sources' sales for the same 12 months are more than 10% apart (one still includes a business spun off or sold, e.g. Honeywell's recast figures). Debt is compared without finance leases when that is closer (Microsoft). A share count a whole split ratio apart is put on the new basis first. | note; hide over 25% |
 | `shares_vs_cover` | Price-equivalent shares more than 2% from the latest cover page (single class) | note; hide over 25% |

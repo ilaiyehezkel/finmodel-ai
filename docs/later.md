@@ -30,3 +30,8 @@ Work decided against for now, kept so it isn't lost.
 - CYRX (Cryoport): $95M of its short-term investments is tagged as equity securities and may be mutual funds that hold bonds. The rule for shares of other companies takes it out of cash.
 - MELI (MercadoLibre): long-term debt securities count at $690M; its notes show about $1,320M by type, but part of the total can't be separated from short-term.
 - Long-term investments whose notes don't show how much is debt securities stay out of cash (LLY $4.0B, S $0.3B, KRYS $0.3B). For KRYS the parts suggest they are debt securities.
+- **DCFs hidden at more than 5 times the price** (2026-12-21). Each needs its figures checked, then an entry in `lib/valuation/checkedDcf.js` or a fix: PR (over $10B), MGM, OSCR, CLF, NXST, MTDR, SNEX, CRK, CSTM, CXW, DEC, WLKP, LSTA, XRX. For PR, CRK and MTDR the likely cause is purchases older than two years inside the 10-year sales trend.
+- **Purchases older than two years** still sit inside 5-year growth and 10-year trends.
+- **Minority owners at book value** (2026-12-21). Their share can be worth much more than the balance sheet says (LNG's partnership CQP, THC's surgery centers), which leaves those DCFs too high.
+- CQP: operating profit includes gains and losses on derivatives that aren't cash.
+- KTOS: Orbit's date (2025-11-04) may be the signing date, not the closing.

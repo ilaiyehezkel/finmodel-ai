@@ -551,6 +551,30 @@ within a year was left out of its $6,363M.
 backed by loans to customers: securitized or warehouse debt, when the page also shows loans
 to customers of at least half that amount.
 
+## Splits after the latest filing (`lib/market/recentSplits.js`)
+
+A split after the last 10-K or 10-Q leaves the stored share count on the old basis while the
+price is on the new one. The company's own 8-K is found with the SEC's full-text search and
+read for the ratio and the effective date; the price is never used. Applied only when the
+split took effect after the latest filing and on or before the price's date, and when the
+count the notice gives matches ours. Otherwise per-share results are hidden
+(`split_unconfirmed`). The pipeline restates its figures before extraction; the checked list
+in `lib/market/splitsAfterFiling.js` does the same at page load for rows stored earlier.
+
+## Large purchases (`lib/market/deals.js`)
+
+From the filings' XBRL business-combination notes: purchases closed in the last two years that
+added more than 20% to sales. "Added" is pro forma sales ÷ reported sales for the latest period
+before closing, else the sales the bought business brought in. Like-for-like growth compares
+pro forma sales in the same months of two years; rates outside −30% to +60% aren't used.
+Companies' written "organic growth" percentages aren't tagged, so they aren't read.
+
+## Outside owners and partnerships (`lib/market/partnerships.js`)
+
+The balance sheet page gives minority owners, preferred units and partners' capital. The
+common units' share of profit is profit per unit × units ÷ net income for the latest fiscal
+year (Cheniere Energy Partners: 83.8%).
+
 ## Cash and investments
 
 Cash: when a company reports only cash *including* restricted cash
@@ -589,7 +613,10 @@ for every company that isn't a bank, insurer, broker, asset manager, lender or R
 - Left out: restricted and segregated investments, equity method and strategic stakes, trusts, and
   bonds held against policies, annuities, bank deposits or repurchase agreements (GE, Cigna).
 - A total stored as short-term isn't counted again through its long-term part (Ionis).
-- Health insurers' bonds count, as the short-term ones already did (UnitedHealth, CVS, Centene).
+- Health insurers (Managed Health Care, and CVS): only bonds due within a year count. Long-term
+  investments never do, because they partly back medical claims (`insurerSecurities`, and
+  `insurerCash` at page load).
+- Shares of other companies are kept in `traits.ownedStock`, for the "Not counted" line.
 
 Each value keeps its source filing and tag, like every other figure.
 

@@ -23,7 +23,7 @@ import {
 } from "../lib/market/shareClasses.js";
 import { createFinnhubClient } from "../lib/market/finnhub.js";
 import { parseTickersExchange, pickListings, classifySubmission, recentFilings, hasFinancialStatements, BDC_GROUP } from "../lib/market/universe.js";
-import { extractFinancials, latestPublicFloat } from "../lib/market/xbrl.js";
+import { extractFinancials, latestPublicFloat, latestSharesOutstanding } from "../lib/market/xbrl.js";
 import { fundamentalMetrics, priceMetrics } from "../lib/market/metrics.js";
 import { computeGroupStats, loadSectorOverrides, applySectorOverride } from "../lib/market/sectors.js";
 import { isPriceStale, filingStatus } from "../lib/market/staleness.js";
@@ -79,6 +79,10 @@ const STALE_SHARES_DAYS = 400;
 const HISTORY_YEARS = 12;
 
 import { SAMPLE_TICKERS, SPOT_CHECK } from "../lib/market/sample.js";
+import { splitDocuments, findSplit, pendingSplit, factsAfterSplit, splitText } from "../lib/market/recentSplits.js";
+import { owners } from "../lib/market/partnerships.js";
+import { readDeal } from "../lib/market/deals.js";
+import { isMemoryMaker } from "../lib/valuation/memoryMakers.js";
 
 const { positionals, values: opts } = parseArgs({
   allowPositionals: true,
@@ -138,6 +142,8 @@ function fitFields(extracted, isFinancial, industry = null, cik = null, sic = nu
   // working capital assumption (lib/valuation/assumptions.js). Kept with
   // the traits: it needs no column of its own.
   traits.workingCapital = (extracted.workingCapital || []).slice(-6).map(({ end, revenue, nwc }) => ({ end, revenue, nwc }));
+  if (isMemoryMaker({ cik })) traits.memoryMaker = true;
+  if (isMidstream({ cik, sic })) traits.midstream = true;
   // Finance leases added to the latest balance sheet's debt (xbrl.js
   // withFinanceLeases), so the second-source check can compare borrowings
   // with a source that leaves them out.
@@ -147,6 +153,11 @@ function fitFields(extracted, isFinancial, industry = null, cik = null, sic = nu
   traits.balanceSheet = extracted.statedBalance ?? null;
   // A large spin-off or sale in the last 3 years (lib/market/spinoffs.js),
   // and the recast figures used for it (lib/market/recasts.js).
+  traits.deal = extracted.deal ?? null;
+  traits.owners = extracted.owners ?? null;
+  traits.ownedStock = extracted.ownedStock ?? null;
+  traits.splitAfterFiling = extracted.splitAfterFiling ?? null;
+  traits.splitUnconfirmed = extracted.splitUnconfirmed ?? null;
   traits.spinOff = extracted.spinOff ?? null;
   traits.recast = extracted.recast ?? null;
   // Figures converted from another currency (lib/market/currency.js): the
@@ -280,6 +291,26 @@ async function financeLeasesCheck(sec, listing, sub, extracted) {
   }
 }
 
+// Splits since each company's latest filing: 8-Ks that mention one, found
+// once per run with EDGAR full-text search, and read only for the company
+// being processed. In effect before today, so the closing price is from
+// after it.
+let splitDocs = null;
+async function splitSinceFiling(sec, listing, cls, shares) {
+  const today = isoDay(new Date());
+  try {
+    splitDocs ??= splitDocuments((url) => sec.search(url), { today });
+    const docs = (await splitDocs).get(Number(listing.cik));
+    if (!docs) return null;
+    const after = [cls.last10kFiled, cls.last10qFiled].filter(Boolean).sort().at(-1);
+    const found = await findSplit((url) => sec.document(url), listing.cik, docs, { after, today });
+    return found && pendingSplit({ cik: listing.cik, last_10k_filed: cls.last10kFiled, last_10q_filed: cls.last10qFiled, shares_outstanding: shares?.value ?? null, shares_as_of: null }, [found], { asOf: isoDay(new Date(), -1) });
+  } catch (err) {
+    recordError("splits", listing.ticker, err);
+    return null;
+  }
+}
+
 async function processCompany(sec, listing, getFacts) {
   const sub = await sec.submissions(listing.cik);
   if (!sub) throw new Error("no SEC submissions data");
@@ -370,6 +401,10 @@ async function processCompany(sec, listing, getFacts) {
     return r.cf;
   };
   if (cf) cf = await checkSplitYears(cf, [listing.cik]);
+  // A split since the latest 10-K or 10-Q (lib/market/recentSplits.js):
+  // every share count and per-share figure goes on the new basis first.
+  const split = cf ? await splitSinceFiling(sec, listing, cls, latestSharesOutstanding(cf)) : null;
+  if (split?.confirmed) cf = factsAfterSplit(cf, split);
   let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled, ...spending }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
   // Combine with predecessor companies' history (e.g. a new holding company).
@@ -406,8 +441,8 @@ async function processCompany(sec, listing, getFacts) {
   // Every debt line of the latest balance sheet, and its cash, read from the
   // page itself (lib/market/statedDebt.js). Banks and insurers aren't valued
   // on debt.
+  let stated = null;
   if (extracted.balanceSheet && !cls.isFinancial) {
-    let stated = null;
     try {
       stated = await readStatedBalance(sec, listing.cik, sub, cf, extracted.balanceSheet.date);
     } catch (err) {
@@ -426,7 +461,26 @@ async function processCompany(sec, listing, getFacts) {
     }
     if (cashRead) log(`${listing.ticker}: cash at ${kept.date} read from the balance sheet: $${(extracted.balanceSheet.cash.value / 1e6).toFixed(1)}M`);
   }
+  // Outside owners of subsidiaries; for partnerships also the common units'
+  // share of profit, preferred units, and partners' capital as equity (lib/market/partnerships.js).
+  if (extracted.statedBalance && !cls.isFinancial) {
+    extracted.owners = owners(cf, stated, { name: sub.name, isFinancial: cls.isFinancial, industry: cls.industry });
+    const eq = extracted.owners?.equity;
+    if (typeof eq === "number" && !extracted.balanceSheet.total_equity) {
+      const f = stated.filing;
+      extracted.balanceSheet.total_equity = { value: eq, tag: "PartnersCapital", accn: f?.accession, form: f?.form, filed: f?.filed };
+    }
+  }
   await financeLeasesCheck(sec, listing, sub, extracted);
+  // A large acquisition in the last two years (lib/market/deals.js).
+  if (cf && !cls.isFinancial) {
+    try {
+      extracted.deal = await readDeal(sec, listing.cik, sub, cf, extracted, isoDay(new Date()));
+      if (extracted.deal) log(`${listing.ticker}: bought ${extracted.deal.name ?? "a large business"} on ${extracted.deal.date}, about ${(extracted.deal.added * 100).toFixed(0)}% of sales`);
+    } catch (err) {
+      recordError("acquisitions", listing.ticker, err);
+    }
+  }
 
   if (reitFfo && Array.isArray(extracted.profitInputs)) extracted.profitInputs = withReportedFfo(extracted.profitInputs, reitFfo);
   // A REIT's dividends on common shares only, where the stored figure also
@@ -458,6 +512,18 @@ async function processCompany(sec, listing, getFacts) {
   extracted.currency = currency;
   if (extracted.splits?.length) log(`${listing.ticker}: share counts and per-share figures put on the latest basis across ${extracted.splits.map((x) => `a ${x.ratio >= 1 ? `${+x.ratio.toFixed(3)}-for-1 split` : `1-for-${+(1 / x.ratio).toFixed(3)} reverse split`} (between filings of ${x.before} and ${x.after})`).join(", ")}`);
   extracted.sharesOutstanding = await sharesForMarketCap(sec, listing, sub, extracted);
+  if (split?.confirmed) {
+    // The cover page's own classes are read after the facts were restated, so
+    // they are still on the old basis; a count from the facts (where
+    // `classes` is only how many there are) isn't.
+    const s = extracted.sharesOutstanding;
+    if (s) extracted.sharesOutstanding = { ...s, asOf: split.effective, ...(Array.isArray(s.classes) ? { value: s.value * split.ratio, classes: s.classes.map((x) => ({ ...x, shares: x.shares * split.ratio })) } : {}) };
+    extracted.splitAfterFiling = { ratio: split.ratio, effective: split.effective, url: split.url };
+    log(`${listing.ticker}: figures put on the basis of its ${splitText(split.ratio)} of ${split.effective} (${split.url})`);
+  } else if (split) {
+    extracted.splitUnconfirmed = { effective: split.effective, url: split.url };
+    log(`${listing.ticker}: a split around ${split.effective} couldn't be confirmed (${split.url}); per-share results hidden`);
+  }
   // Figures the Moat page needs beyond the financials table (small; the
   // company facts themselves aren't kept).
   const moat = cf ? moatExtras(cf) : null;
@@ -539,7 +605,15 @@ async function refreshCompanies({ sec, store }, listings, getFacts, label) {
   let batch = [];
   const flush = async () => {
     if (!batch.length || !store) { batch = []; return; }
-    try { await saveCompanies(store, batch); } catch (err) { recordError("save", batch.map((c) => c.ticker).join(","), err); }
+    try {
+      await saveCompanies(store, batch);
+    } catch {
+      // One company the database refuses must not keep the rest of its batch
+      // from being saved: each is tried by itself.
+      for (const c of batch) {
+        try { await saveCompanies(store, [c]); } catch (err) { recordError("save", c.ticker, err); }
+      }
+    }
     batch = [];
   };
   let i = 0;
