@@ -62,13 +62,46 @@ the budget or the ceiling. Afterwards the row gets the real cost. Because the
 highest cost is counted while calls are running, features can pause a little
 before the exact figure. If the ledger can't be written or read, no call is
 made. A timed-out call may have been billed, so its reserved cost stays
-counted. There is no monthly AI limit in the app: the daily ones bound it
-($10 a day for features that can wait, $30 a day for everything).
+counted.
+
+## Monthly cap
+
+One cap for everything together: all users, all features, the nightly
+pre-read, scripts and the health check. It is **$50** a month to start. Change
+it on `/admin/status` (a number from 0 to 1,000; raising it asks first). 0 means
+no new AI calls. A month is a UTC calendar month, like the UTC day the daily
+limits use. The daily limits stay as they are, and whichever is reached first
+applies.
+
+- **At the cap** no new AI call is made, including the AI safety screen (the
+  keyword safety check keeps running). Users see "AI features have reached this
+  month's limit. Saved results still work. New AI requests start again on
+  January 1." with the right date, and no daily message is used.
+- **Before each call** its highest possible cost is written first and the
+  month's total is read after it, the same way as for the daily limits, so
+  calls made at the same time can't pass the cap together. A call that might
+  not fit is refused, so AI can stop slightly under the cap.
+- **If the spend or the cap can't be read**, no call is made.
+- **Where it's kept:** `public.ai_settings` (one row, service role only), from
+  migration `20261229000000_ai_monthly_cap.sql`. The database adds up the month
+  (`public.ai_month_spend`), so the API's 1,000-row limit doesn't matter.
+  Until the migration is applied the cap is $50, can't be changed, and the app
+  adds up the rows itself.
+- No GitHub issue is opened for the monthly cap. Check `/admin/status`.
+
+Scripts that name a model themselves (`scripts/health-check.mjs`,
+`scripts/eval-promise-filter.mjs`) use `aiDirect` in `lib/ai/index.js`, which
+counts toward the same limits. The health check skips its model test when a
+limit is reached. Only `scripts/estimate-ai-costs.mjs` calls the AI service
+directly: it counts tokens, which is free.
 
 **Saved results never stop.** An answer in `ai_cache` is used whatever has been
 spent, stored moat and tracker results are read without AI, and assumption
 suggestions use an earlier answer to the same request, else the company's own
-history, when a limit is reached.
+history, when a limit is reached. In chat, a DCF, LBO, unit economics or cap
+table request that was answered before in exactly the same words comes back
+from its saved answers. Other chat and Learn replies aren't reused, but saved
+conversations still open, and Learn steps written from templates still work.
 
 The issue needs two environment variables on the server (Vercel):
 `GITHUB_REPOSITORY` (`owner/repo`) and `GITHUB_ISSUES_TOKEN` (a fine-grained
@@ -103,7 +136,8 @@ counted), and `ai_status` records it for the status page and health check.
 
 `/admin/status`, for emails in `public.admin_allowlist` only (others get a
 404 from the API): latest run of each job, the latest health checks, spend by
-day, feature and model, escalation rate and today's budget use.
+day, feature and model, escalation rate, today's budget use, and the month's
+spend against the monthly cap, with a field to change the cap.
 
 ## Cost estimate
 
@@ -124,7 +158,7 @@ company is read the first time someone opens it, then saved. It is off until the
   would take the night over $1. New reads and refreshes share it; the night
   stops as soon as the next company's estimate would go over.
 - Its calls are logged as `preread:<feature>` and run with `AI_BACKGROUND=1`.
-  They count toward the $30 hard ceiling but not the $10 daily budget, so
+  They count toward the monthly cap and the $30 hard ceiling but not the $10 daily budget, so
   pre-reading never pauses features for users (lib/ai/index.js
   `userSpentToday`; the admin status page's budget line leaves them out too).
 - One company at a time, with a pause, and an SEC check before each company

@@ -6,9 +6,10 @@
 // Default: the tracker filter model (MODELS.haiku). Passes when recall on promises is
 // 100% (a dropped promise is lost for good) and at least 80% of the
 // non-promises are dropped (they only cost extraction tokens). Prints the
-// result and cost per model. Never prints any key.
+// result and cost per model. Counts toward the monthly AI cap. Never prints any key.
 
-import { postToClaudeFull, costOf } from "../lib/claude.js";
+import { costOf } from "../lib/claude.js";
+import { aiDirect } from "../lib/ai/index.js";
 import { FILTER_SYSTEM, filterInput } from "../lib/valuation/promises.js";
 import { MODELS } from "../lib/ai/config.js";
 
@@ -51,7 +52,7 @@ for (const model of models) {
     output_config: { format: { type: "json_schema", schema: { type: "object", properties: { keep: { type: "array", items: { type: "string" } } }, required: ["keep"], additionalProperties: false } } },
   };
   if (model.includes("haiku")) body.thinking = { type: "disabled" };
-  const r = await postToClaudeFull(body);
+  const r = await aiDirect("eval", body);
   const keep = new Set(JSON.parse(r.text).keep);
   const kept = PROMISES.filter((_, i) => keep.has(`P${i + 1}`)).length;
   const dropped = NOISE.filter((_, i) => !keep.has(`N${i + 1}`)).length;

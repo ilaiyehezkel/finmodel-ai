@@ -321,7 +321,10 @@ async function answerLessonQuestion(messages, lesson, lessonAssumptions) {
 //   Learn mode, anything else:   { reply, aiLesson } (an AI-written lesson step or a short answer)
 //   Active lesson:               a lesson answer ({ reply, ... })
 //   Build mode, anything else:   { reply }
-async function generateResponse(messages, { learn, lesson, lessonAssumptions }) {
+// `savedOnly`: only from saved answers, for when AI is stopped. Null when
+// this kind of request is never saved; throws when there's no saved answer.
+async function generateResponse(messages, { learn, lesson, lessonAssumptions, savedOnly = false }) {
+  if (savedOnly && ((lesson && !lesson.done) || routeFor(messages) === "general")) return null;
   if (lesson && !lesson.done) return answerLessonQuestion(messages, lesson, lessonAssumptions);
 
   const kind = routeFor(messages);
@@ -331,7 +334,7 @@ async function generateResponse(messages, { learn, lesson, lessonAssumptions }) 
     //    when the reply isn't JSON the engine accepts. Same conversation,
     //    same answer: cached.
     const { text: assumptionsText } = await aiCall("engine-extract", {
-      system: engine.extractPrompt, messages, maxTokens: engine.extractTokens, cache: true,
+      system: engine.extractPrompt, messages, maxTokens: engine.extractTokens, cache: true, savedOnly,
       validate: (t) => { const j = extractJSON(t); if (!j) return false; engine.validate(j); return true; },
     });
     const assumptions = engine.validate(extractJSON(assumptionsText));
@@ -352,6 +355,7 @@ async function generateResponse(messages, { learn, lesson, lessonAssumptions }) 
         content: `Here are the fully calculated ${engine.label} outputs. Write the interpretation using only these numbers:\n\n${JSON.stringify(summary, null, 2)}`,
       }],
       cache: true,
+      savedOnly,
     });
     return {
       kind,
@@ -463,6 +467,8 @@ export async function POST(req) {
     consumeSafetyScreen: () => consumeSafetyScreen(supabase, SAFETY_SCREEN_DAILY_LIMIT),
     consumeUsage: () => consumeDailyMessage(supabase, DAILY_MESSAGE_LIMIT),
     generate: (msgs) => generateResponse(msgs, { learn, lesson, lessonAssumptions }),
+    // At a limit, a model asked for before still comes back from its saved answers.
+    saved: (msgs) => generateResponse(msgs, { learn, lesson, lessonAssumptions, savedOnly: true }),
   });
 
   if (outcome.status === "usage_error") {
