@@ -9,10 +9,10 @@ export function generateMetadata({ params }) {
   return { title: `${m ? m.name : "Method"} · Valuation · FinModel AI` };
 }
 
-export default function UsePage({ params }) {
+export default function UsePage({ params, searchParams }) {
   if (!METHOD_BY_ID[params.method]) notFound();
   return (
-    <ValuationShell>
+    <ValuationShell ticker={searchParams?.ticker}>
       <Suspense fallback={null}>
         <UseClient method={params.method} />
       </Suspense>

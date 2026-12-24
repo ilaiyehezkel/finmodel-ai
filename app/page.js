@@ -1,29 +1,22 @@
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./SiteFooter";
 import LandingClient from "./components/landing/LandingClient";
-import { getSupabaseServerClient } from "../lib/supabase/server";
-import { canUseValuation } from "../lib/valuationAccess";
+import { pageAccess } from "../lib/valuationPage";
+import { betaView } from "../lib/valuationBeta";
 
 export const metadata = { title: "FinModel AI" };
 // The Valuation button depends on who is signed in.
 export const dynamic = "force-dynamic";
 
 // Home: choose Valuation or Modeling. Valuation access is the same server
-// check /valuation uses (lib/valuationAccess.js); people not on the
-// allowlist see it labelled "coming soon".
+// check /valuation uses (lib/valuationAccess.js). What the page says about
+// the beta follows the switch and the visitor (lib/valuationBeta.js).
 export default async function Home() {
-  let valuationOpen = false;
-  try {
-    const supabase = getSupabaseServerClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    valuationOpen = await canUseValuation(supabase, user);
-  } catch {
-    valuationOpen = false;
-  }
+  const view = betaView(await pageAccess());
   return (
     <div className="page-shell surface surface--editorial" data-surface="editorial">
       <SiteHeader />
-      <LandingClient valuationOpen={valuationOpen} />
+      <LandingClient view={view} />
       <SiteFooter />
     </div>
   );

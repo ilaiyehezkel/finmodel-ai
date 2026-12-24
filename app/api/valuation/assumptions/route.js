@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { valuationBlocked } from "../../../../lib/valuationGate";
+import { valuationGate, companyBlocked } from "../../../../lib/valuationGate";
 import { agreementRequired } from "../../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { aiText, aiGate, refundMessage } from "../../../../lib/ai";
@@ -24,7 +24,7 @@ export async function POST(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to run this method." }, { status: 401 });
-  const notAllowed = await valuationBlocked(supabase, user);
+  const { access, blocked: notAllowed } = await valuationGate(supabase, user);
   if (notAllowed) return notAllowed;
   const blocked = await agreementRequired(supabase, user);
   if (blocked) return blocked;
@@ -34,12 +34,16 @@ export async function POST(req) {
   } catch {
     return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
+  const notInBeta = companyBlocked(access, { ticker: body?.ticker });
+  if (notInBeta) return notInBeta;
   const db = marketReader(supabase);
   const tooMany = await companyLimited(db === supabase ? null : db, user, body?.ticker || "");
   if (tooMany) return tooMany;
   try {
     const company = await loadCompany(db, body?.ticker || "", { prices: narwhalPriceService() });
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const notThisOne = companyBlocked(access, company);
+    if (notThisOne) return notThisOne;
     const kind = Object.hasOwn(PROPOSAL_KINDS, body?.kind) ? body.kind : "dcf";
     const hasKey = !!process.env.ANTHROPIC_API_KEY;
     const sources = hasKey ? await loadGuidanceSources(company).catch(() => []) : [];

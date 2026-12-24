@@ -30,6 +30,44 @@ function Table({ head, rows }) {
   );
 }
 
+const SQL = (on) => `update public.valuation_settings set beta_open = ${on}, updated_at = now() where id = 1;`;
+
+// The switch for the valuation beta (public.valuation_settings). Turning it
+// on asks first; turning it off doesn't.
+function BetaSwitch({ initial }) {
+  const [beta, setBeta] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const change = async (open) => {
+    if (open && !window.confirm("Open valuation to every signed-in user, for S&P 500 companies?")) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/valuation-beta", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ open }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || "The switch didn't change.");
+      setBeta(body.beta);
+    } catch (e) {
+      setError(`${e.message} Reload this page to see the current setting.`);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <h2>Valuation beta</h2>
+      {beta ? (
+        <>
+          <p role="status"><strong>{beta.open ? "On" : "Off"}</strong>{beta.open ? ": every signed-in user can use valuation for S&P 500 companies." : ": only accounts on the allowlist can use valuation."} <span className="muted">Last changed {when(beta.updatedAt)}.</span></p>
+          <p><button type="button" className="btn btn--primary" disabled={busy} onClick={() => change(!beta.open)}>{busy ? "Changing…" : beta.open ? "Turn the beta off" : "Turn the beta on"}</button></p>
+        </>
+      ) : <p className="muted">The setting can&apos;t be read. If migration 20261228000000_valuation_beta.sql isn&apos;t applied yet, the beta is off.</p>}
+      {error && <p className="val-error" role="alert">{error}</p>}
+      <p className="muted">Or in the SQL editor. On: <code>{SQL(true)}</code> Off: <code>{SQL(false)}</code></p>
+    </>
+  );
+}
+
 export default function StatusClient() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -69,6 +107,16 @@ export default function StatusClient() {
         Email updates list: <strong>{emailSignups == null ? "not set up yet" : `${emailSignups.toLocaleString()} ${emailSignups === 1 ? "signup" : "signups"}`}</strong>
         <span className="muted"> (export with scripts/email-signups.mjs)</span>
       </p>
+
+      <BetaSwitch initial={data.beta} />
+
+      <h2>Problem reports</h2>
+      {data.problemReports ? (data.problemReports.length ? (
+        <Table
+          head={["Sent", "Page", "Company", "Method", "Message"]}
+          rows={data.problemReports.map((r) => [when(r.created_at), r.page, r.ticker || "—", r.method || "—", <span key="m" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{r.message}</span>])}
+        />
+      ) : <p className="muted">No reports yet.</p>) : <p className="muted">Not set up yet (apply migration 20261228000000_valuation_beta.sql).</p>}
 
       <h2>Narwhal API (public share prices)</h2>
       {narwhal ? (

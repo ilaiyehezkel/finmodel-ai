@@ -96,9 +96,9 @@ the test's prices of $0.002 each; nothing was called.
 
 ### Still needed to open
 
-1. **Remove the allowlist gate:** the check in `app/valuation/layout.js`,
-   `valuationBlocked()` in `lib/valuationGate.js`, and the `can_use_valuation()` read policies
-   on `companies`, `financials`, `filings` and `xbrl_tags` (SEC data only now).
+1. **Turn on the beta switch** (built, off by default): signed-in users, S&P 500 companies only.
+   See "Public beta switch" in `docs/valuation.md`. The allowlist check stays, and so do the
+   `can_use_valuation()` read policies: beta users read nothing directly from the market tables.
 2. **Signed-out visitors:** the API routes need sign-in, so "everyone" means everyone with an
    account. Letting signed-out visitors open companies would need another per-visitor limit.
 3. **Rate limit at Narwhal:** one request a second, shared by all visitors. A cold company is
@@ -106,4 +106,4 @@ the test's prices of $0.002 each; nothing was called.
 4. **Cost:** within the free credit for about 3,600 company opens a month once peers are
    saved; past $9.50 prices freeze for the month as described in `docs/market-data.md`.
 
-Apply migration `20261225000000` before opening, and check `/admin/status` for real usage.
+Apply migrations `20261225000000` and `20261228000000` before opening, and check `/admin/status` for real usage.

@@ -42,8 +42,8 @@ export default async function AccountPage() {
         <section className="account-card account-card--danger">
           <h2 className="account-section-title">Delete my account</h2>
           <p className="account-text">
-            This permanently deletes your profile, all conversations and messages, saved valuations, usage history, and any files you
-            have stored. This cannot be undone.
+            This permanently deletes your profile, all conversations and messages, saved valuations, usage history, problem reports,
+            and any files you have stored. This cannot be undone.
           </p>
           <DeleteAccount />
         </section>

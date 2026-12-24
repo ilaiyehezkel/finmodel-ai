@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { valuationBlocked } from "../../../../lib/valuationGate";
+import { valuationGate, companyBlocked } from "../../../../lib/valuationGate";
 import { agreementRequired } from "../../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
 import { cleanQuery } from "../../../../lib/valuation/data";
+import { marketReader } from "../../../../lib/valuation/marketReader";
 import { readCachedResult, latestTrackerAccession, runTracker, adminClient } from "../../../../lib/valuation/promiseStore";
 import { progressResponse } from "../../../../lib/progressStream";
 import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../lib/ai";
@@ -13,7 +14,8 @@ import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../
 //                             filing has arrived since (no AI, no limit used).
 //   POST { ticker }           runs the tracker when there is no result or a
 //                             newer filing; counts as one AI message.
-// Same gates as every valuation route: signed in and on the allowlist; the
+// Same gates as every valuation route: signed in, and on the allowlist or
+// in the beta (S&P 500 companies only); the
 // run also needs the terms accepted. Results are stored with the secret key only, so users can
 // never write promises or evidence themselves.
 export const maxDuration = 300;
@@ -21,11 +23,12 @@ export const maxDuration = 300;
 const INCOMPLETE_TEXT = "The AI service didn't answer for part of the run, so nothing was saved. Please try again later.";
 const LIMIT_TEXT = `You've used all ${DAILY_MESSAGE_LIMIT} of today's AI messages. Running the tracker uses one. Your allowance resets at midnight UTC.`;
 
-// Companies come from the companies table (readable only by allowlisted users).
+// Read with the secret key after the checks above: beta users can't read
+// the market tables themselves (lib/valuation/marketReader.js).
 async function findCompany(supabase, ticker) {
   const t = cleanQuery(ticker).toUpperCase().replace(/\./g, "-");
   if (!t) return null;
-  const { data, error } = await supabase.from("companies").select("cik, ticker, name, fiscal_year_end").eq("ticker", t).maybeSingle();
+  const { data, error } = await marketReader(supabase).from("companies").select("cik, ticker, name, fiscal_year_end").eq("ticker", t).maybeSingle();
   if (error) throw error;
   return data;
 }
@@ -43,12 +46,17 @@ export async function GET(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to see the management tracker." }, { status: 401 });
-  const notAllowed = await valuationBlocked(supabase, user);
+  const { access, blocked: notAllowed } = await valuationGate(supabase, user);
   if (notAllowed) return notAllowed;
   try {
     const params = new URL(req.url).searchParams;
-    const company = await findCompany(supabase, params.get("ticker"));
+    const ticker = params.get("ticker");
+    const notInBeta = companyBlocked(access, { ticker });
+    if (notInBeta) return notInBeta;
+    const company = await findCompany(supabase, ticker);
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const notThisOne = companyBlocked(access, company);
+    if (notThisOne) return notThisOne;
     const result = await readCachedResult(company.cik);
     const latest = result && params.get("fresh") !== "0" ? await latestTrackerAccession(company.cik) : null;
     return NextResponse.json(forClient(result, latest));
@@ -61,7 +69,7 @@ export async function POST(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to run the management tracker." }, { status: 401 });
-  const notAllowed = await valuationBlocked(supabase, user);
+  const { access, blocked: notAllowed } = await valuationGate(supabase, user);
   if (notAllowed) return notAllowed;
   const blocked = await agreementRequired(supabase, user);
   if (blocked) return blocked;
@@ -72,8 +80,13 @@ export async function POST(req) {
     return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
   try {
-    const company = await findCompany(supabase, body?.ticker);
+    const ticker = body?.ticker;
+    const notInBeta = companyBlocked(access, { ticker });
+    if (notInBeta) return notInBeta;
+    const company = await findCompany(supabase, ticker);
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const notThisOne = companyBlocked(access, company);
+    if (notThisOne) return notThisOne;
     if (!process.env.ANTHROPIC_API_KEY || !process.env.SEC_USER_AGENT || !adminClient()) {
       return NextResponse.json({ error: "The tracker isn't available right now." }, { status: 503 });
     }
@@ -92,7 +105,7 @@ export async function POST(req) {
     // With { stream: true } the browser gets progress lines while it runs.
     const run = async (progress) => {
       try {
-        const result = await runTracker(company, { reader: supabase, progress });
+        const result = await runTracker(company, { reader: marketReader(supabase), progress });
         return { status: 200, body: forClient(result, result.latestAccession) };
       } catch (err) {
         if (isAIUnavailable(err) || isAIPaused(err)) {

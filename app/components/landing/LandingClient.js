@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePreviewLoop, EASE } from "../motionKit";
 import { ValuationPreview, ModelingPreview, BuildPreview, LearnPreview, LEARN_STEP_MS, SHOWCASE } from "./previews";
 import EmailSignup from "./EmailSignup";
+import { LANDING_COPY } from "../../../lib/valuationBeta";
 
 // Real tickers from the snapshot (the largest companies by market cap),
 // without prices: market prices aren't shown on the public home page.
@@ -128,8 +129,8 @@ function Headline({ lines, long = false }) {
   );
 }
 
-const HOW = [
-  ["Pick a company", "Search for a US company. Ten years of figures from its yearly and quarterly reports load with it."],
+const howSteps = (pick) => [
+  ["Pick a company", pick],
   ["Choose a method", "Eleven ways to value it. Each one says how well it fits this company, and why."],
   ["See the range", "A low, middle and high value next to today's price. Every input links to the report it came from, and you can check it all in Excel."],
 ];
@@ -160,10 +161,14 @@ function ModeChoices({ build, learn }) {
   );
 }
 
-// `valuationOpen` comes from the server (app/page.js): true only for people
-// on the valuation allowlist. Everyone else sees Valuation as coming soon;
-// its links still go to /valuation, which shows the coming-soon page.
-export default function LandingClient({ valuationOpen = false }) {
+// `view` comes from the server (app/page.js): "open" for people who can use
+// Valuation now, "signin" when the beta is on and they only need to sign in,
+// "soon" for everyone else. The words are in lib/valuationBeta.js. Its links
+// always go to /valuation, which shows the matching page.
+export default function LandingClient({ view = "soon" }) {
+  const copy = LANDING_COPY[view] || LANDING_COPY.soon;
+  const valuationOpen = view === "open" || view === "signin";
+  const HOW = howSteps(copy.pick);
   const [stage, setStage] = useState("home");
   const [authError, setAuthError] = useState(false);
 
@@ -185,16 +190,14 @@ export default function LandingClient({ valuationOpen = false }) {
               <div className="wrap">
                 {authError && <p className="landing-notice" role="alert">Sign-in didn&apos;t complete. Please try again.</p>}
                 <div className="hero">
-                  <Headline long={!valuationOpen} lines={valuationOpen ? ["What is a business", "worth, and why?"] : ["Build a financial model by describing a business."]} />
+                  <Headline long={!valuationOpen} lines={copy.headline} />
                   <motion.div className="hero-side" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.35 }}>
                     <p className="lead">
-                      {valuationOpen
-                        ? "Work out what US companies may be worth from their own reports, or build a financial model by describing a business in your own words. Every number shows where it came from."
-                        : "Describe a business in your own words and get a full financial model. Every number shows where it came from. Valuation tools are coming soon."}
+                      {copy.lead}
                     </p>
                     <div className="home-cta-row">
                       <button className="btn btn--primary" onClick={() => setStage("modeling")}>Build a model</button>
-                      <a className="btn" href="/valuation">{valuationOpen ? "Value a company" : "Valuation (coming soon)"}</a>
+                      <a className="btn" href="/valuation">{copy.button}</a>
                     </div>
                   </motion.div>
                 </div>
@@ -213,9 +216,9 @@ export default function LandingClient({ valuationOpen = false }) {
                       key={key}
                       n={i + 1} total={2}
                       title="Valuation"
-                      tag={valuationOpen ? null : "Coming soon"}
+                      tag={copy.tag}
                       line="Estimate what a company on the stock market may be worth, with eleven common methods and its own reports."
-                      cta="Open valuation"
+                      cta={copy.cta}
                       href="/valuation"
                       period={4200}
                       Preview={ValuationPreview}
@@ -233,7 +236,7 @@ export default function LandingClient({ valuationOpen = false }) {
                 <div className="hero hero--top">
                   <h2 className="display display--sm">
                     From a company&apos;s reports to a range of values, in three steps.
-                    {!valuationOpen && <> <span className="soon-tag">Coming soon</span></>}
+                    {" "}<span className="soon-tag">{copy.tag}</span>
                   </h2>
                   <p className="lead">No spreadsheets to set up. FinModel reads the numbers, suggests the guesses a valuation needs with a source for each, and lets you change any of them.</p>
                 </div>

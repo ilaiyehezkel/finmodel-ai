@@ -40,7 +40,8 @@ export default function CompanySearch({ onSelect, autoFocus = false, size = "nor
   const ref = inputRef || ownRef;
   useEffect(() => { setActive(0); }, [results]);
 
-  const pick = (r) => { setQ(""); onSelect(r); };
+  // `soon`: outside the S&P 500, not in the beta yet. Listed, never opened.
+  const pick = (r) => { if (r.soon) return; setQ(""); onSelect(r); };
   const open = q.trim() && (results.length > 0 || (!busy && !error));
 
   return (
@@ -81,14 +82,14 @@ export default function CompanySearch({ onSelect, autoFocus = false, size = "nor
             {results.length === 0 && <li className="cmd-empty">No companies match “{q}”.</li>}
             {results.map((r, i) => (
               <motion.li
-                key={r.ticker} role="option" aria-selected={i === active} className={i === active ? "is-active" : ""}
+                key={r.ticker} role="option" aria-selected={i === active} aria-disabled={r.soon || undefined} className={`${i === active ? "is-active" : ""} ${r.soon ? "is-soon" : ""}`}
                 onMouseDown={(e) => { e.preventDefault(); pick(r); }} onMouseEnter={() => setActive(i)}
                 initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2, delay: i * 0.02, ease: "easeOut" }}
               >
                 <span className="cmd-ticker">{r.ticker}</span>
                 <span className="cmd-name">{r.name}</span>
-                <span className="cmd-sector">{r.sector}</span>
+                <span className="cmd-sector">{r.soon ? "Coming soon to the beta" : r.sector}</span>
               </motion.li>
             ))}
           </motion.ul>
