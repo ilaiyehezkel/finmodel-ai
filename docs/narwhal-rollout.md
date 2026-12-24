@@ -107,3 +107,16 @@ the test's prices of $0.002 each; nothing was called.
    saved; past $9.50 prices freeze for the month as described in `docs/market-data.md`.
 
 Apply migration `20261225000000` before opening, and check `/admin/status` for real usage.
+
+## Beta estimate: S&P 500 companies only (2026-12-23, nothing called)
+
+Simulated with the app's own peer selection over the 498 S&P 500 companies in the
+database, starting with no saved prices, at $0.002 a price. Larger companies are opened more
+often. An own close is bought once per company per day it's opened, a peer's once per month.
+
+| Users | Low (4 days, 2 companies a day) | Typical (8 days, 4 a day) | High (20 days, 8 a day) |
+|---|---|---|---|
+| 50 | $2.48 | $4.51 | $11.13, limit reached about day 25 |
+| 200 | $4.52 | $9.77, limit reached about day 29 | $22.45, limit reached about day 12 |
+
+The amounts are what would be spent without the limit; spending stops at $9.50.

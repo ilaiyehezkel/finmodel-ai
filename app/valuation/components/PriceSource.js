@@ -14,7 +14,7 @@ export function NarwhalCredit({ className = "" }) {
 // "Closing price on Dec 18, 2026", with the note when the monthly credit
 // limit kept an older saved close.
 export function PriceDateNote({ company }) {
-  if (!company?.priceDate) return null;
+  if (!company?.priceDate) return company?.priceNote ? <span className="price-note">{company.priceNote}</span> : null;
   return (
     <>
       {company.priceNote ? <span className="price-note">{company.priceNote}</span> : null}
