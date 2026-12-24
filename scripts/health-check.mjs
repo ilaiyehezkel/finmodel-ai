@@ -9,12 +9,12 @@
 // Needs NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY and ANTHROPIC_API_KEY.
 // The model check sends one 1-token message per configured model (a
 // fraction of a cent) to see deprecation warnings, errors and billing limits.
+// It counts toward the monthly AI cap and is skipped once that is reached.
 
 import { appendFileSync, writeFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { MODELS } from "../lib/ai/config.js";
-import { postToClaudeFull } from "../lib/claude.js";
-import { isSpendingLimitError } from "../lib/ai/index.js";
+import { aiDirect, isSpendingLimitError } from "../lib/ai/index.js";
 import { DAMODARAN } from "../lib/valuation/discountRates.js";
 import { PEER_GROUPS } from "../lib/valuation/peerGroups.js";
 import { MIN_INDUSTRY_COMPANIES } from "../lib/market/sectors.js";
@@ -40,9 +40,12 @@ async function all(table, columns) {
 async function probe(model) {
   if (!env.ANTHROPIC_API_KEY) return { model, ok: false, error: "ANTHROPIC_API_KEY isn't set" };
   try {
-    const r = await postToClaudeFull({ model, max_tokens: 1, messages: [{ role: "user", content: "ping" }] }, { timeoutMs: 30000 });
+    const r = await aiDirect("health", { model, max_tokens: 1, messages: [{ role: "user", content: "ping" }] }, { timeoutMs: 30000 });
     return { model, ok: true, warnings: r.warnings };
   } catch (err) {
+    // One of our own spending limits is reached: not a fault with the model.
+    if (err.atLimit) return { model, skipped: true };
+    if (err.code === "ai_unavailable") return { model, ok: false, error: `not checked: ${err.reason}` };
     return { model, ok: false, status: err.status || null, limit: isSpendingLimitError(err), error: String(err.apiMessage || err.message).slice(0, 300) };
   }
 }
@@ -83,7 +86,7 @@ const probes = await Promise.all(Object.values(MODELS).map(probe));
 await run("ai-models", () => checkModels(probes));
 await run("anthropic-billing", async () => {
   const since = new Date(now.getTime() - 7 * 86400000).toISOString();
-  const { data: errs } = await db.from("ai_calls").select("error").eq("ok", false).gte("created_at", since).limit(5000);
+  const { data: errs } = await db.from("ai_calls").select("error").eq("ok", false).neq("feature", "health").gte("created_at", since).limit(5000);
   const { data: aiStatus } = await db.from("ai_status").select("unavailable_since, reason").eq("id", 1).maybeSingle();
   return checkAnthropicBilling(probes, errs || [], aiStatus);
 });

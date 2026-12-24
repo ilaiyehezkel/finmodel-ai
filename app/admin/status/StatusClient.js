@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { modelLabel } from "../../../lib/ai/config";
+import { modelLabel, MONTHLY_CAP_MAX_USD } from "../../../lib/ai/config";
 
 const usd = (x) => (x == null ? "—" : `$${x < 1 ? x.toFixed(4) : x.toFixed(2)}`);
 const usd2 = (x) => (x == null ? "—" : `$${x.toFixed(2)}`);
@@ -64,6 +64,65 @@ function BetaSwitch({ initial }) {
       ) : <p className="muted">The setting can&apos;t be read. If migration 20261228000000_valuation_beta.sql isn&apos;t applied yet, the beta is off.</p>}
       {error && <p className="val-error" role="alert">{error}</p>}
       <p className="muted">Or in the SQL editor. On: <code>{SQL(true)}</code> Off: <code>{SQL(false)}</code></p>
+    </>
+  );
+}
+
+// The monthly AI spending cap (public.ai_settings). Raising it asks first;
+// the server checks that too, against the cap saved at that moment.
+function MonthlyCap({ initial }) {
+  const [month, setMonth] = useState(initial);
+  const [value, setValue] = useState(initial ? String(initial.capUsd) : "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  if (!month) return <p className="muted">This month&apos;s AI spend can&apos;t be read right now. No new AI calls are made until it can.</p>;
+  const reached = month.usd >= month.capUsd;
+  const save = async (e) => {
+    e.preventDefault();
+    const capUsd = value.trim() === "" ? NaN : Number(value);
+    if (!(capUsd >= 0 && capUsd <= MONTHLY_CAP_MAX_USD)) { setError(`Enter an amount from $0 to $${MONTHLY_CAP_MAX_USD.toLocaleString("en-US")}.`); return; }
+    const ask = (from) => window.confirm(`Raise the monthly AI cap from ${usd2(from)} to ${usd2(capUsd)}? AI features could then spend up to ${usd2(capUsd)} a month.`);
+    const send = async (confirmed) => {
+      const res = await fetch("/api/admin/ai-cap", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ capUsd, confirmed }) });
+      return { ok: res.ok, body: await res.json().catch(() => ({})) };
+    };
+    const raising = capUsd > month.capUsd;
+    if (raising && !ask(month.capUsd)) return;
+    setBusy(true);
+    setError(null);
+    try {
+      let out = await send(raising);
+      // The saved cap is lower than this page showed.
+      if (out.body.needsConfirm) {
+        setMonth(out.body.aiMonth);
+        if (!ask(out.body.aiMonth.capUsd)) return;
+        out = await send(true);
+      }
+      if (!out.ok) throw new Error(out.body.error || "The cap didn't change.");
+      setMonth(out.body.aiMonth);
+      setValue(String(out.body.aiMonth.capUsd));
+    } catch (err) {
+      setError(`${err.message} Reload this page to see the current cap.`);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <p role="status">
+        {month.month} (UTC): <strong>{usd2(month.usd)}</strong> of the {usd2(month.capUsd)} monthly cap{month.capUsd > 0 ? ` (${pct(month.usd / month.capUsd)})` : ""}.{" "}
+        {reached && <strong>No new AI calls until the 1st, or until you raise the cap. Saved results still work.</strong>}
+      </p>
+      <form onSubmit={save} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+        <label htmlFor="ai-cap">Monthly cap in dollars</label>
+        <input id="ai-cap" className="val-input" style={{ width: 120 }} type="number" inputMode="decimal" min="0" max={MONTHLY_CAP_MAX_USD} step="0.01" required value={value} onChange={(e) => setValue(e.target.value)} />
+        <button type="submit" className="btn btn--primary" disabled={busy}>{busy ? "Saving…" : "Save"}</button>
+      </form>
+      {error && <p className="val-error" role="alert">{error}</p>}
+      <p className="muted">
+        For all users and nightly jobs together. 0 means no new AI calls, including the AI safety screen; the keyword safety check keeps running. The daily limits still apply.{" "}
+        {month.updatedAt ? `Last saved ${when(month.updatedAt)}.` : "This is the default. To change it, apply migration 20261229000000_ai_monthly_cap.sql first."}
+      </p>
     </>
   );
 }
@@ -184,6 +243,7 @@ export default function StatusClient() {
       ) : <p className="muted">No health check has run yet.</p>}
 
       <h2>AI spend</h2>
+      <MonthlyCap initial={data.aiMonth} />
       <p>
         Today: <strong>{usd(spend.budget.today)}</strong> of the {usd(spend.budget.usd)} daily budget ({pct(spend.budget.share)}).{" "}
         {spend.budget.paused ? "Non-essential features are paused until midnight UTC." : spend.budget.share >= spend.budget.alertAt ? "Over the alert level." : ""}
