@@ -7,7 +7,7 @@ export const metadata = { title: "Valuation · FinModel AI" };
 // Editorial (light) until a company is picked, then the product surface.
 export default function ValuationPage({ searchParams }) {
   return (
-    <ValuationShell surface={searchParams?.ticker ? "product" : "editorial"}>
+    <ValuationShell surface={searchParams?.ticker ? "product" : "editorial"} ticker={searchParams?.ticker}>
       <Suspense fallback={null}>
         <MethodsClient />
       </Suspense>

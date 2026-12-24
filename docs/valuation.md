@@ -19,8 +19,8 @@ both the database and the app use it:
   The pipeline writes with the service role, which bypasses RLS.
 - App: `lib/valuationAccess.js` calls it. `app/valuation/layout.js` shows a "Valuation is coming
   soon" page to everyone else, and every `/api/valuation` route returns 403
-  (`code: "valuation_unavailable"`); the tape route returns tickers only (never prices). Any error
-  counts as no access.
+  (`code: "valuation_unavailable"`). Any error counts as no access. While the public beta is on
+  (below), signed-in users get in too, for S&P 500 companies only.
 
 To give someone access, run in the Supabase SQL editor:
 `insert into public.valuation_allowlist (email) values ('name@example.com');`
@@ -29,6 +29,47 @@ Modeling is open to everyone. The public home page shows only methods built from
 alone (DCF, DDM, Total Payout), with per-share values on the SEC cover-page share count and
 tickers ranked by SEC revenue, so nothing on it is derived from market prices
 (`npm run showcase` rebuilds it).
+
+### Public beta switch
+
+Migration `20261228000000_valuation_beta.sql`. **Ships off.** One row,
+`public.valuation_settings.beta_open`, opens valuation to every signed-in user for S&P 500
+companies only. The switch is on `/admin/status`, or in the SQL editor:
+
+```sql
+update public.valuation_settings set beta_open = true, updated_at = now() where id = 1;   -- on
+update public.valuation_settings set beta_open = false, updated_at = now() where id = 1;  -- off
+```
+
+- **How access is decided** (`lib/valuationAccess.js`), on every request: `can_use_valuation()`
+  says yes → `full` (every company, switch on or off). Otherwise `valuation_beta_access()`
+  (switch on, signed in, confirmed email) → `beta`. Otherwise, or on any error, or before the
+  migration is applied → `none`, as before.
+- **Off is immediate.** The row is the only copy. Nothing in the server, Next's fetch cache or
+  the browser remembers "on"; a refused request also deletes the browser's saved company data.
+  A page already open keeps what it shows until its next request, and an AI read that had
+  already started finishes.
+- **S&P 500 only.** `lib/sp500.js` lists the index by CIK and ticker, with its sources and date.
+  Every route that takes a company calls `companyBlocked()` with the ticker before loading and
+  with the stored CIK after. A route that names no company is refused for beta users. Pages do
+  the same in `ValuationShell` and show "Coming soon to the beta". Search lists other companies
+  by ticker and name only, and doesn't open them.
+- **Keep the list current** when S&P changes the index (every quarter, and after mergers).
+- **Database policies.** `can_use_valuation()` still guards the market tables and is unchanged,
+  so beta users can't read them with the public key. The routes read with the secret key
+  (`marketReader`). Only a user's own notes (`management_views`, `moat_views`) are opened to
+  beta users, own rows only, while the switch is on. `saved_valuations` was always own rows.
+- **Page text** follows the switch and the visitor: `lib/valuationBeta.js`.
+- **Tests:** `lib/valuationBeta.test.js` runs the real route files with the switch off, on, before
+  the migration and with the database down. A new route needs a row there.
+
+### Beta notice and problem reports
+
+`ValuationShell` shows the beta notice and "Report a problem" on every valuation, moat and
+management page. Reports go through `/api/valuation/report` to `public.problem_reports` (page,
+company, method, message, user, time; service role only) and are listed on `/admin/status`.
+Limits: 2,000 characters, 5 in ten minutes and 20 a day per user. They are deleted with the
+account. There is no automatic deletion by age.
 
 ## Data
 
@@ -1011,7 +1052,7 @@ saves nothing, so a broken run never shows up as a page of "can't verify".
 **User notes.** `management_views` (migration
 `20261215000000_management_promises.sql`): one row per user per company with
 their view (strong, mixed or weak), notes and per-promise notes. RLS: own rows
-only, and only while on the allowlist.
+only, and only while on the allowlist or in the open beta.
 
 **Limits.** Filings only (no earnings calls, investor days or presentations);
 some companies give little guidance in filings; the AI can miss promises and
@@ -1153,7 +1194,7 @@ after a new 10-K doesn't.
 
 **Updates.** The nightly pipeline recomputes the numbers for companies that
 filed a 10-K and sets `evidence_stale`; the page reads the new filing the
-next time someone opens it. **Views**: moat_views (own rows, allowlist),
+next time someone opens it. **Views**: moat_views (own rows, allowlist or open beta),
 with the 10-K filing date at save time so the page can say when a newer
 10-K is out.
 

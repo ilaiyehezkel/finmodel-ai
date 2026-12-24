@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { valuationBlocked } from "../../../../lib/valuationGate";
+import { valuationGate, companyBlocked } from "../../../../lib/valuationGate";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { loadCompany } from "../../../../lib/valuation/data";
 import { narwhalPriceService } from "../../../../lib/market/narwhalStore";
@@ -13,7 +13,7 @@ import { adminClient } from "../../../../lib/valuation/promiseStore";
 // Everything the valuation methods need for one company. Free (no AI).
 // Opening a company is what fetches its Narwhal price (and its peers').
 // Returns this one company with its peer statistics, never a list of peer
-// prices. Signed in, on the allowlist, and at most 30 different companies
+// prices. Signed in, on the allowlist or in the beta (S&P 500 only), and at most 30 different companies
 // an hour per user (lib/companyViews.js).
 // A first open can wait on Narwhal's rate limit while peer prices load.
 export const maxDuration = 60;
@@ -22,15 +22,19 @@ export async function GET(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to load company data." }, { status: 401 });
-  const notAllowed = await valuationBlocked(supabase, user);
+  const { access, blocked: notAllowed } = await valuationGate(supabase, user);
   if (notAllowed) return notAllowed;
   const ticker = new URL(req.url).searchParams.get("ticker") || "";
+  const notInBeta = companyBlocked(access, { ticker });
+  if (notInBeta) return notInBeta;
   const db = marketReader(supabase);
   const tooMany = await companyLimited(db === supabase ? null : db, user, ticker);
   if (tooMany) return tooMany;
   try {
     const company = await loadCompany(db, ticker, { prices: narwhalPriceService(), second: secondSourceService() });
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const notThisOne = companyBlocked(access, company);
+    if (notThisOne) return notThisOne;
     // Every method on default assumptions (no AI): its red flags go to
     // /admin/status. The page gets the data flags in company.checks.
     await logFlags(adminClient(), company, checkCompany(company).flags).catch(() => {});

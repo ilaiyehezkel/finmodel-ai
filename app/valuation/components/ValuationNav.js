@@ -19,6 +19,7 @@ function Links() {
       {items.map((i) => (
         <a key={i.label} href={i.href} className={`sub-nav-link ${i.on ? "is-on" : ""}`} aria-current={i.on ? "page" : undefined}>{i.label}</a>
       ))}
+      <span className="soon-tag">Beta</span>
     </nav>
   );
 }

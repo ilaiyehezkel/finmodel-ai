@@ -174,7 +174,8 @@ behind the choice are in `docs/price-source-test.md`.
 - **When:** only when someone opens a company (`/api/valuation/company` and
   `/assumptions` call `loadCompany` with the Narwhal service). The ticker tape
   and company search show no prices.
-- **Scraping:** those routes need sign-in and the allowlist, and allow each
+- **Scraping:** those routes need sign-in and valuation access (the allowlist, or
+  the beta for S&P 500 companies), and allow each
   user 30 different companies an hour (`lib/companyViews.js`: server memory
   plus `public.note_company_view`; reopening a company doesn't count). They
   return the one company and its peer statistics (low / median / high, and

@@ -2451,3 +2451,19 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .narwhal-credit { color: var(--price); text-decoration: underline; text-underline-offset: 2px; }
 .narwhal-credit:hover { color: var(--accent-hover); }
 .narwhal-credit:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+/* Beta notice and "Report a problem" (every valuation page) */
+.beta-notice { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; border: 1px solid var(--border-2); border-radius: var(--radius); padding: 12px 16px; font-size: 14px; line-height: 1.5; }
+.beta-notice > p { flex: 1 1 320px; min-width: 0; }
+.beta-notice > .text-btn { flex-shrink: 0; min-height: 28px; }
+.report-modal { max-height: calc(100dvh - 36px); overflow-y: auto; }
+.report-modal:focus { outline: none; }
+.report-form { display: flex; flex-direction: column; gap: 12px; font-size: 14px; --panel: #FFFFFF; }
+.report-form label { display: block; margin-bottom: 6px; font-weight: 500; }
+.report-form > label { margin-bottom: -6px; }
+.report-form .signup-input { width: 100%; flex: none; font-size: 16px; }
+.report-form textarea { resize: vertical; min-height: 110px; }
+.report-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+@media (max-width: 480px) { .report-row { grid-template-columns: minmax(0, 1fr); } }
+.sub-nav .soon-tag { flex-shrink: 0; }
+.cmd-results li.is-soon { cursor: default; color: var(--text-2); }

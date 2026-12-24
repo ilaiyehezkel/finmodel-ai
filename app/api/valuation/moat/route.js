@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { valuationBlocked } from "../../../../lib/valuationGate";
+import { valuationGate, companyBlocked } from "../../../../lib/valuationGate";
 import { agreementRequired } from "../../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
 import { cleanQuery } from "../../../../lib/valuation/data";
+import { marketReader } from "../../../../lib/valuation/marketReader";
 import { adminClient, latestTenK, readMoatRow, loadNumbers, runEvidence, evidenceStale } from "../../../../lib/valuation/moatStore";
 import { progressResponse } from "../../../../lib/progressStream";
 import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../lib/ai";
@@ -14,7 +15,8 @@ import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../
 //                      evidence, and whether it needs a refresh. No AI.
 //   POST { ticker }    reads the filings. The first read uses one daily AI
 //                      message; a refresh after a new 10-K doesn't.
-// Same gates as every valuation route: signed in and on the allowlist; reading
+// Same gates as every valuation route: signed in, and on the allowlist or
+// in the beta (S&P 500 companies only); reading
 // filings also needs the terms accepted. Results are stored with the secret
 // key only, so users can never write evidence themselves.
 export const maxDuration = 300;
@@ -22,10 +24,12 @@ export const maxDuration = 300;
 const INCOMPLETE_TEXT = "The AI service didn't answer for part of the read, so nothing was saved. Please try again later.";
 const LIMIT_TEXT = `You've used all ${DAILY_MESSAGE_LIMIT} of today's AI messages. Reading the filings uses one. Your allowance resets at midnight UTC.`;
 
+// Read with the secret key after the checks above: beta users can't read
+// the market tables themselves (lib/valuation/marketReader.js).
 async function findCompany(supabase, ticker) {
   const t = cleanQuery(ticker).toUpperCase().replace(/\./g, "-");
   if (!t) return null;
-  const { data, error } = await supabase.from("companies").select("cik, ticker, name, industry, sector, is_financial").eq("ticker", t).maybeSingle();
+  const { data, error } = await marketReader(supabase).from("companies").select("cik, ticker, name, industry, sector, is_financial").eq("ticker", t).maybeSingle();
   if (error) throw error;
   return data;
 }
@@ -41,11 +45,16 @@ export async function GET(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to see the moat page." }, { status: 401 });
-  const notAllowed = await valuationBlocked(supabase, user);
+  const { access, blocked: notAllowed } = await valuationGate(supabase, user);
   if (notAllowed) return notAllowed;
   try {
-    const company = await findCompany(supabase, new URL(req.url).searchParams.get("ticker"));
+    const ticker = new URL(req.url).searchParams.get("ticker");
+    const notInBeta = companyBlocked(access, { ticker });
+    if (notInBeta) return notInBeta;
+    const company = await findCompany(supabase, ticker);
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const notThisOne = companyBlocked(access, company);
+    if (notThisOne) return notThisOne;
     const db = adminClient();
     const [tenK, row] = await Promise.all([latestTenK(db, company.cik), readMoatRow(db, company.cik)]);
     // company_metrics is server-only: read with the secret key.
@@ -60,7 +69,7 @@ export async function POST(req) {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to read the reports." }, { status: 401 });
-  const notAllowed = await valuationBlocked(supabase, user);
+  const { access, blocked: notAllowed } = await valuationGate(supabase, user);
   if (notAllowed) return notAllowed;
   const blocked = await agreementRequired(supabase, user);
   if (blocked) return blocked;
@@ -71,8 +80,13 @@ export async function POST(req) {
     return NextResponse.json({ error: "Something was wrong with that request. Please try again." }, { status: 400 });
   }
   try {
-    const company = await findCompany(supabase, body?.ticker);
+    const ticker = body?.ticker;
+    const notInBeta = companyBlocked(access, { ticker });
+    if (notInBeta) return notInBeta;
+    const company = await findCompany(supabase, ticker);
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    const notThisOne = companyBlocked(access, company);
+    if (notThisOne) return notThisOne;
     const db = adminClient();
     if (!process.env.ANTHROPIC_API_KEY || !process.env.SEC_USER_AGENT || !db) {
       return NextResponse.json({ error: "Reading reports isn't available right now." }, { status: 503 });

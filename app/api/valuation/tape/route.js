@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { rateLimited } from "../../../../lib/rateLimitResponse";
+import { valuationGate } from "../../../../lib/valuationGate";
+import { companyAllowed } from "../../../../lib/valuationAccess";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 
 // Tickers for the ticker tape, without prices. Public pages show only
@@ -14,7 +15,8 @@ const TAPE = [
 export async function GET() {
   const supabase = getSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const limited = rateLimited(user);
-  if (limited) return limited;
-  return NextResponse.json({ tape: TAPE });
+  if (!user) return NextResponse.json({ error: "Please sign in to see companies." }, { status: 401 });
+  const { access, blocked: notAllowed } = await valuationGate(supabase, user);
+  if (notAllowed) return notAllowed;
+  return NextResponse.json({ tape: TAPE.filter((t) => companyAllowed(access, t)) });
 }

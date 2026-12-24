@@ -13,7 +13,7 @@ const SECTIONS = [
     body: [
       "FinModel helps you learn to build financial models, and to estimate what companies on the US stock market may be worth.",
       "In Modeling, you describe a business in your own words and get a financial model of it. That can be a DCF (what its future cash is worth today), an LBO (buying it mostly with borrowed money), unit economics (whether each customer is worth what it costs to win) or a cap table (who owns how much). You get it all at once (Build) or one step at a time with each number explained (Learn).",
-      "In Valuation, you pick a company on the US stock market and apply common methods, such as discounted cash flow and price-to-earnings, to the numbers it reported.",
+      "In Valuation, which is in beta and may not be open to you yet, you pick a company on the US stock market and apply common methods, such as discounted cash flow and price-to-earnings, to the numbers it reported.",
     ],
   },
   {
