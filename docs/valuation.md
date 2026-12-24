@@ -674,12 +674,22 @@ divided by the implied ratio (AAPL and NEE 4-for-1, PGR).
 
 Then, when the company is loaded (`lib/valuation/fitAdjust.js`, over the labels above):
 
-- **Utilities and REITs building more than they bring in**: industry Utilities or REITs and
-  capital spending over the last 12 months above positive operating cash flow
-  (`buildingCashDrain`, `compute.js`) → DCF and reverse DCF Doesn't fit, with no number, and
+- **Utilities, REITs and pipelines putting most of their cash into building**: industry
+  Utilities or REITs, or a pipeline company (`isMidstream`), and capital spending over the
+  last 12 months above 80% of positive operating cash flow (`buildingCashDrain`,
+  `BUILDER_CAPEX_SHARE`, `compute.js`) → DCF and reverse DCF Doesn't fit, with no number, and
   the reason in plain words (a utility earns a return regulators set on what it builds; a
-  REIT is valued from rents and property values; a sales-based cash flow forecast captures
-  neither). Before: Duke $118 and NextEra $7 from the same kind of figures.
+  REIT is valued from rents and property values; a pipeline earns fees for decades; a
+  sales-based cash flow forecast captures none of them). The reason says free cash flow is
+  negative only above 100%; from 80% to 100% it says little is left. Before: Duke $118 and
+  NextEra $7 from the same kind of figures, and Enbridge $9.91 at 97%. Operating cash flow of
+  zero or less has no such share, so the negative free cash flow rule below applies instead.
+- **Negative free cash flow over the last 12 months** (operating cash flow minus capital
+  spending, `negativeCashReason`) → the DCF is at most caution, with the amounts. A caution
+  for another reason says both, unless that reason already gives the spending or the
+  operating loss. Capital spending is the amount paid. Amazon's own figure to 2026-09-30 is
+  −$42.4B because it takes off $4.5B of property sales and incentives; ours is
+  $168.30B − $215.19B = −$46.89B. Capital spending that isn't reported counts as none.
 - **DCF with no positive value** on the default assumptions → caution (never Best fit), with
   why: an operating loss, capital spending above operating cash, or debt the cash flow
   doesn't cover.

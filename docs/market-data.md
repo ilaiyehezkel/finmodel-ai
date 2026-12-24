@@ -634,6 +634,9 @@ for every company that isn't a bank, insurer, broker, asset manager, lender or R
 - Shares of other companies are never added. Shares inside a marketable line come out when the
   notes prove the split: debt securities + shares = the line (Alphabet: $118,380M + $90,384M, of
   which $75.2B is SpaceX; Meta: $68,102M + $3,125M).
+  So the figure can be lower than a company's own "cash, cash equivalents and marketable
+  securities": Meta's Q3 2026 release says $82.45B ($11,222M of cash + $71,227M of marketable
+  securities), and FinModel counts $79.32B, without the $3,125M of shares.
 - Left out: restricted and segregated investments, equity method and strategic stakes, trusts, and
   bonds held against policies, annuities, bank deposits or repurchase agreements (GE, Cigna).
 - A total stored as short-term isn't counted again through its long-term part (Ionis).
