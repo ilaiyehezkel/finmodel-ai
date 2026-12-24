@@ -42,7 +42,7 @@ export function Ledger({ inputs }) {
           <dl className="ledger-rows">
             {s.rows.map((i) => (
               <div key={i.label} className="ledger-row">
-                <dt>{i.label}{i.note ? <span className="ledger-note">{i.note}</span> : null}</dt>
+                <dt>{i.label}{i.note ? <span className="ledger-note">{i.note}{i.url ? <> <a className="text-link" href={i.url} target="_blank" rel="noopener noreferrer">SEC filing</a></> : null}</span> : null}</dt>
                 <dd className="num"><TweenText text={i.value} /></dd>
               </div>
             ))}

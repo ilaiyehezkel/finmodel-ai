@@ -11,7 +11,7 @@ Work decided against for now, kept so it isn't lost.
   CSWC, CCAP, BCSF and OBDC. List: `exports/audit-2026-12-21-followup3/1-bdc-supplemental-dividends.csv`.
 - **Industry assignments that don't match the business** (found 2026-12-21, companies over
   $10B). They change which companies a company is compared with, not a figure of its own:
-  GLW, DECK, HWM, BALL, CCK, WMB, KMI, TRGP, OKE, LNG, VG, DTM, DINO, COP, BKR, FTI, RGLD, TPL,
+  BALL, CCK, WMB, KMI, TRGP, OKE, LNG, VG, DTM, DINO, COP, BKR, FTI, RGLD, TPL,
   LEN, DPZ, RCL, CCL, EXPE, FLUT, GD, HII, MMM, ROP, KLAC, TER, FDX and FDXF. AESI (oilfield
   sand, below $10B) is stored as an oil producer. Fix: `pipeline/sector-overrides.json`.
 - **Finance arms below 10% of debt** (2026-12-21). No caution label: TXT ($339M of $3,804M),
@@ -37,5 +37,16 @@ Work decided against for now, kept so it isn't lost.
 - KTOS: Orbit's date (2025-11-04) may be the signing date, not the closing.
 - **Drilling spend not read for oil and gas producers** (2026-12-24). The pipeline misses it for EOG, AR and MNR (hidden by `capex_without_drilling`), and finds no capital spending at all for FANG, RRC, GPOR, CHRD, KOS, MTDR, MGY, TALO and CRGY (hidden by `capex_missing`). Reading it from the cash flow statement would bring those DCFs back.
 - **S&P 500 companies missing from the database** (2026-12-24): CBOE (listed on Cboe's own exchange) and SYY (the ticker moved to Sysco Holdings Corp, CIK 2134688).
-- **HWM** is treated as a cyclical metals company, so its DCF starts from $5.6B of sales against $9.7B now. See the industry list above.
-- **GS** isn't classed as a financial company, so it gets a DCF ($1,037.89), which says little about an investment bank. MS is the same but shows no number. Changing the class also changes its other methods and peers (2026-12-24).
+- **From here on** (decided 2026-12-24): only wrong numbers that a user reports, or that affect an S&P 500 company, are fixed now. Everything else goes in this file.
+- **Refresh the one-time list every quarter.** `oneTimeItems.json` and `checkedInputs.json` are tied to one set of 12 months. When a listed company files again, its DCF is hidden until its entry is updated.
+- **Return on capital in the terminal value** (method choice, not decided). It is worked out on capital that includes goodwill and after amortization of bought businesses, so companies that grew by buying others (MLM, RVTY, WAT, BDX) seem to earn 3% to 5% on new investment and most of their late cash flow is reinvested. Below 2.5% the code uses the discount rate instead, so a small change can jump the result.
+- **Pipeline fixes behind the checked inputs**: net interest tags (`InterestIncomeExpenseNonoperatingNet`, `InterestExpenseOperating`) aren't read; `OtherDepreciationAndAmortization` is the whole figure at Okta but depreciation only at AMD and Marvell; an optional amortization tag missing in one period adds nothing (COHR, MRK: `AdjustmentForAmortization`); a note's D&A comes before the cash flow line's (DDOG, P); a figure tagged 1,000 times too large gets through (COHR 2023); a four-month transition period is dropped (FDXF); the 10-K's recast prior year isn't used for the 12 months (`ttmValue`: DD, GPN).
+- **Preferred stock** is subtracted only for the S&P 500 companies in `checkedInputs.json` and for partnerships. Smaller companies' isn't.
+- **Profit before tax** is worked out as net income plus tax, which is off after a sale of a business or with outside owners. Corrected for the companies in `checkedInputs.json`.
+- **Property trusts**: buying buildings counts as capital spending, and selling them isn't taken off (ESS: 49% of sales).
+- **Capitalized software** isn't in capital spending (DDOG $117M, OKTA $19M).
+- **53-week years** aren't adjusted in growth, except TSN.
+- **UHS** counts on Medicaid payments (about $1.5B in 2026) that a law already passed will cut by about $500M by 2032. The DCF doesn't model it.
+- **FSLR**: the three-year capital spending average holds factory building; its low tax depends on credits that may end.
+- **ORCL**: $13.3B of customer prepayments can be refunded and isn't counted as debt.
+- **The same spin-off problem outside the S&P 500** hasn't been checked company by company.

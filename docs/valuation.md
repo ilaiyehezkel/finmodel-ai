@@ -412,6 +412,39 @@ after tax:
 When a warning applies, P/E and Model Forward P/E also show the range recalculated with
 operating income after tax in place of net income.
 
+### In the DCF (December 2026)
+
+- `lib/valuation/oneTimeItems.json`: costs and gains read from filings (acquired research,
+  deal and integration costs, restructuring, write-downs, legal settlements, gains on
+  selling a business), per company and period, each with its filing. They leave the operating
+  margin for the last 12 months and each year of a cycle average. The result page lists
+  every item with a link. Normal research, stock pay and amortization of bought
+  intangibles stay in.
+- Tax: the rate the company states without the items; else its own 12-month rate, unless
+  that is below 0%, above 35%, or below 5% with one-time items, when the middle rate of the
+  last five normal fiscal years is used, then 21%. Below 0% in three of five years (utilities
+  with wind credits) is kept. Property trusts pay none.
+- The list is tied to one set of 12 months. When a newer quarter arrives, the DCF shows
+  "We're still checking this company's number." until the filing has been read and the entry
+  updated (`staleItems`). **This happens every quarter for every company on the list.**
+
+## Checked inputs, company by company (December 2026)
+
+`lib/valuation/checkedInputs.json` replaces figures the SEC data has wrong or leaves out
+(DuPont's 12 months after its split-off, preferred stock, operating profit that isn't
+reported as a line). Each has the filing and the figure it replaced, and stops applying when
+newer figures arrive. It is applied in `loadCompany`; the database isn't changed.
+
+Related lists, all with the reason next to each entry:
+- `companyClass.js`: brokers and firms with an insurer (no DCF), Tesla's unearned award shares.
+- `marketPower.js`: power sold at market prices uses the whole-market discount rate, not the
+  regulated utilities'.
+- `memoryMakers.js`: `NOT_A_CYCLE` and `COMPARABLE_SINCE` (years before a split-off).
+- `checkedDcf.js`: `STILL_CHECKING` hides a number nobody could explain.
+
+A DCF is also hidden when debt is 90% or more of the business's value, and is never "Best fit"
+at more than 3 times the price. That label changes, the number doesn't.
+
 ## Summary
 
 The latest run of each method per company is kept in the browser. The football field shows

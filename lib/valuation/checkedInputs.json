@@ -1,0 +1,675 @@
+{
+ "32604": {
+  "ticker": "EMR",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Operating profit $3,823M: profit before tax $3,489M plus net interest $334M",
+    "stored": "not reported as a line",
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "operating_income": 3823000000.0,
+   "pretax": 3489000000.0
+  },
+  "fy": {
+   "2025": {
+    "operating_income": 3142000000.0
+   },
+   "2024": {
+    "operating_income": 2120000000.0
+   },
+   "2026": {
+    "operating_income": 3823000000.0
+   }
+  }
+ },
+ "1666700": {
+  "ticker": "DD",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Twelve-month sales $7,061M, operating profit $842M, D&A $623M, tax $256M, operating cash flow $1,129M and capital spending $336M, all without the electronics business split off in 2025",
+    "stored": "sales $3,497M, operating profit $156M",
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000060/dd-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "revenue": 7061000000.0,
+   "operating_income": 842000000.0,
+   "d_and_a": 623000000.0,
+   "income_tax": 256000000.0,
+   "operating_cash_flow": 1129000000.0,
+   "capex": 336000000.0,
+   "pretax": 660000000.0
+  }
+ },
+ "916076": {
+  "ticker": "MLM",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Profit before tax of the continuing business $1,030M (tax rate 19.9%), and D&A $761M",
+    "stored": "net income including $1,428M from a business it gave up; D&A $774M",
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "pretax": 1030000000.0,
+   "d_and_a": 761000000.0
+  }
+ },
+ "2082247": {
+  "ticker": "FDXF",
+  "ttmEnd": "2026-05-31",
+  "sources": [
+   {
+    "what": "The twelve months to 2026-09-30 from its four-month transition report: sales $9,072M, operating profit $515M",
+    "stored": "the twelve months to 2026-05-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/2082247/000162828026068246/fdxf-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "period_end": "2026-09-30",
+   "revenue": 9072000000.0,
+   "operating_income": 515000000.0,
+   "d_and_a": 496000000.0,
+   "income_tax": 180000000.0,
+   "capex": 475000000.0,
+   "operating_cash_flow": -528000000.0,
+   "net_income": 481000000.0,
+   "pretax": 661000000.0,
+   "interest_expense": 130000000.0
+  }
+ },
+ "1123360": {
+  "ticker": "GPN",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Twelve-month sales $11,494M, operating profit $783M, tax benefit $121M",
+    "stored": "$11,530M, $737M, $195M",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000091/exhibit99120260930.htm"
+   },
+   {
+    "what": "Cash available for general use $1,289M; debt $22,536M without credit lines that only fund settlement",
+    "stored": "$5,570M; $23,704M",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000093/gpn-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "revenue": 11493521000,
+   "operating_income": 783035000,
+   "income_tax": -120654000,
+   "pretax": -45200000.0
+  },
+  "m": {
+   "cash_and_investments": 1289400000,
+   "total_debt": 22536161000
+  }
+ },
+ "1561550": {
+  "ticker": "DDOG",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "D&A $74.8M from the cash flow statement",
+    "stored": "$67.1M, one part of it from a note",
+    "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "d_and_a": 74833000
+  },
+  "fy": {
+   "2025": {
+    "d_and_a": 55756000
+   },
+   "2024": {
+    "d_and_a": 54933000
+   }
+  }
+ },
+ "1660134": {
+  "ticker": "OKTA",
+  "ttmEnd": "2026-10-31",
+  "sources": [
+   {
+    "what": "D&A $76M",
+    "stored": "missing",
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/okta-10312026_ex991.htm"
+   }
+  ],
+  "ttm": {
+   "d_and_a": 76000000.0
+  }
+ },
+ "1512673": {
+  "ticker": "XYZ",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Cash and investments $8,443M, with debt securities shown only in a note",
+    "stored": "$7,859M",
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm"
+   }
+  ],
+  "m": {
+   "cash_and_investments": 8442977000
+  }
+ },
+ "1327567": {
+  "ticker": "PANW",
+  "ttmEnd": "2026-10-31",
+  "sources": [
+   {
+    "what": "Growth of 17.4% without the sales that came with CyberArk and Chronosphere (pro forma figures)",
+    "stored": "30%, with bought sales counted as growth",
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+   }
+  ],
+  "growth": {
+   "rate": 0.174,
+   "source": "pro forma sales in the fiscal 2026 10-K, as if CyberArk and Chronosphere had been owned in both years, so bought sales don't count as growth"
+  }
+ },
+ "2969": {
+  "ticker": "APD",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Capital spending 25.4% of sales: its own, without what partners and lenders pay for the NEOM project",
+    "stored": "49.0%, a three-year average with NEOM in it",
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000043/exhibit99130sep26.htm"
+   }
+  ],
+  "capex": {
+   "rate": 0.254,
+   "source": "fiscal 2026 without the NEOM project's spending, which partners and its own lenders pay for"
+  }
+ },
+ "915913": {
+  "ticker": "ALB",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $2,235M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/915913/000091591326000129/0000915913-26-000129-index.htm"
+   }
+  ],
+  "preferred": 2235000000.0
+ },
+ "811156": {
+  "ticker": "CMS",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $224M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/811156/000081115626000028/0000811156-26-000028-index.htm"
+   }
+  ],
+  "preferred": 224000000.0
+ },
+ "1418135": {
+  "ticker": "KDP",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $4,418M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000066/0001418135-26-000066-index.htm"
+   }
+  ],
+  "preferred": 4418000000.0
+ },
+ "202058": {
+  "ticker": "LHX",
+  "ttmEnd": "2026-10-02",
+  "sources": [
+   {
+    "what": "Preferred stock $987M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000087/0000202058-26-000087-index.htm"
+   }
+  ],
+  "preferred": 987000000.0
+ },
+ "1013871": {
+  "ticker": "NRG",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $650M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000025/0001013871-26-000025-index.htm"
+   },
+   {
+    "what": "D&A $1,154M without the $658M write-off of contract costs, which are paid from operating cash and not counted as capital spending",
+    "stored": "$1,812M",
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000025/nrg-20260930.htm"
+   },
+   {
+    "what": "Growth of 12.9% as if the plants bought from LS Power had been owned in both years (pro forma)",
+    "stored": "17.4%, with bought sales counted as growth",
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000025/nrg-20260930.htm"
+   }
+  ],
+  "preferred": 650000000.0,
+  "ttm": {
+   "d_and_a": 1154000000.0
+  },
+  "growth": {
+   "rate": 0.1286293592862935,
+   "source": "pro forma sales for nine months of 2026 against 2025, as if the plants bought from LS Power had been owned in both, so bought sales don't count as growth"
+  }
+ },
+ "1341439": {
+  "ticker": "ORCL",
+  "ttmEnd": "2026-11-30",
+  "sources": [
+   {
+    "what": "Preferred stock $4,954M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/0001193125-26-497485-index.htm"
+   }
+  ],
+  "preferred": 4954000000.0
+ },
+ "797468": {
+  "ticker": "OXY",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $8,287M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026072198/0001628280-26-072198-index.htm"
+   }
+  ],
+  "preferred": 8287000000.0
+ },
+ "1004980": {
+  "ticker": "PCG",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $1,579M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/1004980/000100498026000048/0001004980-26-000048-index.htm"
+   }
+  ],
+  "preferred": 1579000000.0
+ },
+ "80424": {
+  "ticker": "PG",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $747M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000256/0000080424-26-000256-index.htm"
+   }
+  ],
+  "preferred": 747000000.0
+ },
+ "1375365": {
+  "ticker": "SMCI",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $4,226M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/0001375365-26-000027-index.htm"
+   }
+  ],
+  "preferred": 4226000000.0
+ },
+ "1403161": {
+  "ticker": "V",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $507M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/0001403161-26-000134-index.htm"
+   }
+  ],
+  "preferred": 507000000.0
+ },
+ "1692819": {
+  "ticker": "VST",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Preferred stock $2,476M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/0001692819-26-000025-index.htm"
+   },
+   {
+    "what": "D&A $2,591M with the $488M of nuclear fuel used up, because buying that fuel is in capital spending",
+    "stored": "$2,103M",
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/vistra-20260930.htm"
+   }
+  ],
+  "preferred": 2476000000.0,
+  "ttm": {
+   "d_and_a": 2591000000.0
+  }
+ },
+ "1701605": {
+  "ticker": "BKR",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Operating profit $3,601M: profit before tax $3,212M plus net interest $389M",
+    "stored": "profit before tax alone",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1701605&type=10-Q"
+   }
+  ],
+  "ttm": {
+   "operating_income": 3601000000.0,
+   "pretax": 3212000000.0
+  }
+ },
+ "320187": {
+  "ticker": "NKE",
+  "ttmEnd": "2026-08-31",
+  "sources": [
+   {
+    "what": "Operating profit $3,853M: profit before tax $3,899M less net interest income $46M",
+    "stored": "profit before tax alone",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=320187&type=10-Q"
+   }
+  ],
+  "ttm": {
+   "operating_income": 3853000000.0,
+   "pretax": 3899000000.0
+  }
+ },
+ "79879": {
+  "ticker": "PPG",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Operating profit $2,215M: profit before tax $2,106M plus net interest $109M",
+    "stored": "profit before tax alone",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=79879&type=10-Q"
+   }
+  ],
+  "ttm": {
+   "operating_income": 2215000000.0,
+   "pretax": 2106000000.0
+  }
+ },
+ "217346": {
+  "ticker": "TXT",
+  "ttmEnd": "2026-10-03",
+  "sources": [
+   {
+    "what": "Operating profit $1,307M: profit before tax $1,172M plus net interest $135M",
+    "stored": "profit before tax alone",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=217346&type=10-Q"
+   }
+  ],
+  "ttm": {
+   "operating_income": 1307000000.0,
+   "pretax": 1172000000.0
+  }
+ },
+ "1564708": {
+  "ticker": "NWSA",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Operating profit $1,103M: profit before tax $1,130M less net interest income $27M",
+    "stored": "profit before tax alone",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1564708&type=10-Q"
+   }
+  ],
+  "ttm": {
+   "operating_income": 1103000000.0,
+   "pretax": 1130000000.0
+  }
+ },
+ "310158": {
+  "ticker": "MRK",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "D&A $5,844M: $7,344M in the cash flow statement, less $1,500M of one-time accelerated depreciation",
+    "stored": "$6,199M",
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "d_and_a": 5844000000.0
+  }
+ },
+ "10795": {
+  "ticker": "BDX",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Profit before tax of the continuing business $1,805M (tax rate 21.5%)",
+    "stored": "$1,533M, after a loss from the business it separated",
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "pretax": 1805000000.0
+  }
+ },
+ "100493": {
+  "ticker": "TSN",
+  "ttmEnd": "2026-10-03",
+  "sources": [
+   {
+    "what": "Profit before tax $669M; D&A $1,387M",
+    "stored": "$648M; $1,374M",
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
+   },
+   {
+    "what": "Growth of 1.1% without the 53rd week",
+    "stored": "3.6%",
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   }
+  ],
+  "ttm": {
+   "pretax": 669000000.0,
+   "d_and_a": 1387000000.0
+  },
+  "growth": {
+   "rate": 0.011,
+   "source": "the company's fiscal 2026 results without that year's extra week"
+  }
+ },
+ "1996862": {
+  "ticker": "BG",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Profit before tax $1,605M",
+    "stored": "net income plus tax",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068130/bg-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "pretax": 1605000000.0
+  }
+ },
+ "1000697": {
+  "ticker": "WAT",
+  "ttmEnd": "2026-10-03",
+  "sources": [
+   {
+    "what": "Twelve months' sales with the business bought from BD in all of them $6,649M",
+    "stored": "$6,911M, an estimate",
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000005/bdx-20251231.htm"
+   }
+  ],
+  "dealSales": 6649000000.0
+ },
+ "352915": {
+  "ticker": "UHS",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Profit before tax $1,943.6M",
+    "stored": "net income plus tax",
+    "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526451866/uhs-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "pretax": 1943600000.0
+  }
+ },
+ "2488": {
+  "ticker": "AMD",
+  "ttmEnd": "2026-09-26",
+  "sources": [
+   {
+    "what": "D&A $3,046M and operating cash flow $8,827M of the continuing business",
+    "stored": "D&A missing; $9,123M",
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm"
+   }
+  ],
+  "ttm": {
+   "d_and_a": 3046000000.0,
+   "operating_cash_flow": 8827000000.0
+  },
+  "fy": {
+   "2025": {
+    "d_and_a": 3004000000.0
+   },
+   "2024": {
+    "d_and_a": 3064000000.0
+   },
+   "2023": {
+    "d_and_a": 3453000000.0
+   }
+  }
+ },
+ "1835632": {
+  "ticker": "MRVL",
+  "ttmEnd": "2026-10-31",
+  "sources": [
+   {
+    "what": "D&A $1,258.6M",
+    "stored": "missing",
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm"
+   },
+   {
+    "what": "Convertible preferred stock $1,999.6M",
+    "stored": "not counted",
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm"
+   }
+  ],
+  "ttm": {
+   "d_and_a": 1258600000.0
+  },
+  "fy": {
+   "2026": {
+    "d_and_a": 1290600000.0
+   },
+   "2025": {
+    "d_and_a": 1356900000.0
+   },
+   "2024": {
+    "d_and_a": 1397700000.0
+   }
+  },
+  "preferred": 1999600000.0
+ },
+ "820318": {
+  "ticker": "COHR",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Operating profit $1,016.7M and D&A $546.6M",
+    "stored": "operating profit not reported as a line; D&A $477M",
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526447200/d176836dex991.htm"
+   }
+  ],
+  "ttm": {
+   "operating_income": 1016700000.0,
+   "d_and_a": 546600000.0
+  },
+  "fy": {
+   "2026": {
+    "operating_income": 897900000.0
+   },
+   "2025": {
+    "operating_income": 289900000.0
+   },
+   "2023": {
+    "d_and_a": 681687000.0
+   }
+  }
+ },
+ "1274494": {
+  "ticker": "FSLR",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "D&A $592M",
+    "stored": "$584M",
+    "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000212/fslr-20260930.htm"
+   }
+  ],
+  "ttm": {
+   "d_and_a": 592000000.0
+  }
+ },
+ "1474432": {
+  "ticker": "P",
+  "ttmEnd": "2026-11-01",
+  "sources": [
+   {
+    "what": "D&A $169.4M from the cash flow statement",
+    "stored": "$159M, one part of it from a note",
+    "url": "https://www.sec.gov/Archives/edgar/data/1474432/000147443226000114/pstg-20261101.htm"
+   }
+  ],
+  "ttm": {
+   "d_and_a": 169400000.0
+  },
+  "fy": {
+   "2026": {
+    "d_and_a": 147800000.0
+   },
+   "2025": {
+    "d_and_a": 126700000.0
+   },
+   "2024": {
+    "d_and_a": 124400000.0
+   }
+  }
+ },
+ "106040": {
+  "ticker": "WDC",
+  "ttmEnd": "2026-10-02",
+  "sources": [
+   {
+    "what": "D&A and capital spending of fiscal 2023 to 2025 without Sandisk",
+    "stored": "with Sandisk",
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604025000038/wdc-20250627.htm"
+   }
+  ],
+  "fy": {
+   "2025": {
+    "d_and_a": 336000000.0,
+    "capex": 273000000.0
+   },
+   "2024": {
+    "d_and_a": 347000000.0,
+    "capex": 321000000.0
+   },
+   "2023": {
+    "d_and_a": 389000000.0,
+    "capex": 602000000.0
+   }
+  }
+ }
+}

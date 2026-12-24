@@ -294,6 +294,202 @@
       "industry": "Oil & Gas Midstream",
       "sector": "Energy",
       "reason": "SIC 4924 (natural gas distribution); liquefies and exports natural gas and runs a pipeline"
+    },
+    {
+      "cik": 4281,
+      "ticker": "HWM",
+      "industry": "Aerospace & Defense",
+      "sector": "Industrials",
+      "reason": "SIC 3350 (rolling metals); makes jet engine and airframe parts"
+    },
+    {
+      "cik": 1018963,
+      "ticker": "ATI",
+      "industry": "Aerospace & Defense",
+      "sector": "Industrials",
+      "reason": "SIC 3317 (steel pipe); makes alloys and parts mostly for aircraft and defense"
+    },
+    {
+      "cik": 17843,
+      "ticker": "CRS",
+      "industry": "Aerospace & Defense",
+      "sector": "Industrials",
+      "reason": "SIC 3312 (steel works); makes specialty alloys mostly for aircraft and defense"
+    },
+    {
+      "cik": 717605,
+      "ticker": "HXL",
+      "industry": "Aerospace & Defense",
+      "sector": "Industrials",
+      "reason": "SIC 2821 (plastics); makes carbon fiber and composites for aircraft"
+    },
+    {
+      "cik": 24741,
+      "ticker": "GLW",
+      "industry": "Electronic Instruments",
+      "sector": "Information Technology",
+      "reason": "SIC 3357 (nonferrous wire); makes optical fiber, display glass and specialty materials"
+    },
+    {
+      "cik": 913142,
+      "ticker": "BDC",
+      "industry": "Electronic Instruments",
+      "sector": "Information Technology",
+      "reason": "SIC 3357 (nonferrous wire); makes network cable and connection equipment"
+    },
+    {
+      "cik": 84748,
+      "ticker": "ROG",
+      "industry": "Electronic Instruments",
+      "sector": "Information Technology",
+      "reason": "SIC 2821 (plastics); makes engineered materials for electronics"
+    },
+    {
+      "cik": 1325964,
+      "ticker": "LWLG",
+      "industry": "Electronic Instruments",
+      "sector": "Information Technology",
+      "reason": "SIC 3080 (plastics products); develops optical chip materials"
+    },
+    {
+      "cik": 916076,
+      "ticker": "MLM",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 1400 (mining nonmetallic minerals); sells crushed stone, sand and gravel for construction"
+    },
+    {
+      "cik": 1396009,
+      "ticker": "VMC",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 1400 (mining nonmetallic minerals); sells crushed stone, sand and gravel for construction"
+    },
+    {
+      "cik": 1955520,
+      "ticker": "KNF",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 1400 (mining nonmetallic minerals); sells crushed stone, asphalt and concrete for construction"
+    },
+    {
+      "cik": 7431,
+      "ticker": "AWI",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 3089 (plastics products); makes ceilings and walls"
+    },
+    {
+      "cik": 790051,
+      "ticker": "CSL",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 3060 (rubber products); makes roofing"
+    },
+    {
+      "cik": 1604028,
+      "ticker": "WMS",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 3086 (plastics foam); makes drainage pipe"
+    },
+    {
+      "cik": 1624794,
+      "ticker": "CSW",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 2891 (adhesives); makes building and HVAC products"
+    },
+    {
+      "cik": 912562,
+      "ticker": "ROCK",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 3310 (steel works); makes building products"
+    },
+    {
+      "cik": 1423221,
+      "ticker": "NX",
+      "industry": "Building Materials",
+      "sector": "Materials",
+      "reason": "SIC 3350 (rolling metals); makes window and door parts"
+    },
+    {
+      "cik": 910521,
+      "ticker": "DECK",
+      "industry": "Apparel & Textiles",
+      "sector": "Consumer Discretionary",
+      "reason": "SIC 3021 (rubber footwear); sells shoes"
+    },
+    {
+      "cik": 1334036,
+      "ticker": "CROX",
+      "industry": "Apparel & Textiles",
+      "sector": "Consumer Discretionary",
+      "reason": "SIC 3021 (rubber footwear); sells shoes"
+    },
+    {
+      "cik": 814453,
+      "ticker": "NWL",
+      "industry": "Household & Personal Products",
+      "sector": "Consumer Staples",
+      "reason": "SIC 3089 (plastics products); sells household goods"
+    },
+    {
+      "cik": 105132,
+      "ticker": "WDFC",
+      "industry": "Household & Personal Products",
+      "sector": "Consumer Staples",
+      "reason": "SIC 2890 (chemical products); sells branded maintenance and cleaning products"
+    },
+    {
+      "cik": 896622,
+      "ticker": "ATR",
+      "industry": "Paper & Packaging",
+      "sector": "Materials",
+      "reason": "SIC 3089 (plastics products); makes dispensers and packaging"
+    },
+    {
+      "cik": 69488,
+      "ticker": "MYE",
+      "industry": "Paper & Packaging",
+      "sector": "Materials",
+      "reason": "SIC 3089 (plastics products); makes containers and storage products"
+    },
+    {
+      "cik": 1101302,
+      "ticker": "ENTG",
+      "industry": "Semiconductors & Electronic Components",
+      "sector": "Information Technology",
+      "reason": "SIC 3089 (plastics products); supplies materials and equipment to chip makers"
+    },
+    {
+      "cik": 1164863,
+      "ticker": "NPO",
+      "industry": "Industrial Machinery",
+      "sector": "Industrials",
+      "reason": "SIC 3050 (gaskets and hoses); makes seals and industrial technology"
+    },
+    {
+      "cik": 1674910,
+      "ticker": "VVV",
+      "industry": "Retail",
+      "sector": "Consumer Discretionary",
+      "reason": "SIC 2990 (petroleum products); runs oil-change shops; it sold its lubricants business"
+    },
+    {
+      "cik": 1833197,
+      "ticker": "SWIM",
+      "industry": "Leisure Products",
+      "sector": "Consumer Discretionary",
+      "reason": "SIC 3089 (plastics products); makes swimming pools"
+    },
+    {
+      "cik": 1000230,
+      "ticker": "OCC",
+      "industry": "Communications Equipment",
+      "sector": "Information Technology",
+      "reason": "SIC 3357 (nonferrous wire); makes fiber optic and copper network cable"
     }
   ]
 }

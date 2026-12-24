@@ -1,0 +1,3605 @@
+{
+ "310158": {
+  "ticker": "MRK",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Cidara purchase charged to R&D",
+    "amount": 9000000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926119825/tm2628203d1_ex99-1.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Terns purchase charged to R&D",
+    "amount": 5700000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926119825/tm2628203d1_ex99-1.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "SciBrunch upfront payment",
+    "amount": 400000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926119825/tm2628203d1_ex99-1.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Falk upfront payment",
+    "amount": 150000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926009495/tm264564d1_ex99-1.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Restructuring",
+    "amount": 1158000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Restructuring: accelerated depreciation",
+    "amount": 1500000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Verona inventory step-up",
+    "amount": 332000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Gains on equity investments",
+    "amount": -558000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926119825/tm2628203d1_ex99-1.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Upfront payments: Hengrui 200, LaNova 300, Falk 150",
+    "amount": 650000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926009495/tm264564d1_ex99-1.htm"
+   },
+   {
+    "period": "2025",
+    "name": "EyeBio milestone",
+    "amount": 100000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring",
+    "amount": 1394000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring: accelerated depreciation",
+    "amount": 1157000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Verona inventory step-up",
+    "amount": 83000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Intangible impairment",
+    "amount": 55000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Gains on equity investments",
+    "amount": -306000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926009495/tm264564d1_ex99-1.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Harpoon 656, EyeBio 1,350 and 100 milestone, Curon 750, LaNova 588, Hansoh 112",
+    "amount": 3556000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring",
+    "amount": 634000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring: accelerated depreciation",
+    "amount": 254000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Intangible impairment",
+    "amount": 39000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Losses on equity investments",
+    "amount": 45000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926009495/tm264564d1_ex99-1.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Daiichi Sankyo payment income",
+    "amount": -170000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Prometheus 10,200 and Imago 1,200",
+    "amount": 11400000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Daiichi Sankyo 5,500 and Kelun 175",
+    "amount": 5675000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Restructuring",
+    "amount": 793000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Restructuring: accelerated depreciation",
+    "amount": 140000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Intangible impairment",
+    "amount": 792000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Zetia settlements",
+    "amount": 573000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Gains on equity investments",
+    "amount": -279000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.144,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/310158/000110465926119825/tm2628203d1_ex99-1.htm"
+  }
+ },
+ "1001250": {
+  "ticker": "EL",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring and returns",
+    "amount": 778000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000057/fy2027q1exhibit991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Securities class action settlement",
+    "amount": 84000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000038/elq4fy2026exhibit991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Restructuring and returns",
+    "amount": 823000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000038/elq4fy2026exhibit991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Securities class action settlement",
+    "amount": 84000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000038/elq4fy2026exhibit991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring and returns",
+    "amount": 486000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/el-20260630.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Goodwill and intangible write-downs",
+    "amount": 1286000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/el-20260630.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Talc settlements",
+    "amount": 159000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/el-20260630.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring",
+    "amount": 122000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/el-20260630.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Goodwill write-down",
+    "amount": 291000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/el-20260630.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Other intangible write-downs",
+    "amount": 180000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/el-20260630.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.357,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000057/fy2027q1exhibit991.htm"
+  }
+ },
+ "10795": {
+  "ticker": "BDX",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Integration costs",
+    "amount": 165000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Restructuring, including 450 of asset write-downs",
+    "amount": 642000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Separation costs",
+    "amount": 105000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Product liability and legal",
+    "amount": 120000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Product remediation",
+    "amount": 68000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Tariff refund",
+    "amount": -66000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Integration costs",
+    "amount": 165000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Restructuring, including 450 of asset write-downs",
+    "amount": 642000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Separation costs",
+    "amount": 105000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Product liability and legal",
+    "amount": 120000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Product remediation",
+    "amount": 68000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Tariff refund",
+    "amount": -66000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Integration costs",
+    "amount": 127000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring",
+    "amount": 270000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Transaction and separation costs",
+    "amount": 9000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Legal",
+    "amount": 297000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Product remediation",
+    "amount": 98000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Advanced Patient Monitoring inventory step-up",
+    "amount": 336000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Integration costs",
+    "amount": 23000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring",
+    "amount": 294000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Transaction and separation costs",
+    "amount": 61000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Legal",
+    "amount": 43000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "SEC investigation",
+    "amount": 175000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Product remediation",
+    "amount": 38000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "European regulatory items",
+    "amount": 98000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.165,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/bdx-20260930.htm"
+  }
+ },
+ "100493": {
+  "ticker": "TSN",
+  "ttmEnd": "2026-10-03",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring",
+    "amount": 429000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Legal accruals",
+    "amount": 393000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Executive transition",
+    "amount": 83000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Profit from the 53rd week",
+    "amount": -28000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Restructuring",
+    "amount": 429000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Legal accruals",
+    "amount": 393000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Executive transition",
+    "amount": 83000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Profit from the 53rd week",
+    "amount": -28000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Legal accruals",
+    "amount": 738000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Goodwill and intangible write-downs",
+    "amount": 343000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring",
+    "amount": 45000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Product recall",
+    "amount": 41000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Product line exits",
+    "amount": 23000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Plant closures",
+    "amount": 17000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Fire insurance proceeds, net",
+    "amount": -18000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Plant closures",
+    "amount": 182000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Legal accruals",
+    "amount": 174000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring",
+    "amount": 31000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Fire costs less insurance",
+    "amount": 16000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Product line exits",
+    "amount": 8000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.251,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000077/tsn2026q4exh-991.htm"
+  }
+ },
+ "91419": {
+  "ticker": "SJM",
+  "ttmEnd": "2026-10-31",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Goodwill write-down",
+    "amount": 507500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000110/sjm20261124exhibit991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Brand write-down",
+    "amount": 454200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000110/sjm20261124exhibit991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Special project costs in cost of sales",
+    "amount": 31600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000110/sjm20261124exhibit991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Other special project costs",
+    "amount": 13500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000110/sjm20261124exhibit991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Unallocated derivative losses",
+    "amount": -62200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000110/sjm20261124exhibit991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Goodwill write-down",
+    "amount": 507500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000047/sjm06092026exhibit991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Brand write-down",
+    "amount": 454200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000047/sjm06092026exhibit991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Special project costs in cost of sales",
+    "amount": 66100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000047/sjm06092026exhibit991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Other special project costs",
+    "amount": 21100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000047/sjm06092026exhibit991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Unallocated derivative losses",
+    "amount": 58600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000047/sjm06092026exhibit991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Goodwill write-down",
+    "amount": 1661600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Brand write-down",
+    "amount": 320900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Special project costs in cost of sales",
+    "amount": 9100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Other special project costs",
+    "amount": 35800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Unallocated derivative losses",
+    "amount": -58200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Loss on divestitures",
+    "amount": 310100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Special project costs in cost of sales",
+    "amount": 2900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Other special project costs",
+    "amount": 130200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Unallocated derivative losses",
+    "amount": -6700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Loss on divestitures",
+    "amount": 12900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000037/sjm20250610exhibit991.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.243,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000110/sjm20261124exhibit991.htm"
+  }
+ },
+ "1996862": {
+  "ticker": "BG",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Viterra deal and integration",
+    "amount": 164000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068051/epr09302026.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Loss on sale of Brazilian sugar mills",
+    "amount": 82000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068051/epr09302026.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "US pension settlement",
+    "amount": 118000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026005261/epr123120254.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Investment write-down",
+    "amount": 30000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026005261/epr123120254.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Joint venture loan reserve",
+    "amount": 15000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026005261/epr123120254.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "War in Ukraine",
+    "amount": 10000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068051/epr09302026.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Viterra deal and integration",
+    "amount": 238000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026005261/epr123120254.htm"
+   },
+   {
+    "period": "2025",
+    "name": "US pension settlement",
+    "amount": 118000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026005261/epr123120254.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Investment write-down",
+    "amount": 30000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026005261/epr123120254.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Joint venture loan reserve",
+    "amount": 15000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026005261/epr123120254.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Gain on sale of a business",
+    "amount": -155000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026005261/epr123120254.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Viterra deal costs",
+    "amount": 244000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686225000006/epr12312024.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Investment write-down",
+    "amount": 19000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686225000006/epr12312024.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Gain on sale of BP Bunge Bioenergia",
+    "amount": -195000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686225000006/epr12312024.htm"
+   },
+   {
+    "period": "2024",
+    "name": "War in Ukraine, insurance",
+    "amount": -6000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686225000006/epr12312024.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Viterra deal costs",
+    "amount": 114000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Fixed asset write-down",
+    "amount": 37000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Investment write-downs",
+    "amount": 36000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Discontinued trademarks",
+    "amount": 17000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2023",
+    "name": "War in Ukraine, recovered stock",
+    "amount": -29000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Write-downs on businesses sold",
+    "amount": 106000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2022",
+    "name": "War in Ukraine",
+    "amount": 80000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Investment write-downs",
+    "amount": 53000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Pension settlement",
+    "amount": -29000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1996862/000199686224000002/epr12312023.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Mexican wheat mills write-down",
+    "amount": 170000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451923000005/epr12312022.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Fixed asset write-down",
+    "amount": 35000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451923000005/epr12312022.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Gain on US grain elevators",
+    "amount": -158000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451923000005/epr12312022.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Gains on asset sales",
+    "amount": -170000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451923000005/epr12312022.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Commercial claim",
+    "amount": 66000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451922000003/epr12312021.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Pension settlement",
+    "amount": 12000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451922000003/epr12312021.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Severance",
+    "amount": 5000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451922000003/epr12312021.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Gain on asset sales",
+    "amount": -98000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451922000003/epr12312021.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Indirect tax credits",
+    "amount": -49000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451922000003/epr12312021.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Exit from Brazilian sugar",
+    "amount": 1673000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Write-downs",
+    "amount": 256000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Severance and sugar restructuring",
+    "amount": 52000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Indirect taxes",
+    "amount": 38000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Expired indemnity, integration, investment loss",
+    "amount": 23000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Asset sale and arbitration gains",
+    "amount": -28000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Severance and sugar restructuring",
+    "amount": 70000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Losses on disposals",
+    "amount": 29000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Debt repayment loss",
+    "amount": 24000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Loders integration",
+    "amount": 19000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Write-downs",
+    "amount": 10000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Indirect tax credits",
+    "amount": -8000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787120000108/ss165737_ex9901.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Severance and sugar restructuring",
+    "amount": 112000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Write-downs",
+    "amount": 45000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Loders deal costs",
+    "amount": 9000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Indirect tax credits",
+    "amount": -16000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Gain on disposals",
+    "amount": -9000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Write-downs",
+    "amount": 80000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Sugar restructuring and receivables",
+    "amount": 11000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Gain on disposals",
+    "amount": -120000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Wheat import tax",
+    "amount": -14000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1144519/000094787118000137/ss79817_ex9901.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.24,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026068051/epr09302026.htm"
+  }
+ },
+ "1000697": {
+  "ticker": "WAT",
+  "ttmEnd": "2026-10-03",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Step-up of acquired inventory and fixed assets",
+    "amount": 333000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526455594/d56471d10q.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Deal and integration costs",
+    "amount": 213000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526444400/d22941dex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Restructuring and other",
+    "amount": 78000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526444400/d22941dex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Business system change",
+    "amount": 31000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526444400/d22941dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Deal costs",
+    "amount": 81600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526041897/d37473dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Business system change",
+    "amount": 19600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526041897/d37473dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring",
+    "amount": 9000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526041897/d37473dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Retention bonuses",
+    "amount": 3800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526041897/d37473dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Retention bonuses",
+    "amount": 17800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526041897/d37473dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring",
+    "amount": 12200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526041897/d37473dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Lawsuit",
+    "amount": 11600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526041897/d37473dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Business system change",
+    "amount": 1300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526041897/d37473dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Restructuring and other",
+    "amount": 29917000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312524024758/d675116dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Retention bonuses",
+    "amount": 18792000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312524024758/d675116dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Wyatt deal costs",
+    "amount": 13947000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312524024758/d675116dex991.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.155,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526444400/d22941dex991.htm"
+  }
+ },
+ "31791": {
+  "ticker": "RVTY",
+  "ttmEnd": "2026-10-04",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Deal costs",
+    "amount": 1289000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000031/q32026pressrelease.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Purchase accounting",
+    "amount": 1206000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000031/q32026pressrelease.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Restructuring and other",
+    "amount": 106104000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000031/q32026pressrelease.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Lawsuits",
+    "amount": 31000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000031/q32026pressrelease.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Transformation costs",
+    "amount": 3725000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000031/q32026pressrelease.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Gain on disposals",
+    "amount": -5074000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000031/q32026pressrelease.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Deal costs",
+    "amount": 3783000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Purchase accounting",
+    "amount": 1248000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring and other",
+    "amount": 55932000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Lawsuits",
+    "amount": 12228000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Transformation costs",
+    "amount": 9280000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Environmental",
+    "amount": -1208000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Deal costs",
+    "amount": 25379000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Purchase accounting",
+    "amount": -79000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring and other",
+    "amount": 17454000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Lawsuits",
+    "amount": 7775000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Asset write-down",
+    "amount": 22814000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000007/q42025pressrelease.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Deal costs",
+    "amount": 69159000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179125000006/q42024pressrelease.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Purchase accounting",
+    "amount": 5956000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179125000006/q42024pressrelease.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Restructuring and other",
+    "amount": 26601000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179125000006/q42024pressrelease.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Lawsuits",
+    "amount": 12000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179125000006/q42024pressrelease.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Environmental",
+    "amount": 2457000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000003179125000006/q42024pressrelease.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Deal costs",
+    "amount": 39826000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752324000146/a53889507ex99_1.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Purchase accounting",
+    "amount": 45681000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752324000146/a53889507ex99_1.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Restructuring and other",
+    "amount": 13580000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752324000146/a53889507ex99_1.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Lawsuits",
+    "amount": -627000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752324000146/a53889507ex99_1.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Deal costs",
+    "amount": 62760000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752323000272/a53316651ex99_1.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Purchase accounting",
+    "amount": 40993000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752323000272/a53316651ex99_1.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Restructuring and other",
+    "amount": 14358000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752323000272/a53316651ex99_1.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Lawsuits",
+    "amount": 2000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752323000272/a53316651ex99_1.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Asset write-down",
+    "amount": 3868000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752323000272/a53316651ex99_1.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Deal costs",
+    "amount": 8733000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752321000129/a52370252ex991.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Purchase accounting",
+    "amount": -4951000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752321000129/a52370252ex991.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Restructuring and other",
+    "amount": 8013000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752321000129/a52370252ex991.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Lawsuits",
+    "amount": 7136000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752321000129/a52370252ex991.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Asset write-down",
+    "amount": 7937000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752321000129/a52370252ex991.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Environmental",
+    "amount": 5242000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752321000129/a52370252ex991.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Deal costs",
+    "amount": 3988000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Purchase accounting",
+    "amount": 26269000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Restructuring and other",
+    "amount": 29428000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Lawsuits",
+    "amount": 2295000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Executive pay acceleration",
+    "amount": 7721000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Deal costs",
+    "amount": 15811000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Purchase accounting",
+    "amount": 34785000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Restructuring and other",
+    "amount": 11144000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Lawsuits",
+    "amount": 5540000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752320000109/a52163222ex99_1.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Deal costs",
+    "amount": 26796000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752318000116/a51748257ex99_1.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Purchase accounting",
+    "amount": 9217000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752318000116/a51748257ex99_1.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Restructuring and other",
+    "amount": 12657000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752318000116/a51748257ex99_1.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Lawsuits",
+    "amount": 2700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752318000116/a51748257ex99_1.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Deal costs",
+    "amount": 1238000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752318000116/a51748257ex99_1.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Purchase accounting",
+    "amount": 17412000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752318000116/a51748257ex99_1.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Restructuring and other",
+    "amount": 5124000,
+    "url": "https://www.sec.gov/Archives/edgar/data/31791/000115752318000116/a51748257ex99_1.htm"
+   }
+  ]
+ },
+ "352915": {
+  "ticker": "UHS",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Florida Medicaid programme payment for Oct 2024-Sep 2025, booked in Q2 2026",
+    "amount": -100000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526451866/uhs-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Liability reserve, Cumberland settlement",
+    "amount": 26000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526434414/uhs-ex99_1.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Liability reserve, unfavourable claims",
+    "amount": 35000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526434414/uhs-ex99_1.htm"
+   }
+  ]
+ },
+ "32604": {
+  "ticker": "EMR",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring and related costs",
+    "amount": 227000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Acquisition and divestiture fees",
+    "amount": 84000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Tariff refunds, net of related contribution",
+    "amount": -91000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Pension mark-to-market gain",
+    "amount": -2000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring and related costs",
+    "amount": 162000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition and divestiture costs",
+    "amount": 277000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Pension mark-to-market loss",
+    "amount": 34000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring and related costs",
+    "amount": 244000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition and divestiture costs",
+    "amount": 220000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Inventory step-up",
+    "amount": 231000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Divestiture loss",
+    "amount": 48000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Loss on Copeland note",
+    "amount": 279000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Gain on subordinated interest",
+    "amount": -79000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Pension mark-to-market gain",
+    "amount": -111000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.23,
+   "note": "The company's own normal rate, stated in its fiscal 2026 10-K.",
+   "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm"
+  }
+ },
+ "1666700": {
+  "ticker": "DD",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Acquisition, integration and separation costs",
+    "amount": 58000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000060/dd-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Restructuring and asset charges",
+    "amount": 143000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000060/dd-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Debt extinguishment loss",
+    "amount": 114000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Interest rate swap mark-to-market",
+    "amount": 17000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000058/exhibit991enrschedules-3q26.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Qnity escrow interest",
+    "amount": -6000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000058/exhibit991enrschedules-3q26.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Future reimbursable indirect costs",
+    "amount": 22000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000058/exhibit991enrschedules-3q26.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition, integration and separation costs",
+    "amount": 203000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000013/dd-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring and asset charges",
+    "amount": 151000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000013/dd-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Debt extinguishment loss",
+    "amount": 114000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Swap mark-to-market gain",
+    "amount": -29000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Qnity escrow interest",
+    "amount": -15000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Other items",
+    "amount": -12000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Future reimbursable indirect costs",
+    "amount": 89000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition, integration and separation costs",
+    "amount": 90000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000013/dd-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring and asset charges",
+    "amount": 57000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000013/dd-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Inventory write-off",
+    "amount": 25000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Debt extinguishment loss",
+    "amount": 74000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Swap mark-to-market loss",
+    "amount": 139000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Future reimbursable indirect costs",
+    "amount": 100000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000007/exhibit991enrschedules-4q25.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Goodwill impairment",
+    "amount": 668000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000013/dd-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Restructuring and asset charges",
+    "amount": 99000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000013/dd-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Acquisition, integration and separation costs",
+    "amount": 19000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000013/dd-20251231.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.248,
+   "note": "Worked out from the adjusted earnings in its third-quarter 2026 release, because the reported 38.8% holds adjustments to earlier years' tax.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000058/exhibit991enrschedules-3q26.htm"
+  }
+ },
+ "2969": {
+  "ticker": "APD",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Business and asset actions",
+    "amount": 3151900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Business and asset actions",
+    "amount": 3151900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Business and asset actions",
+    "amount": 3747000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Shareholder activism costs",
+    "amount": 86300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Gain on sale of business",
+    "amount": -67300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Gain on sale of offices",
+    "amount": -31300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Business and asset actions",
+    "amount": 57000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Gain on sale of LNG business",
+    "amount": -1575600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Business and asset actions",
+    "amount": 244600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296925000055/apd-20250930.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Business and asset actions",
+    "amount": 73700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296925000055/apd-20250930.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Facility closure",
+    "amount": 23200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296921000055/apd-20210930.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Cost reduction actions",
+    "amount": 25500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296919000051/apd-10xkx30sep19.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Facility closure",
+    "amount": 29000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296919000051/apd-10xkx30sep19.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Goodwill and intangible impairment",
+    "amount": 162100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296919000051/apd-10xkx30sep19.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Cost reduction and asset actions",
+    "amount": 151400000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296919000051/apd-10xkx30sep19.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.18,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm"
+  }
+ },
+ "916076": {
+  "ticker": "MLM",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Acquisition, divestiture and integration expenses",
+    "amount": 113000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Acquired inventory markup",
+    "amount": 105000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Rationalization costs",
+    "amount": 25000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition, divestiture and integration expenses",
+    "amount": 15000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquired inventory markup",
+    "amount": 5000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Rationalization costs",
+    "amount": 21000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition, divestiture and integration expenses",
+    "amount": 50000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquired inventory markup",
+    "amount": 20000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Impairment and rationalization",
+    "amount": 50000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Gain on divestiture",
+    "amount": -1331000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Acquisition, divestiture and integration expenses",
+    "amount": 12000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Acquisition-related costs",
+    "amount": 57900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000156459022005965/"
+   },
+   {
+    "period": "2020",
+    "name": "Acquisition-related costs",
+    "amount": 1300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000156459022005965/"
+   },
+   {
+    "period": "2019",
+    "name": "Acquisition-related costs",
+    "amount": 500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000156459022005965/"
+   },
+   {
+    "period": "2018",
+    "name": "Acquisition-related costs",
+    "amount": 13500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000156459021006959/"
+   },
+   {
+    "period": "2017",
+    "name": "Acquisition-related costs",
+    "amount": 8600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000156459020005784/"
+   },
+   {
+    "period": "2016",
+    "name": "Acquisition-related costs",
+    "amount": 900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312519049961/"
+   },
+   {
+    "period": "2018",
+    "name": "Restructuring and impairment",
+    "amount": 18800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000156459021006959/"
+   }
+  ],
+  "tax": {
+   "rate": 0.212,
+   "note": "The rate the company states for the first nine months of 2026, on the business it kept.",
+   "url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm"
+  }
+ },
+ "4281": {
+  "ticker": "HWM",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring and other, net",
+    "amount": -3000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000036/hwm-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Acquisition costs",
+    "amount": 37000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_ex99-1.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring and other charges",
+    "amount": 84000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition costs",
+    "amount": 3000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring and other charges",
+    "amount": 21000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Restructuring and other charges",
+    "amount": 23000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Restructuring and other charges",
+    "amount": 56000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428123000004/"
+   },
+   {
+    "period": "2021",
+    "name": "Restructuring and other charges",
+    "amount": 90000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428123000004/"
+   },
+   {
+    "period": "2020",
+    "name": "Restructuring and other charges",
+    "amount": 182000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428123000004/"
+   },
+   {
+    "period": "2019",
+    "name": "Restructuring and other charges",
+    "amount": 582000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428122000004/"
+   },
+   {
+    "period": "2018",
+    "name": "Restructuring and other charges",
+    "amount": 163000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428121000049/"
+   },
+   {
+    "period": "2017",
+    "name": "Restructuring and other charges",
+    "amount": 165000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428120000038/"
+   },
+   {
+    "period": "2016",
+    "name": "Restructuring and other charges",
+    "amount": 155000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428119000031/"
+   },
+   {
+    "period": "2017",
+    "name": "Goodwill impairment",
+    "amount": 719000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428120000038/"
+   }
+  ],
+  "tax": {
+   "rate": 0.203,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_ex99-1.htm"
+  }
+ },
+ "2082247": {
+  "ticker": "FDXF",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Separation costs from FedEx",
+    "amount": 589000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2082247/000162828026068246/fdxf-20260930.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Separation costs from FedEx",
+    "amount": 492000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2082247/000162828026053359/fdxf-20260531.htm"
+   }
+  ]
+ },
+ "920522": {
+  "ticker": "ESS",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Legal settlements",
+    "amount": 55800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/920522/000114036126040903/ef20084268_ex99-1.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Impairment",
+    "amount": 10700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/920522/000092052226000030/ess-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Gains on property sales",
+    "amount": -8800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/920522/000092052226000030/ess-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Gains on property sales",
+    "amount": -299500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/920522/000092052226000003/ess-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Gains on property sales",
+    "amount": -175600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/920522/000092052226000003/ess-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Gains on property sales",
+    "amount": -59200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/920522/000092052226000003/ess-20251231.htm"
+   }
+  ]
+ },
+ "789570": {
+  "ticker": "MGM",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Property transactions, net",
+    "amount": -256200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957026000107/mgm-20260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Goodwill impairment",
+    "amount": 133800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957026000107/mgm-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Property transactions, net",
+    "amount": 126000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957026000018/mgm-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Goodwill impairment",
+    "amount": 278900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957026000018/mgm-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Property transactions, net",
+    "amount": 81300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957025000008/mgm-20241231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Property transactions, net",
+    "amount": -370500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957025000008/mgm-20241231.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Property transactions, net",
+    "amount": -1037000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957025000008/mgm-20241231.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Gain on REIT transactions",
+    "amount": -2277700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957025000008/mgm-20241231.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Property transactions, net",
+    "amount": -67700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Gain on consolidation of CityCenter",
+    "amount": -1562300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Property transactions, net",
+    "amount": 93600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Gain on REIT transactions",
+    "amount": -1491900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Restructuring",
+    "amount": 26000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2020",
+    "name": "October 1 litigation settlement",
+    "amount": 49000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Property transactions, net",
+    "amount": 275800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Gain on REIT transactions",
+    "amount": -2678000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Restructuring",
+    "amount": 92100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Preopening costs",
+    "amount": 7200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957022000005/mgm-20211231.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Property transactions, net",
+    "amount": 9100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Preopening costs",
+    "amount": 151400000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Property transactions, net",
+    "amount": 50300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Preopening costs",
+    "amount": 118500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2017",
+    "name": "NV Energy exit fee gain",
+    "amount": -40600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Borgata property tax settlement gain",
+    "amount": -36000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Property transactions, net",
+    "amount": 17100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Preopening costs",
+    "amount": 140100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2016",
+    "name": "NV Energy exit expense",
+    "amount": 139300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Gain on Borgata transaction",
+    "amount": -430100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   },
+   {
+    "period": "2016",
+    "name": "Share of CityCenter gain on Crystals sale",
+    "amount": -401000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459019004807/mgm-10k_20181231.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.158,
+   "note": "The rate of the first nine months of 2026. The last twelve months hold a one-time tax benefit of $277M.",
+   "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957026000107/mgm-20260930.htm"
+  }
+ },
+ "2488": {
+  "ticker": "AMD",
+  "ttmEnd": "2026-09-26",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Acquisition-related and other costs",
+    "amount": 143000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Legal contingency",
+    "amount": 33000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Release of MI308 inventory reserves, Q4 2025",
+    "amount": -360000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000014/q42025991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition-related and other costs",
+    "amount": 228000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000014/q42025991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Contract-manufacturer inventory loss recovery",
+    "amount": -67000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000014/q42025991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Legal contingency",
+    "amount": 21000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000014/q42025991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Export-control inventory charges, net of release",
+    "amount": 440000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000014/q42025991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition-related and other costs",
+    "amount": 186000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000009/q42024991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Inventory loss at contract manufacturer",
+    "amount": 65000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000009/q42024991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring",
+    "amount": 186000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000009/q42024991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Acquisition-related and other costs",
+    "amount": 262000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000009/q42023991final.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.13,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm"
+  }
+ },
+ "1835632": {
+  "ticker": "MRVL",
+  "ttmEnd": "2026-10-31",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring",
+    "amount": 14800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Other cost of goods sold",
+    "amount": 32200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Other operating costs",
+    "amount": 97400000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Restructuring and related impairments",
+    "amount": 16000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000006/q426_8kx1312026ex-991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Other cost of goods sold",
+    "amount": 2400000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000006/q426_8kx1312026ex-991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Other operating costs",
+    "amount": 16900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000006/q426_8kx1312026ex-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring and related impairments",
+    "amount": 711800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563225000051/q425_8kx212025ex-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Other cost of goods sold",
+    "amount": 11500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563225000051/q425_8kx212025ex-991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Other operating costs",
+    "amount": 11700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563225000051/q425_8kx212025ex-991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring and related impairments",
+    "amount": 131100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563224000004/q424_8kx232024ex-991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Other cost of goods sold",
+    "amount": 280100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563224000004/q424_8kx232024ex-991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Other operating costs",
+    "amount": 47500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563224000004/q424_8kx232024ex-991.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.11,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+  }
+ },
+ "820318": {
+  "ticker": "COHR",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring",
+    "amount": 52700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526447200/d176836dex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Held-for-sale write-down",
+    "amount": 55300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526447200/d176836dex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Integration and site consolidation",
+    "amount": 79200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526447200/d176836dex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Gain on sale of business",
+    "amount": -8900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526447200/d176836dex991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Restructuring",
+    "amount": 63400000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526346860/d128030dex991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Held-for-sale write-down",
+    "amount": 64400000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526346860/d128030dex991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Integration and site consolidation",
+    "amount": 80200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526346860/d128030dex991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Gain on sale of business",
+    "amount": -124100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526346860/d128030dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring",
+    "amount": 160100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312525179833/d22249dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Held-for-sale write-down",
+    "amount": 85000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312525179833/d22249dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Integration and site consolidation",
+    "amount": 38200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312525179833/d22249dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring",
+    "amount": 27100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312524201297/d873258dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Integration and other",
+    "amount": 169700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312524201297/d873258dex991.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.19,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526447200/d176836dex991.htm"
+  }
+ },
+ "1137789": {
+  "ticker": "STX",
+  "ttmEnd": "2026-10-02",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Legal settlement",
+    "amount": 105000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000300/stxq12027pressreleasefinan.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Restructuring",
+    "amount": 18000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000300/stxq12027pressreleasefinan.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Other charges",
+    "amount": 2000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000300/stxq12027pressreleasefinan.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Legal settlement",
+    "amount": 105000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000153/stxq42026pressreleasefinan.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Restructuring",
+    "amount": 27000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000153/stxq42026pressreleasefinan.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Acquisition costs",
+    "amount": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000153/stxq42026pressreleasefinan.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Other charges",
+    "amount": 2000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000153/stxq42026pressreleasefinan.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring",
+    "amount": 38000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition costs",
+    "amount": 7000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Purchase-order cancellation fees",
+    "amount": -9000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Other charges",
+    "amount": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778925000148/stxq42025pressreleasefinan.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring, net of sale-leaseback gain",
+    "amount": -30000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Purchase-order cancellation fees",
+    "amount": 87000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Accelerated depreciation and impairment",
+    "amount": 13000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Other charges",
+    "amount": 28000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2023",
+    "name": "BIS export penalty",
+    "amount": 300000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Restructuring",
+    "amount": 102000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Purchase-order cancellation fees",
+    "amount": 108000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Accelerated depreciation and impairment",
+    "amount": 85000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Pandemic costs",
+    "amount": 7000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Other charges",
+    "amount": 32000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778924000061/stxq42024pressreleasefinan.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Restructuring and other, net",
+    "amount": 3000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778922000055/stx-20220701.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Restructuring and other, net",
+    "amount": 8000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778922000055/stx-20220701.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Restructuring and other, net",
+    "amount": 82000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778920000057/stx-20200703.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Restructuring and other, net",
+    "amount": -22000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778920000057/stx-20200703.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Restructuring and other, net",
+    "amount": 89000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1137789/000113778920000057/stx-20200703.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Restructuring and other, net",
+    "amount": 178000000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001137789.json"
+   }
+  ]
+ },
+ "106040": {
+  "ticker": "WDC",
+  "ttmEnd": "2026-10-02",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Business realignment",
+    "amount": 186000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Business realignment",
+    "amount": 146000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026053305/a4ex991-pressreleaseq426.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Litigation reversal",
+    "amount": -198000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604025000030/a4ex991-pressreleaseq425.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Business realignment",
+    "amount": -6000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604025000030/a4ex991-pressreleaseq425.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Litigation",
+    "amount": 291000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604024000026/a4ex991-pressreleaseq424.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Business realignment",
+    "amount": 209000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604024000026/a4ex991-pressreleaseq424.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Strategic review",
+    "amount": 38000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604024000026/a4ex991-pressreleaseq424.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Business realignment",
+    "amount": 146000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000010604024000026/a4ex991-pressreleaseq424.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Restructuring and other",
+    "amount": 43000000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json"
+   },
+   {
+    "period": "2021",
+    "name": "Restructuring and other",
+    "amount": -47000000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json"
+   },
+   {
+    "period": "2020",
+    "name": "Restructuring and other",
+    "amount": 32000000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json"
+   },
+   {
+    "period": "2019",
+    "name": "Restructuring and other",
+    "amount": 166000000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json"
+   },
+   {
+    "period": "2018",
+    "name": "Restructuring and other",
+    "amount": 215000000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json"
+   },
+   {
+    "period": "2017",
+    "name": "Restructuring and other",
+    "amount": 232000000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json"
+   }
+  ],
+  "tax": {
+   "rate": 0.17,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+  }
+ },
+ "1013871": {
+  "ticker": "NRG",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Acquisition transaction and integration costs",
+    "amount": 92000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000022/nrgq32026ex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Cost to achieve",
+    "amount": 58000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000022/nrgq32026ex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Termination of acquired hedges",
+    "amount": 172000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000022/nrgq32026ex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Legal reserves",
+    "amount": 29000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000002/ex991-q42025.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Net gain on asset sales",
+    "amount": -20000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000022/nrgq32026ex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Plant deactivation",
+    "amount": 13000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000022/nrgq32026ex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Impairment",
+    "amount": 6000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000022/nrgq32026ex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition transaction and integration costs",
+    "amount": 74000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Cost to achieve",
+    "amount": 17000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000002/ex991-q42025.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Legal reserves",
+    "amount": 210000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000002/ex991-q42025.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Property insurance proceeds",
+    "amount": -100000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000002/ex991-q42025.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Net loss on asset sales",
+    "amount": 25000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Plant deactivation",
+    "amount": 29000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000002/ex991-q42025.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition transaction and integration costs",
+    "amount": 30000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Cost to achieve",
+    "amount": 28000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000002/ex991-q42025.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Net gain on asset sales",
+    "amount": -208000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Impairment",
+    "amount": 36000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Plant deactivation",
+    "amount": 22000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000002/ex991-q42025.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Acquisition transaction and integration costs",
+    "amount": 119000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Net gain on asset sales",
+    "amount": -1578000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Impairment",
+    "amount": 26000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Property insurance proceeds",
+    "amount": -164000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm"
+   }
+  ]
+ },
+ "1692819": {
+  "ticker": "VST",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Impairment of long-lived assets",
+    "amount": 424000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000023/vistra-20260930xearningsre.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Transition and merger expenses",
+    "amount": 65000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000023/vistra-20260930xearningsre.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Impairment of long-lived assets",
+    "amount": 228000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312526073364/d21122dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Transition and merger expenses",
+    "amount": 75000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312526073364/d21122dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Transition and merger expenses",
+    "amount": 136000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312526073364/d21122dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Impairment of long-lived assets",
+    "amount": 49000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312526073364/d21122dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Transition and merger expenses",
+    "amount": 50000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312526073364/d21122dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Winter Storm Uri credits",
+    "amount": -48000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312526073364/d21122dex991.htm"
+   }
+  ]
+ },
+ "1868275": {
+  "ticker": "CEG",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Calpine merger and integration costs",
+    "amount": 379000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000116/ceg-20261109991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Calpine acquisition costs",
+    "amount": 101000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000029/ceg-20260224991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition costs",
+    "amount": 8000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000029/ceg-20260224991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Separation costs",
+    "amount": 12000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000029/ceg-20260224991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "ERP system implementation",
+    "amount": 11000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000029/ceg-20260224991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Gain on sales of assets and businesses",
+    "amount": -71000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000029/ceg-20260224991.htm"
+   }
+  ]
+ },
+ "1622536": {
+  "ticker": "TLN",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Acquisition and divestiture costs",
+    "amount": 92000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/a20261103q32026earningsrel.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Operational and other restructuring",
+    "amount": 26000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/a20261103q32026earningsrel.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Non-cash impairments and other charges",
+    "amount": 2000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/a20261103q32026earningsrel.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition and divestiture costs",
+    "amount": 65000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000014/a20260226q42025earningsrel.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Operational and other restructuring",
+    "amount": 21000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000014/a20260226q42025earningsrel.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Non-cash impairments and other charges",
+    "amount": 11000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000014/a20260226q42025earningsrel.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Legal settlements and litigation",
+    "amount": 6000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000014/a20260226q42025earningsrel.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition and divestiture costs",
+    "amount": 62000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000014/a20260226q42025earningsrel.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Operational and other restructuring",
+    "amount": 9000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000014/a20260226q42025earningsrel.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Non-cash impairments and other charges",
+    "amount": 24000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000014/a20260226q42025earningsrel.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Legal settlements and litigation",
+    "amount": 4000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000014/a20260226q42025earningsrel.htm"
+   }
+  ]
+ },
+ "1327567": {
+  "ticker": "PANW",
+  "ttmEnd": "2026-10-31",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Acquisition-related costs",
+    "amount": 345000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/ex991q127earningsrelease.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Litigation-related charges",
+    "amount": 14000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/ex991q127earningsrelease.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Acquisition-related costs",
+    "amount": 295000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000019/ex991q426earningsrelease.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Litigation-related charges",
+    "amount": 16000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000019/ex991q426earningsrelease.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition-related costs",
+    "amount": -109700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000024/ex991q425earningsrelease.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Litigation-related charges",
+    "amount": -31700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000024/ex991q425earningsrelease.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition-related costs",
+    "amount": 13600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000024/ex991q425earningsrelease.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Litigation-related charges, incl. a settlement",
+    "amount": 211500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000024/ex991q425earningsrelease.htm"
+   }
+  ]
+ },
+ "1561550": {
+  "ticker": "DDOG",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "M&A transaction costs",
+    "amount": 4024000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026069792/ex-991x20260930x8k.htm"
+   },
+   {
+    "period": "2025",
+    "name": "M&A transaction costs",
+    "amount": 1574000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026006645/ex-991x20251231x8k.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.21,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026069792/ex-991x20260930x8k.htm"
+  }
+ },
+ "1660134": {
+  "ticker": "OKTA",
+  "ttmEnd": "2026-10-31",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring",
+    "amount": 4000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000016/okta-1312026_ex991.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Acquisition and integration",
+    "amount": 3000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/okta-10312026_ex991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Restructuring",
+    "amount": 4000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000016/okta-1312026_ex991.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Acquisition and integration",
+    "amount": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000016/okta-1312026_ex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring",
+    "amount": 11000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013425000043/okta-1312025_ex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Legal settlements and related",
+    "amount": 7000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013425000043/okta-1312025_ex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring, incl. lease impairments",
+    "amount": 56000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013425000043/okta-1312025_ex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition and integration",
+    "amount": 2000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013425000043/okta-1312025_ex991.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.21,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/okta-10312026_ex991.htm"
+  }
+ },
+ "1512673": {
+  "ticker": "XYZ",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Contingencies, restructuring and other charges",
+    "amount": 1597003000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069513/q32026shareholderletter.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Restructuring stock pay",
+    "amount": 126639000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069513/q32026shareholderletter.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Acquisition and integration",
+    "amount": 1446000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069513/q32026shareholderletter.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Contingencies, restructuring and other charges",
+    "amount": 168509000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring stock pay",
+    "amount": 12260000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition and integration",
+    "amount": 2059000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Contingencies, restructuring and other charges",
+    "amount": 302446000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring stock pay",
+    "amount": 8071000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Goodwill and intangible impairment",
+    "amount": 133854000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition and integration",
+    "amount": 49019000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Restructuring and other charges",
+    "amount": 239582000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312524042835/d718674dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Goodwill impairment",
+    "amount": 132313000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312524042835/d718674dex991.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Acquisition and integration",
+    "amount": 11422000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312524042835/d718674dex991.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.23,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm"
+  }
+ },
+ "1123360": {
+  "ticker": "GPN",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Acquisition, integration and separation",
+    "amount": 845800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000091/exhibit99120260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Business transformation",
+    "amount": 316900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000091/exhibit99120260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Employee termination benefits",
+    "amount": 98500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000091/exhibit99120260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Modernization charges",
+    "amount": 12000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000091/exhibit99120260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Facilities exit",
+    "amount": 9300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000091/exhibit99120260930.htm"
+   },
+   {
+    "period": "TTM",
+    "name": "Reduction of the gain on business dispositions",
+    "amount": 32175000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000091/exhibit99120260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Acquisition, integration and separation",
+    "amount": 331600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000004/exhibit99120251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Business transformation, incl. a write-down",
+    "amount": 406200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000004/exhibit99120251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Employee termination benefits",
+    "amount": 32600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000004/exhibit99120251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Modernization charges",
+    "amount": 39200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000004/exhibit99120251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Facilities exit",
+    "amount": 19300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000004/exhibit99120251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Legal matter",
+    "amount": 18300000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000004/exhibit99120251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Goodwill impairment",
+    "amount": 33218000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000004/exhibit99120251231.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Gain on business dispositions, continuing operations",
+    "amount": -315976000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000004/exhibit99120251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Acquisition, integration and separation",
+    "amount": 211600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000004/exhibit99120241231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Business transformation",
+    "amount": 99100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000004/exhibit99120241231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Employee termination benefits",
+    "amount": 80100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000004/exhibit99120241231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Modernization charges",
+    "amount": 22900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000004/exhibit99120241231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Facilities exit",
+    "amount": 13400000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000004/exhibit99120241231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Technology assets no longer used",
+    "amount": 55800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000004/exhibit99120241231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Asset write-offs, discontinued initiatives",
+    "amount": 18200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000004/exhibit99120241231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Gain on business dispositions",
+    "amount": -273134000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000004/exhibit99120241231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Acquisition, integration and separation",
+    "amount": 433900000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336024000002/exhibit99120231231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Employee termination benefits",
+    "amount": 39400000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336024000002/exhibit99120231231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Facilities exit",
+    "amount": 18500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336024000002/exhibit99120231231.htm"
+   },
+   {
+    "period": "2023",
+    "name": "Loss on business dispositions",
+    "amount": 136744000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336024000002/exhibit99120231231.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Acquisition, integration and separation",
+    "amount": 366700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336024000002/exhibit99120231231.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Facilities exit",
+    "amount": 47100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336024000002/exhibit99120231231.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Goodwill impairment",
+    "amount": 833075000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336024000002/exhibit99120231231.htm"
+   },
+   {
+    "period": "2022",
+    "name": "Loss on business dispositions",
+    "amount": 199094000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336024000002/exhibit99120231231.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Acquisition and integration",
+    "amount": 340200000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336022000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2021",
+    "name": "Facilities exit",
+    "amount": 56800000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336022000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Acquisition and integration",
+    "amount": 319500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336021000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2020",
+    "name": "Employee termination and COVID-19 costs",
+    "amount": 50700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336021000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2019",
+    "name": "Acquisition and integration",
+    "amount": 255600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336021000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Acquisition and integration",
+    "amount": 56100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336019000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Employee termination benefits",
+    "amount": 4700000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336019000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2018",
+    "name": "Asset abandonment",
+    "amount": 7600000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336019000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Acquisition and integration",
+    "amount": 101000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336019000003/ex991earningsrelease123120.htm"
+   },
+   {
+    "period": "2017",
+    "name": "Employee termination benefits",
+    "amount": 4500000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336019000003/ex991earningsrelease123120.htm"
+   }
+  ]
+ },
+ "1341439": {
+  "ticker": "ORCL",
+  "ttmEnd": "2026-11-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring and other",
+    "amount": 1677000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+   },
+   {
+    "period": "2026",
+    "name": "Restructuring and other",
+    "amount": 1838000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring and other",
+    "amount": 374000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring and other",
+    "amount": 718000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm"
+   }
+  ],
+  "tax": {
+   "rate": 0.194,
+   "note": "The rate the company states without one-time items.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  }
+ },
+ "1318605": {
+  "ticker": "TSLA",
+  "ttmEnd": "2026-09-30",
+  "items": [
+   {
+    "period": "TTM",
+    "name": "Restructuring and other",
+    "amount": 162000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+   },
+   {
+    "period": "2025",
+    "name": "Restructuring and other",
+    "amount": 494000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+   },
+   {
+    "period": "2024",
+    "name": "Restructuring and other",
+    "amount": 684000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+   }
+  ]
+ }
+}

@@ -1,3 +1,4 @@
+import { correctClass } from "../../../../lib/market/companyClass";
 import { NextResponse } from "next/server";
 import { valuationGate, companyBlocked } from "../../../../lib/valuationGate";
 import { agreementRequired } from "../../../../lib/legalServer";
@@ -31,7 +32,7 @@ async function findCompany(supabase, ticker) {
   if (!t) return null;
   const { data, error } = await marketReader(supabase).from("companies").select("cik, ticker, name, industry, sector, is_financial").eq("ticker", t).maybeSingle();
   if (error) throw error;
-  return data;
+  return correctClass(data);
 }
 
 // Evidence for the browser: without run costs and timings.
