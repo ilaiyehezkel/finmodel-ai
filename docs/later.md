@@ -35,3 +35,7 @@ Work decided against for now, kept so it isn't lost.
 - **Minority owners at book value** (2026-12-21). Their share can be worth much more than the balance sheet says (LNG's partnership CQP, THC's surgery centers), which leaves those DCFs too high.
 - CQP: operating profit includes gains and losses on derivatives that aren't cash.
 - KTOS: Orbit's date (2025-11-04) may be the signing date, not the closing.
+- **Drilling spend not read for oil and gas producers** (2026-12-24). The pipeline misses it for EOG, AR and MNR (hidden by `capex_without_drilling`), and finds no capital spending at all for FANG, RRC, GPOR, CHRD, KOS, MTDR, MGY, TALO and CRGY (hidden by `capex_missing`). Reading it from the cash flow statement would bring those DCFs back.
+- **S&P 500 companies missing from the database** (2026-12-24): CBOE (listed on Cboe's own exchange) and SYY (the ticker moved to Sysco Holdings Corp, CIK 2134688).
+- **HWM** is treated as a cyclical metals company, so its DCF starts from $5.6B of sales against $9.7B now. See the industry list above.
+- **GS** isn't classed as a financial company, so it gets a DCF ($1,037.89), which says little about an investment bank. MS is the same but shows no number. Changing the class also changes its other methods and peers (2026-12-24).
