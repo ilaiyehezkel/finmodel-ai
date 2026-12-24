@@ -568,6 +568,23 @@ count the notice gives matches ours. Otherwise per-share results are hidden
 (`split_unconfirmed`). The pipeline restates its figures before extraction; the checked list
 in `lib/market/splitsAfterFiling.js` does the same at page load for rows stored earlier.
 
+**When the SEC search fails.** The full-text search answers HTTP 500 on single pages at random.
+The nightly run and `refresh` ask about each company by itself. The weekly run searches every 8-K
+at once, reads failed pages again, and asks company by company when any is still missing. When a
+company's own search fails too, the split stored for it earlier is kept, one error is logged for the
+whole run, and the company is on `details.splitSkipped`, which the next nightly run reads again.
+
+**Announced splits.** A split announced for a later day is kept in `traits.splitAnnounced`. From that
+day results per share are hidden until the nightly run has read the company again.
+
+**New shares as a dividend** (Meta's Class C). A dividend of one or more new shares, or a stock
+dividend of 10% or more, moves the price like a split. It is kept in `traits.shareDividend`. Results
+per share are hidden from the payment date until a cover page dated after it counts the new class.
+The payment date comes from the company's 8-K, or from the form that lists the new class for trading
+(8-A12B). While none is set nothing is hidden and the nightly run reads the company every night. The
+count is never worked out from the dividend. As of 2026-11-23 Meta won't issue Class C shares while a
+lawsuit about them is open (trial from 2027-04-19).
+
 ## Large purchases (`lib/market/deals.js`)
 
 From the filings' XBRL business-combination notes: purchases closed in the last two years that

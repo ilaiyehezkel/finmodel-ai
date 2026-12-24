@@ -79,7 +79,8 @@ const STALE_SHARES_DAYS = 400;
 const HISTORY_YEARS = 12;
 
 import { SAMPLE_TICKERS, SPOT_CHECK } from "../lib/market/sample.js";
-import { splitDocuments, findSplit, pendingSplit, factsAfterSplit, splitText } from "../lib/market/recentSplits.js";
+import { splitDocuments, companySplitDocuments, findSplit, pendingSplit, splitsToRecheck, SHARE_DIVIDENDS_DECLARED, factsAfterSplit, splitText } from "../lib/market/recentSplits.js";
+import { SPLITS_AFTER_FILING } from "../lib/market/splitsAfterFiling.js";
 import { owners } from "../lib/market/partnerships.js";
 import { readDeal } from "../lib/market/deals.js";
 import { shareChange } from "../lib/market/shareChange.js";
@@ -162,6 +163,8 @@ function fitFields(extracted, isFinancial, industry = null, cik = null, sic = nu
   traits.ownedStock = extracted.ownedStock ?? null;
   traits.splitAfterFiling = extracted.splitAfterFiling ?? null;
   traits.splitUnconfirmed = extracted.splitUnconfirmed ?? null;
+  traits.splitAnnounced = extracted.splitAnnounced ?? null;
+  traits.shareDividend = extracted.shareDividend ?? null;
   traits.spinOff = extracted.spinOff ?? null;
   traits.recast = extracted.recast ?? null;
   // Figures converted from another currency (lib/market/currency.js): the
@@ -298,20 +301,63 @@ async function financeLeasesCheck(sec, listing, sub, extracted) {
 // Splits since each company's latest filing: 8-Ks that mention one, found
 // once per run with EDGAR full-text search, and read only for the company
 // being processed. In effect before today, so the closing price is from
-// after it.
+// after it. When part of the search failed, each company is searched by
+// itself. When that fails too, the split stored for it earlier is used and
+// the company goes on the run's list (details.splitSkipped), which the next
+// nightly run reads again.
 let splitDocs = null;
-async function splitSinceFiling(sec, listing, cls, shares) {
-  const today = isoDay(new Date());
+let storedSplits = new Map(); // cik → what the last run stored (loadStoredSplits)
+const splitSkipped = [];
+let searchFailures = 0; // in a row
+const SEARCH_GIVE_UP = 10;
+
+async function loadStoredSplits(store) {
+  const rows = await store.readAll("company_metrics", "cik, after:traits->splitAfterFiling, unconfirmed:traits->splitUnconfirmed, announced:traits->splitAnnounced, dividend:traits->shareDividend");
+  storedSplits = new Map(rows.map((r) => [r.cik, r]));
+  return rows;
+}
+
+async function splitDocumentsFor(sec, cik, today) {
+  const search = (url) => sec.search(url);
+  splitDocs ??= splitDocuments(search, { today }).then((r) => {
+    if (r.missed) log(`Split search: ${r.missed} result pages couldn't be read; searching company by company`);
+    return r;
+  });
+  const all = await splitDocs;
+  // A company with new shares pending is always searched by itself: that search is wider.
+  const pending = storedSplits.get(cik)?.dividend ?? SHARE_DIVIDENDS_DECLARED.find((x) => x.cik === cik);
+  if (!all.byCompany && !all.missed && !(pending && !pending.effective)) return all.docs.get(Number(cik)) ?? [];
+  if (searchFailures >= SEARCH_GIVE_UP) throw new Error("the SEC search isn't answering");
   try {
-    splitDocs ??= splitDocuments((url) => sec.search(url), { today });
-    const docs = (await splitDocs).get(Number(listing.cik));
-    if (!docs) return null;
-    const after = [cls.last10kFiled, cls.last10qFiled].filter(Boolean).sort().at(-1);
-    const found = await findSplit((url) => sec.document(url), listing.cik, docs, { after, today });
-    return found && pendingSplit({ cik: listing.cik, last_10k_filed: cls.last10kFiled, last_10q_filed: cls.last10qFiled, shares_outstanding: shares?.value ?? null, shares_as_of: null }, [found], { asOf: isoDay(new Date(), -1) });
+    const own = await companySplitDocuments(search, cik, { today });
+    searchFailures = 0;
+    return own;
   } catch (err) {
-    recordError("splits", listing.ticker, err);
-    return null;
+    searchFailures++;
+    throw err;
+  }
+}
+
+// { pending, announced, dividend } (recentSplits.js).
+async function splitSinceFiling(sec, listing, cls, shares, sub) {
+  const today = isoDay(new Date()), yesterday = isoDay(new Date(), -1);
+  const co = { cik: listing.cik, last_10k_filed: cls.last10kFiled, last_10q_filed: cls.last10qFiled, shares_outstanding: shares?.value ?? null, shares_as_of: null };
+  try {
+    const docs = await splitDocumentsFor(sec, listing.cik, today);
+    const after = [cls.last10kFiled, cls.last10qFiled].filter(Boolean).sort().at(-1);
+    const recent = sub?.filings?.recent;
+    const registered = (recent?.form || []).flatMap((f, i) => (f === "8-A12B" ? [{ filed: recent.filingDate[i], url: `https://www.sec.gov/Archives/edgar/data/${Number(listing.cik)}/${recent.accessionNumber[i].replace(/-/g, "")}/${recent.primaryDocument[i]}` }] : []));
+    // One counted by the cover page long ago is dropped.
+    const was = storedSplits.get(listing.cik)?.dividend ?? SHARE_DIVIDENDS_DECLARED.find((x) => x.cik === listing.cik) ?? null;
+    const known = was && (!was.effective || was.effective > isoDay(new Date(), -200)) ? was : null;
+    const { split, dividend } = await findSplit((url) => sec.document(url), listing.cik, docs, { after, today, registered, known });
+    return { pending: split && pendingSplit(co, [split], { asOf: yesterday }), announced: split && split.effective > yesterday ? split : null, dividend };
+  } catch (err) {
+    splitSkipped.push(listing.ticker);
+    log(`  ! splits ${listing.ticker}: ${String(err?.message || err).slice(0, 200)}; the split stored earlier is kept, if any`);
+    const was = storedSplits.get(listing.cik) || {};
+    const known = [...SPLITS_AFTER_FILING.filter((x) => x.cik === listing.cik), ...(was.after ? [{ cik: listing.cik, confirmed: true, ...was.after }] : []), ...(was.unconfirmed ? [{ cik: listing.cik, confirmed: false, ...was.unconfirmed }] : [])];
+    return { pending: pendingSplit(co, known, { asOf: yesterday }), announced: was.announced ?? null, dividend: was.dividend ?? null };
   }
 }
 
@@ -407,7 +453,8 @@ async function processCompany(sec, listing, getFacts) {
   if (cf) cf = await checkSplitYears(cf, [listing.cik]);
   // A split since the latest 10-K or 10-Q (lib/market/recentSplits.js):
   // every share count and per-share figure goes on the new basis first.
-  const split = cf ? await splitSinceFiling(sec, listing, cls, latestSharesOutstanding(cf)) : null;
+  const since = cf ? await splitSinceFiling(sec, listing, cls, latestSharesOutstanding(cf), sub) : null;
+  const split = since?.pending ?? null;
   if (split?.confirmed) cf = factsAfterSplit(cf, split);
   let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled, ...spending }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
@@ -528,6 +575,16 @@ async function processCompany(sec, listing, getFacts) {
     extracted.splitUnconfirmed = { effective: split.effective, url: split.url };
     log(`${listing.ticker}: a split around ${split.effective} couldn't be confirmed (${split.url}); per-share results hidden`);
   }
+  if (since?.announced) {
+    const { ratio, effective, filed, url } = since.announced;
+    extracted.splitAnnounced = { ratio, effective, filed, url };
+    log(`${listing.ticker}: a split announced for ${effective} (${url}), read again then`);
+  }
+  if (since?.dividend) {
+    const { cik, ...x } = since.dividend;
+    extracted.shareDividend = x;
+    log(`${listing.ticker}: new ${x.class ? `Class ${x.class} ` : ""}shares declared as a dividend, ${x.effective ? `paid ${x.effective}` : "no payment date yet"} (${x.url})`);
+  }
   // What explains a share count that moved more than 10% since the 10-K cover.
   const nowShares = extracted.sharesOutstanding?.value, thenShares = extracted.sharesOutstanding10k?.value;
   if (cf && nowShares > 0 && thenShares > 0 && Math.abs(nowShares - thenShares) / Math.max(nowShares, thenShares) > 0.1) {
@@ -621,6 +678,9 @@ async function refreshCompanies({ sec, store }, listings, getFacts, label) {
     }
     batch = [];
   };
+  // A short list is searched company by company; only the weekly run needs
+  // the search over every 8-K.
+  if (listings.length <= 500) splitDocs ??= Promise.resolve({ docs: new Map(), missed: 0, byCompany: true });
   let i = 0;
   for (const listing of listings) {
     i++;
@@ -882,8 +942,9 @@ async function runRefresh() {
   const missing = wanted.filter((t) => !known.some((c) => c.ticker === t));
   if (missing.length) log(`Not in the database (skipped): ${missing.join(", ")}`);
   const runId = await store.startRun("refresh", { tickers: wanted });
+  await loadStoredSplits(store);
   const { included } = await refreshCompanies({ sec, store }, known, (cik) => sec.companyFacts(cik), "refresh");
-  await store.finishRun(runId, { ...finalStatus(included.length), details: { tickers: wanted } });
+  await store.finishRun(runId, { ...finalStatus(included.length), details: { tickers: wanted, splitSkipped } });
 }
 
 async function runNightly() {
@@ -920,7 +981,11 @@ async function runNightly() {
   const pending = indexResults.filter((r) => !r.found && r.date > (processedThrough ?? "")).map((r) => r.date);
   if (pending.length) log(`Not published yet, retried next run: ${pending.join(", ")}`);
   await store.ensureFilings(newFilings);
-  log(`${changed.size} companies filed a 10-K, 10-Q or 8-K`);
+  const filers = changed.size;
+  const again = splitsToRecheck(await loadStoredSplits(store), today);
+  const skippedBefore = new Set(await store.lastSplitSkipped());
+  for (const c of universe) if (again.has(c.cik) || skippedBefore.has(c.ticker)) changed.set(c.cik, c);
+  log(`${filers} companies filed a 10-K, 10-Q or 8-K; ${changed.size - filers} more read again for a split`);
 
   const { included } = await refreshCompanies({ sec, store }, [...changed.values()], (cik) => sec.companyFacts(cik), "refresh");
 
@@ -936,7 +1001,7 @@ async function runNightly() {
 
   await store.finishRun(runId, {
     ...finalStatus(included.length),
-    details: { dates, processedThrough, pending, filers: changed.size, priced: all.length, overdueFlagsChanged: flagged, moatRefreshed },
+    details: { dates, processedThrough, pending, filers, splitSkipped, priced: all.length, overdueFlagsChanged: flagged, moatRefreshed },
   });
 }
 
@@ -954,6 +1019,7 @@ async function runWeekly() {
     log("Download complete.");
 
     const existing = store ? await store.readAll("companies", "cik, ticker") : [];
+    if (store) await loadStoredSplits(store);
     const started = Date.now();
     const { included, excluded, failed } = await refreshCompanies({ sec, store }, limited, async (cik) => readCompanyFactsFromZip(zip, cik), "weekly");
     if (!store) {
@@ -984,7 +1050,7 @@ async function runWeekly() {
     await syncSectorOverrides(store, all);
     await store.replaceSectorStats(statsRows(all));
     const flagged = await updateOverdueFlags(store, all);
-    await store.finishRun(runId, { ...finalStatus(included.length - new Set(failed.map((c) => c.cik)).size), details: { listings: limited.length, overdueFlagsChanged: flagged, added: changes?.added ?? [], removed: changes?.removed ?? [], failed: failed.map((c) => c.ticker) } });
+    await store.finishRun(runId, { ...finalStatus(included.length - new Set(failed.map((c) => c.cik)).size), details: { listings: limited.length, overdueFlagsChanged: flagged, splitSkipped, added: changes?.added ?? [], removed: changes?.removed ?? [], failed: failed.map((c) => c.ticker) } });
   } finally {
     rmSync(zip, { force: true });
   }
@@ -1227,6 +1293,8 @@ function printEstimate(e) {
 }
 
 function finalStatus(updated) {
+  // One error for the whole run, not one per company.
+  if (splitSkipped.length) recordError("splits", null, `The SEC search failed for ${splitSkipped.length} companies: new splits there weren't checked. The next nightly run reads them again.`);
   return { status: errors.length ? "partial" : "succeeded", companiesUpdated: updated, errors, details: {} };
 }
 
