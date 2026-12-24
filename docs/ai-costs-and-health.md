@@ -55,6 +55,21 @@ keyword safety check (no AI) keeps running. A GitHub issue opens once that
 day (stored as alert level 300). Scripts also stop at their own per-run cap
 (`AI_RUN_CAP_USD`, `--max-spend=N`).
 
+**Limits hold for calls made at the same time.** Before a call, its highest
+possible cost is written to `ai_calls` (`reserveSpend` in `lib/ai/index.js`),
+then the day's total is read; the call is refused when that total would pass
+the budget or the ceiling. Afterwards the row gets the real cost. Because the
+highest cost is counted while calls are running, features can pause a little
+before the exact figure. If the ledger can't be written or read, no call is
+made. A timed-out call may have been billed, so its reserved cost stays
+counted. There is no monthly AI limit in the app: the daily ones bound it
+($10 a day for features that can wait, $30 a day for everything).
+
+**Saved results never stop.** An answer in `ai_cache` is used whatever has been
+spent, stored moat and tracker results are read without AI, and assumption
+suggestions use an earlier answer to the same request, else the company's own
+history, when a limit is reached.
+
 The issue needs two environment variables on the server (Vercel):
 `GITHUB_REPOSITORY` (`owner/repo`) and `GITHUB_ISSUES_TOKEN` (a fine-grained
 token with Issues: read and write on this repository only). Without them

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { valuationBlocked } from "../../../../lib/valuationGate";
 import { agreementRequired } from "../../../../lib/legalServer";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
-import { aiText, aiGate, refundMessage } from "../../../../lib/ai";
+import { aiText, aiSaved, aiGate, refundMessage } from "../../../../lib/ai";
 import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
 import { loadCompany } from "../../../../lib/valuation/data";
 import { proposeFor, PROPOSAL_KINDS } from "../../../../lib/valuation/assumptions";
@@ -48,6 +48,7 @@ export async function POST(req) {
       // Haiku first, Sonnet if the reply fails our checks; the same company
       // data and excerpts give the cached answer instead of a new call.
       ask: (system, text, validate) => aiText("assumptions", { system, messages: [{ role: "user", content: text }], validate, cache: true }),
+      saved: (system, text) => aiSaved("assumptions", { system, messages: [{ role: "user", content: text }] }),
       gate: () => aiGate("assumptions", { what: "AI-suggested assumptions" }),
       refund: () => refundMessage(user.id),
       sources,

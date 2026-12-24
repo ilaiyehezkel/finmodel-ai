@@ -192,7 +192,8 @@ behind the choice are in `docs/price-source-test.md`.
   `XNAS:GOOG`), so share classes are exact; an id that isn't found is retried
   once as a bare ticker (free). The canonical id Narwhal returns is saved and
   used next time. Other listed share classes (GOOG next to GOOGL) are priced
-  in the same batch, from `company_metrics.market_cap_detail`.
+  in the same batch, from the SEC cover page (`classDetail` in `marketPrices.js`), not from the
+  pipeline's `market_cap_detail`.
 - **Saved:** `narwhal_prices`, one close per ticker. A company's own price is
   reused for 1 day, a peer's for 30 days. Up to 50 ids per request.
 - **What's rebuilt from it:** price, market cap, P/E, EV/EBITDA, EV/Sales,
@@ -207,6 +208,19 @@ behind the choice are in `docs/price-source-test.md`.
   statistic (no profit, revenue or book value) aren't picked. Statistics are
   only shown when at least 90% of the picked peers have a price; otherwise
   the comparison methods say the peers' prices couldn't all be loaded.
+- **Nothing from Finnhub:** the stored price columns are dropped before
+  anything is worked out (`loadCompany`), so no figure, statistic or label can
+  rest on them; `publicPrices.test.js` loads a company with different stored
+  prices and checks the answer is identical.
+- **Texas Stock Exchange:** Narwhal doesn't list it among its exchanges
+  (checked 2026-12-23). Those companies are asked for by bare ticker, then
+  under NYSE and Nasdaq (`listingIds`). Ids that aren't found are free. If
+  none is found the company has no price.
+- **Not paid for twice:** a ticker without a usable close isn't asked for again
+  for 30 minutes; a close that couldn't be saved is kept in the server's
+  memory; saved prices that can't be read are never bought again. A request
+  that timed out may have been billed, so its cost stays counted and nothing
+  is sent for 5 minutes.
 - **Hard stop:** every request reserves its cost first (`narwhal_reserve`,
   atomic): refused when the month (UTC, when the free credit renews) would
   pass $9.50, or the balance Narwhal last reported (`X-Narwhal-Balance`) would
