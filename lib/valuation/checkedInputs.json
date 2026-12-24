@@ -671,5 +671,20 @@
     "capex": 602000000.0
    }
   }
+ },
+ "51253": {
+  "ticker": "IFF",
+  "ttmEnd": "2026-09-30",
+  "sources": [
+   {
+    "what": "Twelve-month sales $7,594M and operating profit $673M, without the food ingredients business being sold",
+    "stored": "sales $8,391M, operating profit $668M",
+    "url": "https://www.sec.gov/Archives/edgar/data/51253/000005125326000032/exhibit991foodingredientsd.htm"
+   }
+  ],
+  "ttm": {
+   "revenue": 7594000000.0,
+   "operating_income": 673000000.0
+  }
  }
 }

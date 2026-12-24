@@ -50,3 +50,5 @@ Work decided against for now, kept so it isn't lost.
 - **FSLR**: the three-year capital spending average holds factory building; its low tax depends on credits that may end.
 - **ORCL**: $13.3B of customer prepayments can be refunded and isn't counted as debt.
 - **The same spin-off problem outside the S&P 500** hasn't been checked company by company.
+- **Acquired research at drug makers** (GILD, MRK): all of it is taken out as one-time, but they spend about $1B or more on smaller deals every year, so the DCF is on the high side.
+- **IFF**: its older years still hold the food ingredients business being sold.
