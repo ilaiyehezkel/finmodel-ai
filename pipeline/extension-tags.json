@@ -1,13 +1,310 @@
 {
-  "_about": "Companies that tag a figure FinModel needs only with their own extension tags, which the SEC company facts API leaves out. 'debt': tags read from the latest 10-K or 10-Q and added up as total debt, used only if they reproduce the last fiscal-year debt from the 10-K within 1% (lib/market/filingDebt.js). 'capex': tags read from the latest 10-K (three years) and 10-Q (year to date, with last year's comparison) as capital spending (lib/market/extensionFacts.js).",
+  "_about": "Companies that tag a figure FinModel needs only with their own extension tags, which the SEC company facts API leaves out. 'debt': tags read from the latest 10-K or 10-Q and added up as total debt, used only if they reproduce the last fiscal-year debt from the 10-K within 1% (lib/market/filingDebt.js). 'capex': tags read from the latest 10-K (three years) and 10-Q (year to date, with last year's comparison) as capital spending (lib/market/extensionFacts.js). 'capex' is the whole capital spending line; 'spendingLine' is added to the property line; 'revenue', 'dividends' and 'buybacks' are the printed totals. A 'us-gaap:' tag is listed when the line is several standard tags together or one that names something else.",
   "1769628": {
     "ticker": "CRWV",
-    "debt": ["crwv:RecourseDebtCurrent", "crwv:RecourseDebtNonCurrent", "crwv:NonRecourseDebtCurrent", "crwv:NonRecourseDebtNonCurrent"],
+    "debt": [
+      "crwv:RecourseDebtCurrent",
+      "crwv:RecourseDebtNonCurrent",
+      "crwv:NonRecourseDebtCurrent",
+      "crwv:NonRecourseDebtNonCurrent"
+    ],
     "note": "CoreWeave 10-Q 2026-09-30 balance sheet: debt, current and non-current, recourse and non-recourse ($9,183M + $32,417M + $1,389M + $3,884M = $46,873M)."
   },
   "753308": {
     "ticker": "NEE",
-    "capex": ["nee:CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases"],
+    "capex": [
+      "nee:CapitalExpendituresIndependentPowerInvestmentsAndNuclearFuelPurchases"
+    ],
     "note": "NextEra's cash flow statement total for capital expenditures of FPL and NEER, independent power and other investments, and nuclear fuel purchases (2025 10-K: $24,606M; FPL $8,935M + NEER $15,669M in the segment note)."
+  },
+  "1163165": {
+    "ticker": "COP",
+    "capex": [
+      "cop:PaymentToAcquireProductiveAssetsAndInvestments"
+    ],
+    "note": "One printed line, capital expenditures and investments ($12,553M in 2025)."
+  },
+  "715957": {
+    "ticker": "D",
+    "capex": [
+      "d:PaymentsToAcquirePropertyPlantAndEquipmentIncludingNuclearFuel"
+    ],
+    "note": "Plant construction and other property additions, including nuclear fuel ($12,641M in 2025)."
+  },
+  "936340": {
+    "ticker": "DTE",
+    "capex": [
+      "dte:PlantAndEquipmentExpendituresUtility",
+      "dte:PlantAndEquipmentExpendituresNonUtility"
+    ],
+    "note": "Utility $4,343M + non-utility $86M in 2025."
+  },
+  "1534701": {
+    "ticker": "PSX",
+    "capex": [
+      "psx:CapitalExpendituresAndInvestments"
+    ],
+    "note": "Capital expenditures and investments ($2,233M in 2025)."
+  },
+  "1739940": {
+    "ticker": "CI",
+    "capex": [
+      "ci:PaymentsForProceedsFromPropertyPlantAndEquipment"
+    ],
+    "note": "Property and equipment purchases, net ($1,212M in 2025)."
+  },
+  "1973266": {
+    "ticker": "TKO",
+    "capex": [
+      "tko:PaymentsToAcquirePropertyPlantAndEquipmentAndOther"
+    ],
+    "note": "Property, buildings, equipment and other assets ($127M in 2025)."
+  },
+  "11544": {
+    "ticker": "WRB",
+    "capex": [
+      "wrb:PaymentstoAcquirePropertyPlantandEquipmentNet"
+    ],
+    "note": "Net additions to property, furniture and equipment ($170M in 2025)."
+  },
+  "1126328": {
+    "ticker": "PFG",
+    "capex": [
+      "pfg:PaymentsToAcquirePropertyPlantAndEquipmentNet"
+    ],
+    "note": "Net purchases of property and equipment ($98M in 2025)."
+  },
+  "1404912": {
+    "ticker": "KKR",
+    "capex": [
+      "us-gaap:PaymentsToAcquireFurnitureAndFixtures"
+    ],
+    "note": "Purchases of fixed assets ($161M in 2025)."
+  },
+  "1067701": {
+    "ticker": "URI",
+    "capex": [
+      "uri:PaymentsToAcquirePropertySubjectToOrAvailableForOperatingLease",
+      "uri:PaymentsToAcquirePropertyPlantAndEquipmentAndIntangibleAssets"
+    ],
+    "note": "Rental equipment $4,149M + other $379M in 2025."
+  },
+  "352541": {
+    "ticker": "LNT",
+    "capex": [
+      "us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment",
+      "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "us-gaap:PaymentsToAcquireOtherProductiveAssets"
+    ],
+    "note": "Utility $2,277M + other $206M in 2025; the utility line has one tag in the 10-K and another in the 10-Q."
+  },
+  "1393052": {
+    "ticker": "VEEV",
+    "capex": [
+      "us-gaap:PaymentsForSoftware"
+    ],
+    "note": "Its only line, 'Long-term assets' ($29M in fiscal 2026)."
+  },
+  "1751788": {
+    "ticker": "DOW",
+    "capex": [
+      "us-gaap:PaymentsToAcquireMachineryAndEquipment",
+      "us-gaap:PaymentsToExploreAndDevelopOilAndGasProperties"
+    ],
+    "note": "Capital expenditures $2,479M + gas field developments $157M in 2025."
+  },
+  "1262039": {
+    "ticker": "FTNT",
+    "capex": {
+      "10-K": [
+        "us-gaap:PaymentsToAcquireProductiveAssets"
+      ],
+      "10-Q": [
+        "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+      ]
+    },
+    "note": "One line with one tag in the 10-K and another in the 10-Q; the 10-Q uses the 10-K's tag for something else."
+  },
+  "51143": {
+    "ticker": "IBM",
+    "spendingLine": [
+      "ibm:PaymentsToAcquireAndDevelopSoftware"
+    ],
+    "note": "Investment in software ($647M in 2025)."
+  },
+  "8818": {
+    "ticker": "AVY",
+    "spendingLine": [
+      "avy:PurchaseOfSoftwareAndOtherDeferredCharges"
+    ],
+    "note": "Software and other deferred charges ($31M in 2025)."
+  },
+  "50863": {
+    "ticker": "INTC",
+    "spendingLine": [
+      "intc:PaymentsToAcquirePropertyPlantAndEquipmentFinancingActivities"
+    ],
+    "note": "Second property line, printed under financing ($3,026M in 2025)."
+  },
+  "1000228": {
+    "ticker": "HSIC",
+    "spendingLine": [
+      "hsic:CapitalizedSoftwareCostsInvestmentActivities"
+    ],
+    "note": "Capitalized software ($52M in 2025)."
+  },
+  "1057352": {
+    "ticker": "CSGP",
+    "spendingLine": [
+      "csgp:PaymentsToAcquirePropertyAndEquipmentAndOtherAssets"
+    ],
+    "note": "Second property line ($82M in 2025)."
+  },
+  "940944": {
+    "ticker": "DRI",
+    "spendingLine": [
+      "us-gaap:PaymentsToAcquireOtherProductiveAssets"
+    ],
+    "note": "Capitalized software and other assets ($26M in fiscal 2026)."
+  },
+  "1841666": {
+    "ticker": "APA",
+    "revenue": [
+      "apa:RevenuesAndOther"
+    ],
+    "note": "Total revenues and other ($9,220M in 2025). Buybacks: the printed cash flow line, tagged with its own tag.",
+    "buybacks": [
+      "apa:TreasuryStockActivityNet"
+    ]
+  },
+  "80661": {
+    "ticker": "PGR",
+    "buybacks": [
+      "pgr:PaymentsforRepurchaseofCommonStockintheOpenMarket"
+    ],
+    "note": "Buybacks: the printed cash flow line, tagged with its own tag."
+  },
+  "91576": {
+    "ticker": "KEY",
+    "buybacks": [
+      "key:PaymentsForRepurchaseOfCommonStockOpenMarket"
+    ],
+    "note": "Buybacks: the printed cash flow line, tagged with its own tag."
+  },
+  "1121788": {
+    "ticker": "GRMN",
+    "buybacks": [
+      "grmn:PaymentForPurchaseOfTreasuryStockUnderShareRepurchasePlan"
+    ],
+    "note": "Buybacks: the printed cash flow line, tagged with its own tag."
+  },
+  "1539838": {
+    "ticker": "FANG",
+    "dividends": [
+      "us-gaap:PaymentsOfDividendsCommonStock",
+      "fang:PaymentsForDividendsAndDividendEquivalents"
+    ],
+    "note": "Dividends: the printed cash flow line, tagged with its own tag."
+  },
+  "1053507": {
+    "ticker": "AMT",
+    "dividends": [
+      "amt:PaymentsOfOrdinaryDividendsCommonStockAndShareBasedPaymentArrangement"
+    ],
+    "note": "Dividends: the printed cash flow line, tagged with its own tag."
+  },
+  "2012383": {
+    "ticker": "BLK",
+    "dividends": [
+      "blk:DividendsOrSubcoDistributionsPaid"
+    ],
+    "note": "Dividends: the printed cash flow line, tagged with its own tag."
+  },
+  "849395": {
+    "ticker": "CRH",
+    "dividends": [
+      "crh:PaymentsOfDividendsCommonAndPreferredStock"
+    ],
+    "note": "Dividends: the printed cash flow line, tagged with its own tag."
+  },
+  "811156": {
+    "ticker": "CMS",
+    "dividends": [
+      "cms:PaymentsOfOrdinaryDividendsCommonAndPreferred"
+    ],
+    "note": "Dividends: the printed cash flow line, tagged with its own tag."
+  },
+  "34903": {
+    "ticker": "FRT",
+    "dividends": [
+      "frt:DividendsPaidToCommonAndPreferredShareholders"
+    ],
+    "note": "Dividends: the printed cash flow line, tagged with its own tag."
+  },
+  "1063761": {
+    "ticker": "SPG",
+    "dividends": [
+      "spg:PaymentsOfOrdinaryDividendsCommonStockAndPreferredStock"
+    ],
+    "note": "Dividends: the printed cash flow line, tagged with its own tag."
+  },
+  "1389170": {
+    "ticker": "TRGP",
+    "dividends": [
+      "trgp:PaymentsOfOrdinaryDividendsCommonAndPreferredShareholders"
+    ],
+    "note": "Dividends: the printed cash flow line, tagged with its own tag."
+  },
+  "1666700": {
+    "ticker": "DD",
+    "buybacks": [
+      "dd:PurchasesOfCommonStockAndForwardContracts"
+    ],
+    "note": "Buybacks: the printed cash flow line, tagged with its own tag."
+  },
+  "927066": {
+    "ticker": "DVA",
+    "buybacks": [
+      "us-gaap:PaymentsForRepurchaseOfCommonStock",
+      "dva:PurchaseOfTreasuryStockFromRelatedParty"
+    ],
+    "note": "Buybacks on two lines: from Berkshire Hathaway ($485M in 2025) and from everyone else ($1,308M)."
+  },
+  "883241": {
+    "ticker": "SNPS",
+    "buybacks": [
+      "us-gaap:PaymentsForRepurchaseOfCommonStock",
+      "us-gaap:PaymentsForRepurchaseOfOtherEquity"
+    ],
+    "note": "Buybacks on two lines: shares received ($1,150M in 2026) and the prepaid part of an accelerated repurchase ($150M)."
+  },
+  "895421": {
+    "ticker": "MS",
+    "buybacks": [
+      "ms:PaymentsRelatedToCommonStockRepurchaseAndTaxWithholdingForShareBasedCompensation"
+    ],
+    "note": "Buybacks: the printed cash flow line, tagged with its own tag. It includes shares withheld for employees' taxes."
+  },
+  "720005": {
+    "ticker": "RJF",
+    "buybacks": [
+      "rjf:PaymentsForRepurchaseOfCommonStockAndTaxWithholdingShareBasedPaymentArrangement"
+    ],
+    "note": "Buybacks: the printed cash flow line, tagged with its own tag. It includes shares withheld for employees' taxes."
+  },
+  "1393818": {
+    "ticker": "BX",
+    "buybacks": [
+      "bx:NetSettlementOfVestedCommonUnitsAndRepurchaseOfCommonAndPartnershipUnits"
+    ],
+    "note": "Buybacks: the printed cash flow line, tagged with its own tag. It includes shares withheld for employees' taxes."
+  },
+  "1811074": {
+    "ticker": "TPL",
+    "capex": [
+      "tpl:PaymentsToAcquireEquipmentAndOtherAcquisitionOfRealEstate",
+      "us-gaap:PaymentsToAcquireRealEstate"
+    ],
+    "note": "Fixed assets ($59M in 2025) and land ($36M), on two lines. Royalty interests bought are left out."
   }
 }

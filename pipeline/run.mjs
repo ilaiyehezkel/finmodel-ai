@@ -514,8 +514,8 @@ async function processCompany(sec, listing, getFacts) {
   }
   // Outside owners of subsidiaries; for partnerships also the common units'
   // share of profit, preferred units, and partners' capital as equity (lib/market/partnerships.js).
-  if (extracted.statedBalance && !cls.isFinancial) {
-    extracted.owners = owners(cf, stated, { name: sub.name, isFinancial: cls.isFinancial, industry: cls.industry });
+  if (extracted.balanceSheet) {
+    extracted.owners = owners(cf, stated, { name: sub.name, isFinancial: cls.isFinancial, industry: cls.industry, date: extracted.balanceSheet.date });
     const eq = extracted.owners?.equity;
     if (typeof eq === "number" && !extracted.balanceSheet.total_equity) {
       const f = stated.filing;

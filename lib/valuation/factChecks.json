@@ -1,0 +1,4608 @@
+{
+ "4904": {
+  "ticker": "AEP",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 4189700000,
+    "filed": 11558800000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 155000000,
+    "filed": 7378000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 399000000,
+    "filed": 7631000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 3453000000,
+    "filed": 8453000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "11544": {
+  "ticker": "WRB",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 114605000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 53080000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 105623000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 169994000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "19617": {
+  "ticker": "JPM",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 13463000000,
+    "filed": 11962000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 14783000000,
+    "filed": 13524000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 16625000000,
+    "filed": 15526000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "26172": {
+  "ticker": "CMI",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": null,
+    "filed": 35829000000
+   }
+  ]
+ },
+ "35527": {
+  "ticker": "FITB",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": null,
+    "filed": 11722000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": 577000000,
+    "filed": 8708000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 1060000000,
+    "filed": 923000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 8479000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 1176000000,
+    "filed": 1017000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 9017000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 1163000000,
+    "filed": 1017000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "50863": {
+  "ticker": "INTC",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 13704000000,
+    "filed": 15855000000
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-28",
+    "stored": 23944000000,
+    "filed": 25122000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-27",
+    "stored": 14646000000,
+    "filed": 17672000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "63754": {
+  "ticker": "MKC",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 214900000
+   }
+  ]
+ },
+ "73124": {
+  "ticker": "NTRS",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 5371300000,
+    "filed": 9321200000
+   },
+   {
+    "field": "capex",
+    "stored": 89800000,
+    "filed": 736300000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 116500000,
+    "filed": 675800000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 101500000,
+    "filed": 745500000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 74000000,
+    "filed": 774200000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "75362": {
+  "ticker": "PCAR",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 619300000,
+    "filed": 1499600000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 695000000,
+    "filed": 1262500000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 838700000,
+    "filed": 1745600000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 743000000,
+    "filed": 1386600000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "80661": {
+  "ticker": "PGR",
+  "facts": [
+   {
+    "field": "buybacks",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 46000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 13000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 74000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "715957": {
+  "ticker": "D",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 11962000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 10211000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 12198000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 12641000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "779152": {
+  "ticker": "JKHY",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 85183000,
+    "filed": 275183000
+   },
+   {
+    "field": "capex",
+    "period": "2024-06-30",
+    "stored": 58118000,
+    "filed": 232423000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-06-30",
+    "stored": 53358000,
+    "filed": 231166000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-06-30",
+    "stored": 67103000,
+    "filed": 255454000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "797468": {
+  "ticker": "OXY",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 21614000000,
+    "filed": 24974000000
+   },
+   {
+    "field": "capex",
+    "stored": 5218000000,
+    "filed": 5993000000
+   },
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 1365000000,
+    "filed": 686000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 1446000000,
+    "filed": 767000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 1594000000,
+    "filed": 915000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "811156": {
+  "ticker": "CMS",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 579000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 626000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 663000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "capex",
+    "end": "2026-09-30",
+    "why": "its 10-K gives the total only by type of spending",
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "815097": {
+  "ticker": "CCL",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 24559000000,
+    "filed": 23912000000
+   }
+  ]
+ },
+ "831259": {
+  "ticker": "FCX",
+  "facts": [
+   {
+    "field": "net_income",
+    "stored": 5031000000,
+    "filed": 3445000000
+   },
+   {
+    "field": "capex",
+    "end": "2026-09-30",
+    "why": "its 10-Q gives it only by mine",
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "849395": {
+  "ticker": "CRH",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 2646000000
+   },
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 940000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 1706000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 996000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "882835": {
+  "ticker": "ROP",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 45200000,
+    "filed": 106500000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 68000000,
+    "filed": 108000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 66000000,
+    "filed": 111000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 47400000,
+    "filed": 104700000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "895421": {
+  "ticker": "MS",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 3227000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 3412000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 5763000000,
+    "filed": 5206000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 6178000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 3462000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 6138000000,
+    "filed": 5548000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 4199000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 2898000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 6593000000,
+    "filed": 5981000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 5835000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "906345": {
+  "ticker": "CPT",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 4828300000,
+    "filed": 4228277000
+   }
+  ]
+ },
+ "915913": {
+  "ticker": "ALB",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 1985188000,
+    "filed": 1881352000
+   }
+  ]
+ },
+ "936340": {
+  "ticker": "DTE",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 5475000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 3934000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 4467000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 4429000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "940944": {
+  "ticker": "DRI",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 735200000,
+    "filed": 760900000
+   },
+   {
+    "field": "capex",
+    "period": "2024-05-26",
+    "stored": 601200000,
+    "filed": 628300000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-05-25",
+    "stored": 644600000,
+    "filed": 671900000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-05-31",
+    "stored": 734000000,
+    "filed": 760400000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1041061": {
+  "ticker": "YUM",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 13746000000,
+    "filed": 11605000000
+   }
+  ]
+ },
+ "1051470": {
+  "ticker": "CCI",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": -2723000000,
+    "filed": 2723000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2023-12-31",
+    "stored": -30000000,
+    "filed": 30000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": -2729000000,
+    "filed": 2729000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2024-12-31",
+    "stored": -33000000,
+    "filed": 33000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": -2080000000,
+    "filed": 2080000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-12-31",
+    "stored": -23000000,
+    "filed": 23000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1060391": {
+  "ticker": "RSG",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 19710000000,
+    "filed": 17238000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": 17279000000,
+    "filed": 14965000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": 18418000000,
+    "filed": 16032000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": 19027000000,
+    "filed": 16591000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   }
+  ]
+ },
+ "1109357": {
+  "ticker": "EXC",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 51725000000,
+    "filed": 52803000000
+   }
+  ]
+ },
+ "1121788": {
+  "ticker": "GRMN",
+  "facts": [
+   {
+    "field": "buybacks",
+    "period": "2023-12-30",
+    "stored": null,
+    "filed": 98988000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2024-12-28",
+    "stored": null,
+    "filed": 62348000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-12-27",
+    "stored": null,
+    "filed": 181011000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1136893": {
+  "ticker": "FIS",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 161000000,
+    "filed": 1123000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 115000000,
+    "filed": 780000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 97000000,
+    "filed": 817000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 154000000,
+    "filed": 989000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1141391": {
+  "ticker": "MA",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 779000000,
+    "filed": 1431000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 371000000,
+    "filed": 1088000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 474000000,
+    "filed": 1194000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 489000000,
+    "filed": 1215000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1176948": {
+  "ticker": "ARES",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 5408235000,
+    "filed": 5763366000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": 3236285000,
+    "filed": 3631884000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": 3690668000,
+    "filed": 3884781000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": 4755618000,
+    "filed": 5601482000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   }
+  ]
+ },
+ "1281761": {
+  "ticker": "RF",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": null,
+    "filed": 7674000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 7576000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 7083000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 7526000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   }
+  ]
+ },
+ "1393052": {
+  "ticker": "VEEV",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 21044000
+   },
+   {
+    "field": "capex",
+    "period": "2024-01-31",
+    "stored": null,
+    "filed": 26196000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-01-31",
+    "stored": null,
+    "filed": 20519000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-01-31",
+    "stored": null,
+    "filed": 29131000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1408198": {
+  "ticker": "MSCI",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 39639000,
+    "filed": 160190000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 22757000,
+    "filed": 90851000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 33762000,
+    "filed": 115118000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 39319000,
+    "filed": 129861000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1413447": {
+  "ticker": "NXPI",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 12978000000,
+    "filed": 10978000000
+   }
+  ]
+ },
+ "1524472": {
+  "ticker": "XYL",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 3473000000,
+    "filed": 2895000000
+   }
+  ]
+ },
+ "1539838": {
+  "ticker": "FANG",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 3898000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 2701000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 2867000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 3523000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1561550": {
+  "ticker": "DDOG",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 41011000,
+    "filed": 158064000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 27586000,
+    "filed": 62406000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 34719000,
+    "filed": 95500000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 49578000,
+    "filed": 135418000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1596532": {
+  "ticker": "ANET",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 221900000
+   }
+  ]
+ },
+ "1633978": {
+  "ticker": "LITE",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 2759900000,
+    "filed": 1399600000
+   }
+  ]
+ },
+ "1645590": {
+  "ticker": "HPE",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 21583000000,
+    "filed": 18645000000
+   }
+  ]
+ },
+ "1660134": {
+  "ticker": "OKTA",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 5000000,
+    "filed": 24000000
+   },
+   {
+    "field": "capex",
+    "period": "2024-01-31",
+    "stored": 8000000,
+    "filed": 23000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-01-31",
+    "stored": 8000000,
+    "filed": 20000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-01-31",
+    "stored": 9000000,
+    "filed": 21000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1674101": {
+  "ticker": "VRT",
+  "facts": [
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 127900000,
+    "filed": 134600000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 167000000,
+    "filed": 184100000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 220000000,
+    "filed": 226400000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1730168": {
+  "ticker": "AVGO",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 58827000000,
+    "filed": 57223000000
+   }
+  ]
+ },
+ "1792789": {
+  "ticker": "DASH",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 262000000,
+    "filed": 750000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 123000000,
+    "filed": 324000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 104000000,
+    "filed": 330000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 257000000,
+    "filed": 605000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "2011641": {
+  "ticker": "FERG",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 31159000000,
+    "filed": 32744000000
+   },
+   {
+    "field": "net_income",
+    "stored": 1956000000,
+    "filed": 2067000000
+   },
+   {
+    "field": "ocf",
+    "end": "2026-09-30",
+    "why": "its year end moved from July to December",
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "2041610": {
+  "ticker": "SKYD",
+  "facts": [
+   {
+    "field": "net_income",
+    "stored": -6190000000,
+    "filed": -291000000
+   },
+   {
+    "field": "ocf",
+    "stored": 752000000,
+    "filed": 844000000
+   },
+   {
+    "field": "capex",
+    "stored": 263000000,
+    "filed": 358000000
+   }
+  ]
+ },
+ "4962": {
+  "ticker": "AXP",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 43904000000,
+    "filed": 77586000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": 37218000000,
+    "filed": 60515000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 1780000000,
+    "filed": 1722000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": 38825000000,
+    "filed": 65949000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 1999000000,
+    "filed": 1941000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": 41304000000,
+    "filed": 72229000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 2271000000,
+    "filed": 2213000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "6281": {
+  "ticker": "ADI",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 12767501000,
+    "filed": 11427289000
+   }
+  ]
+ },
+ "10456": {
+  "ticker": "BAX",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 503000000
+   }
+  ]
+ },
+ "12927": {
+  "ticker": "BA",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 331000000,
+    "filed": 0,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "46080": {
+  "ticker": "HAS",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 84400000,
+    "filed": 198600000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": 5710600000,
+    "filed": 5003300000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 135500000,
+    "filed": 209300000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-29",
+    "stored": 4745900000,
+    "filed": 4135500000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-29",
+    "stored": 87200000,
+    "filed": 197500000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-28",
+    "stored": 5365900000,
+    "filed": 4701300000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-28",
+    "stored": 63300000,
+    "filed": 198300000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "49196": {
+  "ticker": "HBAN",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 1868000000,
+    "filed": 10375000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": 1400000000,
+    "filed": 7360000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": 1468000000,
+    "filed": 7385000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": 1562000000,
+    "filed": 8166000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   }
+  ]
+ },
+ "51143": {
+  "ticker": "IBM",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 1175000000,
+    "filed": 1813000000
+   },
+   {
+    "field": "debt",
+    "stored": 70826000000,
+    "filed": 63813000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 1245000000,
+    "filed": 1810000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 1048000000,
+    "filed": 1685000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 1091000000,
+    "filed": 1738000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "70858": {
+  "ticker": "BAC",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 122968000000,
+    "filed": 120155000000
+   },
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 9087000000,
+    "filed": 7438000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 9503000000,
+    "filed": 7890000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 9563000000,
+    "filed": 8118000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "77476": {
+  "ticker": "PEP",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 95449000000,
+    "filed": 98241000000
+   },
+   {
+    "field": "net_income",
+    "stored": 8733000000,
+    "filed": 10896000000
+   },
+   {
+    "field": "ocf",
+    "stored": 13101000000,
+    "filed": 14569000000
+   },
+   {
+    "field": "capex",
+    "stored": 4259000000,
+    "filed": 4098000000
+   }
+  ]
+ },
+ "92230": {
+  "ticker": "TFC",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": null,
+    "filed": 19410000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 20022000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 13278000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 20319000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   }
+  ]
+ },
+ "316709": {
+  "ticker": "SCHW",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 2276000000,
+    "filed": 1837600000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 2275000000,
+    "filed": 1838400000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 2329000000,
+    "filed": 1958500000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "352541": {
+  "ticker": "LNT",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 208000000,
+    "filed": 2641000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 1731000000,
+    "filed": 1854000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 2052000000,
+    "filed": 2249000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 2277000000,
+    "filed": 2483000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "732717": {
+  "ticker": "T",
+  "facts": [
+   {
+    "field": "ocf",
+    "stored": null,
+    "filed": 40235000000
+   }
+  ]
+ },
+ "759944": {
+  "ticker": "CFG",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 165000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 172000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 122000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 174000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "783325": {
+  "ticker": "WEC",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 4621700000
+   }
+  ]
+ },
+ "798354": {
+  "ticker": "FISV",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": null,
+    "filed": 20799000000
+   }
+  ]
+ },
+ "849399": {
+  "ticker": "GEN",
+  "facts": [
+   {
+    "field": "cash",
+    "stored": 420000000,
+    "filed": 583000000
+   }
+  ]
+ },
+ "883241": {
+  "ticker": "SNPS",
+  "facts": [
+   {
+    "field": "buybacks",
+    "period": "2026-10-31",
+    "stored": 1150000000,
+    "filed": 1300000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "886982": {
+  "ticker": "GS",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 4189000000,
+    "filed": 3590000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 4497000000,
+    "filed": 3780000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 5277000000,
+    "filed": 4401000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "906107": {
+  "ticker": "VMRK",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 18023263000,
+    "filed": 17002008000
+   },
+   {
+    "field": "net_income",
+    "end": "2026-09-30",
+    "why": "after the August 2026 merger its 10-Q gives AvalonBay's history and its 10-K gives Equity Residential's",
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "pe",
+     "forward-pe",
+     "ev-ebitda",
+     "ev-sales",
+     "ddm",
+     "total-payout",
+     "cycle-pe",
+     "pb",
+     "justified-pb"
+    ]
+   }
+  ]
+ },
+ "912595": {
+  "ticker": "MAA",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 466494000,
+    "filed": 745021000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 564677000,
+    "filed": 762829000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 623443000,
+    "filed": 937331000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 493685000,
+    "filed": 765715000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "927653": {
+  "ticker": "MCK",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 396000000,
+    "filed": 635000000
+   },
+   {
+    "field": "capex",
+    "period": "2024-03-31",
+    "stored": 431000000,
+    "filed": 687000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-03-31",
+    "stored": 537000000,
+    "filed": 859000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-03-31",
+    "stored": 436000000,
+    "filed": 745000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "947484": {
+  "ticker": "ACGL",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 1866000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 7000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1037038": {
+  "ticker": "RL",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 241200000
+   },
+   {
+    "field": "capex",
+    "period": "2026-03-28",
+    "stored": null,
+    "filed": 408100000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1043277": {
+  "ticker": "CHRW",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 14225000,
+    "filed": 66451000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 29989000,
+    "filed": 84111000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 22653000,
+    "filed": 74288000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 19628000,
+    "filed": 70543000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1047862": {
+  "ticker": "ED",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 5355000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 4353000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 4770000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 4764000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1048911": {
+  "ticker": "FDX",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 94720000000,
+    "filed": 98468000000
+   },
+   {
+    "field": "net_income",
+    "stored": 4433000000,
+    "filed": 8627000000
+   },
+   {
+    "field": "capex",
+    "stored": 3809000000,
+    "filed": 4029000000
+   },
+   {
+    "field": "revenue",
+    "end": "2026-09-30",
+    "why": "the last 12 months still hold part of FedEx Freight, split off in June 2026",
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "pe",
+     "forward-pe",
+     "ev-ebitda",
+     "ev-sales",
+     "cycle-pe"
+    ]
+   }
+  ]
+ },
+ "1063761": {
+  "ticker": "SPG",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 2439233000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 2645213000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 2792872000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1067701": {
+  "ticker": "URI",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 5298000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 3864000000,
+    "filed": 4070000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 4528000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1069202": {
+  "ticker": "LII",
+  "facts": [
+   {
+    "field": "net_income",
+    "stored": 769500000,
+    "filed": 749800000
+   }
+  ]
+ },
+ "1145197": {
+  "ticker": "PODD",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 249000000,
+    "filed": 267800000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 75600000,
+    "filed": 84100000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 124900000,
+    "filed": 134000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 191600000,
+    "filed": 210800000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1163165": {
+  "ticker": "COP",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 12128000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 11248000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 12118000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 12553000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1260221": {
+  "ticker": "TDG",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2025-09-30",
+    "stored": 159000000,
+    "filed": 9629000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1381197": {
+  "ticker": "IBKR",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 2816000000,
+    "filed": 7122000000
+   },
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 110000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": 1557000000,
+    "filed": 4340000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 49000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": 1977000000,
+    "filed": 5185000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 49000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": 2440000000,
+    "filed": 6205000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 67000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1389170": {
+  "ticker": "TRGP",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 427300000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 615500000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 818300000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1393311": {
+  "ticker": "PSA",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 2110622000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 2107235000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 2108681000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1447669": {
+  "ticker": "TWLO",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 13614000,
+    "filed": 75587000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 11310000,
+    "filed": 51235000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 6978000,
+    "filed": 58786000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 5848000,
+    "filed": 57817000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1534701": {
+  "ticker": "PSX",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 2670000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 2155000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 1859000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 2233000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1679788": {
+  "ticker": "COIN",
+  "facts": [
+   {
+    "field": "ocf",
+    "stored": 3850666000,
+    "filed": 1409211000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 0,
+    "filed": 63202000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1739940": {
+  "ticker": "CI",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 1164000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 1573000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 1406000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 1212000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1783879": {
+  "ticker": "HOOD",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 33000000,
+    "filed": 76000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 2000000,
+    "filed": 21000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 13000000,
+    "filed": 50000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 15000000,
+    "filed": 54000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1841666": {
+  "ticker": "APA",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": null,
+    "filed": 9404000000
+   },
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 2339000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 8192000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 2313000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 329000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 9737000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 2851000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 246000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 9220000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 2740000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 280000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1932393": {
+  "ticker": "GEHC",
+  "facts": [
+   {
+    "field": "ocf",
+    "stored": null,
+    "filed": 2415000000
+   }
+  ]
+ },
+ "2012383": {
+  "ticker": "BLK",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 3347000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "6951": {
+  "ticker": "AMAT",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 7732000000,
+    "filed": 6532000000
+   }
+  ]
+ },
+ "8818": {
+  "ticker": "AVY",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 182200000,
+    "filed": 211200000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-30",
+    "stored": 265300000,
+    "filed": 285100000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-28",
+    "stored": 208800000,
+    "filed": 239800000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 169000000,
+    "filed": 200400000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "18230": {
+  "ticker": "CAT",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 2910000000,
+    "filed": 4568000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 1597000000,
+    "filed": 3092000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 1988000000,
+    "filed": 3215000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 2821000000,
+    "filed": 4286000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "21076": {
+  "ticker": "CLX",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 6760000000,
+    "filed": 7196000000
+   },
+   {
+    "field": "net_income",
+    "stored": 756000000,
+    "filed": 677000000
+   },
+   {
+    "field": "ocf",
+    "stored": 576000000,
+    "filed": 662000000
+   },
+   {
+    "field": "capex",
+    "stored": 196000000,
+    "filed": 209000000
+   },
+   {
+    "field": "revenue",
+    "period": "2026-06-30",
+    "stored": null,
+    "filed": 6720000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "net_income",
+    "period": "2026-06-30",
+    "stored": null,
+    "filed": 587000000,
+    "methods": [
+     "cycle-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-06-30",
+    "stored": null,
+    "filed": 207000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2026-06-30",
+    "stored": null,
+    "filed": 602000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2026-06-30",
+    "stored": null,
+    "filed": 256000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "34903": {
+  "ticker": "FRT",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 359194000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 371586000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 388058000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "36270": {
+  "ticker": "MTB",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 1718000000,
+    "filed": 9984000000
+   },
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 220000000
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": 1541000000,
+    "filed": 9279000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 216000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": 1657000000,
+    "filed": 9690000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 143000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "40533": {
+  "ticker": "GD",
+  "facts": [
+   {
+    "field": "ocf",
+    "stored": null,
+    "filed": 7306000000
+   }
+  ]
+ },
+ "48898": {
+  "ticker": "HUBB",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 245500000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 267300000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 286600000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "51253": {
+  "ticker": "IFF",
+  "facts": [
+   {
+    "field": "net_income",
+    "stored": 197000000,
+    "filed": 184000000
+   }
+  ]
+ },
+ "76334": {
+  "ticker": "PH",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 20278000000,
+    "filed": 17478000000
+   }
+  ]
+ },
+ "80424": {
+  "ticker": "PG",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2024-06-30",
+    "stored": 9312000000,
+    "filed": 9028000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-06-30",
+    "stored": 9872000000,
+    "filed": 9581000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2026-06-30",
+    "stored": 10232000000,
+    "filed": 9940000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "91576": {
+  "ticker": "KEY",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 911000000,
+    "filed": 768000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2023-12-31",
+    "stored": 0,
+    "filed": 38000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 927000000,
+    "filed": 784000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 1054000000,
+    "filed": 911000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 200000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "93751": {
+  "ticker": "STT",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 970000000,
+    "filed": 848000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 1033000000,
+    "filed": 848000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 1120000000,
+    "filed": 894000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "315189": {
+  "ticker": "DE",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 1144000000,
+    "filed": 3828000000
+   },
+   {
+    "field": "capex",
+    "period": "2024-10-27",
+    "stored": 1640000000,
+    "filed": 4802000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-11-02",
+    "stored": 1360000000,
+    "filed": 4228000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-11-01",
+    "stored": 1144000000,
+    "filed": 3828000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "720005": {
+  "ticker": "RJF",
+  "facts": [
+   {
+    "field": "buybacks",
+    "period": "2024-09-30",
+    "stored": null,
+    "filed": 984000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-09-30",
+    "stored": null,
+    "filed": 1267000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2026-09-30",
+    "stored": null,
+    "filed": 1371000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "814547": {
+  "ticker": "FICO",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 2140000,
+    "filed": 37690000
+   },
+   {
+    "field": "capex",
+    "period": "2024-09-30",
+    "stored": 8884000,
+    "filed": 25551000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-09-30",
+    "stored": 8922000,
+    "filed": 39407000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-09-30",
+    "stored": 2140000,
+    "filed": 37690000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "821189": {
+  "ticker": "EOG",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 530000000,
+    "filed": 6678000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 800000000,
+    "filed": 6185000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 1019000000,
+    "filed": 6372000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 479000000,
+    "filed": 6594000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "831001": {
+  "ticker": "C",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": 5212000000,
+    "filed": 4014000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": 5199000000,
+    "filed": 4145000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": 5372000000,
+    "filed": 4258000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "860731": {
+  "ticker": "TYL",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 17038000,
+    "filed": 22845000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 20519000,
+    "filed": 53009000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 20535000,
+    "filed": 49936000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 16015000,
+    "filed": 32793000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "882184": {
+  "ticker": "DHI",
+  "facts": [
+   {
+    "field": "buybacks",
+    "period": "2026-09-30",
+    "stored": 3600000000,
+    "filed": 3523800000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "896878": {
+  "ticker": "INTU",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 212000000,
+    "filed": 258000000
+   },
+   {
+    "field": "capex",
+    "period": "2024-07-31",
+    "stored": 191000000,
+    "filed": 250000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-07-31",
+    "stored": 84000000,
+    "filed": 124000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-07-31",
+    "stored": 175000000,
+    "filed": 221000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "906163": {
+  "ticker": "NVR",
+  "facts": [
+   {
+    "field": "cash",
+    "stored": 1169531000,
+    "filed": 1125386000
+   }
+  ]
+ },
+ "927066": {
+  "ticker": "DVA",
+  "facts": [
+   {
+    "field": "buybacks",
+    "period": "2025-12-31",
+    "stored": 1308366000,
+    "filed": 1792999000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1000228": {
+  "ticker": "HSIC",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 128000000,
+    "filed": 187000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-30",
+    "stored": 147000000,
+    "filed": 187000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-28",
+    "stored": 148000000,
+    "filed": 187000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-27",
+    "stored": 139000000,
+    "filed": 191000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1002047": {
+  "ticker": "NTAP",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 7220000000,
+    "filed": 7986000000
+   },
+   {
+    "field": "revenue",
+    "period": "2024-04-26",
+    "stored": 5657000000,
+    "filed": 6268000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-04-25",
+    "stored": 5907000000,
+    "filed": 6572000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2026-04-24",
+    "stored": 6237000000,
+    "filed": 6925000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   }
+  ]
+ },
+ "1048286": {
+  "ticker": "MAR",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 583000000
+   }
+  ]
+ },
+ "1057352": {
+  "ticker": "CSGP",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 194800000,
+    "filed": 260000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 118000000,
+    "filed": 143000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 579000000,
+    "filed": 638000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 307000000,
+    "filed": 389000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1086222": {
+  "ticker": "AKAM",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 893210000,
+    "filed": 1227450000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 457909000,
+    "filed": 730040000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 390433000,
+    "filed": 685267000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 507786000,
+    "filed": 819500000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1111711": {
+  "ticker": "NI",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": 6797500000,
+    "filed": 6957800000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": 5347800000,
+    "filed": 5505400000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": 5282900000,
+    "filed": 5455100000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   }
+  ]
+ },
+ "1126328": {
+  "ticker": "PFG",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 182900000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 102000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 68800000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 98000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1164727": {
+  "ticker": "NEM",
+  "facts": [
+   {
+    "field": "debt",
+    "stored": 5087000000,
+    "filed": 5584000000
+   }
+  ]
+ },
+ "1262039": {
+  "ticker": "FTNT",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 138600000,
+    "filed": 255600000
+   }
+  ]
+ },
+ "1286681": {
+  "ticker": "DPZ",
+  "facts": [
+   {
+    "field": "net_income",
+    "stored": 591864000,
+    "filed": 609383000
+   },
+   {
+    "field": "capex",
+    "stored": 120856000,
+    "filed": 124720000
+   }
+  ]
+ },
+ "1324404": {
+  "ticker": "CF",
+  "facts": [
+   {
+    "field": "cash",
+    "stored": 710000000,
+    "filed": 2820000000
+   }
+  ]
+ },
+ "1383312": {
+  "ticker": "BR",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 67300000,
+    "filed": 99900000
+   },
+   {
+    "field": "capex",
+    "period": "2024-06-30",
+    "stored": 57400000,
+    "filed": 113000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-06-30",
+    "stored": 43800000,
+    "filed": 114900000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-06-30",
+    "stored": 67200000,
+    "filed": 112600000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1390777": {
+  "ticker": "BNY",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": null,
+    "filed": 21962000000
+   }
+  ]
+ },
+ "1393818": {
+  "ticker": "BX",
+  "facts": [
+   {
+    "field": "buybacks",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 418024000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 661065000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 312480000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1404912": {
+  "ticker": "KKR",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 149214000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 108393000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 141536000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 160765000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1466258": {
+  "ticker": "TT",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 370000000
+   }
+  ]
+ },
+ "1535527": {
+  "ticker": "CRWD",
+  "facts": [
+   {
+    "field": "net_income",
+    "stored": 117313000,
+    "filed": 96627000
+   },
+   {
+    "field": "capex",
+    "stored": 487258000,
+    "filed": 579537000
+   },
+   {
+    "field": "capex",
+    "period": "2024-01-31",
+    "stored": 176529000,
+    "filed": 225986000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-01-31",
+    "stored": 254852000,
+    "filed": 313821000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2026-01-31",
+    "stored": 302108000,
+    "filed": 370859000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1571949": {
+  "ticker": "ICE",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 484000000,
+    "filed": 930000000
+   },
+   {
+    "field": "debt",
+    "stored": 26263000000,
+    "filed": 23304000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 190000000,
+    "filed": 489000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 406000000,
+    "filed": 752000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 373000000,
+    "filed": 791000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1585689": {
+  "ticker": "HLT",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 83000000,
+    "filed": 175000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 151000000,
+    "filed": 247000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 96000000,
+    "filed": 198000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 101000000,
+    "filed": 185000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1601712": {
+  "ticker": "SYF",
+  "facts": [
+   {
+    "field": "revenue",
+    "stored": null,
+    "filed": 19314000000
+   },
+   {
+    "field": "revenue",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 17288000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 19532000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   },
+   {
+    "field": "revenue",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 18986000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "forward-pe"
+    ]
+   }
+  ]
+ },
+ "1666700": {
+  "ticker": "DD",
+  "facts": [
+   {
+    "field": "buybacks",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 2000000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 500000000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "buybacks",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 500000000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1751788": {
+  "ticker": "DOW",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 2525000000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 2356000000,
+    "filed": 2578000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 2940000000,
+    "filed": 3143000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 2479000000,
+    "filed": 2636000000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1792044": {
+  "ticker": "VTRS",
+  "facts": [
+   {
+    "field": "dividends",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 575600000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 574800000,
+    "methods": [
+     "total-payout"
+    ]
+   },
+   {
+    "field": "dividends",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 561200000,
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ },
+ "1811074": {
+  "ticker": "TPL",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": 122740000,
+    "filed": 194578000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": 20320000,
+    "filed": 35348000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 1476000,
+    "filed": 31172000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": 35951000,
+    "filed": 95482000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1957132": {
+  "ticker": "SN",
+  "facts": [
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": 137687000,
+    "filed": 141265000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1973266": {
+  "ticker": "TKO",
+  "facts": [
+   {
+    "field": "capex",
+    "stored": null,
+    "filed": 127029000
+   },
+   {
+    "field": "capex",
+    "period": "2023-12-31",
+    "stored": null,
+    "filed": 93753000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2024-12-31",
+    "stored": null,
+    "filed": 118818000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   },
+   {
+    "field": "capex",
+    "period": "2025-12-31",
+    "stored": null,
+    "filed": 126953000,
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1521332": {
+  "ticker": "APTV",
+  "facts": [
+   {
+    "field": "revenue",
+    "end": "2026-09-30",
+    "why": "the last 12 months still hold part of the business split off in April 2026",
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "pe",
+     "forward-pe",
+     "ev-ebitda",
+     "ev-sales",
+     "cycle-pe"
+    ]
+   }
+  ]
+ },
+ "64040": {
+  "ticker": "SPGI",
+  "facts": [
+   {
+    "field": "revenue",
+    "end": "2026-09-30",
+    "why": "the last 12 months still hold part of the Mobility business split off in July 2026",
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "pe",
+     "forward-pe",
+     "ev-ebitda",
+     "ev-sales",
+     "cycle-pe"
+    ]
+   }
+  ]
+ },
+ "1065088": {
+  "ticker": "EBAY",
+  "facts": [
+   {
+    "field": "ocf",
+    "end": "2026-09-30",
+    "why": "its 10-Q restated last year's months and its 10-K didn't",
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "1705696": {
+  "ticker": "VICI",
+  "facts": [
+   {
+    "field": "capex",
+    "end": "2026-09-30",
+    "why": "most of the property it buys is recorded as leases and loans",
+    "methods": [
+     "dcf",
+     "reverse-dcf"
+    ]
+   }
+  ]
+ },
+ "38777": {
+  "ticker": "BEN",
+  "facts": [
+   {
+    "field": "cash",
+    "end": "2026-09-30",
+    "why": "the figure includes cash that belongs to the funds it manages",
+    "methods": [
+     "dcf",
+     "reverse-dcf",
+     "ev-ebitda",
+     "ev-sales"
+    ]
+   }
+  ]
+ },
+ "874766": {
+  "ticker": "HIG",
+  "facts": [
+   {
+    "field": "revenue",
+    "end": "2026-09-30",
+    "why": "its 10-Q restated last year's months and its 10-K didn't",
+    "methods": [
+     "cycle-pe"
+    ]
+   }
+  ]
+ },
+ "1805284": {
+  "ticker": "RKT",
+  "facts": [
+   {
+    "field": "revenue",
+    "end": "2026-09-30",
+    "why": "its 10-Q restated last year's months and its 10-K didn't",
+    "methods": [
+     "cycle-pe"
+    ]
+   }
+  ]
+ },
+ "1336920": {
+  "ticker": "LDOS",
+  "facts": [
+   {
+    "field": "buybacks",
+    "end": "2026-10-02",
+    "why": "an accelerated repurchase in 2025 is on a line of its own",
+    "methods": [
+     "total-payout"
+    ]
+   }
+  ]
+ }
+}
