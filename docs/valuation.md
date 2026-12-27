@@ -1290,3 +1290,17 @@ and checked line by line against the balance sheet where sources disagreed.
 present) and fails when a stored figure is more than 0.5% off. Documented exceptions:
 `knownGaps` (Realty Income's revolver, tagged only with a dimension) and
 `acceptedRestatements` (Honeywell's cash, restated after the spin-off).
+
+### Figures checked against the filings (`factChecks.js`, `factChecks.json`)
+
+Code `fact_not_confirmed`. An entry with `stored` hides the methods that use a figure while the
+database still holds the wrong one; they come back by themselves after a data update. An entry with
+`end` hides them for as long as the stored 12 months end on that date, because the figure can't be
+confirmed (a recent split-off or merger, a restatement, a total the filing doesn't give). Remove an
+`end` entry after the company's next 10-K. `dividends_missing` hides total payout for any company
+that paid a dividend per share but whose total isn't in the data.
+
+Justified P/B takes off preferred stock per share. The cycle-average margin counts a year with
+negative EBITDA but positive operating cash flow at its operating cash flow: such a year holds a
+write-down, not a cash loss (`yearEbitdaMargin`). GE counts from 2022 and RTX from 2018, after their
+split-offs (`COMPARABLE_SINCE`).

@@ -41,10 +41,8 @@ Work decided against for now, kept so it isn't lost.
 - **Refresh the one-time list every quarter.** `oneTimeItems.json` and `checkedInputs.json` are tied to one set of 12 months. When a listed company files again, its DCF is hidden until its entry is updated.
 - **Return on capital in the terminal value** (method choice, not decided). It is worked out on capital that includes goodwill and after amortization of bought businesses, so companies that grew by buying others (MLM, RVTY, WAT, BDX) seem to earn 3% to 5% on new investment and most of their late cash flow is reinvested. Below 2.5% the code uses the discount rate instead, so a small change can jump the result.
 - **Pipeline fixes behind the checked inputs**: net interest tags (`InterestIncomeExpenseNonoperatingNet`, `InterestExpenseOperating`) aren't read; `OtherDepreciationAndAmortization` is the whole figure at Okta but depreciation only at AMD and Marvell; an optional amortization tag missing in one period adds nothing (COHR, MRK: `AdjustmentForAmortization`); a note's D&A comes before the cash flow line's (DDOG, P); a figure tagged 1,000 times too large gets through (COHR 2023); a four-month transition period is dropped (FDXF); the 10-K's recast prior year isn't used for the 12 months (`ttmValue`: DD, GPN).
-- **Preferred stock** is subtracted only for the S&P 500 companies in `checkedInputs.json` and for partnerships. Smaller companies' isn't.
 - **Profit before tax** is worked out as net income plus tax, which is off after a sale of a business or with outside owners. Corrected for the companies in `checkedInputs.json`.
 - **Property trusts**: buying buildings counts as capital spending, and selling them isn't taken off (ESS: 49% of sales).
-- **Capitalized software** isn't in capital spending (DDOG $117M, OKTA $19M).
 - **53-week years** aren't adjusted in growth, except TSN.
 - **UHS** counts on Medicaid payments (about $1.5B in 2026) that a law already passed will cut by about $500M by 2032. The DCF doesn't model it.
 - **FSLR**: the three-year capital spending average holds factory building; its low tax depends on credits that may end.
@@ -52,3 +50,10 @@ Work decided against for now, kept so it isn't lost.
 - **The same spin-off problem outside the S&P 500** hasn't been checked company by company.
 - **Acquired research at drug makers** (GILD, MRK): all of it is taken out as one-time, but they spend about $1B or more on smaller deals every year, so the DCF is on the high side.
 - **IFF**: its older years still hold the food ingredients business being sold.
+- **Finance leases given only at the year end** (2026-12-27): the latest 10-Q doesn't state them, so debt leaves them out: COST $1,413M, and MCD, GD, AZO, APP, HAL, VRTX, MLM, GEV, OXY, XEL, LHX.
+- **Banks' and insurers' debt** (2026-12-27) is incomplete for WRB, KEY, ACGL, AIZ, AFL, BAC, STT, NTRS, CINF, CB, EG, BNY, AMP and RKT. No method uses it.
+- **12-month buybacks left empty** (2026-12-27) for PANW, PLTR, SPG, LYV, AMCR, GLW, OKE, PNR, BG and ROIV. No method uses them; total payout uses fiscal years.
+- **Spending on equipment leased to customers** (CAT, DE, PCAR, URI) is before what later sales of that equipment bring in, so those DCFs are on the low side.
+- **Older fiscal years' debt** can still count a line twice (AMD 2025, ORLY, AZO, HPE, ADI, AMAT, PH), and 13 companies outside the S&P 500 may have it now (STWD, CPRI, MATX).
+- **Lennar's cash** still includes $73M of restricted cash. The methods that use it are hidden.
+- **Small banks whose sales are only their fees** (2026-12-27): MNSB, ASRV, FVCB. No bank method uses sales.

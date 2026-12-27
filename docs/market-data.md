@@ -690,3 +690,25 @@ Each value keeps its source filing and tag, like every other figure.
   `company_metrics`. Net buybacks = repurchases − stock issued.
 - Dividend yield = dividends paid (last 12 months) ÷ market cap. Payout ratio = dividends
   paid ÷ net income. Dividend growth is per share, split-adjusted (see docs/valuation.md).
+
+## Check against the 10-K and 10-Q (December 2026)
+
+Every S&P 500 company's sales, net income, operating cash flow, capital spending, debt, cash,
+shares, dividends and buybacks were compared with the lines printed in its latest 10-K and 10-Q
+(SEC financial statement data sets). The rules that came out of it apply to every company; amounts
+are in `lib/market/filingFigures.test.js`.
+
+- **Last 12 months** (`xbrl.js`): the year-to-date can be any length (PepsiCo counts 36 weeks); a new
+  company's or changed year is put together from reported periods (`stitchedTtm`); a company can use
+  one tag in the 10-K and another in the 10-Q when both agree where they overlap (`switchTags`);
+  last year's part is the restated one only when the 10-K restated its own prior year (`yearMovedToo`);
+  a line with nothing in the last full year counts as zero for it (`zeroYear`).
+- **Capital spending** (`spendingLines.js`): software, equipment leased to customers, wells and a
+  utility's construction count when they are lines of their own.
+- **Sales** (`revenueTotals.js`): net of interest, a bank's interest and other income together,
+  a utility's regulated total, and a landlord's rent beside its fees.
+- **Dividends and buybacks** (`shareholderCash.js`): common shareholders only, minus signs dropped,
+  rounded text figures and partial figures left out, wrongly tagged lines by company.
+- **Note figures** (`noteOnly.js`) and **own tags** (`pipeline/extension-tags.json`): by company.
+- **Debt and cash** (`statedDebt.js`): the balance sheet page replaces tags that count a line twice,
+  and the cash flow statement's total that includes restricted cash.
