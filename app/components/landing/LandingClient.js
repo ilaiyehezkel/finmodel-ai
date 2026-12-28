@@ -197,8 +197,8 @@ export default function LandingClient({ view = "soon" }) {
                     </p>
                     <div className="home-cta-row">
                       <button className="btn btn--primary" onClick={() => setStage("modeling")}>Build a model</button>
+                      <a className="btn btn--outline" href="/demo">See a demo</a>
                       <a className="btn" href="/valuation">{copy.button}</a>
-                      <a className="btn" href="/demo">See a demo</a>
                     </div>
                   </motion.div>
                 </div>

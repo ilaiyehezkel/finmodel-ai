@@ -1858,6 +1858,9 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 .btn:not(.btn--primary) { background: none; border: 0; padding: 6px 0; color: var(--text); }
 .btn:not(.btn--primary)::after { content: "→"; display: inline-block; transition: transform .2s ease-out; }
 .btn:not(.btn--primary):hover::after, .arrow-link:hover .arr { transform: translateX(3px); }
+.btn.btn--outline { border: 1px solid var(--text); border-radius: 6px; padding: 11px 18px; }
+.btn.btn--outline::after { content: none; }
+.btn.btn--outline:hover { background: var(--panel); }
 .arrow-link { color: var(--text); font-size: 14.5px; font-weight: 500; text-decoration: none; text-transform: none; letter-spacing: 0; }
 .arrow-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .arrow-link--quiet { color: var(--text-2); }
