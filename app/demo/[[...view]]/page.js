@@ -3,8 +3,8 @@ import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../SiteFooter";
 import { DEMO_PATHS, demoView } from "../../../lib/valuation/demoCompanies";
 import DemoPage from "../DemoPage";
-import AAPL from "../snapshot/AAPL.json";
 import COST from "../snapshot/COST.json";
+import MA from "../snapshot/MA.json";
 import MSFT from "../snapshot/MSFT.json";
 
 // The public demo: three companies, three sections, no sign-in. Everything
@@ -15,13 +15,13 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 export const generateStaticParams = () => DEMO_PATHS.map((view) => ({ view }));
 
-const SNAPSHOTS = { AAPL, COST, MSFT };
+const SNAPSHOTS = { MA, COST, MSFT };
 
 export function generateMetadata({ params }) {
   const v = demoView(params.view);
   return {
     title: v ? `${v.company.name} ${v.section.label} demo · FinModel AI` : "Demo · FinModel AI",
-    description: "See FinModel with three real companies: Apple, Costco and Microsoft. No sign-in needed.",
+    description: "See FinModel with three real companies: Mastercard, Costco and Microsoft. No sign-in needed.",
   };
 }
 

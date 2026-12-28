@@ -178,6 +178,7 @@ export default function StatusClient() {
       ) : <p className="muted">No reports yet.</p>) : <p className="muted">Not set up yet (apply migration 20261228000000_valuation_beta.sql).</p>}
 
       <h2>Narwhal API (public share prices)</h2>
+      {(data.priceWarnings || []).map((w) => <p key={w} role="alert"><strong>Warning:</strong> {w}</p>)}
       {narwhal ? (
         <>
           <p>

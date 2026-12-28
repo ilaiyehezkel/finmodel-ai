@@ -1,4 +1,4 @@
-// Writes app/demo/snapshot/AAPL.json, COST.json and MSFT.json: everything
+// Writes app/demo/snapshot/MA.json, COST.json and MSFT.json: everything
 // the public demo (/demo) shows. The page reads only these files, so it
 // makes no request and can't load another company.
 //

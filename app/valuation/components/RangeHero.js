@@ -24,7 +24,7 @@ export function RangeBar({ low, base, high, current, fullLow, fullHigh, compact 
   const move = reduce ? { duration: 0 } : { duration: 0.4, ease: EASE };
   const left = pos(low), right = pos(high);
   return (
-    <div className={`rbar ${compact ? "rbar--compact" : ""}`} role="img"
+    <div className={`rbar ${compact ? "rbar--compact" : full ? "rbar--full" : ""}`} role="img"
       aria-label={`Estimated range ${fmtPrice(low)} to ${fmtPrice(high)}, base ${fmtPrice(base)}${full ? `; full range of scenarios ${fmtPrice(fullLow)} to ${fmtPrice(fullHigh)}` : ""}; closing price ${fmtPrice(current)}`}>
       <div className="rbar-track" />
       {full && (
@@ -34,9 +34,9 @@ export function RangeBar({ low, base, high, current, fullLow, fullHigh, compact 
           animate={{ left: `${pos(fullLow)}%`, width: `${pos(fullHigh) - pos(fullLow)}%`, opacity: 1 }}
           transition={{ ...move, opacity: { duration: 0.3 } }}
         >
-          {!compact && <span className="rbar-full-label">Full range of scenarios <span className="num">{fmtPrice(fullLow)}–{fmtPrice(fullHigh)}</span></span>}
         </motion.div>
       )}
+      {full && !compact && <span className="rbar-full-label">Full range of scenarios <span className="num">{fmtPrice(fullLow)}–{fmtPrice(fullHigh)}</span></span>}
       <motion.div
         className="rbar-range"
         initial={{ left: `${left}%`, width: `${Math.max(right - left, 0.6)}%`, scaleX: 0, opacity: 0 }}
@@ -114,12 +114,13 @@ export function GrowthHero({ result }) {
         <div className="rbar rbar--growth" role="img" aria-label={`Implied growth ${pct(e.impliedGrowth)}; ${marks.map((m) => `${m.label} ${pct(m.value)}`).join("; ")}`}>
           <div className="rbar-track" />
           {marks.map((m, i) => (
-            <motion.div key={m.label} className={`rbar-mark rbar-mark--${i % 2 ? "low" : "high"}`} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1, left: at(m.value) }} transition={{ duration: 0.3, delay: 0.1 * i }}>
+            <motion.div key={m.label} className={`rbar-mark rbar-mark--${i % 2 ? "low" : "high"}`} style={{ "--at": pos(m.value + 1) }} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1, left: at(m.value) }} transition={{ duration: 0.3, delay: 0.1 * i }}>
               <span className="rbar-mark-label">{m.label} <span className="num">{pct(m.value)}</span></span>
             </motion.div>
           ))}
           <motion.div
             className="rbar-price"
+            style={{ "--at": pos(e.impliedGrowth + 1) }}
             initial={reduce ? { left: at(e.impliedGrowth), opacity: 0 } : { left: "0%", opacity: 0 }}
             animate={{ left: at(e.impliedGrowth), opacity: 1 }}
             transition={reduce ? { duration: 0.3 } : { duration: 0.4, delay: 0.25, ease: EASE }}

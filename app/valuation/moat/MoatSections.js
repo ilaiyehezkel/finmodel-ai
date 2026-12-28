@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { MOAT_TYPES, NO_EVIDENCE, FINANCIAL_NOTE, SECTIONS, moatType } from "../../../lib/valuation/moatContent";
 import { trendText, fmt, capPct, GOODWILL_EXPLAINED, NOT_MEANINGFUL, exMeaningless } from "../../../lib/valuation/moat";
-import { pageSummary } from "../../../lib/valuation/moatSummary";
+import { lastSaidNote, pageSummary } from "../../../lib/valuation/moatSummary";
 import { byType, changeText, SHOWN_PER_SIDE } from "../../../lib/valuation/moatEvidence";
 import { TYPE_CHOICES } from "../../../lib/valuation/moatViews";
 import { SkeletonLines } from "../components/Skeleton";
@@ -83,7 +83,7 @@ export function Advantages({ evidence, loaded, reading, progress, readError, rea
               <li key={a.type}>
                 <strong>{moatType(a.type).name}</strong>
                 <ul className="moat-src-sub">
-                  {a.sentences.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} /></li>)}
+                  {a.sentences.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} />{x.lastSaid && <span className="muted moat-last-said"> {lastSaidNote(x.lastSaid)}</span>}</li>)}
                 </ul>
               </li>
             ))}
@@ -94,7 +94,7 @@ export function Advantages({ evidence, loaded, reading, progress, readError, rea
         <h2 className="section-label">What could weaken it</h2>
         {p.threats.length ? (
           <ul className="moat-src-list">
-            {p.threats.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} /></li>)}
+            {p.threats.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} />{x.lastSaid && <span className="muted moat-last-said"> {lastSaidNote(x.lastSaid)}</span>}</li>)}
           </ul>
         ) : <p className="muted">The annual reports don&apos;t name a specific threat.</p>}
       </div>
