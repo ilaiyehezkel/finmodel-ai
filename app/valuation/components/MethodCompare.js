@@ -9,8 +9,8 @@ import { methodComparison } from "../../../lib/valuation/compare";
 // "How this compares with the other methods": each method's base on the
 // company's default assumptions, the one on the page in bold. One plain
 // sentence when they're far apart; never which one is right.
-export default function MethodCompare({ company, result }) {
-  const cmp = useMemo(() => (company ? methodComparison(company, result) : null), [company, result]);
+export default function MethodCompare({ company, result, comparison = null }) {
+  const cmp = useMemo(() => comparison || (company ? methodComparison(company, result) : null), [company, result, comparison]);
   if (!cmp || cmp.rows.length < 2) return null;
   return (
     <section className="mcompare" aria-label="How this compares with the other methods">

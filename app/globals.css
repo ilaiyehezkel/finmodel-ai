@@ -2467,3 +2467,47 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 @media (max-width: 480px) { .report-row { grid-template-columns: minmax(0, 1fr); } }
 .sub-nav .soon-tag { flex-shrink: 0; }
 .cmd-results li.is-soon { cursor: default; color: var(--text-2); }
+
+/* ── Public demo (/demo) ─────────────────────────────────────── */
+.surface--product .demo-intro { max-width: 78ch; }
+.demo-note { max-width: 78ch; }
+.demo-switch { display: flex; flex-direction: column; gap: 16px; }
+.demo-companies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 620px; }
+.demo-company { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 12px 16px; border: 1px solid var(--border-2); border-radius: var(--radius); color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none; }
+.demo-company .mono { font-size: 12px; font-weight: 400; color: var(--text-2); }
+.demo-company:hover { background: var(--panel); }
+.demo-company.is-on { background: var(--panel); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.demo-sections { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+.demo-section { padding: 12px 16px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--text-2); font-size: 15px; text-decoration: none; }
+.demo-section:hover { color: var(--text); }
+.demo-section.is-on { color: var(--text); font-weight: 500; border-bottom-color: var(--accent); }
+.demo-facts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; }
+.demo-id { display: flex; flex-direction: column; gap: 6px; }
+.demo-id .co-ticker { font-weight: 400; letter-spacing: 0; }
+.demo-label, .demo-figs dt { font-size: 13px; color: var(--text-2); }
+.demo-price { text-align: right; }
+.demo-price-num { font-size: clamp(28px, 3.2vw, 38px); font-weight: 500; line-height: 1.2; }
+.demo-figs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 28px; margin: 0; padding: 18px 22px; background: var(--panel); border-radius: var(--radius); }
+.demo-figs dd { margin: 2px 0 0; font-size: 18px; }
+.demo-figs .demo-fig-note { font-size: 12.5px; line-height: 1.4; color: var(--text-2); }
+.demo-dates { grid-column: 1 / -1; max-width: 90ch; }
+.demo-dates strong { color: var(--text); font-weight: 500; }
+.demo .rpt-panel > .val-sources, .demo .rpt-panel > .val-sources ~ p, .demo .rpt-panel > .moat-lines { margin-top: 16px; }
+/* The price label slides along with its marker, so it never leaves the panel. */
+.demo .rbar-price-label { transform: translateX(calc(var(--at, 50) * -1%)); }
+@media (max-width: 760px) {
+  .demo-companies { gap: 8px; }
+  .demo-company { flex-direction: column; padding: 10px 12px; font-size: 14.5px; }
+  .demo .ledger-row dt { flex: 1 1 50%; min-width: 0; }
+  .demo .ledger-row dd { flex: 0 1 auto; max-width: 50%; white-space: normal; }
+  .demo-section { padding: 12px 12px; }
+  .demo .rpt-tablist { flex-wrap: wrap; }
+  .demo .rpt-tab { padding: 10px 8px; }
+  .demo .sens-grid { min-width: 0; }
+  .demo .sens-grid thead th:first-child { width: 76px; white-space: normal; font-size: 11px; line-height: 1.35; }
+  .demo .sens-grid th, .demo .sens-grid td { padding: 8px 3px; font-size: 11.5px; }
+  .demo .moat-table th, .demo .moat-table td { padding: 7px 5px; font-size: 12px; }
+  .demo-facts { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .demo-price { text-align: left; }
+  .demo-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px 18px; }
+}
