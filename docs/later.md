@@ -64,3 +64,4 @@ Work decided against for now, kept so it isn't lost.
 - **Total Payout Model:** it starts from a 3-year average that's out of date (Mastercard uses $12.8B). Compare that with the last 12 months, limited to free cash flow.
 - **Drug companies:** treat acquired research as a normal cost, using the 5-year average.
 - **UHS:** add a line about the Medicaid cuts expected by 2032.
+- **Moat, Apple:** its Moat page finds no clear advantage. Look into why the method misses it, and whether other well-known companies have the same problem.

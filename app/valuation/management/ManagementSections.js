@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { METRICS, STATUS, STATUS_ORDER, targetText, deadlineText, gapText, statusNote, formatValue, chainText, compactTarget, cantVerifyNote, originalJudgement,
-  trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE, GROUPS, promiseGroup, groupCounts, groupLine, dataReason } from "../../../lib/valuation/promises";
+  trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE, GROUPS, promiseGroup, groupCounts, groupLine, dataReason, noScoreReason } from "../../../lib/valuation/promises";
 import { MAX_PROMISE_NOTE } from "../../../lib/valuation/managementViews";
 import { overdueUnconfirmed } from "../../../lib/valuation/dataset";
 import StatusBadge from "../components/StatusBadge";
@@ -132,7 +132,7 @@ export function ScoreCard({ result, loading = false, stale = false, running, pro
   const score = trackScore(result.promises, { asOf: result.asOf });
   const acc = accuracyLine(result.promises, result.record);
   const reason = result.dataReason ?? dataReason(result.name, result.promises);
-  const facts = [headline(result.promises), acc, !score.enough ? reason : revisionLine(result.record)].filter(Boolean).slice(0, 3);
+  const facts = (score.enough ? [headline(result.promises), acc, revisionLine(result.record)] : [noScoreReason(result.name || result.ticker, result.promises), reason, headline(result.promises)]).filter(Boolean).slice(0, 3);
   const scoreBlock = score.enough ? (
     <>
       <span className="rpt-score-num">{score.score}</span>
@@ -142,7 +142,7 @@ export function ScoreCard({ result, loading = false, stale = false, running, pro
   ) : (
     <>
       <span className="rpt-score-num">—</span>
-      <span className="muted">Not enough promises with a result yet</span>
+      <span className="muted">No score</span>
     </>
   );
   return (
