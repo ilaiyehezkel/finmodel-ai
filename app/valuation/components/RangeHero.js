@@ -56,6 +56,7 @@ export function RangeBar({ low, base, high, current, fullLow, fullHigh, compact 
       {ok(current) && (
         <motion.div
           className="rbar-price"
+          style={{ "--at": pos(current) }}
           initial={reduce ? { left: `${pos(current)}%`, opacity: 0 } : { left: "0%", opacity: 0 }}
           animate={{ left: `${pos(current)}%`, opacity: 1 }}
           transition={reduce ? { duration: 0.3, delay: 0.4 } : { duration: 0.45, delay: 0.55, ease: EASE }}

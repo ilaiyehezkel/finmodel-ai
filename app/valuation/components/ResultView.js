@@ -56,9 +56,16 @@ export function Ledger({ inputs }) {
 // The result of one method. The top (fit, range hero) is unchanged; below
 // it, plain-language meaning, the key stats strip and the growth the price
 // implies, then tabs: Summary (default), Assumptions, Sensitivity, Sources.
-export default function ResultView({ result, company, actions, editor, sourcesUsed }) {
-  const implied = useMemo(() => (company ? impliedGrowth10(company) : null), [company]);
-  const stats = useMemo(() => (company ? keyStats(company) : null), [company]);
+//
+// `view`: { implied: { line, tip }, stats, compare, gap } worked out beforehand,
+// for the public demo, which shows a saved snapshot and has no `company`.
+export default function ResultView({ result, company, actions, editor, sourcesUsed, view = null }) {
+  const implied = useMemo(() => {
+    if (view) return view.implied;
+    const g = company ? impliedGrowth10(company) : null;
+    return g && { line: impliedGrowthLine(g), tip: impliedGrowthTip(g) };
+  }, [company, view]);
+  const stats = useMemo(() => (view ? view.stats : company ? keyStats(company) : null), [company, view]);
   if (!result) return editor || null;
   const kicker = <div className="result-kicker">{result.methodName} · {result.companyName} <span className="mono">({result.ticker})</span></div>;
   if (result.unavailable) {
@@ -68,7 +75,7 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
         <FitLine fit={result.fit} />
         <h2 className="result-headline">This method can&apos;t be calculated for {result.companyName} right now.</h2>
         <p className="result-summary">{result.reason}</p>
-        <MethodCompare company={company} result={result} />
+        <MethodCompare company={company} result={result} comparison={view?.compare} />
         {actions}
         {editor}
         <Disclaimer />
@@ -81,7 +88,7 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
   const used = new Set(); // each finance term gets its tooltip once per page
   // A DCF base under half the price or over double it: the growth the
   // price implies, with this DCF's own assumptions, right under the range.
-  const gap = priceGapSentence(result.extra?.priceGap);
+  const gap = view ? view.gap : priceGapSentence(result.extra?.priceGap);
   // Over 75% of a DCF from after the forecast years: one plain line, with
   // the base at a discount rate 1 point lower and higher.
   const far = farFutureSentence(result.extra);
@@ -109,13 +116,13 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
         ))}
         {implied && result.method !== "reverse-dcf" && !gap && (
           <p className="rpt-implied rpt-implied--tip">
-            <span><Glossed text={impliedGrowthLine(implied)} used={used} /></span>
-            <InfoTip text={impliedGrowthTip(implied)} label="What the implied growth means" />
+            <span><Glossed text={implied.line} used={used} /></span>
+            <InfoTip text={implied.tip} label="What the implied growth means" />
           </p>
         )}
       </section>
 
-      <MethodCompare company={company} result={result} />
+      <MethodCompare company={company} result={result} comparison={view?.compare} />
 
       {stats && <MetricStrip title="Key stats" tiles={stats} legendNote="Only the debt tile is about the business itself, so it's the only one coloured. Numbers based on the share price are never coloured." />}
 

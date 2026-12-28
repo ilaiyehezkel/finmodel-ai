@@ -1104,6 +1104,12 @@ acquisitions.
 - `/about`: what FinModel is and how the data works. The optional "Who built this" section lives in
   `app/about/builtBy.js` and stays hidden while its `body` is empty.
 
+## Public demo (`/demo`)
+
+Apple, Costco and Microsoft: the DCF, Moat and Management pages, open to everyone. The page (`app/demo/`) shows only the files in `app/demo/snapshot/`, built ahead of time, so it makes no request and any other address is a 404. It reuses the signed-in pages' own components (`MoatSections.js`, `ManagementSections.js`, `CapitalBody.js`, `ResultView.js`), without notes, editing or saving.
+
+`npm run demo:snapshot` writes the files and prints each company's figures (`-- --print` only prints, `-- --placeholder` puts back "being prepared"). It only reads the database, uses closes already saved from Narwhal, and makes no AI call. Run it after a data update, then commit the files. The second data source isn't used, so dividends that went ex-dividend after the balance sheet date aren't taken off the cash, and the DCF can differ a little from the signed-in page. `lib/valuation/demo.test.js` checks all of this.
+
 ## Terms and Privacy agreement
 
 Anyone can browse every page. Users must agree to the current Terms of Service and Privacy Policy
