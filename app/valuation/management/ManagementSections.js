@@ -141,7 +141,6 @@ export function ScoreCard({ result, loading = false, stale = false, running, pro
     </>
   ) : (
     <>
-      <span className="rpt-score-num">—</span>
       <span className="muted">No score</span>
     </>
   );

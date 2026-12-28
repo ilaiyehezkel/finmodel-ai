@@ -23,6 +23,16 @@ function Why({ children }) {
   return <p className="mt-why"><span className="mt-why-label">Why it matters</span> {children}</p>;
 }
 
+// Years in a row with the same sentence are shown once.
+export function sameLines(years) {
+  const out = [];
+  for (const y of years) {
+    const label = y.label.replace("fiscal year ended ", ""), last = out.at(-1);
+    if (last?.line === y.priceLine) last.years.push(label); else out.push({ line: y.priceLine, years: [label] });
+  }
+  return out;
+}
+
 export default function CapitalBody({ r, saved = true }) {
   const [all, setAll] = useState(false);
   const ins = r.insiders;
@@ -58,7 +68,7 @@ export default function CapitalBody({ r, saved = true }) {
         <h3 className="mt-cap-title">Buyback prices</h3>
         {priced.length ? (
           <ul className="mt-cap-list">
-            {priced.map((y) => <li key={y.end}><span className="mt-cap-year">{y.label.replace("fiscal year ended ", "")}</span> {y.priceLine}</li>)}
+            {sameLines(priced).map((g) => <li key={g.years[0]}><span className="mt-cap-year">{g.years.length > 1 ? `${g.years.at(-1)} to ${g.years[0]}` : g.years[0]}</span> {g.years.length > 1 ? g.line.replace("for this year gives", "for each of these years gives") : g.line}</li>)}
           </ul>
         ) : <p>No buybacks in this period.</p>}
         <p className="muted">Average price is the dollars paid divided by the shares bought back, both from the same note in the yearly report.{saved ? " It is compared with a FinModel estimate you saved during that year. Save estimates from the method pages to build this up over time." : ""}</p>

@@ -43,7 +43,7 @@ export default async function AccountPage() {
           <h2 className="account-section-title">Delete my account</h2>
           <p className="account-text">
             This permanently deletes your profile, all conversations and messages, saved valuations, usage history, problem reports,
-            and any files you have stored. This cannot be undone.
+            any files you have stored, saved AI answers made from your messages, your email updates signup and your early access entry. This cannot be undone.
           </p>
           <DeleteAccount />
         </section>
