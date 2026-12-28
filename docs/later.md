@@ -56,3 +56,5 @@ Work decided against for now, kept so it isn't lost.
 - **Older fiscal years' debt** can still count a line twice (AMD 2025, ORLY, AZO, HPE, ADI, AMAT, PH), and 13 companies outside the S&P 500 may have it now (STWD, CPRI, MATX).
 - **Lennar's cash** still includes $73M of restricted cash. The methods that use it are hidden.
 - **Small banks whose sales are only their fees** (2026-12-27): MNSB, ASRV, FVCB. No bank method uses sales.
+- **L3Harris 12-month sales** (2026-12-28) are missing: its quarter ending January 2, 2026 holds the whole year's sales. DCF, reverse DCF, forward P/E, EV/Sales and cycle P/E are hidden.
+- **Closing prices don't refresh on the live site** (2026-12-28): the requests come back without a price, and the page keeps the older close without saying so.
