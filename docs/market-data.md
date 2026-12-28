@@ -712,3 +712,7 @@ are in `lib/market/filingFigures.test.js`.
 - **Note figures** (`noteOnly.js`) and **own tags** (`pipeline/extension-tags.json`): by company.
 - **Debt and cash** (`statedDebt.js`): the balance sheet page replaces tags that count a line twice,
   and the cash flow statement's total that includes restricted cash.
+- **Finance leases** (`yearEndLeases.js`): a company that states them only in its 10-K (Costco,
+  McDonald's, Meta) has the latest year-end figure added to its latest debt, and the debt line says
+  which date it is from (`traits.financeLeases.asOf`). When a debt tag is named "and capital leases"
+  but the 10-K puts the leases in other lines (L3Harris, Occidental, GE Vernova), they are added.

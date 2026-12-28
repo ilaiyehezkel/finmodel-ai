@@ -302,6 +302,12 @@
    "notes": {
     "total_debt": "Short-term borrowings $64,776M + long-term debt $435,206M. Not used by any method for banks.",
     "operating_income": "Not reported by banks and insurers."
+   },
+   "acceptedRestatements": {
+    "dividends_paid": {
+     "value": 15526000000,
+     "why": "Dividends to common shareholders only: the 10-K's $16,625M cash line less $1,099M to preferred shareholders, because the methods value the common shares."
+    }
    }
   },
   {
@@ -341,6 +347,12 @@
     "total_debt": {
      "finmodel": 338216000000,
      "why": "FinModel adds commercial paper ($20,400M) to long-term debt; the balance-sheet short-term borrowings line ($48,088M, tagged OtherShortTermBorrowings) includes it. Bank debt isn't used by any method."
+    }
+   },
+   "acceptedRestatements": {
+    "dividends_paid": {
+     "value": 8118000000,
+     "why": "Dividends to common shareholders only: the 10-K's $9,563M cash line less $1,445M to preferred shareholders, because the methods value the common shares."
     }
    }
   },
@@ -686,6 +698,12 @@
    },
    "notes": {
     "total_debt": "Short-term borrowings $5,514M + long-term debt due within one year $7,120M (tagged only by segment; equals LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths) + long-term debt $30,696M."
+   },
+   "acceptedRestatements": {
+    "capex": {
+     "value": 4286000000,
+     "why": "Includes equipment bought to lease to customers: $2,821M of property, plant and equipment plus $1,465M of equipment on lease, both lines of the 10-K's cash flow statement (lib/market/spendingLines.js)."
+    }
    }
   },
   {
@@ -1019,6 +1037,12 @@
     "classes": [
      2324433060
     ]
+   },
+   "acceptedRestatements": {
+    "dividends_paid": {
+     "value": 9940000000,
+     "why": "Dividends to common shareholders only: the 10-K's $10,232M cash line less $292M to preferred shareholders, because the methods value the common shares."
+    }
    }
   },
   {

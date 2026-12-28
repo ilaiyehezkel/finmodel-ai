@@ -45,6 +45,7 @@ import { lateFilingFacts } from "../lib/market/lateFilings.js";
 import { readStatedSpending, withStatedSpending } from "../lib/market/statedSpending.js";
 import { legalEntityFacts, mergeLegalEntity } from "../lib/market/legalEntity.js";
 import { debtFromFiling, financeLeaseLocation, leasesInsideDebt, removeAddedFinanceLeases } from "../lib/market/filingDebt.js";
+import { mayMissLeases, addUncountedLeases, carryYearEndLeases } from "../lib/market/yearEndLeases.js";
 import { readStatedBalance, applyStatedBalance } from "../lib/market/statedDebt.js";
 import { readSecurities } from "../lib/market/statedSecurities.js";
 import { extensionFacts } from "../lib/market/extensionFacts.js";
@@ -153,7 +154,7 @@ function fitFields(extracted, isFinancial, industry = null, cik = null, sic = nu
   // withFinanceLeases), so the second-source check can compare borrowings
   // with a source that leaves them out.
   const bsDebt = extracted.balanceSheet?.total_debt;
-  traits.financeLeases = bsDebt?.financeLeases > 0 ? { date: extracted.balanceSheet.date, value: bsDebt.financeLeases } : null;
+  traits.financeLeases = bsDebt?.financeLeases > 0 ? { date: extracted.balanceSheet.date, value: bsDebt.financeLeases, ...(bsDebt.financeLeasesAsOf ? { asOf: bsDebt.financeLeasesAsOf } : {}) } : null;
   // What the latest balance sheet page says about debt (statedDebt.js).
   traits.balanceSheet = extracted.statedBalance ?? null;
   // A large spin-off or sale in the last 3 years (lib/market/spinoffs.js),
@@ -279,10 +280,14 @@ async function debtFromLatestFiling(sec, listing, sub, extracted) {
 // FinModel reads don't include them). Before keeping that, the latest 10-K's
 // own statement of where its finance lease liabilities sit is read: when it
 // names a debt line (Duke Energy: long-term debt), they're already counted
-// and are taken back out.
-async function financeLeasesCheck(sec, listing, sub, extracted) {
+// and are taken back out. When its debt line only sounds as if it held them,
+// and the 10-K puts them elsewhere, they're added. Then a figure stated only
+// at the year end is carried to the latest quarter (yearEndLeases.js), but
+// not when the 10-K couldn't be read. Banks and insurers aren't valued on debt.
+async function financeLeasesCheck(sec, listing, sub, extracted, cf, isFinancial) {
   const added = [extracted.balanceSheet, ...extracted.periods.map((p) => p.values)].some((v) => v?.total_debt?.financeLeases > 0);
-  if (!added) return;
+  const missed = !isFinancial && mayMissLeases(extracted, cf);
+  if (!added && !missed) return;
   const r = sub.filings.recent;
   const k = r.form.findIndex((f) => /^10-K/.test(f));
   if (k < 0 || !r.primaryDocument[k]) return;
@@ -292,7 +297,11 @@ async function financeLeasesCheck(sec, listing, sub, extracted) {
     if (leasesInsideDebt(lines)) {
       removeAddedFinanceLeases(extracted);
       log(`${listing.ticker}: finance leases already inside its debt lines (${lines.join(", ")}), not added again`);
+    } else if (missed && addUncountedLeases(extracted, cf, lines)) {
+      log(`${listing.ticker}: finance leases added to debt: the 10-K puts them in ${lines.join(", ")}`);
     }
+    const carried = isFinancial ? null : carryYearEndLeases(extracted, cf);
+    if (carried) log(`${listing.ticker}: finance leases of $${(carried.value / 1e6).toFixed(1)}M from ${carried.asOf} added to the latest debt`);
   } catch (err) {
     recordError("finance lease location", listing.ticker, err);
   }
@@ -522,7 +531,7 @@ async function processCompany(sec, listing, getFacts) {
       extracted.balanceSheet.total_equity = { value: eq, tag: "PartnersCapital", accn: f?.accession, form: f?.form, filed: f?.filed };
     }
   }
-  await financeLeasesCheck(sec, listing, sub, extracted);
+  await financeLeasesCheck(sec, listing, sub, extracted, cf, cls.isFinancial);
   // A large acquisition in the last two years (lib/market/deals.js).
   if (cf && !cls.isFinancial) {
     try {

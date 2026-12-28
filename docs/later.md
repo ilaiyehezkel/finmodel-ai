@@ -50,7 +50,6 @@ Work decided against for now, kept so it isn't lost.
 - **The same spin-off problem outside the S&P 500** hasn't been checked company by company.
 - **Acquired research at drug makers** (GILD, MRK): all of it is taken out as one-time, but they spend about $1B or more on smaller deals every year, so the DCF is on the high side.
 - **IFF**: its older years still hold the food ingredients business being sold.
-- **Finance leases given only at the year end** (2026-12-27): the latest 10-Q doesn't state them, so debt leaves them out: COST $1,413M, and MCD, GD, AZO, APP, HAL, VRTX, MLM, GEV, OXY, XEL, LHX.
 - **Banks' and insurers' debt** (2026-12-27) is incomplete for WRB, KEY, ACGL, AIZ, AFL, BAC, STT, NTRS, CINF, CB, EG, BNY, AMP and RKT. No method uses it.
 - **12-month buybacks left empty** (2026-12-27) for PANW, PLTR, SPG, LYV, AMCR, GLW, OKE, PNR, BG and ROIV. No method uses them; total payout uses fiscal years.
 - **Spending on equipment leased to customers** (CAT, DE, PCAR, URI) is before what later sales of that equipment bring in, so those DCFs are on the low side.
