@@ -110,8 +110,7 @@ export default function PrivacyPage() {
         <li>
           <strong>Unsubscribing or removal.</strong> Use the unsubscribe link in any update email, or email us at{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will delete your address from the list.
-          Deleting your account doesn&apos;t remove you from this list, because the two are kept separately; ask us
-          and we will remove it.
+          Deleting your account also removes the email address you signed in with from this list.
         </li>
       </ul>
 

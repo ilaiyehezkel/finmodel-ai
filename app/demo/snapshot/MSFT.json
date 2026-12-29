@@ -1,4 +1,4175 @@
 {
- "ready": false,
- "ticker": "MSFT"
+ "ready": true,
+ "ticker": "MSFT",
+ "name": "Microsoft",
+ "sector": "Information Technology",
+ "industry": "Software & IT Services",
+ "price": 466.63,
+ "priceSource": "Narwhal API",
+ "dates": {
+  "snapshotDate": "2026-12-29",
+  "priceDate": "2026-12-24",
+  "balanceSheetDate": "2026-09-30",
+  "financialsThrough": "2026-09-30"
+ },
+ "figures": {
+  "debt": 106454000000,
+  "cash": 64509000000,
+  "dividendsOwed": null,
+  "shares": 7426194552,
+  "freeCashFlow": 59957000000,
+  "financeLeases": null
+ },
+ "reports": [
+  {
+   "form": "10-K",
+   "filed": "2026-07-29",
+   "periodEnd": "2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm"
+  },
+  {
+   "form": "10-Q",
+   "filed": "2026-10-28",
+   "periodEnd": "2026-09-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.htm"
+  }
+ ],
+ "dcf": {
+  "result": {
+   "method": "dcf",
+   "methodName": "DCF",
+   "ticker": "MSFT",
+   "companyName": "Microsoft",
+   "price": 466.63,
+   "priceDate": "2026-12-24",
+   "low": 306.1303529141315,
+   "base": 372.73789977789113,
+   "high": 475.036005522648,
+   "fullLow": 259.0930106180695,
+   "fullHigh": 653.9754387434236,
+   "summary": "At $466.63, Microsoft's share price is within the DCF estimate range of $306.13–$475.04.",
+   "position": "within",
+   "inputs": [
+    {
+     "label": "Starting sales (last 12 months)",
+     "value": "$346.44B"
+    },
+    {
+     "label": "Projection length",
+     "value": "10 years"
+    },
+    {
+     "label": "Starting growth (year 1)",
+     "value": "17.9%",
+     "note": "From sales over the 12 months to 2026-09-30 against the 12 months to 2025-09-30 (quarterly filings)."
+    },
+    {
+     "label": "Sales growth, years 1–10",
+     "value": "17.9%, 16.2%, 14.5%, 12.7%, 11.0%, 9.3%, 7.6%, 5.9%, 4.2%, 2.5%",
+     "note": "Year 1 starts at 17.9%, the company's own recent growth: sales over the 12 months to 2026-09-30 against the 12 months to 2025-09-30 (quarterly filings). Growth then moves in equal steps to 11.0%, the Software & IT Services median (292 companies, latest fiscal year), by year 5, then to the 2.5% terminal growth by year 10. The projection runs 10 years because sales grew 14.6% a year over the last five years, faster than 8%."
+    },
+    {
+     "label": "Profit margin before interest, tax and wear (EBITDA margin)",
+     "value": "59.4%",
+     "note": "The company's EBITDA margin over the last twelve months."
+    },
+    {
+     "label": "Tax rate",
+     "value": "19.7%",
+     "note": "The effective tax rate over the last twelve months (income tax ÷ profit before tax), capped at 35%."
+    },
+    {
+     "label": "Wear on equipment, D&A (% of sales)",
+     "value": "12.3%",
+     "note": "Depreciation and amortization as a share of revenue over the last twelve months."
+    },
+    {
+     "label": "Spending on equipment, capex (% of sales, years 1–5; eases toward D&A by year 10)",
+     "value": "32.4%",
+     "note": "The average share of sales spent on capital over the last 3 years (fiscal 2025: 22.9%; fiscal 2026: 34.9%; the 12 months to 2026-09-30: 39.2%), for years 1–5. Years 6–10 ease from it toward D&A as growth slows, but never below what wears out plus what that year's growth needs (growth ÷ return on capital of after-tax operating profit)."
+    },
+    {
+     "label": "Extra cash tied up day to day, working capital (% of each year's extra sales)",
+     "value": "−1.4%",
+     "note": "−1.4% of each year's extra sales: how this company's non-cash working capital changed against its sales over 5 years (2021–2026, 10-K balance sheets). Negative: this business collects cash before it pays for what it sells (customers or members pay first, suppliers are paid later), so growing frees up cash. A company that stops growing stops tying up more."
+    },
+    {
+     "label": "Discount rate: what the company's money costs each year (WACC)",
+     "value": "9.4%",
+     "note": "9.4%, based on the Software (System & Application) industry average cost of capital (Damodaran, January 2026, the industry he places MSFT in), adjusted for MSFT's debt: about 2% of its estimated value, against 5% for the industry."
+    },
+    {
+     "label": "Long-term growth after the forecast years (terminal growth)",
+     "value": "2.5%",
+     "note": "2.5%, close to long-run inflation and economic growth."
+    },
+    {
+     "label": "Return on new investment after the forecast years (terminal reinvestment = growth ÷ this)",
+     "value": "25.0%",
+     "note": "25.0%: the company's return on capital over the last 12 months is 25.2%, capped at 25.0% because returns that high on all future investment rarely last. After the forecast years, growing 2.5% a year means reinvesting growth ÷ return on capital, 10.0% of after-tax operating profit."
+    },
+    {
+     "label": "Net debt (debt minus cash and investments, less cash owed to shareholders)",
+     "value": "$41.95B"
+    },
+    {
+     "label": "Number of shares",
+     "value": "7,426,194,552"
+    },
+    {
+     "label": "Total debt (borrowings and finance leases)",
+     "value": "$106.45B",
+     "note": "Balance sheet, 2026-09-30. Operating leases aren't debt here: their rent is already counted in cash flow."
+    },
+    {
+     "label": "Cash and investments on the balance sheet",
+     "value": "$64.51B",
+     "note": "cash $20.28B + short-term investments $44.23B"
+    }
+   ],
+   "warnings": [],
+   "alternative": null,
+   "sources": [
+    {
+     "label": "Financial statements",
+     "detail": "SEC 10-K and 10-Q filings; last twelve months to 2026-09-30, balance sheet as of 2026-09-30"
+    },
+    {
+     "label": "Share price",
+     "detail": "Closing price on Dec 24, 2026 . Data by Narwhal API (https://narwhalapi.com)"
+    },
+    {
+     "label": "Shares outstanding",
+     "detail": "Latest SEC filing cover page"
+    },
+    {
+     "label": "Forward assumptions",
+     "detail": "FinModel defaults based on the company's own history (no AI)"
+    }
+   ],
+   "fit": {
+    "label": "best",
+    "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
+   },
+   "flags": [],
+   "extra": {
+    "assumptions": {
+     "companyName": "Microsoft",
+     "baseRevenue": 346445000000,
+     "revenueGrowth": [
+      0.1791383605843193,
+      0.16188873773032897,
+      0.14463911487633865,
+      0.12738949202234834,
+      0.110139869168358,
+      0.09311189533468639,
+      0.0760839215010148,
+      0.0590559476673432,
+      0.0420279738336716,
+      0.024999999999999994
+     ],
+     "ebitdaMargin": 0.5937190607455725,
+     "taxRate": 0.19683420990393388,
+     "daPct": 0.12267459481302949,
+     "capexPct": 0.32362319619518964,
+     "nwcPct": -0.013544955450653736,
+     "wacc": 0.09387117008376861,
+     "terminalGrowth": 0.025,
+     "netDebt": 41945000000,
+     "sharesOutstanding": 7426194552,
+     "nwcBasis": "growth",
+     "capexFade": true,
+     "terminalRoic": 0.25
+    },
+    "ownedStock": null,
+    "terminalShare": 0.6651957840565274,
+    "rateSensitivity": null
+   }
+  },
+  "view": {
+   "implied": {
+    "line": "The closing price assumes about 14.3% yearly growth for 10 years.",
+    "tip": "A reverse discounted cash flow: instead of guessing growth to get a value, it starts from the closing price and finds the revenue growth rate, held for 10 years, that makes the company's future cash flows worth exactly that price. It uses the company's own margins and capital spending, a 9.4% discount rate, and 2.5% growth after year 10. Compare it with how fast the company has actually grown. It's what the price implies, not a forecast."
+   },
+   "gap": null,
+   "stats": [
+    {
+     "id": "pe",
+     "label": "P/E",
+     "value": "24.4×",
+     "grade": null,
+     "detail": "The price is 24 times a year's profit per share. Similar companies: 25.6×.",
+     "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
+    },
+    {
+     "id": "ev_ebitda",
+     "label": "EV / EBITDA",
+     "value": "17.1×",
+     "grade": null,
+     "detail": "The whole company, debt included, costs 17 times a year's profit before interest, tax and wear on equipment. Similar companies: 15.6×.",
+     "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
+    },
+    {
+     "id": "div_yield",
+     "label": "Dividend yield",
+     "value": "0.8%",
+     "grade": null,
+     "detail": "Each $100 of shares paid about $0.78 in cash over the last year.",
+     "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
+    },
+    {
+     "id": "fcf_yield",
+     "label": "Free cash flow yield",
+     "value": "1.7%",
+     "grade": null,
+     "detail": "For each $100 the company is worth on the market, it made about $1.73 of spare cash last year.",
+     "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
+    },
+    {
+     "id": "leverage",
+     "label": "Debt",
+     "value": "0.2 years of profit",
+     "grade": "strong",
+     "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
+     "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
+    },
+    {
+     "id": "shares",
+     "label": "Number of shares, 5 years",
+     "value": "−2.0%",
+     "grade": null,
+     "detail": "Fewer shares than in 2021, so each share owns a bigger slice. The company bought back its own shares.",
+     "rule": "Shown for context, not graded."
+    }
+   ],
+   "compare": {
+    "rows": [
+     {
+      "id": "dcf",
+      "name": "DCF",
+      "base": 372.73789977789113,
+      "fit": {
+       "label": "best",
+       "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
+      },
+      "current": true
+     },
+     {
+      "id": "pe",
+      "name": "Trailing P/E",
+      "base": 490.8350213846631,
+      "fit": {
+       "label": "caution",
+       "reason": "It keeps 47% of its revenue as operating profit, compared with an operating margin of 11% for the typical similar company, so a typical peer's P/E likely understates it."
+      },
+      "current": false
+     },
+     {
+      "id": "forward-pe",
+      "name": "Model Forward P/E",
+      "base": 522.9401751348722,
+      "fit": {
+       "label": "caution",
+       "reason": "It keeps 47% of its revenue as operating profit, compared with an operating margin of 11% for the typical similar company, so a typical peer's P/E likely understates it."
+      },
+      "current": false
+     },
+     {
+      "id": "ev-ebitda",
+      "name": "EV/EBITDA",
+      "base": 425.29022538399204,
+      "fit": {
+       "label": "caution",
+       "reason": "It spends about 25% of its revenue on equipment and facilities, a real cost that EBITDA leaves out."
+      },
+      "current": false
+     },
+     {
+      "id": "ev-sales",
+      "name": "EV/Sales",
+      "base": 155.0624047055754,
+      "fit": {
+       "label": "caution",
+       "reason": "It ignores profit margins, which matter for an established, profitable company like this one."
+      },
+      "current": false
+     },
+     {
+      "id": "ddm",
+      "name": "DDM",
+      "base": 74.9550192203201,
+      "fit": {
+       "label": "no",
+       "reason": "It pays out only 19% of its profit as dividends, so dividends leave out most of what the business earns."
+      },
+      "current": false
+     },
+     {
+      "id": "total-payout",
+      "name": "Total Payout Model",
+      "base": 102.88184315301633,
+      "fit": {
+       "label": "caution",
+       "reason": "Something about this result needs checking (see \"Check this result\"), so rely on it less."
+      },
+      "current": false
+     },
+     {
+      "id": "cycle-pe",
+      "name": "Cycle-average P/E",
+      "base": 385.37913007715986,
+      "fit": {
+       "label": "caution",
+       "reason": "Its profits are fairly steady, so this gives a similar answer to the trailing P/E and adds little."
+      },
+      "current": false
+     }
+    ],
+    "price": 466.63,
+    "spread": 6.9767199124819195,
+    "disagree": true,
+    "sentence": "These methods answer different questions: a DCF asks what the cash the business may produce is worth today, peer multiples ask what similar companies cost, and dividend and payout models ask what the cash paid to shareholders is worth. So they can give very different numbers for the same company."
+   }
+  }
+ },
+ "moat": {
+  "numbers": {
+   "notes": [],
+   "hurdle": {
+    "label": "cost of capital",
+    "value": 0.09387117008376861,
+    "reason": "9.4%, based on the Software (System & Application) industry average cost of capital (Damodaran, January 2026, the industry he places MSFT in), adjusted for MSFT's debt: about 2% of its estimated value, against 5% for the industry.",
+    "source": "Damodaran, January 2026"
+   },
+   "ticker": "MSFT",
+   "margins": {
+    "net": {
+     "n": 10,
+     "sd": 0.06846902086210417,
+     "max": 0.4030538905915218,
+     "min": 0.1501540413193186,
+     "mean": 0.32324534468212707,
+     "first": 0.26394052044609667,
+     "slope": 0.018592331786443702,
+     "latest": 0.4030538905915218
+    },
+    "gross": {
+     "n": 10,
+     "sd": 0.01684058520206953,
+     "max": 0.6976444382797138,
+     "min": 0.6452247569146017,
+     "mean": 0.6762326478447361,
+     "first": 0.6452247569146017,
+     "slope": 0.004729376283819462,
+     "latest": 0.6794409337058032
+    },
+    "years": [
+     {
+      "end": "2017-06-30",
+      "net": 0.26394052044609667,
+      "capex": 0.08417640906690414,
+      "gross": 0.6452247569146017,
+      "revenue": 96571000000,
+      "operating": 0.3005560675565128,
+      "fiscalYear": 2017
+     },
+     {
+      "end": "2018-06-30",
+      "net": 0.1501540413193186,
+      "capex": 0.10540050743022834,
+      "gross": 0.652473722363175,
+      "revenue": 110360000000,
+      "operating": 0.3176694454512505,
+      "fiscalYear": 2018
+     },
+     {
+      "end": "2019-06-30",
+      "net": 0.3118171054409065,
+      "capex": 0.11065375110256431,
+      "gross": 0.6590195720063889,
+      "revenue": 125843000000,
+      "operating": 0.3413698020549415,
+      "fiscalYear": 2019
+     },
+     {
+      "end": "2020-06-30",
+      "net": 0.3096248645247002,
+      "capex": 0.10796769569625564,
+      "gross": 0.6778100199279796,
+      "revenue": 143015000000,
+      "operating": 0.37030381428521486,
+      "fiscalYear": 2020
+     },
+     {
+      "end": "2021-06-30",
+      "net": 0.36451739564989766,
+      "capex": 0.12268573604302509,
+      "gross": 0.689258007710247,
+      "revenue": 168088000000,
+      "operating": 0.415948788729713,
+      "fiscalYear": 2021
+     },
+     {
+      "end": "2022-06-30",
+      "net": 0.3668633681343622,
+      "capex": 0.12047208352246935,
+      "gross": 0.684016744842891,
+      "revenue": 198270000000,
+      "operating": 0.4205527815604983,
+      "fiscalYear": 2022
+     },
+     {
+      "end": "2023-06-30",
+      "net": 0.3414623787839464,
+      "capex": 0.13263336715192411,
+      "gross": 0.6892008588349102,
+      "revenue": 211915000000,
+      "operating": 0.417728806361041,
+      "fiscalYear": 2023
+     },
+     {
+      "end": "2024-06-30",
+      "net": 0.35955972944084985,
+      "capex": 0.18144842160230415,
+      "gross": 0.6976444382797138,
+      "revenue": 245122000000,
+      "operating": 0.44644299573273716,
+      "fiscalYear": 2024
+     },
+     {
+      "end": "2025-06-30",
+      "net": 0.3614601524896707,
+      "capex": 0.22912850875324786,
+      "gross": 0.6882374238616519,
+      "revenue": 281724000000,
+      "operating": 0.4562195624085985,
+      "fiscalYear": 2025
+     },
+     {
+      "end": "2026-06-30",
+      "net": 0.4030538905915218,
+      "capex": 0.34941040685392616,
+      "gross": 0.6794409337058032,
+      "revenue": 331839000000,
+      "operating": 0.4678081840892722,
+      "fiscalYear": 2026
+     }
+    ],
+    "grossTag": "CostOfGoodsAndServicesSold",
+    "operating": {
+     "n": 10,
+     "sd": 0.05629147170706172,
+     "max": 0.4678081840892722,
+     "min": 0.3005560675565128,
+     "mean": 0.39546002482297793,
+     "first": 0.3005560675565128,
+     "slope": 0.019074938211778865,
+     "latest": 0.4678081840892722
+    },
+    "grossFixes": []
+   },
+   "pricing": {
+    "text": "Gross margin was 68.9% in fiscal 2021, 68.4% in 2022 and 68.9% in 2023, while cost of sales rose 26%.",
+    "change": -0.005241262867356045,
+    "result": "held",
+    "margins": {
+     "2021": 0.689258007710247,
+     "2022": 0.684016744842891,
+     "2023": 0.6892008588349102
+    },
+    "measure": "Gross margin",
+    "available": true,
+    "costGrowth": 0.2609702864144585,
+    "usedOperating": false
+   },
+   "returns": {
+    "years": [
+     {
+      "end": "2017-06-30",
+      "note": "includes about $17.3B of acquisitions that year (69% of starting invested capital), so capital jumped partway through the year",
+      "roic": 0.6398018436695563,
+      "year": 2017,
+      "icEnd": 52166420000,
+      "nopat": 24742256947.92816,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 7663000000,
+       "debt": 88710000000,
+       "owed": 0,
+       "equity": 87711000000,
+       "leases": 6795000000,
+       "excessCash": 131049580000,
+       "operatingCash": 1931420000,
+       "cashAndInvestments": 132981000000,
+       "shortTermInvestments": 125318000000
+      },
+      "icStart": 25177080000,
+      "taxRate": 0.14755359352530015,
+      "taxSource": "effective",
+      "fiscalYear": 2017,
+      "acquisitions": 17250000000,
+      "amortization": 1700000000,
+      "leaseInterest": 0,
+      "roicExGoodwill": 4.9838572549232,
+      "acquiredCapital": 33416500000,
+      "investedCapital": 38671750000,
+      "nopatExGoodwill": 26191415838.93515,
+      "operatingIncome": 29025000000,
+      "investedCapitalExGoodwill": 5255250000
+     },
+     {
+      "end": "2018-06-30",
+      "roic": 0.5071261751414944,
+      "year": 2018,
+      "icEnd": 38625200000,
+      "nopat": 23021403492.75,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 11946000000,
+       "debt": 80501000000,
+       "owed": 0,
+       "equity": 82718000000,
+       "leases": 6967000000,
+       "excessCash": 131560800000,
+       "operatingCash": 2207200000,
+       "cashAndInvestments": 133768000000,
+       "shortTermInvestments": 121822000000
+      },
+      "icStart": 52166420000,
+      "taxRate": 0.35,
+      "taxSource": "clamped",
+      "fiscalYear": 2018,
+      "acquisitions": 561000000,
+      "amortization": 2200000000,
+      "leaseInterest": 359543835,
+      "roicExGoodwill": 26.757644907311146,
+      "acquiredCapital": 44482000000,
+      "investedCapital": 45395810000,
+      "nopatExGoodwill": 24451403492.75,
+      "operatingIncome": 35058000000,
+      "investedCapitalExGoodwill": 913810000
+     },
+     {
+      "end": "2019-06-30",
+      "roic": 0.8098453689611709,
+      "year": 2019,
+      "icEnd": 57482860000,
+      "nopat": 38916333655.42117,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 11356000000,
+       "debt": 78752000000,
+       "owed": 0,
+       "equity": 102330000000,
+       "leases": 7703000000,
+       "excessCash": 131302140000,
+       "operatingCash": 2516860000,
+       "cashAndInvestments": 133819000000,
+       "shortTermInvestments": 122463000000
+      },
+      "icStart": 38625200000,
+      "taxRate": 0.10181285478850027,
+      "taxSource": "effective",
+      "fiscalYear": 2019,
+      "acquisitions": 6343000000,
+      "amortization": 1900000000,
+      "leaseInterest": 368644871,
+      "roicExGoodwill": 31.29580150791817,
+      "acquiredCapital": 46756000000,
+      "investedCapital": 48054030000,
+      "nopatExGoodwill": 40622889231.32302,
+      "operatingIncome": 42959000000,
+      "investedCapitalExGoodwill": 1298030000
+     },
+     {
+      "end": "2020-06-30",
+      "roic": 0.7173300971906049,
+      "year": 2020,
+      "icEnd": 66747300000,
+      "nopat": 44557016373.4022,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 13576000000,
+       "debt": 72823000000,
+       "owed": 0,
+       "equity": 118304000000,
+       "leases": 9287000000,
+       "excessCash": 133666700000,
+       "operatingCash": 2860300000,
+       "cashAndInvestments": 136527000000,
+       "shortTermInvestments": 122951000000
+      },
+      "icStart": 57482860000,
+      "taxRate": 0.16507655177615205,
+      "taxSource": "effective",
+      "fiscalYear": 2020,
+      "acquisitions": 1325000000,
+      "amortization": 1600000000,
+      "leaseInterest": 407588839,
+      "roicExGoodwill": 3.814052671211025,
+      "acquiredCapital": 50082500000,
+      "investedCapital": 62115080000,
+      "nopatExGoodwill": 45892893890.560356,
+      "operatingIncome": 52959000000,
+      "investedCapitalExGoodwill": 12032580000
+     },
+     {
+      "end": "2021-06-30",
+      "roic": 0.7397226314153966,
+      "year": 2021,
+      "icEnd": 97293760000,
+      "nopat": 60672442281.68548,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 14224000000,
+       "debt": 70687000000,
+       "owed": 0,
+       "equity": 141988000000,
+       "leases": 11591000000,
+       "excessCash": 126972240000,
+       "operatingCash": 3361760000,
+       "cashAndInvestments": 130334000000,
+       "shortTermInvestments": 116110000000
+      },
+      "icStart": 66747300000,
+      "taxRate": 0.13826615285083402,
+      "taxSource": "effective",
+      "fiscalYear": 2021,
+      "acquisitions": 6360000000,
+      "amortization": 1600000000,
+      "leaseInterest": 491403031,
+      "roicExGoodwill": 2.210546663605003,
+      "acquiredCapital": 53950000000,
+      "investedCapital": 82020530000,
+      "nopatExGoodwill": 62051216437.124146,
+      "operatingIncome": 69916000000,
+      "investedCapitalExGoodwill": 28070530000
+     },
+     {
+      "end": "2022-06-30",
+      "roic": 0.6045419020046952,
+      "year": 2022,
+      "icEnd": 144150400000,
+      "nopat": 72981555857.16296,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 13931000000,
+       "debt": 64683000000,
+       "owed": 0,
+       "equity": 166542000000,
+       "leases": 13717000000,
+       "excessCash": 100791600000,
+       "operatingCash": 3965400000,
+       "cashAndInvestments": 104757000000,
+       "shortTermInvestments": 90826000000
+      },
+      "icStart": 97293760000,
+      "taxRate": 0.13113383343685794,
+      "taxSource": "effective",
+      "fiscalYear": 2022,
+      "acquisitions": 17813000000,
+      "amortization": 2000000000,
+      "leaseInterest": 613314583,
+      "roicExGoodwill": 1.4217194100091608,
+      "acquiredCapital": 68166500000,
+      "investedCapital": 120722080000,
+      "nopatExGoodwill": 74719288190.28925,
+      "operatingIncome": 83383000000,
+      "investedCapitalExGoodwill": 52555580000
+     },
+     {
+      "end": "2023-06-30",
+      "roic": 0.4480340411266281,
+      "year": 2023,
+      "icEnd": 178640300000,
+      "nopat": 72310610879.54654,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 34704000000,
+       "debt": 64304000000,
+       "owed": 0,
+       "equity": 206223000000,
+       "leases": 15137000000,
+       "excessCash": 107023700000,
+       "operatingCash": 4238300000,
+       "cashAndInvestments": 111262000000,
+       "shortTermInvestments": 76558000000
+      },
+      "icStart": 144150400000,
+      "taxRate": 0.18978625253328257,
+      "taxSource": "effective",
+      "fiscalYear": 2023,
+      "acquisitions": 362000000,
+      "amortization": 2500000000,
+      "leaseInterest": 725807621,
+      "roicExGoodwill": 0.8917660348149086,
+      "acquiredCapital": 78037000000,
+      "investedCapital": 161395350000,
+      "nopatExGoodwill": 74336145248.21333,
+      "operatingIncome": 88523000000,
+      "investedCapitalExGoodwill": 83358350000
+     },
+     {
+      "end": "2024-06-30",
+      "note": "includes about $51.3B of acquisitions that year (29% of starting invested capital), so capital jumped partway through the year",
+      "roic": 0.3800606040187516,
+      "year": 2024,
+      "icEnd": 295688440000,
+      "nopat": 90136833713.92668,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 18315000000,
+       "debt": 78775000000,
+       "owed": 0,
+       "equity": 268477000000,
+       "leases": 19077000000,
+       "excessCash": 70640560000,
+       "operatingCash": 4902440000,
+       "cashAndInvestments": 75543000000,
+       "shortTermInvestments": 57228000000
+      },
+      "icStart": 178640300000,
+      "taxRate": 0.18231326597827197,
+      "taxSource": "effective",
+      "fiscalYear": 2024,
+      "acquisitions": 51334000000,
+      "amortization": 4800000000,
+      "leaseInterest": 800944081,
+      "roicExGoodwill": 0.7517128407248483,
+      "acquiredCapital": 112034500000,
+      "investedCapital": 237164370000,
+      "nopatExGoodwill": 94061730037.23097,
+      "operatingIncome": 109433000000,
+      "investedCapitalExGoodwill": 125129870000
+     },
+     {
+      "end": "2025-06-30",
+      "roic": 0.3221529750786074,
+      "year": 2025,
+      "icEnd": 366732480000,
+      "nopat": 106700435066.1541,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 30242000000,
+       "debt": 89323000000,
+       "owed": 0,
+       "equity": 343479000000,
+       "leases": 22861000000,
+       "excessCash": 88930520000,
+       "operatingCash": 5634480000,
+       "cashAndInvestments": 94565000000,
+       "shortTermInvestments": 64323000000
+      },
+      "icStart": 295688440000,
+      "taxRate": 0.17629644009803683,
+      "taxSource": "effective",
+      "fiscalYear": 2025,
+      "acquisitions": 289000000,
+      "amortization": 6000000000,
+      "leaseInterest": 1009421301,
+      "roicExGoodwill": 0.5978333097124068,
+      "acquiredCapital": 144465000000,
+      "investedCapital": 331210460000,
+      "nopatExGoodwill": 111642656425.56587,
+      "operatingIncome": 128528000000,
+      "investedCapitalExGoodwill": 186745460000
+     },
+     {
+      "end": "2026-06-30",
+      "roic": 0.29064888938521016,
+      "year": 2026,
+      "icEnd": 500993780000,
+      "nopat": 126101836879.69106,
+      "taxWhy": null,
+      "icParts": {
+       "cash": 20935000000,
+       "debt": 106888000000,
+       "owed": 0,
+       "equity": 442387000000,
+       "leases": 21925000000,
+       "excessCash": 70206220000,
+       "operatingCash": 6636780000,
+       "cashAndInvestments": 76843000000,
+       "shortTermInvestments": 55908000000
+      },
+      "icStart": 366732480000,
+      "taxRate": 0.19396265985271252,
+      "taxSource": "effective",
+      "fiscalYear": 2026,
+      "acquisitions": 142000000,
+      "amortization": 4700000000,
+      "leaseInterest": 1209644093,
+      "roicExGoodwill": 0.4422899172412299,
+      "acquiredCapital": 140186500000,
+      "investedCapital": 433863130000,
+      "nopatExGoodwill": 129890212378.3833,
+      "operatingIncome": 155237000000,
+      "investedCapitalExGoodwill": 293676630000
+     }
+    ],
+    "summary": {
+     "avg": 0.5459264527992115,
+     "key": "roic",
+     "beat": 10,
+     "years": 10,
+     "hurdle": 0.09387117008376861,
+     "usable": 10,
+     "measure": "Return on invested capital",
+     "overCap": 0,
+     "skipped": [],
+     "avgSpread": 0.452055282715443,
+     "hurdleLabel": "cost of capital"
+    },
+    "summaryExGoodwill": {
+     "avg": 7.3167224517471094,
+     "key": "roicExGoodwill",
+     "beat": 10,
+     "years": 10,
+     "hurdle": 0.09387117008376861,
+     "usable": 10,
+     "measure": "Return on invested capital",
+     "overCap": 6,
+     "skipped": [],
+     "avgSpread": 7.22285128166334,
+     "hurdleLabel": "cost of capital"
+    }
+   },
+   "version": 7,
+   "clearing": null,
+   "lastYear": 2026,
+   "firstYear": 2017,
+   "isFinancial": false,
+   "reinvestment": {
+    "years": [
+     {
+      "rnd": 0.13499911981857907,
+      "capex": 0.08417640906690414,
+      "fiscalYear": 2017
+     },
+     {
+      "rnd": 0.1334360275462124,
+      "capex": 0.10540050743022834,
+      "fiscalYear": 2018
+     },
+     {
+      "rnd": 0.13410360528595155,
+      "capex": 0.11065375110256431,
+      "fiscalYear": 2019
+     },
+     {
+      "rnd": 0.1347341187987274,
+      "capex": 0.10796769569625564,
+      "fiscalYear": 2020
+     },
+     {
+      "rnd": 0.12324496692208843,
+      "capex": 0.12268573604302509,
+      "fiscalYear": 2021
+     },
+     {
+      "rnd": 0.12362939426035205,
+      "capex": 0.12047208352246935,
+      "fiscalYear": 2022
+     },
+     {
+      "rnd": 0.12832975485454073,
+      "capex": 0.13263336715192411,
+      "fiscalYear": 2023
+     },
+     {
+      "rnd": 0.12038903076835208,
+      "capex": 0.18144842160230415,
+      "fiscalYear": 2024
+     },
+     {
+      "rnd": 0.11531853871164686,
+      "capex": 0.22912850875324786,
+      "fiscalYear": 2025
+     },
+     {
+      "rnd": 0.10716642709265638,
+      "capex": 0.34941040685392616,
+      "fiscalYear": 2026
+     }
+    ],
+    "rndAvg5": 0.11896662913750962,
+    "capexAvg5": 0.20261855757677433,
+    "rndReported": true
+   },
+   "leaseDebtCost": 0.052913,
+   "peers": {
+    "gross": {
+     "median": 0.762423619840752,
+     "n": 60,
+     "peers": [
+      {
+       "ticker": "ADBE",
+       "name": "Adobe",
+       "value": 0.892529842125529
+      },
+      {
+       "ticker": "ADSK",
+       "name": "Autodesk",
+       "value": 0.910954674570829
+      },
+      {
+       "ticker": "ALRM",
+       "name": "Alarm.com Holdings",
+       "value": 0.660649876109525
+      },
+      {
+       "ticker": "BILL",
+       "name": "BILL Holdings",
+       "value": 0.801423541437928
+      },
+      {
+       "ticker": "BLKB",
+       "name": "Blackbaud",
+       "value": 0.599151973812427
+      },
+      {
+       "ticker": "BOX",
+       "name": "Box",
+       "value": 0.794416640600563
+      },
+      {
+       "ticker": "BSY",
+       "name": "Bentley Systems",
+       "value": 0.823654411992255
+      },
+      {
+       "ticker": "CCC",
+       "name": "CCC Intelligent Solutions Holdings",
+       "value": 0.739445540278257
+      },
+      {
+       "ticker": "CRM",
+       "name": "Salesforce",
+       "value": 0.772495530689267
+      },
+      {
+       "ticker": "CRWD",
+       "name": "CrowdStrike Holdings",
+       "value": 0.754714793954036
+      },
+      {
+       "ticker": "CVLT",
+       "name": "Commvault Systems",
+       "value": 0.813282919769593
+      },
+      {
+       "ticker": "DBX",
+       "name": "Dropbox",
+       "value": 0.799250345235747
+      },
+      {
+       "ticker": "DDOG",
+       "name": "Datadog",
+       "value": 0.795846536037422
+      },
+      {
+       "ticker": "DOCU",
+       "name": "Docusign",
+       "value": 0.798492156545234
+      },
+      {
+       "ticker": "DT",
+       "name": "Dynatrace",
+       "value": 0.810490659613917
+      },
+      {
+       "ticker": "ESTC",
+       "name": "Elastic",
+       "value": 0.7553426770837
+      },
+      {
+       "ticker": "FIG",
+       "name": "Figma",
+       "value": 0.813818131382206
+      },
+      {
+       "ticker": "FIVN",
+       "name": "Five9",
+       "value": 0.544922133036022
+      },
+      {
+       "ticker": "GEN",
+       "name": "Gen Digital",
+       "value": 0.774100994644223
+      },
+      {
+       "ticker": "GTLB",
+       "name": "Gitlab",
+       "value": 0.848451950431991
+      },
+      {
+       "ticker": "GTM",
+       "name": "ZoomInfo Technologies",
+       "value": 0.833720464557469
+      },
+      {
+       "ticker": "GWRE",
+       "name": "Guidewire Software",
+       "value": 0.64696052012574
+      },
+      {
+       "ticker": "HUBS",
+       "name": "Hubspot",
+       "value": 0.83023528824685
+      },
+      {
+       "ticker": "IOT",
+       "name": "Samsara",
+       "value": 0.766269368356008
+      },
+      {
+       "ticker": "KVYO",
+       "name": "Klaviyo",
+       "value": 0.735430083432073
+      },
+      {
+       "ticker": "MANH",
+       "name": "Manhattan Associates",
+       "value": 0.559272340554304
+      },
+      {
+       "ticker": "MDB",
+       "name": "MongoDB",
+       "value": 0.729011638659025
+      },
+      {
+       "ticker": "NET",
+       "name": "Cloudflare",
+       "value": 0.718996310060318
+      },
+      {
+       "ticker": "NOW",
+       "name": "ServiceNow",
+       "value": 0.730801633076275
+      },
+      {
+       "ticker": "NTNX",
+       "name": "Nutanix",
+       "value": 0.869478904326329
+      },
+      {
+       "ticker": "OKTA",
+       "name": "Okta",
+       "value": 0.788625592417062
+      },
+      {
+       "ticker": "OTEX",
+       "name": "Open Text",
+       "value": 0.738507574736761
+      },
+      {
+       "ticker": "PANW",
+       "name": "Palo Alto Networks",
+       "value": 0.689342221508313
+      },
+      {
+       "ticker": "PATH",
+       "name": "UiPath",
+       "value": 0.824300710651759
+      },
+      {
+       "ticker": "PAYC",
+       "name": "Paycom Software",
+       "value": 0.839623933184245
+      },
+      {
+       "ticker": "PCOR",
+       "name": "Procore Technologies",
+       "value": 0.801461057533767
+      },
+      {
+       "ticker": "PCTY",
+       "name": "Paylocity Holding",
+       "value": 0.688668261312536
+      },
+      {
+       "ticker": "PEGA",
+       "name": "Pegasystems",
+       "value": 0.758577871325496
+      },
+      {
+       "ticker": "PLTR",
+       "name": "Palantir Technologies",
+       "value": 0.847436836775856
+      },
+      {
+       "ticker": "PTC",
+       "name": "PTC",
+       "value": 0.832881093395077
+      },
+      {
+       "ticker": "RBRK",
+       "name": "Rubrik",
+       "value": 0.7976705537137
+      },
+      {
+       "ticker": "RNG",
+       "name": "RingCentral",
+       "value": 0.721747646002764
+      },
+      {
+       "ticker": "S",
+       "name": "SentinelOne",
+       "value": 0.72288683868833
+      },
+      {
+       "ticker": "SAIL",
+       "name": "SailPoint",
+       "value": 0.665791366787773
+      },
+      {
+       "ticker": "SHOP",
+       "name": "Shopify",
+       "value": 0.474906472788876
+      },
+      {
+       "ticker": "SNOW",
+       "name": "Snowflake",
+       "value": 0.665512472232775
+      },
+      {
+       "ticker": "SNPS",
+       "name": "Synopsys",
+       "value": 0.732392240686936
+      },
+      {
+       "ticker": "SSNC",
+       "name": "SS&C Technologies Holdings",
+       "value": 0.482135112094881
+      },
+      {
+       "ticker": "TDC",
+       "name": "Teradata",
+       "value": 0.605137395459976
+      },
+      {
+       "ticker": "TEAM",
+       "name": "Atlassian",
+       "value": 0.855202870988534
+      },
+      {
+       "ticker": "TENB",
+       "name": "Tenable Holdings",
+       "value": 0.781145607530216
+      },
+      {
+       "ticker": "TTAN",
+       "name": "ServiceTitan",
+       "value": 0.712074771332618
+      },
+      {
+       "ticker": "TWLO",
+       "name": "Twilio",
+       "value": 0.485811276829035
+      },
+      {
+       "ticker": "TYL",
+       "name": "Tyler Technologies",
+       "value": 0.477033011142349
+      },
+      {
+       "ticker": "U",
+       "name": "Unity Software",
+       "value": 0.676547454065279
+      },
+      {
+       "ticker": "VEEV",
+       "name": "Veeva Systems",
+       "value": 0.749679887609303
+      },
+      {
+       "ticker": "WK",
+       "name": "Workiva",
+       "value": 0.806436872694113
+      },
+      {
+       "ticker": "ZETA",
+       "name": "Zeta Global Holdings",
+       "value": 0.595124672288495
+      },
+      {
+       "ticker": "ZM",
+       "name": "Zoom Communications",
+       "value": 0.776440074533232
+      },
+      {
+       "ticker": "ZS",
+       "name": "Zscaler",
+       "value": 0.769343010020386
+      }
+     ]
+    },
+    "operating": {
+     "median": 0.1003362864650415,
+     "n": 66,
+     "peers": [
+      {
+       "ticker": "ADBE",
+       "name": "Adobe",
+       "value": 0.356988833269157
+      },
+      {
+       "ticker": "ADSK",
+       "name": "Autodesk",
+       "value": 0.262072372483636
+      },
+      {
+       "ticker": "ALRM",
+       "name": "Alarm.com Holdings",
+       "value": 0.131849722607106
+      },
+      {
+       "ticker": "APPF",
+       "name": "Appfolio",
+       "value": 0.18828922546566
+      },
+      {
+       "ticker": "BILL",
+       "name": "BILL Holdings",
+       "value": -0.000974433230531662
+      },
+      {
+       "ticker": "BLKB",
+       "name": "Blackbaud",
+       "value": 0.200540860305924
+      },
+      {
+       "ticker": "BOX",
+       "name": "Box",
+       "value": 0.101717835217992
+      },
+      {
+       "ticker": "BSY",
+       "name": "Bentley Systems",
+       "value": 0.252428250779583
+      },
+      {
+       "ticker": "CCC",
+       "name": "CCC Intelligent Solutions Holdings",
+       "value": 0.179020034885262
+      },
+      {
+       "ticker": "CDNS",
+       "name": "Cadence Design Systems",
+       "value": 0.289247754764439
+      },
+      {
+       "ticker": "CRM",
+       "name": "Salesforce",
+       "value": 0.203138449314706
+      },
+      {
+       "ticker": "CRWD",
+       "name": "CrowdStrike Holdings",
+       "value": -0.0124428230281342
+      },
+      {
+       "ticker": "CVLT",
+       "name": "Commvault Systems",
+       "value": 0.0738823875199274
+      },
+      {
+       "ticker": "DBX",
+       "name": "Dropbox",
+       "value": 0.266324718879463
+      },
+      {
+       "ticker": "DDOG",
+       "name": "Datadog",
+       "value": 0.0226368133619936
+      },
+      {
+       "ticker": "DOCU",
+       "name": "Docusign",
+       "value": 0.132629812599589
+      },
+      {
+       "ticker": "DT",
+       "name": "Dynatrace",
+       "value": 0.127053085845379
+      },
+      {
+       "ticker": "ESTC",
+       "name": "Elastic",
+       "value": -0.00923706219173785
+      },
+      {
+       "ticker": "FIG",
+       "name": "Figma",
+       "value": -0.407055628996084
+      },
+      {
+       "ticker": "FIVN",
+       "name": "Five9",
+       "value": 0.0439441639250234
+      },
+      {
+       "ticker": "GEN",
+       "name": "Gen Digital",
+       "value": 0.418133129303749
+      },
+      {
+       "ticker": "GTLB",
+       "name": "Gitlab",
+       "value": -0.107716072298451
+      },
+      {
+       "ticker": "GTM",
+       "name": "ZoomInfo Technologies",
+       "value": -0.389507408890669
+      },
+      {
+       "ticker": "GWRE",
+       "name": "Guidewire Software",
+       "value": 0.107008561813485
+      },
+      {
+       "ticker": "HUBS",
+       "name": "Hubspot",
+       "value": 0.0533578177258341
+      },
+      {
+       "ticker": "INTU",
+       "name": "Intuit",
+       "value": 0.283706711684993
+      },
+      {
+       "ticker": "IOT",
+       "name": "Samsara",
+       "value": 0.0335938676187092
+      },
+      {
+       "ticker": "KVYO",
+       "name": "Klaviyo",
+       "value": -0.0133378081464792
+      },
+      {
+       "ticker": "MANH",
+       "name": "Manhattan Associates",
+       "value": 0.241378714059062
+      },
+      {
+       "ticker": "MDB",
+       "name": "MongoDB",
+       "value": 0.0129584086442067
+      },
+      {
+       "ticker": "NET",
+       "name": "Cloudflare",
+       "value": -0.140824403659788
+      },
+      {
+       "ticker": "NOW",
+       "name": "ServiceNow",
+       "value": 0.096753288834165
+      },
+      {
+       "ticker": "NTNX",
+       "name": "Nutanix",
+       "value": 0.124255211447369
+      },
+      {
+       "ticker": "OKTA",
+       "name": "Okta",
+       "value": 0.0985781990521327
+      },
+      {
+       "ticker": "ORCL",
+       "name": "Oracle",
+       "value": 0.331019946535061
+      },
+      {
+       "ticker": "OTEX",
+       "name": "Open Text",
+       "value": 0.204712121503783
+      },
+      {
+       "ticker": "PANW",
+       "name": "Palo Alto Networks",
+       "value": 0.0387117500602361
+      },
+      {
+       "ticker": "PATH",
+       "name": "UiPath",
+       "value": 0.124092206882262
+      },
+      {
+       "ticker": "PAYC",
+       "name": "Paycom Software",
+       "value": 0.333896216512254
+      },
+      {
+       "ticker": "PCOR",
+       "name": "Procore Technologies",
+       "value": -0.0412723516229112
+      },
+      {
+       "ticker": "PCTY",
+       "name": "Paylocity Holding",
+       "value": 0.217094449431157
+      },
+      {
+       "ticker": "PEGA",
+       "name": "Pegasystems",
+       "value": 0.098954737712091
+      },
+      {
+       "ticker": "PLTR",
+       "name": "Palantir Technologies",
+       "value": 0.456383416617958
+      },
+      {
+       "ticker": "PTC",
+       "name": "PTC",
+       "value": 0.327815847555691
+      },
+      {
+       "ticker": "RBRK",
+       "name": "Rubrik",
+       "value": -0.160459527095431
+      },
+      {
+       "ticker": "RNG",
+       "name": "RingCentral",
+       "value": 0.0750166139826024
+      },
+      {
+       "ticker": "S",
+       "name": "SentinelOne",
+       "value": -0.252614409939825
+      },
+      {
+       "ticker": "SAIL",
+       "name": "SailPoint",
+       "value": -0.195618385752329
+      },
+      {
+       "ticker": "SHOP",
+       "name": "Shopify",
+       "value": 0.146043622503
+      },
+      {
+       "ticker": "SNOW",
+       "name": "Snowflake",
+       "value": -0.189990184842893
+      },
+      {
+       "ticker": "SNPS",
+       "name": "Synopsys",
+       "value": 0.105103275459133
+      },
+      {
+       "ticker": "SSNC",
+       "name": "SS&C Technologies Holdings",
+       "value": 0.238278270493397
+      },
+      {
+       "ticker": "TDC",
+       "name": "Teradata",
+       "value": 0.0716845878136201
+      },
+      {
+       "ticker": "TEAM",
+       "name": "Atlassian",
+       "value": 0.0427501535394367
+      },
+      {
+       "ticker": "TENB",
+       "name": "Tenable Holdings",
+       "value": 0.0437429624369781
+      },
+      {
+       "ticker": "TTAN",
+       "name": "ServiceTitan",
+       "value": -0.117911131223185
+      },
+      {
+       "ticker": "TWLO",
+       "name": "Twilio",
+       "value": 0.0681861598343606
+      },
+      {
+       "ticker": "TYL",
+       "name": "Tyler Technologies",
+       "value": 0.15593122114467
+      },
+      {
+       "ticker": "U",
+       "name": "Unity Software",
+       "value": -0.178676692874447
+      },
+      {
+       "ticker": "VEEV",
+       "name": "Veeva Systems",
+       "value": 0.304455353417967
+      },
+      {
+       "ticker": "WAY",
+       "name": "Waystar Holding",
+       "value": 0.219203934395071
+      },
+      {
+       "ticker": "WDAY",
+       "name": "Workday",
+       "value": 0.110557100393135
+      },
+      {
+       "ticker": "WK",
+       "name": "Workiva",
+       "value": 0.0524522794561242
+      },
+      {
+       "ticker": "ZETA",
+       "name": "Zeta Global Holdings",
+       "value": 0.0358388661500516
+      },
+      {
+       "ticker": "ZM",
+       "name": "Zoom Communications",
+       "value": 0.235942161356889
+      },
+      {
+       "ticker": "ZS",
+       "name": "Zscaler",
+       "value": -0.0370394824655346
+      }
+     ]
+    },
+    "group": {
+     "level": "group",
+     "name": "Software companies"
+    }
+   }
+  },
+  "tiles": [
+   {
+    "id": "returns",
+    "label": "Return on capital, with goodwill, fiscal 2026",
+    "value": "29.1%",
+    "grade": "strong",
+    "detail": "Earns well above what its money costs: 29.1% vs 9.4% (fiscal 2026).",
+    "rule": "Counts what the company paid for the businesses it bought, to show whether those purchases paid off. Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Fiscal year: profit over that fiscal year ÷ the average money invested at its start and end, so it differs from the last-12-months figure on other pages."
+   },
+   {
+    "id": "returnsEx",
+    "label": "Return on capital, without goodwill, fiscal 2026",
+    "value": "44.2%",
+    "grade": "strong",
+    "detail": "Earns well above what its money costs: 44.2% vs 9.4% (fiscal 2026).",
+    "rule": "Leaves out goodwill and other intangibles from buying companies, to show how good the business underneath is. Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Fiscal year: profit over that fiscal year ÷ the average money invested at its start and end, so it differs from the last-12-months figure on other pages."
+   },
+   {
+    "id": "gross",
+    "label": "Gross margin",
+    "value": "67.7%",
+    "grade": "average",
+    "detail": "Similar companies: 68.9%.",
+    "rule": "Gross margin is how much of each sale is left after the direct cost of making it. Compared with similar companies (Software & IT Services, 244 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "operating",
+    "label": "Operating margin",
+    "value": "47.1%",
+    "grade": "strong",
+    "detail": "Similar companies: -0.0%.",
+    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (Software & IT Services, 292 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "growth",
+    "label": "Sales growth",
+    "value": "17.8%",
+    "grade": "average",
+    "detail": "Similar companies: 11.0%.",
+    "rule": "How much sales grew over the last year. Compared with similar companies (Software & IT Services, 292 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "fcf",
+    "label": "Free cash flow margin",
+    "value": "17.3%",
+    "grade": "average",
+    "detail": "Similar companies: 13.4%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (Software & IT Services, 262 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "leverage",
+    "label": "Debt",
+    "value": "0.2 years of profit",
+    "grade": "strong",
+    "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
+    "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
+   }
+  ],
+  "evidence": {
+   "ranAt": "2026-12-28T13:54:03.371Z",
+   "summary": {
+    "version": 7,
+    "advantages": [
+     {
+      "type": "switching",
+      "named": true,
+      "weight": 0.3,
+      "sentences": [
+       {
+        "text": "Enterprise Agreements license Microsoft products across a whole organization for three years, so customers are tied in for that period.",
+        "named": true,
+        "parts": [],
+        "reach": "some",
+        "share": 1,
+        "quotes": [
+         "e21",
+         "e32"
+        ],
+        "weight": 0.3
+       },
+       {
+        "text": "Office cloud services and desktop apps rely on a significant level of integration and interdependency between them.",
+        "named": true,
+        "parts": [
+         {
+          "name": "Productivity and business processes",
+          "share": 0.4218792848339104
+         }
+        ],
+        "reach": "most",
+        "share": 0.4218792848339104,
+        "quotes": [
+         "e12"
+        ],
+        "weight": 0.2531275709003462
+       }
+      ]
+     },
+     {
+      "type": "intangible",
+      "named": true,
+      "weight": 0.3,
+      "sentences": [
+       {
+        "text": "Microsoft holds over 63,000 patents with over 23,000 more pending, which can stop rivals from copying its technology.",
+        "named": true,
+        "parts": [],
+        "reach": "some",
+        "share": 1,
+        "quotes": [
+         "e28"
+        ],
+        "weight": 0.3
+       },
+       {
+        "text": "The OpenAI API is exclusive to Azure and runs on it, so customers who want it must use Azure.",
+        "named": true,
+        "parts": [
+         {
+          "name": "Intelligent cloud",
+          "share": 0.41523449624667386
+         }
+        ],
+        "reach": "some",
+        "share": 0.41523449624667386,
+        "quotes": [
+         "e25"
+        ],
+        "weight": 0.12457034887400215
+       }
+      ]
+     },
+     {
+      "type": "network",
+      "named": true,
+      "weight": 0.09773173135164943,
+      "sentences": [
+       {
+        "text": "Microsoft has distribution agreements with virtually all big PC makers, including Dell, Hewlett-Packard and Lenovo, so its software reaches buyers on their new machines.",
+        "named": true,
+        "parts": [
+         {
+          "name": "More personal computing",
+          "share": 0.16288621891941574
+         }
+        ],
+        "reach": "most",
+        "share": 0.16288621891941574,
+        "quotes": [
+         "e20"
+        ],
+        "weight": 0.09773173135164943
+       }
+      ]
+     }
+    ],
+    "threats": [
+     {
+      "text": "Microsoft Cloud gross margin fell to 69% as it built up AI infrastructure, so growth in AI is costing more to deliver.",
+      "named": true,
+      "parts": [
+       {
+        "name": "Intelligent cloud",
+        "share": 0.41523449624667386
+       }
+      ],
+      "reach": "most",
+      "share": 0.41523449624667386,
+      "types": [
+       "cost"
+      ],
+      "quotes": [
+       "e26"
+      ],
+      "weight": 0.2491406977480043
+     },
+     {
+      "text": "Customers may move AI work to rival platforms or to their own servers, which could take cloud revenue from Azure.",
+      "named": true,
+      "parts": [
+       {
+        "name": "Intelligent cloud",
+        "share": 0.41523449624667386
+       }
+      ],
+      "reach": "some",
+      "share": 0.41523449624667386,
+      "types": [
+       "switching"
+      ],
+      "quotes": [
+       "e15"
+      ],
+      "weight": 0.12457034887400215
+     },
+     {
+      "text": "The EU named Windows and LinkedIn as core platform services under the Digital Markets Act, which adds rules that could limit how Microsoft runs them.",
+      "named": true,
+      "parts": [
+       {
+        "name": "Windows and devices",
+        "share": 0.05148279738065749
+       },
+       {
+        "name": "Linked in corporation",
+        "share": 0.0597187190173548
+       }
+      ],
+      "reach": "some",
+      "share": 0.11120151639801229,
+      "types": [
+       "network"
+      ],
+      "quotes": [
+       "e37"
+      ],
+      "weight": 0.03336045491940368
+     }
+    ],
+    "noSign": [
+     "cost",
+     "scale"
+    ],
+    "generic": [
+     "e30",
+     "e31",
+     "e3",
+     "e35",
+     "e13"
+    ],
+    "small": 1,
+    "ranked": true
+   },
+   "segments": {
+    "basis": "gross",
+    "total": 331839000000,
+    "products": [
+     {
+      "usd": 267143000000,
+      "name": "Service other",
+      "share": 0.8050379852880463,
+      "member": "us-gaap:ServiceOtherMember"
+     },
+     {
+      "usd": 129425000000,
+      "name": "Server products and cloud services",
+      "share": 0.39002347523949865,
+      "member": "msft:ServerProductsAndCloudServicesMember"
+     },
+     {
+      "usd": 101997000000,
+      "name": "Microsoft three six five commercial products and cloud services",
+      "share": 0.30736893493531503,
+      "member": "msft:MicrosoftThreeSixFiveCommercialProductsAndCloudServicesMember"
+     },
+     {
+      "usd": 64696000000,
+      "name": "Product",
+      "share": 0.19496201471195368,
+      "member": "us-gaap:ProductMember"
+     },
+     {
+      "usd": 21790000000,
+      "name": "Xbox",
+      "share": 0.06566437338588894,
+      "member": "msft:XBOXMember"
+     },
+     {
+      "usd": 19817000000,
+      "name": "Linked in corporation",
+      "share": 0.0597187190173548,
+      "member": "msft:LinkedInCorporationMember"
+     },
+     {
+      "usd": 17084000000,
+      "name": "Windows and devices",
+      "share": 0.05148279738065749,
+      "member": "msft:WindowsAndDevicesMember"
+     },
+     {
+      "usd": 15176000000,
+      "name": "Search advertising",
+      "share": 0.04573302113374257,
+      "member": "msft:SearchAdvertisingMember"
+     },
+     {
+      "usd": 9175000000,
+      "name": "Microsoft three six five consumer products and cloud services",
+      "share": 0.0276489502439436,
+      "member": "msft:MicrosoftThreeSixFiveConsumerProductsAndCloudServicesMember"
+     },
+     {
+      "usd": 9006000000,
+      "name": "Dynamics products and cloud services",
+      "share": 0.02713966712773363,
+      "member": "msft:DynamicsProductsAndCloudServicesMember"
+     },
+     {
+      "usd": 8260000000,
+      "name": "Enterprise and partner services",
+      "share": 0.02489158899345767,
+      "member": "msft:EnterpriseAndPartnerServicesMember"
+     }
+    ],
+    "segments": [
+     {
+      "usd": 139996000000,
+      "name": "Productivity and business processes",
+      "share": 0.4218792848339104,
+      "member": "msft:ProductivityAndBusinessProcessesMember"
+     },
+     {
+      "usd": 137791000000,
+      "name": "Intelligent cloud",
+      "share": 0.41523449624667386,
+      "member": "msft:IntelligentCloudMember"
+     },
+     {
+      "usd": 54052000000,
+      "name": "More personal computing",
+      "share": 0.16288621891941574,
+      "member": "msft:MorePersonalComputingMember"
+     }
+    ],
+    "fiscalYearEnd": "2026-06-30"
+   },
+   "items": [
+    {
+     "id": "e1",
+     "type": "cost",
+     "side": "for",
+     "point": "Large datacenters deploy computing at significantly lower unit cost than smaller ones",
+     "quote": "datacenters that deploy computational resources at significantly lower cost per unit than smaller ones",
+     "section": "business",
+     "segments": [
+      "Intelligent cloud"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e2",
+     "type": "network",
+     "side": "for",
+     "point": "Platform ecosystem creates network effects among users, developers and the platform provider",
+     "quote": "A well-established ecosystem creates beneficial network effects among users, application developers, and the platform provider that can accelerate growth.",
+     "section": "risk",
+     "segments": [
+      "Productivity and business processes",
+      "Intelligent cloud"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e3",
+     "type": "network",
+     "side": "against",
+     "point": "Competing platforms have marketplaces with scale and significant installed bases",
+     "quote": "Competing platforms have content and application marketplaces with scale and significant installed bases.",
+     "section": "risk",
+     "segments": [
+      "Productivity and business processes"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e4",
+     "type": "switching",
+     "side": "for",
+     "point": "Users incur costs to move data and rebuy content when switching platforms",
+     "quote": "Users may incur costs to move data and buy new content and applications when switching platforms.",
+     "section": "risk",
+     "segments": [
+      "Productivity and business processes",
+      "Intelligent cloud"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e5",
+     "type": "intangible",
+     "side": "against",
+     "point": "Low or no-cost competing operating systems may reduce PC operating system margins",
+     "quote": "Competing with operating systems licensed at low or no cost may decrease our PC operating system margins.",
+     "section": "risk",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e6",
+     "type": "cost",
+     "side": "against",
+     "point": "AI cost structure faces uncertainty in training, inference, components and energy costs",
+     "quote": "The cost structure for AI products and services is subject to significant uncertainty, including with respect to model training and inference costs",
+     "section": "risk",
+     "segments": [
+      "Intelligent cloud"
+     ],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e7",
+     "type": "intangible",
+     "side": "for",
+     "point": "Company states its brands are globally recognized and important to its business",
+     "quote": "Our reputation and brands are globally recognized and are important to our business.",
+     "section": "risk",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e8",
+     "type": "switching",
+     "side": "against",
+     "point": "Security failures could lead customers to cut purchases or use competing products",
+     "quote": "could harm our reputation and lead customers to exercise contractual or other remedies against us, reduce or delay future purchases of products or subscriptions to services, or to use competing products or services",
+     "section": "risk",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2025,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e9",
+     "type": "switching",
+     "side": "for",
+     "point": "Fourth quarter revenue reflects a higher volume of multi-year contracts",
+     "quote": "Fourth quarter revenue is driven by a higher volume of multi-year contracts executed during the period.",
+     "section": "mdna",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e10",
+     "type": "cost",
+     "side": "against",
+     "point": "Competitors use the same hardware suppliers, affecting price and availability",
+     "quote": "Our competitors are also scaling their infrastructure and use some of the same suppliers and materials for hardware components as we do, which impacts price and availability.",
+     "section": "risk",
+     "segments": [],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e11",
+     "type": "switching",
+     "side": "for",
+     "point": "Unearned revenue is invoiced annually under multi-year agreements",
+     "quote": "Unearned revenue is generally invoiced annually at the beginning of each contract period for multi-year agreements",
+     "section": "mdna",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e12",
+     "type": "switching",
+     "side": "for",
+     "point": "Office 365 cloud services are tightly integrated with desktop applications",
+     "quote": "depend on a significant level of integration, interdependency, and interrelation between the desktop applications and cloud services",
+     "section": "mdna",
+     "segments": [],
+     "specific": true,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e13",
+     "type": "scale",
+     "side": "against",
+     "point": "Barriers to entry are low in many of its businesses",
+     "quote": "Barriers to entry in many of our businesses are low and many of the areas in which we compete evolve rapidly",
+     "section": "risk",
+     "segments": [
+      "Productivity and business processes",
+      "More personal computing"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e14",
+     "type": "network",
+     "side": "against",
+     "point": "Alternative devices may make it harder to attract developers to its PC platforms",
+     "quote": "the prevalence of these devices may make it more difficult to attract application developers to our PC operating system platforms.",
+     "section": "risk",
+     "segments": [
+      "Productivity and business processes"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e15",
+     "type": "switching",
+     "side": "against",
+     "point": "Customers may shift AI workloads to competing platforms or on-premises",
+     "quote": "Customers may reduce, delay, or shift AI workloads to competing platforms, on-premises or local deployments, or other alternatives.",
+     "section": "risk",
+     "segments": [
+      "Intelligent cloud"
+     ],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e16",
+     "type": "cost",
+     "side": "against",
+     "point": "AI pricing could fall from competition and commoditization, pressuring margins",
+     "quote": "if pricing for AI products and services declines as a result of competition, commoditization, or other market forces",
+     "section": "risk",
+     "segments": [
+      "Intelligent cloud"
+     ],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e17",
+     "type": "network",
+     "side": "for",
+     "point": "XBOX links users with certified apps and a large customer base for developers",
+     "quote": "XBOX is designed to benefit users by providing access to a network of certified applications and services",
+     "section": "business",
+     "segments": [
+      "More personal computing"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e18",
+     "type": "intangible",
+     "side": "for",
+     "point": "First-party studios create game franchises and intellectual property",
+     "quote": "Our game content is developed through a collection of first-party studios creating iconic and differentiated gaming experiences.",
+     "section": "business",
+     "segments": [
+      "More personal computing"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e19",
+     "type": "intangible",
+     "side": "for",
+     "point": "Company enforces copyright, patent, trademark and trade secret protections worldwide",
+     "quote": "We work actively in the U.S. and internationally to ensure the enforcement of copyright, patent, trademark, trade secret, and other protections",
+     "section": "business",
+     "segments": [
+      "More personal computing"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2025,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "id": "e20",
+     "type": "network",
+     "side": "for",
+     "point": "Distribution agreements cover virtually all multinational OEMs, including Dell, Hewlett-Packard and Lenovo",
+     "quote": "We have distribution agreements covering one or more of our products with virtually all the multinational OEMs",
+     "section": "business",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+     "id": "e21",
+     "type": "switching",
+     "side": "for",
+     "point": "Enterprise Agreements license products organization-wide over a three-year period",
+     "quote": "Enterprise Agreements are designed for medium or large organizations that want to license Microsoft products and services organization-wide over a three-year period.",
+     "section": "business",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+     "id": "e22",
+     "type": "switching",
+     "side": "against",
+     "point": "Competitors distribute modified open source software at little or no cost",
+     "quote": "Some companies compete with us by modifying and then distributing open source software at little or no cost to end users",
+     "section": "risk",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+     "id": "e23",
+     "type": "cost",
+     "side": "against",
+     "point": "Infrastructure costs for cloud and AI services are reducing operating margins",
+     "quote": "We are incurring significant costs to build and maintain infrastructure to support cloud-based and AI services, reducing operating margins.",
+     "section": "risk",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+     "id": "e24",
+     "type": "switching",
+     "side": "for",
+     "point": "Microsoft Customer Agreements are non-expiring",
+     "quote": "Microsoft Customer Agreements are non-expiring agreements that are designed to support all customers over time",
+     "section": "business",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+     "id": "e25",
+     "type": "intangible",
+     "side": "for",
+     "point": "OpenAI API is exclusive to Azure and runs on Azure",
+     "quote": "The OpenAI API is exclusive to Azure, runs on Azure, and is available through the Azure OpenAI Service.",
+     "section": "mdna",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+     "id": "e26",
+     "type": "cost",
+     "side": "against",
+     "point": "Microsoft Cloud gross margin fell to 69% on AI infrastructure scaling",
+     "quote": "Microsoft Cloud gross margin percentage decreased to 69% driven by the impact of scaling our AI infrastructure",
+     "section": "mdna",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+     "id": "e27",
+     "type": "switching",
+     "side": "for",
+     "point": "Azure is OpenAI's exclusive cloud provider and runs all its workloads",
+     "quote": "As OpenAI’s exclusive cloud provider, Azure powers all of OpenAI's workloads.",
+     "section": "business",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e28",
+     "type": "intangible",
+     "side": "for",
+     "point": "Over 63,000 patents issued and over 23,000 pending worldwide",
+     "quote": "currently have a portfolio of over 63,000 U.S. and international patents issued and over 23,000 pending worldwide",
+     "section": "business",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e29",
+     "type": "switching",
+     "side": "for",
+     "point": "Windows Commercial revenue tracks enterprise information workers, not PC unit sales",
+     "quote": "Windows Commercial revenue often reflects the number of information workers in a licensed enterprise and is relatively independent of the number of PCs sold",
+     "section": "business",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e30",
+     "type": "switching",
+     "side": "against",
+     "point": "Office faces named competitors including Apple, Google, Zoom, Slack and web-based alternatives",
+     "quote": "Competitors to Office include software and global application vendors, such as Apple, Cisco Systems, Google, Meta, Proofpoint, Slack, Symantec, Zoom",
+     "section": "business",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e31",
+     "type": "network",
+     "side": "against",
+     "point": "Nintendo and Sony consoles have large established customer bases",
+     "quote": "Our gaming platform competes with console platforms from Nintendo and Sony, both of which have a large, established base of customers.",
+     "section": "business",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e32",
+     "type": "switching",
+     "side": "for",
+     "point": "Enterprise Agreements cover organization-wide licensing over a three-year period",
+     "quote": "want to license Microsoft products and services organization-wide over a three-year period",
+     "section": "business",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e33",
+     "type": "switching",
+     "side": "for",
+     "point": "Partner licensing runs over three-year periods with monthly billing",
+     "quote": "Partners license software over a three-year period and are billed monthly based on units licensed.",
+     "section": "business",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e34",
+     "type": "switching",
+     "side": "for",
+     "point": "Partners integrate Microsoft products into their own applications and solutions",
+     "quote": "enables partners to integrate Microsoft products into other applications and then license the unified business solution to their end users",
+     "section": "business",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e35",
+     "type": "scale",
+     "side": "against",
+     "point": "New competitors continue to enter the AI market",
+     "quote": "We expect AI technology and services to be a highly competitive and rapidly evolving market, and new competitors continue to enter the market.",
+     "section": "risk",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e36",
+     "type": "switching",
+     "side": "against",
+     "point": "Security failures could lead customers to cut purchases or use competitors",
+     "quote": "could harm our reputation and lead customers to reduce or delay future purchases of products or subscriptions to services, or to use competing products or services",
+     "section": "risk",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e37",
+     "type": "network",
+     "side": "against",
+     "point": "EU designated Windows and LinkedIn as core platform services under the Digital Markets Act",
+     "quote": "the European Commission (“the Commission”) has designated Windows and LinkedIn as core platform services subject to obligations under the EU Digital Markets Act",
+     "section": "risk",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e38",
+     "type": "intangible",
+     "side": "against",
+     "point": "Some governments' competition arguments pressure royalties on Microsoft intellectual property",
+     "quote": "exert downward pressure on royalties for our intellectual property",
+     "section": "risk",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    },
+    {
+     "id": "e39",
+     "type": "scale",
+     "side": "for",
+     "point": "Company spends substantial amounts building datacenters and network infrastructure",
+     "quote": "We spend substantial amounts to build, purchase, or lease datacenters and equipment and to upgrade our technology and network infrastructure",
+     "section": "risk",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    }
+   ],
+   "filings": [
+    {
+     "accession": "0001193125-26-323660",
+     "fiscalYear": 2026,
+     "filed": "2026-07-29",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+    },
+    {
+     "accession": "0000950170-25-100235",
+     "fiscalYear": 2025,
+     "filed": "2025-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+    },
+    {
+     "accession": "0000950170-24-087843",
+     "fiscalYear": 2024,
+     "filed": "2024-07-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+    }
+   ]
+  }
+ },
+ "management": {
+  "tiles": [
+   {
+    "id": "score",
+    "label": "Track record score",
+    "value": "—",
+    "grade": null,
+    "detail": "Not enough promises with a result yet.",
+    "rule": "The track record score's own bands: Strong record 75 and above, Mixed record 50 to 74, Weak record below 50."
+   },
+   {
+    "id": "returns",
+    "label": "Return on capital, last 12 months",
+    "value": "25.2%",
+    "grade": "strong",
+    "detail": "Earns well above what its money costs: 25.2% vs 9.4% (last 12 months).",
+    "rule": "Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Last 12 months: profit over the last 12 months ÷ the money invested at the latest balance sheet."
+   },
+   {
+    "id": "fcf",
+    "label": "Free cash flow margin",
+    "value": "17.3%",
+    "grade": "average",
+    "detail": "Similar companies: 13.4%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (Software & IT Services, 262 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "leverage",
+    "label": "Debt",
+    "value": "0.2 years of profit",
+    "grade": "strong",
+    "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
+    "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
+   },
+   {
+    "id": "shares",
+    "label": "Number of shares, 5 years",
+    "value": "−2.0%",
+    "grade": null,
+    "detail": "Fewer shares than in 2021, so each share owns a bigger slice.",
+    "rule": "Shown for context, not graded. Buying back shares and issuing new ones are covered in Cash and insiders."
+   }
+  ],
+  "tracker": {
+   "ticker": "MSFT",
+   "asOf": "2026-09-30",
+   "ranAt": "2026-12-21T20:00:56.965Z",
+   "years": 10,
+   "firstFiled": "2017-01-26",
+   "lastFiled": "2026-11-04",
+   "filingsRead": 121,
+   "dataReason": null,
+   "record": {
+    "total": 10,
+    "counts": {
+     "kept": 3,
+     "partly": 1,
+     "missed": 1,
+     "too-early": 0,
+     "cant-verify": 5
+    },
+    "oneTime": {
+     "missed": 0,
+     "partly": 0
+    },
+    "gaps": [],
+    "revisions": null
+   },
+   "name": "Microsoft",
+   "promises": [
+    {
+     "id": "p1",
+     "facts": {
+      "date": "2023-10-13",
+      "scale": "full",
+      "dateText": "On October 13, 2023",
+      "fullDate": "2023-10-13",
+      "happened": "yes",
+      "scaleRule": null,
+      "scaleText": "we completed our acquisition of Activision Blizzard, Inc.",
+      "dateSource": "quote",
+      "fullDateText": "On October 13, 2023"
+     },
+     "quote": "We expect this acquisition to close in fiscal year 2023, subject to approval by Activision Blizzard’s shareholders, the satisfaction of certain regulatory approvals, and other customary closing conditions.",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022002324/msft-10q_20211231.htm",
+      "form": "10-Q",
+      "filed": "2022-01-25",
+      "label": "10-Q",
+      "accession": "0001564590-22-002324"
+     },
+     "metric": "deal",
+     "status": "missed",
+     "target": null,
+     "repeats": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm",
+       "date": "2022-04-26",
+       "label": "10-Q",
+       "quote": "We expect this acquisition to close in fiscal year 2023, subject to approval by Activision Blizzard’s shareholders, the satisfaction of certain regulatory approvals, and other customary closing conditions.",
+       "accession": "0001564590-22-015675"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/msft-10k_20220630.htm",
+       "date": "2022-07-28",
+       "label": "10-K",
+       "quote": "The acquisition has been approved by Activision Blizzard’s shareholders, and we expect it to close in fiscal year 2023, subject to the satisfaction of certain regulatory approvals and other customary closing conditions.",
+       "accession": "0001564590-22-026876"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022035087/msft-10q_20220930.htm",
+       "date": "2022-10-25",
+       "label": "10-Q",
+       "quote": "The acquisition has been approved by Activision Blizzard’s shareholders, and we expect it to close in fiscal year 2023, subject to the satisfaction of certain regulatory approvals and other customary closing conditions.",
+       "accession": "0001564590-22-035087"
+      }
+     ],
+     "subject": [
+      "activision",
+      "blizzard"
+     ],
+     "adjusted": false,
+     "dateMade": "2022-01-25",
+     "deadline": {
+      "date": "2023-06-30",
+      "ends": "2023-06",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/msft-20230930.htm",
+       "form": "10-Q",
+       "kind": "filing",
+       "filed": "2023-10-24",
+       "label": "10-Q",
+       "quote": "On October 13, 2023, we completed our acquisition of Activision Blizzard, Inc.",
+       "accession": "0000950170-23-054855"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/msft-20230930.htm",
+       "form": "10-Q",
+       "kind": "filing",
+       "filed": "2023-10-24",
+       "label": "10-Q",
+       "quote": "On October 13, 2023, we completed our acquisition of Activision Blizzard, Inc. for a cash payment of $61.8 billion, net of cash acquired.",
+       "accession": "0000950170-23-054855"
+      }
+     ],
+     "measurable": false
+    },
+    {
+     "id": "p2",
+     "facts": {
+      "date": "2022-03-31",
+      "scale": "full",
+      "dateText": null,
+      "fullDate": "2022-03-31",
+      "happened": "yes",
+      "scaleRule": null,
+      "scaleText": null,
+      "dateSource": "filing period",
+      "fullDateText": null
+     },
+     "older": true,
+     "quote": "we expect it to close by the end of the second quarter or early in the third quarter of fiscal year 2022",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021051992/msft-10q_20210930.htm",
+      "form": "10-Q",
+      "filed": "2021-10-26",
+      "label": "10-Q",
+      "accession": "0001564590-21-051992"
+     },
+     "metric": "deal",
+     "status": "kept",
+     "target": null,
+     "grouped": 1,
+     "repeats": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022002324/msft-10q_20211231.htm",
+       "date": "2022-01-25",
+       "label": "10-Q",
+       "quote": "The acquisition has been approved by Nuance’s shareholders, and we expect it to close in the third quarter of fiscal year 2022, subject to the satisfaction of certain regulatory approvals and other customary closing conditions.",
+       "accession": "0001564590-22-002324"
+      }
+     ],
+     "subject": [],
+     "adjusted": false,
+     "dateMade": "2021-10-26",
+     "deadline": {
+      "date": "2022-06-30",
+      "ends": "2022-06",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm",
+       "form": "10-Q",
+       "kind": "filing",
+       "filed": "2022-04-26",
+       "label": "10-Q",
+       "quote": "In the third quarter of fiscal year 2022, we completed our acquisition of Nuance.",
+       "accession": "0001564590-22-015675"
+      }
+     ],
+     "measurable": false
+    },
+    {
+     "id": "p3",
+     "older": true,
+     "quote": "to remove from the environment by 2050 all the carbon we have emitted since our founding in 1975",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/msft-10k_20210630.htm",
+      "form": "10-K",
+      "filed": "2021-07-29",
+      "label": "10-K",
+      "accession": "0001564590-21-039151"
+     },
+     "metric": "strategy",
+     "status": "cant-verify",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2021-07-29",
+     "deadline": null,
+     "evidence": [],
+     "measurable": false
+    },
+    {
+     "id": "p4",
+     "facts": {
+      "date": "2022-03-31",
+      "scale": "full",
+      "dateText": "in March 2022",
+      "fullDate": "2022-03-31",
+      "happened": "yes",
+      "scaleRule": null,
+      "scaleText": "we completed our acquisition of Nuance Communications, Inc.",
+      "dateSource": "quote",
+      "fullDateText": "in March 2022"
+     },
+     "older": true,
+     "quote": "We expect this acquisition to close by the end of calendar year 2021",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021020891/msft-10q_20210331.htm",
+      "form": "10-Q",
+      "filed": "2021-04-27",
+      "label": "10-Q",
+      "accession": "0001564590-21-020891"
+     },
+     "metric": "deal",
+     "status": "partly",
+     "target": null,
+     "repeats": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/msft-10k_20210630.htm",
+       "date": "2021-07-29",
+       "label": "10-K",
+       "quote": "we expect it to close by the end of calendar year 2021",
+       "accession": "0001564590-21-039151"
+      }
+     ],
+     "subject": [],
+     "adjusted": false,
+     "dateMade": "2021-04-27",
+     "deadline": {
+      "date": "2021-12-31",
+      "ends": "2021-12",
+      "kind": "date"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm",
+       "form": "10-Q",
+       "kind": "filing",
+       "filed": "2022-04-26",
+       "label": "10-Q",
+       "quote": "and in March 2022 we completed our acquisition of Nuance Communications, Inc. for $18.8 billion.",
+       "accession": "0001564590-22-015675"
+      }
+     ],
+     "measurable": false
+    },
+    {
+     "id": "p5",
+     "facts": {
+      "date": "2021-03-09",
+      "scale": "full",
+      "dateText": "On March 9, 2021",
+      "fullDate": "2021-03-09",
+      "happened": "yes",
+      "scaleRule": null,
+      "scaleText": "we completed our acquisition of ZeniMax Media Inc.",
+      "dateSource": "quote",
+      "fullDateText": "On March 9, 2021"
+     },
+     "older": true,
+     "quote": "We expect this acquisition to close in the second half of fiscal year 2021",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020047996/msft-10q_20200930.htm",
+      "form": "10-Q",
+      "filed": "2020-10-27",
+      "label": "10-Q",
+      "accession": "0001564590-20-047996"
+     },
+     "metric": "deal",
+     "status": "kept",
+     "target": null,
+     "repeats": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021002316/msft-10q_20201231.htm",
+       "date": "2021-01-26",
+       "label": "10-Q",
+       "quote": "We expect this acquisition to close in the second half of fiscal year 2021",
+       "accession": "0001564590-21-002316"
+      }
+     ],
+     "subject": [],
+     "adjusted": false,
+     "dateMade": "2020-10-27",
+     "deadline": {
+      "date": "2021-06-30",
+      "ends": "2021-06",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021020891/msft-10q_20210331.htm",
+       "form": "10-Q",
+       "kind": "filing",
+       "filed": "2021-04-27",
+       "label": "10-Q",
+       "quote": "On March 9, 2021, we completed our acquisition of ZeniMax Media Inc.",
+       "accession": "0001564590-21-020891"
+      }
+     ],
+     "measurable": false
+    },
+    {
+     "id": "p6",
+     "older": true,
+     "quote": "by 2050 Microsoft will remove from the environment all the carbon the company has emitted directly or by electrical consumption since it was founded in 1975",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020034944/msft-10k_20200630.htm",
+      "form": "10-K",
+      "filed": "2020-07-30",
+      "label": "10-K",
+      "accession": "0001564590-20-034944"
+     },
+     "metric": "strategy",
+     "status": "cant-verify",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2020-07-30",
+     "deadline": null,
+     "evidence": [],
+     "measurable": false
+    },
+    {
+     "id": "p7",
+     "older": true,
+     "quote": "By 2030 Microsoft will be carbon negative",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020034944/msft-10k_20200630.htm",
+      "form": "10-K",
+      "filed": "2020-07-30",
+      "label": "10-K",
+      "accession": "0001564590-20-034944"
+     },
+     "metric": "strategy",
+     "status": "cant-verify",
+     "target": null,
+     "repeats": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/msft-10k_20210630.htm",
+       "date": "2021-07-29",
+       "label": "10-K",
+       "quote": "to be carbon negative by 2030",
+       "accession": "0001564590-21-039151"
+      }
+     ],
+     "adjusted": false,
+     "dateMade": "2020-07-30",
+     "deadline": null,
+     "evidence": [],
+     "measurable": false
+    },
+    {
+     "id": "p8",
+     "facts": {
+      "date": "2018-10-25",
+      "scale": "full",
+      "dateText": "On October 25, 2018",
+      "fullDate": "2018-10-25",
+      "happened": "yes",
+      "scaleRule": null,
+      "scaleText": "we completed our acquisition of GitHub, Inc.",
+      "dateSource": "quote",
+      "fullDateText": "On October 25, 2018"
+     },
+     "older": true,
+     "quote": "The transaction is expected to close by the end of October 2018.",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459018024893/msft-10q_20180930.htm",
+      "form": "10-Q",
+      "filed": "2018-10-24",
+      "label": "10-Q",
+      "accession": "0001564590-18-024893"
+     },
+     "metric": "deal",
+     "status": "kept",
+     "target": null,
+     "subject": [],
+     "adjusted": false,
+     "dateMade": "2018-10-24",
+     "deadline": {
+      "date": "2018-10-31",
+      "ends": "2018-10",
+      "kind": "date"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/msft-10k_20190630.htm",
+       "form": "10-K",
+       "kind": "filing",
+       "filed": "2019-08-01",
+       "label": "10-K",
+       "quote": "On October 25, 2018, we completed our acquisition of GitHub, Inc.",
+       "accession": "0001564590-19-027952"
+      }
+     ],
+     "measurable": false
+    },
+    {
+     "id": "p9",
+     "older": true,
+     "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459018024893/msft-10q_20180930.htm",
+      "form": "10-Q",
+      "filed": "2018-10-24",
+      "label": "10-Q",
+      "accession": "0001564590-18-024893"
+     },
+     "metric": "capex",
+     "status": "cant-verify",
+     "target": null,
+     "repeats": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459019001392/msft-10q_20181231.htm",
+       "date": "2019-01-30",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-19-001392"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459019012709/msft-10q_20190331.htm",
+       "date": "2019-04-24",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-19-012709"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459019037549/msft-10q_20190930.htm",
+       "date": "2019-10-23",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-19-037549"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020002450/msft-10q_20191231.htm",
+       "date": "2020-01-29",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-20-002450"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020019706/msft-10q_20200331.htm",
+       "date": "2020-04-29",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-20-019706"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020034944/msft-10k_20200630.htm",
+       "date": "2020-07-30",
+       "label": "10-K",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-20-034944"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020047996/msft-10q_20200930.htm",
+       "date": "2020-10-27",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-20-047996"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021002316/msft-10q_20201231.htm",
+       "date": "2021-01-26",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-21-002316"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021020891/msft-10q_20210331.htm",
+       "date": "2021-04-27",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-21-020891"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/msft-10k_20210630.htm",
+       "date": "2021-07-29",
+       "label": "10-K",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-21-039151"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021051992/msft-10q_20210930.htm",
+       "date": "2021-10-26",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-21-051992"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm",
+       "date": "2022-04-26",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-22-015675"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/msft-10k_20220630.htm",
+       "date": "2022-07-28",
+       "label": "10-K",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-22-026876"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022035087/msft-10q_20220930.htm",
+       "date": "2022-10-25",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-22-035087"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459023000733/msft-10q_20221231.htm",
+       "date": "2023-01-24",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
+       "accession": "0001564590-23-000733"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023014423/msft-20230331.htm",
+       "date": "2023-04-25",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in artificial intelligence infrastructure.",
+       "accession": "0000950170-23-014423"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+       "date": "2023-07-27",
+       "label": "10-K",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure.",
+       "accession": "0000950170-23-035122"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/msft-20230930.htm",
+       "date": "2023-10-24",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure.",
+       "accession": "0000950170-23-054855"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024008814/msft-20231231.htm",
+       "date": "2024-01-30",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure.",
+       "accession": "0000950170-24-008814"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024048288/msft-20240331.htm",
+       "date": "2024-04-25",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure and training.",
+       "accession": "0000950170-24-048288"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+       "date": "2024-07-30",
+       "label": "10-K",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure and training.",
+       "accession": "0000950170-24-087843"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024118967/msft-20240930.htm",
+       "date": "2024-10-30",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure and training.",
+       "accession": "0000950170-24-118967"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025010491/msft-20241231.htm",
+       "date": "2025-01-29",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure and training.",
+       "accession": "0000950170-25-010491"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025061046/msft-20250331.htm",
+       "date": "2025-04-30",
+       "label": "10-Q",
+       "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure and training.",
+       "accession": "0000950170-25-061046"
+      }
+     ],
+     "adjusted": false,
+     "dateMade": "2018-10-24",
+     "deadline": null,
+     "evidence": [],
+     "measurable": false
+    },
+    {
+     "id": "p10",
+     "facts": {
+      "happened": "unclear"
+     },
+     "older": true,
+     "quote": "for $7.5 billion in an all-stock transaction, which is expected to close by the end of the calendar year.",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459018019062/msft-10k_20180630.htm",
+      "form": "10-K",
+      "filed": "2018-08-03",
+      "label": "10-K",
+      "accession": "0001564590-18-019062"
+     },
+     "metric": "deal",
+     "status": "cant-verify",
+     "target": null,
+     "subject": [],
+     "adjusted": false,
+     "dateMade": "2018-08-03",
+     "deadline": {
+      "date": "2018-12-31",
+      "ends": "2018-12",
+      "kind": "date"
+     },
+     "evidence": [],
+     "measurable": false
+    }
+   ]
+  },
+  "capital": {
+   "asOf": "2026-12-29",
+   "shares": {
+    "change": -0.020373291272344884,
+    "from": 7608000000,
+    "to": 7453000000,
+    "fromLabel": "fiscal year ended Jun 2021",
+    "toLabel": "fiscal year ended Jun 2026",
+    "years": 5,
+    "buybackUsd": 112886000000,
+    "sbcUsd": 52226000000,
+    "buybackShares": 263000000,
+    "shrank": true,
+    "offset": false,
+    "text": "Over the last 5 fiscal years, the number of shares fell 2.0%, from 7.61 billion to 7.45 billion. The company spent $112.9B buying back its own shares (263 million shares). It also paid employees $52.2B in shares (stock-based compensation). It bought back more shares than it handed out, so the count shrank."
+   },
+   "splits": [],
+   "insiders": {
+    "since": "2025-12-29",
+    "rows": [
+     {
+      "date": "2026-12-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 123.166,
+      "price": 428.19,
+      "value": 52738.44954,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Jolla Alice L.",
+      "role": "Chief Accounting Officer",
+      "filed": "2026-12-15",
+      "accession": "0000789019-26-000292",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000292/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-12-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 35.943,
+      "price": 428.19,
+      "value": 15390.433169999998,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-12-15",
+      "accession": "0000789019-26-000291",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000291/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-11-30",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 449.257,
+      "price": 492.85,
+      "value": 221416.31245000003,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-12-01",
+      "accession": "0000789019-26-000239",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000239/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-11-30",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 442.395,
+      "price": 492.85,
+      "value": 218034.37575,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Jolla Alice L.",
+      "role": "Chief Accounting Officer",
+      "filed": "2026-12-01",
+      "accession": "0000789019-26-000240",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000240/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-11-16",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 89.044,
+      "price": 523.88,
+      "value": 46648.37072,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-11-16",
+      "accession": "0000789019-26-000236",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000236/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-11-10",
+      "code": "S",
+      "kind": "sale",
+      "shares": 5000,
+      "price": 531,
+      "value": 2655000,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Numoto Takeshi",
+      "role": "EVP, Chief Marketing Officer",
+      "filed": "2026-11-12",
+      "accession": "0000789019-26-000234",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000234/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-11-09",
+      "code": "S",
+      "kind": "sale",
+      "shares": 5912,
+      "price": 544.2359,
+      "value": 3217522.6408,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-11-10",
+      "accession": "0000789019-26-000232",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000232/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-11-09",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1393,
+      "price": 544.9467,
+      "value": 759110.7531,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-11-10",
+      "accession": "0000789019-26-000232",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000232/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 31.944,
+      "price": 533.69,
+      "value": 17048.19336,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-10-15",
+      "accession": "0000789019-26-000228",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000228/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-13",
+      "code": "S",
+      "kind": "sale",
+      "shares": 3387,
+      "price": 544.8001,
+      "value": 1845237.9387,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-10-14",
+      "accession": "0000789019-26-000226",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000226/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-13",
+      "code": "S",
+      "kind": "sale",
+      "shares": 2927,
+      "price": 545.7722,
+      "value": 1597475.2294,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-10-14",
+      "accession": "0000789019-26-000226",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000226/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-13",
+      "code": "S",
+      "kind": "sale",
+      "shares": 991,
+      "price": 546.5084,
+      "value": 541589.8244,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-10-14",
+      "accession": "0000789019-26-000226",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000226/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 122.773,
+      "price": 505.41,
+      "value": 62050.70193,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Jolla Alice L.",
+      "role": "Chief Accounting Officer",
+      "filed": "2026-09-15",
+      "accession": "0000789019-26-000214",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000214/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 35.943,
+      "price": 505.41,
+      "value": 18165.95163,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-09-15",
+      "accession": "0000789019-26-000213",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000213/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 10433,
+      "price": 496.9118,
+      "value": 5184280.809400001,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-09-15",
+      "accession": "0000789019-26-000212",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000212/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 9821,
+      "price": 497.7849,
+      "value": 4888745.5029,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-09-15",
+      "accession": "0000789019-26-000212",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000212/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 8834,
+      "price": 500.1135,
+      "value": 4418002.659,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-09-15",
+      "accession": "0000789019-26-000212",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000212/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 4339,
+      "price": 495.974,
+      "value": 2152031.1859999998,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-09-15",
+      "accession": "0000789019-26-000212",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000212/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 4305,
+      "price": 498.8845,
+      "value": 2147697.7725,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-09-15",
+      "accession": "0000789019-26-000212",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000212/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 3942,
+      "price": 500.783,
+      "value": 1974086.5860000001,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-09-15",
+      "accession": "0000789019-26-000212",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000212/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 32901,
+      "price": 501.1233,
+      "value": 16487457.6933,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-02",
+      "accession": "0000789019-26-000161",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000161/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 24723,
+      "price": 500.4678,
+      "value": 12373065.419400001,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-02",
+      "accession": "0000789019-26-000161",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000161/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 9834,
+      "price": 504.1124,
+      "value": 4957441.3416,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-02",
+      "accession": "0000789019-26-000161",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000161/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 7067,
+      "price": 503.4372,
+      "value": 3557790.6924,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-02",
+      "accession": "0000789019-26-000161",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000161/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 5080,
+      "price": 499.4452,
+      "value": 2537181.616,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-02",
+      "accession": "0000789019-26-000161",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000161/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 4520,
+      "price": 502.2909,
+      "value": 2270354.8680000002,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-02",
+      "accession": "0000789019-26-000161",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000161/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1360,
+      "price": 505.1997,
+      "value": 687071.5920000001,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-02",
+      "accession": "0000789019-26-000161",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000161/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1040,
+      "price": 498.2396,
+      "value": 518169.184,
+      "plan": true,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-02",
+      "accession": "0000789019-26-000161",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000161/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-31",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 70465.844,
+      "price": 513.53,
+      "value": 36186324.86932,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Nadella Satya",
+      "role": "Chief Executive Officer, Director",
+      "filed": "2026-09-01",
+      "accession": "0000789019-26-000157",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000157/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-31",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 18738.823,
+      "price": 513.53,
+      "value": 9622947.77519,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-09-01",
+      "accession": "0000789019-26-000155",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000155/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-31",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 18080.548,
+      "price": 513.53,
+      "value": 9284903.814439999,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Althoff Judson",
+      "role": "EVP, Chief Commercial Officer",
+      "filed": "2026-09-01",
+      "accession": "0000789019-26-000153",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000153/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-31",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 17036.099,
+      "price": 513.53,
+      "value": 8748547.91947,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Smith Bradford L",
+      "role": "Vice Chair and President",
+      "filed": "2026-09-01",
+      "accession": "0000789019-26-000159",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000159/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-31",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 7518.208,
+      "price": 513.53,
+      "value": 3860825.35424,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Numoto Takeshi",
+      "role": "EVP, Chief Marketing Officer",
+      "filed": "2026-09-01",
+      "accession": "0000789019-26-000158",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000158/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-31",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 836.23,
+      "price": 513.53,
+      "value": 429429.1919,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-09-01",
+      "accession": "0000789019-26-000154",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000154/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-31",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 485.782,
+      "price": 513.53,
+      "value": 249463.63046,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Jolla Alice L.",
+      "role": "Chief Accounting Officer",
+      "filed": "2026-09-01",
+      "accession": "0000789019-26-000156",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000156/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-17",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 89.044,
+      "price": 495.4,
+      "value": 44112.3976,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-08-17",
+      "accession": "0000789019-26-000145",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000145/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-05",
+      "code": "S",
+      "kind": "sale",
+      "shares": 10000,
+      "price": 487.893,
+      "value": 4878930,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Althoff Judson",
+      "role": "CEO Microsoft Commercial",
+      "filed": "2026-08-06",
+      "accession": "0000789019-26-000143",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000143/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-08-04",
+      "code": "S",
+      "kind": "sale",
+      "shares": 4810.353,
+      "price": 496.48,
+      "value": 2388244.05744,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Numoto Takeshi",
+      "role": "EVP, Chief Marketing Officer",
+      "filed": "2026-08-05",
+      "accession": "0000789019-26-000141",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000141/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-07-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 32.344,
+      "price": 384.93,
+      "value": 12450.175920000001,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-07-15",
+      "accession": "0000789019-26-000139",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000139/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-06-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 35.944,
+      "price": 390.74,
+      "value": 14044.758560000002,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-06-15",
+      "accession": "0000789019-26-000133",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000133/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-06-10",
+      "code": "S",
+      "kind": "sale",
+      "shares": 4500,
+      "price": 402.84,
+      "value": 1812780,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Numoto Takeshi",
+      "role": "EVP, Chief Marketing Officer",
+      "filed": "2026-06-12",
+      "accession": "0000789019-26-000121",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000121/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-06-08",
+      "code": "S",
+      "kind": "sale",
+      "shares": 2500,
+      "price": 412.45,
+      "value": 1031125,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Numoto Takeshi",
+      "role": "EVP, Chief Marketing Officer",
+      "filed": "2026-06-10",
+      "accession": "0000789019-26-000109",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000109/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-06-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 15500,
+      "price": 460.988,
+      "value": 7145314,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Althoff Judson",
+      "role": "CEO Microsoft Commercial",
+      "filed": "2026-06-02",
+      "accession": "0000789019-26-000083",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000083/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-06-01",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 433.827,
+      "price": 450.24,
+      "value": 195326.26848,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-06-01",
+      "accession": "0000789019-26-000080",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000080/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-06-01",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 412.578,
+      "price": 450.24,
+      "value": 185759.11872,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Jolla Alice L.",
+      "role": "Chief Accounting Officer",
+      "filed": "2026-06-01",
+      "accession": "0000789019-26-000081",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000081/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-05-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 88.645,
+      "price": 409.43,
+      "value": 36293.92235,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-05-18",
+      "accession": "0000789019-26-000075",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000075/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-05-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1262.312,
+      "price": 411.342,
+      "value": 519241.9427039999,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-05-18",
+      "accession": "0000789019-26-000075",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000075/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-04-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1363.733,
+      "price": 393.11,
+      "value": 536097.07963,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-04-15",
+      "accession": "0000789019-26-000070",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000070/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-03-16",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 31.095,
+      "price": 395.55,
+      "value": 12299.62725,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-03-16",
+      "accession": "0000789019-26-000066",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000066/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-06",
+      "code": "S",
+      "kind": "sale",
+      "shares": 12320.87,
+      "price": 409.52,
+      "value": 5045642.6824,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Hogan Kathleen T",
+      "role": "EVP, Strategy",
+      "filed": "2026-03-09",
+      "accession": "0000789019-26-000048",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000048/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-02",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 4789.714,
+      "price": 392.74,
+      "value": 1881112.27636,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Hood Amy",
+      "role": "EVP, Chief Financial Officer",
+      "filed": "2026-03-03",
+      "accession": "0000789019-26-000045",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000045/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-02",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 3589.532,
+      "price": 392.74,
+      "value": 1409752.79768,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Smith Bradford L",
+      "role": "Vice Chair and President",
+      "filed": "2026-03-03",
+      "accession": "0000789019-26-000043",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000043/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-02",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 3401.247,
+      "price": 392.74,
+      "value": 1335805.74678,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Althoff Judson",
+      "role": "CEO, Commercial",
+      "filed": "2026-03-03",
+      "accession": "0000789019-26-000041",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000041/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-02",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1351.169,
+      "price": 392.74,
+      "value": 530658.11306,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Numoto Takeshi",
+      "role": "EVP, Chief Marketing Officer",
+      "filed": "2026-03-03",
+      "accession": "0000789019-26-000046",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000046/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-02",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 977.658,
+      "price": 392.74,
+      "value": 383965.40292,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Hogan Kathleen T",
+      "role": "EVP, Strategy",
+      "filed": "2026-03-03",
+      "accession": "0000789019-26-000042",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000042/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-02",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 638.577,
+      "price": 392.74,
+      "value": 250794.73098,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-03-03",
+      "accession": "0000789019-26-000040",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000040/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-02",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 424.204,
+      "price": 392.74,
+      "value": 166601.87896,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Jolla Alice L.",
+      "role": "Chief Accounting Officer",
+      "filed": "2026-03-03",
+      "accession": "0000789019-26-000044",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000044/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-02-18",
+      "code": "P",
+      "kind": "purchase",
+      "shares": 5000,
+      "price": 397.35,
+      "value": 1986750,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Stanton John W",
+      "role": "Director",
+      "filed": "2026-02-18",
+      "accession": "0000789019-26-000028",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000028/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-02-17",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 85.103,
+      "price": 401.32,
+      "value": 34153.535959999994,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-02-17",
+      "accession": "0000789019-26-000026",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000026/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-01-15",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 32.587,
+      "price": 459.38,
+      "value": 14969.816060000001,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Coleman Amy",
+      "role": "EVP, Chief Human Resources Off",
+      "filed": "2026-01-15",
+      "accession": "0000789019-26-000002",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000002/xslF345X05/form4.xml"
+     }
+    ],
+    "purchases": 1986750,
+    "sales": 97590590.991444,
+    "planned": 72114313.3089,
+    "salesForTax": 0,
+    "withheld": 76078132.99083997,
+    "net": -95603840.991444,
+    "people": 7,
+    "text": "Net insider sales of $96M in the last 12 months. 7 officers and directors bought $2M and sold $98M. $72M of the sales were planned in advance (10b5-1 plans). The company also kept back $76M of shares to pay the tax on stock it gave them. That isn't a sale on the market, so it isn't in the net figure."
+   },
+   "form4Read": 139,
+   "form4Capped": false,
+   "tenK": {
+    "accession": "0001193125-26-323660",
+    "filed": "2026-07-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+   },
+   "why": {
+    "shares": "Each share's slice of the company's profit depends on how many shares there are. Buybacks reduce the count; shares given to employees as pay add to it. Comparing the two shows how much of the money spent on buybacks went to shrinking the count.",
+    "insiders": "Officers and directors know the company well, so people watch their trades. Many sales are planned or routine. Some are made under 10b5-1 plans, schedules set up months in advance. Many others pay the tax on shares they were given as pay. Buying shares with their own money is less common."
+   },
+   "years": [
+    {
+     "end": "2026-06-30",
+     "label": "fiscal year ended Jun 2026",
+     "dilutedShares": 7453000000,
+     "buybackUsd": 22271000000,
+     "sbcUsd": 12405000000,
+     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+    },
+    {
+     "end": "2025-06-30",
+     "label": "fiscal year ended Jun 2025",
+     "dilutedShares": 7465000000,
+     "buybackUsd": 18420000000,
+     "sbcUsd": 11974000000,
+     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+    },
+    {
+     "end": "2024-06-30",
+     "label": "fiscal year ended Jun 2024",
+     "dilutedShares": 7469000000,
+     "buybackUsd": 17254000000,
+     "sbcUsd": 10734000000,
+     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+    },
+    {
+     "end": "2023-06-30",
+     "label": "fiscal year ended Jun 2023",
+     "dilutedShares": 7472000000,
+     "buybackUsd": 22245000000,
+     "sbcUsd": 9611000000,
+     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+    },
+    {
+     "end": "2022-06-30",
+     "label": "fiscal year ended Jun 2022",
+     "dilutedShares": 7540000000,
+     "buybackUsd": 32696000000,
+     "sbcUsd": 7502000000,
+     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+    },
+    {
+     "end": "2021-06-30",
+     "label": "fiscal year ended Jun 2021",
+     "dilutedShares": 7608000000,
+     "buybackUsd": 27385000000,
+     "sbcUsd": 6118000000,
+     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+    }
+   ]
+  }
+ }
 }

@@ -1,4 +1,3953 @@
 {
- "ready": false,
- "ticker": "COST"
+ "ready": true,
+ "ticker": "COST",
+ "name": "Costco Wholesale",
+ "sector": "Consumer Staples",
+ "industry": "Consumer Staples Retail",
+ "price": 1051.81,
+ "priceSource": "Narwhal API",
+ "dates": {
+  "snapshotDate": "2026-12-29",
+  "priceDate": "2026-12-24",
+  "balanceSheetDate": "2026-11-22",
+  "financialsThrough": "2026-11-22"
+ },
+ "figures": {
+  "debt": 7574000000,
+  "cash": 9884000000,
+  "dividendsOwed": 13314000000,
+  "shares": 443773236,
+  "freeCashFlow": 9466000000,
+  "financeLeases": {
+   "value": 1413000000,
+   "asOf": "2026-08-30"
+  }
+ },
+ "reports": [
+  {
+   "form": "10-K",
+   "filed": "2026-10-07",
+   "periodEnd": "2026-08-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/0000909832-26-000093-index.htm"
+  },
+  {
+   "form": "10-Q",
+   "filed": "2026-12-16",
+   "periodEnd": "2026-11-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/0000909832-26-000185-index.htm"
+  }
+ ],
+ "dcf": {
+  "result": {
+   "method": "dcf",
+   "methodName": "DCF",
+   "ticker": "COST",
+   "companyName": "Costco Wholesale",
+   "price": 1051.81,
+   "priceDate": "2026-12-24",
+   "low": 374.6779795760453,
+   "base": 480.4185072269426,
+   "high": 628.2307618116427,
+   "fullLow": 313.6736541332985,
+   "fullHigh": 972.5731404875559,
+   "summary": "At $1,051.81, Costco Wholesale's share price is above the DCF estimate range of $374.68–$628.23.",
+   "position": "above",
+   "inputs": [
+    {
+     "label": "Starting sales (last 12 months)",
+     "value": "$311.61B"
+    },
+    {
+     "label": "Projection length",
+     "value": "10 years"
+    },
+    {
+     "label": "Starting growth (year 1)",
+     "value": "11.1%",
+     "note": "From sales over the 12 months to 2026-11-22 against the 12 months to 2025-11-23 (quarterly filings)."
+    },
+    {
+     "label": "Sales growth, years 1–10",
+     "value": "11.1%, 9.2%, 7.3%, 5.4%, 3.5%, 3.3%, 3.1%, 2.9%, 2.7%, 2.5%",
+     "note": "Year 1 starts at 11.1%, the company's own recent growth: sales over the 12 months to 2026-11-22 against the 12 months to 2025-11-23 (quarterly filings). Growth then moves in equal steps to 3.5%, the Consumer Staples median (131 companies, latest fiscal year), by year 5, then to the 2.5% terminal growth by year 10. The projection runs 10 years because sales grew 9.1% a year over the last five years, faster than 8%."
+    },
+    {
+     "label": "Profit margin before interest, tax and wear (EBITDA margin)",
+     "value": "4.8%",
+     "note": "The company's EBITDA margin over the last twelve months."
+    },
+    {
+     "label": "Tax rate",
+     "value": "23.6%",
+     "note": "The effective tax rate over the last twelve months (income tax ÷ profit before tax), capped at 35%."
+    },
+    {
+     "label": "Wear on equipment, D&A (% of sales)",
+     "value": "0.9%",
+     "note": "Depreciation and amortization as a share of revenue over the last twelve months."
+    },
+    {
+     "label": "Spending on equipment, capex (% of sales, years 1–5; eases toward D&A by year 10)",
+     "value": "2.1%",
+     "note": "The average share of sales spent on capital over the last 3 years (fiscal 2025: 2.0%; fiscal 2026: 2.1%; the 12 months to 2026-11-22: 2.3%), for years 1–5. Years 6–10 ease from it toward D&A as growth slows, but never below what wears out plus what that year's growth needs (growth ÷ return on capital of after-tax operating profit)."
+    },
+    {
+     "label": "Extra cash tied up day to day, working capital (% of each year's extra sales)",
+     "value": "−4.8%",
+     "note": "−4.8% of each year's extra sales: how this company's non-cash working capital changed against its sales over 5 years (2021–2026, 10-K balance sheets). Negative: this business collects cash before it pays for what it sells (customers or members pay first, suppliers are paid later), so growing frees up cash. A company that stops growing stops tying up more."
+    },
+    {
+     "label": "Discount rate: what the company's money costs each year (WACC)",
+     "value": "7.3%",
+     "note": "7.3%, based on the Retail (General) industry average cost of capital (Damodaran, January 2026, the industry he places COST in), adjusted for COST's debt: about 3% of its estimated value, against 7% for the industry."
+    },
+    {
+     "label": "Long-term growth after the forecast years (terminal growth)",
+     "value": "2.5%",
+     "note": "2.5%, close to long-run inflation and economic growth."
+    },
+    {
+     "label": "Return on new investment after the forecast years (terminal reinvestment = growth ÷ this)",
+     "value": "25.0%",
+     "note": "25.0%: the company's return on capital over the last 12 months is 33.4%, capped at 25.0% because returns that high on all future investment rarely last. After the forecast years, growing 2.5% a year means reinvesting growth ÷ return on capital, 10.0% of after-tax operating profit."
+    },
+    {
+     "label": "Net debt (debt minus cash and investments, less cash owed to shareholders)",
+     "value": "−$2.31B",
+     "note": "Debt includes $1.41B of finance leases as of August 30, 2026, the latest date the company reports them. The rest is from the latest balance sheet."
+    },
+    {
+     "label": "Number of shares",
+     "value": "443,773,236"
+    },
+    {
+     "label": "Total debt (borrowings and finance leases)",
+     "value": "$7.57B",
+     "note": "Balance sheet, 2026-11-22. Operating leases aren't debt here: their rent is already counted in cash flow."
+    },
+    {
+     "label": "Cash and investments on the balance sheet",
+     "value": "$23.20B",
+     "note": "cash $22.33B + short-term investments $865.0M"
+    },
+    {
+     "label": "Less: Dividends declared but not yet paid (balance sheet, 2026-11-22)",
+     "value": "−$13.31B",
+     "note": "Already owed to shareholders, so it doesn't add to the value of the shares."
+    }
+   ],
+   "warnings": [],
+   "alternative": null,
+   "sources": [
+    {
+     "label": "Financial statements",
+     "detail": "SEC 10-K and 10-Q filings; last twelve months to 2026-11-22, balance sheet as of 2026-11-22"
+    },
+    {
+     "label": "Share price",
+     "detail": "Closing price on Dec 24, 2026 . Data by Narwhal API (https://narwhalapi.com)"
+    },
+    {
+     "label": "Shares outstanding",
+     "detail": "Latest SEC filing cover page"
+    },
+    {
+     "label": "Forward assumptions",
+     "detail": "FinModel defaults based on the company's own history (no AI)"
+    }
+   ],
+   "fit": {
+    "label": "best",
+    "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
+   },
+   "flags": [],
+   "extra": {
+    "assumptions": {
+     "companyName": "Costco Wholesale",
+     "baseRevenue": 311614000000,
+     "revenueGrowth": [
+      0.11135521468235421,
+      0.09216664381174677,
+      0.07297807294113935,
+      0.053789502070531924,
+      0.034600931199924495,
+      0.032680744959939605,
+      0.0307605587199547,
+      0.028840372479969803,
+      0.026920186239984902,
+      0.025
+     ],
+     "ebitdaMargin": 0.047751384725975086,
+     "taxRate": 0.23591715047858153,
+     "daPct": 0.008786511517454286,
+     "capexPct": 0.021317263727851827,
+     "nwcPct": -0.048048496152949406,
+     "wacc": 0.07312641675245604,
+     "terminalGrowth": 0.025,
+     "netDebt": -2310000000,
+     "sharesOutstanding": 443773236,
+     "nwcBasis": "growth",
+     "capexFade": true,
+     "terminalRoic": 0.25
+    },
+    "ownedStock": null,
+    "terminalShare": 0.6814702826839172,
+    "rateSensitivity": null
+   }
+  },
+  "view": {
+   "implied": {
+    "line": "The closing price assumes about 15.0% yearly growth for 10 years.",
+    "tip": "A reverse discounted cash flow: instead of guessing growth to get a value, it starts from the closing price and finds the revenue growth rate, held for 10 years, that makes the company's future cash flows worth exactly that price. It uses the company's own margins and capital spending, a 7.3% discount rate, and 2.5% growth after year 10. Compare it with how fast the company has actually grown. It's what the price implies, not a forecast."
+   },
+   "gap": "This DCF base is 46% of the closing price. The closing price assumes about 15.0% yearly sales growth for 10 years, with the margins, spending and discount rate shown here. Sales grew 9.1% a year over the last five years.",
+   "stats": [
+    {
+     "id": "pe",
+     "label": "P/E",
+     "value": "48.0×",
+     "grade": null,
+     "detail": "The price is 48 times a year's profit per share.",
+     "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
+    },
+    {
+     "id": "ev_ebitda",
+     "label": "EV / EBITDA",
+     "value": "30.3×",
+     "grade": null,
+     "detail": "The whole company, debt included, costs 30 times a year's profit before interest, tax and wear on equipment.",
+     "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
+    },
+    {
+     "id": "div_yield",
+     "label": "Dividend yield",
+     "value": "0.5%",
+     "grade": null,
+     "detail": "Each $100 of shares paid about $0.54 in cash over the last year.",
+     "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
+    },
+    {
+     "id": "fcf_yield",
+     "label": "Free cash flow yield",
+     "value": "2.0%",
+     "grade": null,
+     "detail": "For each $100 the company is worth on the market, it made about $2.03 of spare cash last year.",
+     "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
+    },
+    {
+     "id": "leverage",
+     "label": "Debt",
+     "value": "More cash than debt",
+     "grade": "strong",
+     "detail": "It could pay off all its debt with the cash it has.",
+     "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
+    },
+    {
+     "id": "shares",
+     "label": "Number of shares, 5 years",
+     "value": "+0.0%",
+     "grade": null,
+     "detail": "About the same number of shares as in 2021.",
+     "rule": "Shown for context, not graded."
+    }
+   ],
+   "compare": {
+    "rows": [
+     {
+      "id": "dcf",
+      "name": "DCF",
+      "base": 480.4185072269426,
+      "fit": {
+       "label": "best",
+       "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
+      },
+      "current": true
+     },
+     {
+      "id": "pe",
+      "name": "Trailing P/E",
+      "base": 404.0884357457517,
+      "fit": {
+       "label": "best",
+       "reason": "It has been profitable year after year, so its recent profit is a reasonable base for comparison."
+      },
+      "current": false
+     },
+     {
+      "id": "forward-pe",
+      "name": "Model Forward P/E",
+      "base": 423.2712238358417,
+      "fit": {
+       "label": "best",
+       "reason": "Its profits have been fairly steady, so projecting one year ahead from them is reasonable."
+      },
+      "current": false
+     },
+     {
+      "id": "ev-ebitda",
+      "name": "EV/EBITDA",
+      "base": 335.7833890569847,
+      "fit": {
+       "label": "best",
+       "reason": "It compares the whole business, including debt, with operating profit, which works well for a profitable company like this."
+      },
+      "current": false
+     },
+     {
+      "id": "ev-sales",
+      "name": "EV/Sales",
+      "base": 582.4462391894647,
+      "fit": {
+       "label": "caution",
+       "reason": "It ignores profit margins, which matter for an established, profitable company like this one."
+      },
+      "current": false
+     },
+     {
+      "id": "ddm",
+      "name": "DDM",
+      "base": 127.39519610593294,
+      "fit": {
+       "label": "caution",
+       "reason": "It pays out only 26% of its profit as dividends, so dividends show only a small part of what the business earns."
+      },
+      "current": false
+     },
+     {
+      "id": "total-payout",
+      "name": "Total Payout Model",
+      "base": 321.6175192911866,
+      "fit": {
+       "label": "caution",
+       "reason": "Its combined dividends and buybacks have changed a lot from year to year, so the starting payout is uncertain."
+      },
+      "current": false
+     },
+     {
+      "id": "cycle-pe",
+      "name": "Cycle-average P/E",
+      "base": 332.2151055213374,
+      "fit": {
+       "label": "caution",
+       "reason": "Its profits are fairly steady, so this gives a similar answer to the trailing P/E and adds little."
+      },
+      "current": false
+     }
+    ],
+    "price": 1051.81,
+    "spread": 4.5719639122431515,
+    "disagree": true,
+    "sentence": "These methods answer different questions: a DCF asks what the cash the business may produce is worth today, peer multiples ask what similar companies cost, and dividend and payout models ask what the cash paid to shareholders is worth. So they can give very different numbers for the same company."
+   }
+  }
+ },
+ "moat": {
+  "numbers": {
+   "version": 7,
+   "ticker": "COST",
+   "isFinancial": false,
+   "hurdle": {
+    "value": 0.07312641675245604,
+    "label": "cost of capital",
+    "reason": "7.3%, based on the Retail (General) industry average cost of capital (Damodaran, January 2026, the industry he places COST in), adjusted for COST's debt: about 3% of its estimated value, against 7% for the industry.",
+    "source": "Damodaran, January 2026"
+   },
+   "returns": {
+    "years": [
+     {
+      "end": "2017-09-03",
+      "year": 2017,
+      "fiscalYear": 2017,
+      "operatingIncome": 4111000000,
+      "leaseInterest": 0,
+      "taxRate": 0.3280514978955187,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 2762380292.1515226,
+      "icStart": 14885380000,
+      "icEnd": 14238500000,
+      "icParts": {
+       "equity": 10778000000,
+       "debt": 6659000000,
+       "leases": 0,
+       "cashAndInvestments": 5779000000,
+       "owed": 0,
+       "operatingCash": 2580500000,
+       "excessCash": 3198500000,
+       "cash": 4546000000,
+       "shortTermInvestments": 1233000000
+      },
+      "investedCapital": 14561940000,
+      "acquisitions": null,
+      "roic": 0.189698645383206
+     },
+     {
+      "end": "2018-09-02",
+      "year": 2018,
+      "fiscalYear": 2018,
+      "operatingIncome": 4480000000,
+      "leaseInterest": 0,
+      "taxRate": 0.2843313822602431,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 3206195407.4741106,
+      "icStart": 14238500000,
+      "icEnd": 15198520000,
+      "icParts": {
+       "equity": 12799000000,
+       "debt": 6577000000,
+       "leases": 0,
+       "cashAndInvestments": 7259000000,
+       "owed": 250000000,
+       "operatingCash": 2831520000,
+       "excessCash": 4177480000,
+       "cash": 6055000000,
+       "shortTermInvestments": 1204000000
+      },
+      "investedCapital": 14718510000,
+      "acquisitions": null,
+      "roic": 0.2178342378049212
+     },
+     {
+      "end": "2019-09-01",
+      "year": 2019,
+      "fiscalYear": 2019,
+      "operatingIncome": 4737000000,
+      "leaseInterest": 0,
+      "taxRate": 0.22266526757607555,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 3682234627.4921303,
+      "icStart": 15198520000,
+      "icEnd": 16412060000,
+      "icParts": {
+       "equity": 15243000000,
+       "debt": 7273000000,
+       "leases": 0,
+       "cashAndInvestments": 9444000000,
+       "owed": 286000000,
+       "operatingCash": 3054060000,
+       "excessCash": 6103940000,
+       "cash": 8384000000,
+       "shortTermInvestments": 1060000000
+      },
+      "investedCapital": 15805290000,
+      "acquisitions": null,
+      "roic": 0.23297482219510873
+     },
+     {
+      "end": "2020-08-30",
+      "year": 2020,
+      "fiscalYear": 2020,
+      "operatingIncome": 5435000000,
+      "leaseInterest": 0,
+      "taxRate": 0.2437115707098938,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 4110427613.191727,
+      "icStart": 16412060000,
+      "icEnd": 19400220000,
+      "icParts": {
+       "equity": 18284000000,
+       "debt": 8297000000,
+       "leases": 2789000000,
+       "cashAndInvestments": 13305000000,
+       "owed": 0,
+       "operatingCash": 3335220000,
+       "excessCash": 9969780000,
+       "cash": 12277000000,
+       "shortTermInvestments": 1028000000
+      },
+      "investedCapital": 17906140000,
+      "acquisitions": 935000000,
+      "roic": 0.22955408665361307,
+      "acquiredCapital": 520500000,
+      "amortization": null,
+      "nopatExGoodwill": 4110427613.191727,
+      "investedCapitalExGoodwill": 17385640000,
+      "roicExGoodwill": 0.236426591899506
+     },
+     {
+      "end": "2021-08-29",
+      "year": 2021,
+      "fiscalYear": 2021,
+      "operatingIncome": 6708000000,
+      "leaseInterest": 141324208,
+      "taxRate": 0.23967065868263474,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 5207742163.5377245,
+      "icStart": 19400220000,
+      "icEnd": 20754580000,
+      "icParts": {
+       "equity": 17564000000,
+       "debt": 8583000000,
+       "leases": 2864000000,
+       "cashAndInvestments": 12175000000,
+       "owed": 0,
+       "operatingCash": 3918580000,
+       "excessCash": 8256420000,
+       "cash": 11258000000,
+       "shortTermInvestments": 917000000
+      },
+      "investedCapital": 20077400000,
+      "acquisitions": 8000000,
+      "roic": 0.25938329482590994,
+      "acquiredCapital": 992000000,
+      "amortization": null,
+      "nopatExGoodwill": 5207742163.5377245,
+      "investedCapitalExGoodwill": 19085400000,
+      "roicExGoodwill": 0.27286523539133184
+     },
+     {
+      "end": "2022-08-28",
+      "year": 2022,
+      "fiscalYear": 2022,
+      "operatingIncome": 7793000000,
+      "leaseInterest": 145124608,
+      "taxRate": 0.24553571428571427,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 5989031512.285714,
+      "icStart": 20754580000,
+      "icEnd": 23498080000,
+      "icParts": {
+       "equity": 20642000000,
+       "debt": 6645000000,
+       "leases": 2721000000,
+       "cashAndInvestments": 11049000000,
+       "owed": 0,
+       "operatingCash": 4539080000,
+       "excessCash": 6509920000,
+       "cash": 10203000000,
+       "shortTermInvestments": 846000000
+      },
+      "investedCapital": 22126330000,
+      "acquisitions": null,
+      "roic": 0.2706744187710169,
+      "acquiredCapital": 994500000,
+      "amortization": null,
+      "nopatExGoodwill": 5989031512.285714,
+      "investedCapitalExGoodwill": 21131830000,
+      "roicExGoodwill": 0.2834128190642133
+     },
+     {
+      "end": "2023-09-03",
+      "year": 2023,
+      "fiscalYear": 2023,
+      "operatingIncome": 8114000000,
+      "leaseInterest": 137878512,
+      "taxRate": 0.25863084717803697,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 6117688181.631201,
+      "icStart": 23498080000,
+      "icEnd": 24225800000,
+      "icParts": {
+       "equity": 25058000000,
+       "debt": 6458000000,
+       "leases": 2646000000,
+       "cashAndInvestments": 15234000000,
+       "owed": 452000000,
+       "operatingCash": 4845800000,
+       "excessCash": 9936200000,
+       "cash": 13700000000,
+       "shortTermInvestments": 1534000000
+      },
+      "investedCapital": 23861940000,
+      "acquisitions": 1000000,
+      "roic": 0.2563784915070275,
+      "acquiredCapital": 993500000,
+      "amortization": null,
+      "nopatExGoodwill": 6117688181.631201,
+      "investedCapitalExGoodwill": 22868440000,
+      "roicExGoodwill": 0.2675166378481086
+     },
+     {
+      "end": "2024-09-01",
+      "year": 2024,
+      "fiscalYear": 2024,
+      "operatingIncome": 9285000000,
+      "leaseInterest": 134078111.99999999,
+      "taxRate": 0.24363449691991787,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 7124265754.73347,
+      "icStart": 24225800000,
+      "icEnd": 27516060000,
+      "icParts": {
+       "equity": 23622000000,
+       "debt": 7395000000,
+       "leases": 2554000000,
+       "cashAndInvestments": 11144000000,
+       "owed": 0,
+       "operatingCash": 5089060000,
+       "excessCash": 6054940000,
+       "cash": 9906000000,
+       "shortTermInvestments": 1238000000
+      },
+      "investedCapital": 25870930000,
+      "acquisitions": null,
+      "roic": 0.27537725759118326,
+      "acquiredCapital": 994000000,
+      "amortization": null,
+      "nopatExGoodwill": 7124265754.73347,
+      "investedCapitalExGoodwill": 24876930000,
+      "roicExGoodwill": 0.2863804237393227
+     },
+     {
+      "end": "2025-08-31",
+      "year": 2025,
+      "fiscalYear": 2025,
+      "operatingIncome": 10383000000,
+      "leaseInterest": 129416287.99999999,
+      "taxRate": 0.2513403586614901,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 7870221807.775188,
+      "icStart": 27516060000,
+      "icEnd": 29319700000,
+      "icParts": {
+       "equity": 29164000000,
+       "debt": 7267000000,
+       "leases": 2668000000,
+       "cashAndInvestments": 15284000000,
+       "owed": 0,
+       "operatingCash": 5504700000,
+       "excessCash": 9779300000,
+       "cash": 14161000000,
+       "shortTermInvestments": 1123000000
+      },
+      "investedCapital": 28417880000,
+      "acquisitions": null,
+      "roic": 0.2769461271486539,
+      "acquiredCapital": 994000000,
+      "amortization": null,
+      "nopatExGoodwill": 7870221807.775188,
+      "investedCapitalExGoodwill": 27423880000,
+      "roicExGoodwill": 0.28698425634064867
+     },
+     {
+      "end": "2026-08-30",
+      "year": 2026,
+      "fiscalYear": 2026,
+      "operatingIncome": 11685000000,
+      "leaseInterest": 135192896,
+      "taxRate": 0.24691861888825403,
+      "taxSource": "effective",
+      "taxWhy": null,
+      "nopat": 8901567191.126928,
+      "icStart": 29319700000,
+      "icEnd": 30746080000,
+      "icParts": {
+       "equity": 35803000000,
+       "debt": 7575000000,
+       "leases": 2606000000,
+       "cashAndInvestments": 21301000000,
+       "owed": 0,
+       "operatingCash": 6063080000,
+       "excessCash": 15237920000,
+       "cash": 20207000000,
+       "shortTermInvestments": 1094000000
+      },
+      "investedCapital": 30032890000,
+      "acquisitions": null,
+      "roic": 0.2963939597929779,
+      "acquiredCapital": 994000000,
+      "amortization": null,
+      "nopatExGoodwill": 8901567191.126928,
+      "investedCapitalExGoodwill": 29038890000,
+      "roicExGoodwill": 0.3065395127405672
+     }
+    ],
+    "summary": {
+     "measure": "Return on invested capital",
+     "key": "roic",
+     "hurdle": 0.07312641675245604,
+     "overCap": 0,
+     "hurdleLabel": "cost of capital",
+     "years": 10,
+     "usable": 10,
+     "beat": 10,
+     "avgSpread": 0.1773951174149058,
+     "avg": 0.2505215341673618,
+     "skipped": []
+    },
+    "summaryExGoodwill": {
+     "measure": "Return on invested capital",
+     "key": "roicExGoodwill",
+     "hurdle": 0.07312641675245604,
+     "overCap": 0,
+     "hurdleLabel": "cost of capital",
+     "years": 10,
+     "usable": 7,
+     "beat": 7,
+     "avgSpread": 0.20403436567950087,
+     "avg": 0.2771607824319569,
+     "skipped": [
+      {
+       "year": 2017
+      },
+      {
+       "year": 2018
+      },
+      {
+       "year": 2019
+      }
+     ]
+    }
+   },
+   "clearing": null,
+   "margins": {
+    "years": [
+     {
+      "end": "2017-09-03",
+      "fiscalYear": 2017,
+      "revenue": 129025000000,
+      "gross": 0.13286572369695795,
+      "operating": 0.031862042239875994,
+      "net": 0.020763417942259253,
+      "capex": 0.019391590776981205
+     },
+     {
+      "end": "2018-09-02",
+      "fiscalYear": 2018,
+      "revenue": 141576000000,
+      "gross": 0.13013505113861107,
+      "operating": 0.03164378143188111,
+      "net": 0.022136520314177545,
+      "capex": 0.020971068542690853
+     },
+     {
+      "end": "2019-09-01",
+      "fiscalYear": 2019,
+      "revenue": 152703000000,
+      "gross": 0.12977479158890134,
+      "operating": 0.031021001552032378,
+      "net": 0.023961546269555937,
+      "capex": 0.019632882130671957
+     },
+     {
+      "end": "2020-08-30",
+      "fiscalYear": 2020,
+      "revenue": 166761000000,
+      "gross": 0.13085793440912444,
+      "operating": 0.03259155318089961,
+      "net": 0.023998416896036844,
+      "capex": 0.01685046263814681
+     },
+     {
+      "end": "2021-08-29",
+      "fiscalYear": 2021,
+      "revenue": 195929000000,
+      "gross": 0.12884769482822858,
+      "operating": 0.034236891935343926,
+      "net": 0.025555175599324246,
+      "capex": 0.01831275615146303
+     },
+     {
+      "end": "2022-08-28",
+      "fiscalYear": 2022,
+      "revenue": 226954000000,
+      "gross": 0.12148717361227385,
+      "operating": 0.03433735470624003,
+      "net": 0.025749711395260715,
+      "capex": 0.01714444336737841
+     },
+     {
+      "end": "2023-09-03",
+      "fiscalYear": 2023,
+      "revenue": 242290000000,
+      "gross": 0.12259688802674482,
+      "operating": 0.033488794419910026,
+      "net": 0.025968880267448098,
+      "capex": 0.017842255148788642
+     },
+     {
+      "end": "2024-09-01",
+      "fiscalYear": 2024,
+      "revenue": 254453000000,
+      "gross": 0.1261333134213391,
+      "operating": 0.036490039417888566,
+      "net": 0.028952301603832536,
+      "capex": 0.018510294632014555
+     },
+     {
+      "end": "2025-08-31",
+      "fiscalYear": 2025,
+      "revenue": 275235000000,
+      "gross": 0.12843206714262356,
+      "operating": 0.03772412665540356,
+      "net": 0.029425763438516175,
+      "capex": 0.01997565716569477
+     },
+     {
+      "end": "2026-08-30",
+      "fiscalYear": 2026,
+      "revenue": 303154000000,
+      "gross": 0.12823515440996985,
+      "operating": 0.03854476602650798,
+      "net": 0.03043337709546963,
+      "capex": 0.021226835205868964
+     }
+    ],
+    "gross": {
+     "n": 10,
+     "mean": 0.12793657922747745,
+     "sd": 0.003399511351001177,
+     "min": 0.12148717361227385,
+     "max": 0.13286572369695795,
+     "slope": -0.0006299821985194563,
+     "latest": 0.12823515440996985,
+     "first": 0.13286572369695795
+    },
+    "operating": {
+     "n": 10,
+     "mean": 0.034194035156598315,
+     "sd": 0.0024851530760877597,
+     "min": 0.031021001552032378,
+     "max": 0.03854476602650798,
+     "slope": 0.0008051170088578987,
+     "latest": 0.03854476602650798,
+     "first": 0.031862042239875994
+    },
+    "net": {
+     "n": 10,
+     "mean": 0.025694511082188093,
+     "sd": 0.0029990817696845546,
+     "min": 0.020763417942259253,
+     "max": 0.03043337709546963,
+     "slope": 0.0010249335565504065,
+     "latest": 0.03043337709546963,
+     "first": 0.020763417942259253
+    },
+    "grossTag": "CostOfGoodsAndServicesSold",
+    "grossFixes": [
+     {
+      "fiscalYear": 2019,
+      "stored": 0.10782368388309332,
+      "used": 0.12977479158890134
+     }
+    ]
+   },
+   "leaseDebtCost": 0.050671999999999995,
+   "pricing": {
+    "available": true,
+    "measure": "Gross margin",
+    "usedOperating": false,
+    "margins": {
+     "2021": 0.12884769482822858,
+     "2022": 0.12148717361227385,
+     "2023": 0.12259688802674482
+    },
+    "change": -0.007360521215954735,
+    "costGrowth": 0.24549459820486974,
+    "result": "held",
+    "text": "Gross margin was 12.9% in fiscal 2021, 12.1% in 2022 and 12.3% in 2023, while cost of sales rose 25%."
+   },
+   "reinvestment": {
+    "years": [
+     {
+      "fiscalYear": 2017,
+      "capex": 0.019391590776981205,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2018,
+      "capex": 0.020971068542690853,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2019,
+      "capex": 0.019632882130671957,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2020,
+      "capex": 0.01685046263814681,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2021,
+      "capex": 0.01831275615146303,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2022,
+      "capex": 0.01714444336737841,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2023,
+      "capex": 0.017842255148788642,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2024,
+      "capex": 0.018510294632014555,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2025,
+      "capex": 0.01997565716569477,
+      "rnd": null
+     },
+     {
+      "fiscalYear": 2026,
+      "capex": 0.021226835205868964,
+      "rnd": null
+     }
+    ],
+    "capexAvg5": 0.018939897103949065,
+    "rndAvg5": null,
+    "rndReported": false
+   },
+   "notes": [
+    {
+     "id": "leases",
+     "text": "Operating lease liabilities are on the balance sheet only from fiscal 2020 (the lease accounting rule that took effect around 2019), so invested capital in earlier years leaves them out."
+    }
+   ],
+   "firstYear": 2017,
+   "lastYear": 2026,
+   "peers": {
+    "gross": {
+     "median": 0.2758661846829315,
+     "n": 6,
+     "peers": [
+      {
+       "ticker": "BJ",
+       "name": "BJ's Wholesale Club Holdings",
+       "value": 0.175706421007693
+      },
+      {
+       "ticker": "DG",
+       "name": "Dollar General",
+       "value": 0.31311200194755
+      },
+      {
+       "ticker": "DLTR",
+       "name": "Dollar Tree",
+       "value": 0.386554292242144
+      },
+      {
+       "ticker": "PSMT",
+       "name": "Pricesmart",
+       "value": 0.176724258226742
+      },
+      {
+       "ticker": "TGT",
+       "name": "Target",
+       "value": 0.2985059633614
+      },
+      {
+       "ticker": "WMT",
+       "name": "Walmart",
+       "value": 0.253226406004463
+      }
+     ]
+    },
+    "operating": {
+     "median": 0.05060323693051545,
+     "n": 6,
+     "peers": [
+      {
+       "ticker": "BJ",
+       "name": "BJ's Wholesale Club Holdings",
+       "value": 0.0400957461583079
+      },
+      {
+       "ticker": "DG",
+       "name": "Dollar General",
+       "value": 0.0564467584101124
+      },
+      {
+       "ticker": "DLTR",
+       "name": "Dollar Tree",
+       "value": 0.10623109319919
+      },
+      {
+       "ticker": "PSMT",
+       "name": "Pricesmart",
+       "value": 0.0444184153222321
+      },
+      {
+       "ticker": "TGT",
+       "name": "Target",
+       "value": 0.0616153129623203
+      },
+      {
+       "ticker": "WMT",
+       "name": "Walmart",
+       "value": 0.0447597154509185
+      }
+     ]
+    },
+    "group": {
+     "level": "group",
+     "name": "Warehouse clubs and discount stores"
+    }
+   }
+  },
+  "tiles": [
+   {
+    "id": "returns",
+    "label": "Return on capital, with goodwill, fiscal 2026",
+    "value": "29.6%",
+    "grade": "strong",
+    "detail": "Earns well above what its money costs: 29.6% vs 7.3% (fiscal 2026).",
+    "rule": "Counts what the company paid for the businesses it bought, to show whether those purchases paid off. Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Fiscal year: profit over that fiscal year ÷ the average money invested at its start and end, so it differs from the last-12-months figure on other pages."
+   },
+   {
+    "id": "returnsEx",
+    "label": "Return on capital, without goodwill, fiscal 2026",
+    "value": "30.7%",
+    "grade": "strong",
+    "detail": "Earns well above what its money costs: 30.7% vs 7.3% (fiscal 2026).",
+    "rule": "Leaves out goodwill and other intangibles from buying companies, to show how good the business underneath is. Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Fiscal year: profit over that fiscal year ÷ the average money invested at its start and end, so it differs from the last-12-months figure on other pages."
+   },
+   {
+    "id": "gross",
+    "label": "Gross margin",
+    "value": "12.8%",
+    "grade": "weak",
+    "detail": "Similar companies: 30.3%.",
+    "rule": "Gross margin is how much of each sale is left after the direct cost of making it. Compared with similar companies (Consumer Staples, 126 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "operating",
+    "label": "Operating margin",
+    "value": "3.9%",
+    "grade": "average",
+    "detail": "Similar companies: 3.4%.",
+    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (Consumer Staples, 132 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "growth",
+    "label": "Sales growth",
+    "value": "10.1%",
+    "grade": "average",
+    "detail": "Similar companies: 3.5%.",
+    "rule": "How much sales grew over the last year. Compared with similar companies (Consumer Staples, 131 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "fcf",
+    "label": "Free cash flow margin",
+    "value": "3.0%",
+    "grade": "average",
+    "detail": "Similar companies: 3.7%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (Consumer Staples, 121 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "leverage",
+    "label": "Debt",
+    "value": "More cash than debt",
+    "grade": "strong",
+    "detail": "It could pay off all its debt with the cash it has.",
+    "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
+   }
+  ],
+  "evidence": {
+   "ranAt": "2026-12-27T17:07:33.871Z",
+   "summary": {
+    "version": 7,
+    "advantages": [
+     {
+      "type": "switching",
+      "named": true,
+      "weight": 0.6,
+      "sentences": [
+       {
+        "text": "Executive members, who earn a reward of generally 2% on qualified purchases, made up about 75.2% of worldwide net sales in 2026.",
+        "named": true,
+        "parts": [],
+        "reach": "most",
+        "share": 1,
+        "quotes": [
+         "e5",
+         "e13"
+        ],
+        "weight": 0.6
+       },
+       {
+        "text": "Costco sells through paid memberships, and about 92.3% of members in the U.S. and Canada renewed at the end of 2026, so most customers keep coming back year after year.",
+        "named": true,
+        "parts": [
+         {
+          "name": "United States",
+          "share": 0.7251199060543486
+         },
+         {
+          "name": "Canada",
+          "share": 0.1337966841935122
+         }
+        ],
+        "reach": "most",
+        "share": 0.8589165902478608,
+        "quotes": [
+         "e4"
+        ],
+        "weight": 0.5153499541487164
+       }
+      ]
+     },
+     {
+      "type": "intangible",
+      "named": true,
+      "weight": 0.2576749770743582,
+      "sentences": [
+       {
+        "text": "Costco sells its own Kirkland Signature brand, which it says is high quality and priced generally below national brands, and the Costco Wholesale and Kirkland names are well recognized, which gives members a reason to shop at Costco.",
+        "named": true,
+        "parts": [
+         {
+          "name": "United States",
+          "share": 0.7251199060543486
+         },
+         {
+          "name": "Canada",
+          "share": 0.1337966841935122
+         }
+        ],
+        "reach": "some",
+        "share": 0.8589165902478608,
+        "quotes": [
+         "e6",
+         "e7",
+         "e15"
+        ],
+        "weight": 0.2576749770743582
+       }
+      ]
+     }
+    ],
+    "threats": [
+     {
+      "text": "Some competitors have greater technology skills, including faster use of AI, and reach more customers than Costco, which could pull shoppers away.",
+      "named": true,
+      "parts": [],
+      "reach": "most",
+      "share": 1,
+      "types": [
+       "scale"
+      ],
+      "quotes": [
+       "e9"
+      ],
+      "weight": 0.6
+     },
+     {
+      "text": "Online and mobile shopping lets customers compare prices more easily, which raises competition for Costco's U.S. stores.",
+      "named": true,
+      "parts": [
+       {
+        "name": "United States",
+        "share": 0.7251199060543486
+       }
+      ],
+      "reach": "most",
+      "share": 0.7251199060543486,
+      "types": [
+       "switching"
+      ],
+      "quotes": [
+       "e17"
+      ],
+      "weight": 0.43507194363260915
+     },
+     {
+      "text": "Members who join in newer international markets or online renew at slightly lower rates, which pulls down the worldwide renewal rate as those groups grow.",
+      "named": true,
+      "parts": [
+       {
+        "name": "Other International",
+        "share": 0.14108340975213918
+       },
+       {
+        "name": "United States",
+        "share": 0.7251199060543486
+       }
+      ],
+      "reach": "some",
+      "share": 0.8662033158064878,
+      "types": [
+       "switching"
+      ],
+      "quotes": [
+       "e20",
+       "e18"
+      ],
+      "weight": 0.25986099474194635
+     }
+    ],
+    "noSign": [
+     "network",
+     "cost",
+     "scale"
+    ],
+    "generic": [
+     "e8",
+     "e14",
+     "e22"
+    ],
+    "small": 0,
+    "ranked": true
+   },
+   "segments": {
+    "basis": "gross",
+    "total": 303154000000,
+    "products": [
+     {
+      "usd": 297247000000,
+      "name": "Net sales",
+      "share": 0.9805148538366639,
+      "member": "us-gaap:ProductMember"
+     },
+     {
+      "usd": 116788000000,
+      "name": "Food and Sundries",
+      "share": 0.38524314374872176,
+      "member": "cost:FoodandSundriesMember"
+     },
+     {
+      "usd": 77375000000,
+      "name": "Non-Foods",
+      "share": 0.25523331376132263,
+      "member": "cost:NonFoodsMember"
+     },
+     {
+      "usd": 61369000000,
+      "name": "Warehouse ancillary and other businesses",
+      "share": 0.20243506600605632,
+      "member": "cost:OtherMember"
+     },
+     {
+      "usd": 41715000000,
+      "name": "Fresh Foods",
+      "share": 0.13760333032056316,
+      "member": "cost:FreshFoodMember"
+     },
+     {
+      "usd": 5907000000,
+      "name": "Membership fees",
+      "share": 0.019485146163336128,
+      "member": "us-gaap:MembershipMember"
+     }
+    ],
+    "segments": [
+     {
+      "usd": 219823000000,
+      "name": "United States",
+      "share": 0.7251199060543486,
+      "member": "cost:UnitedStatesMember"
+     },
+     {
+      "usd": 42770000000,
+      "name": "Other International",
+      "share": 0.14108340975213918,
+      "member": "cost:OtherInternationalMember"
+     },
+     {
+      "usd": 40561000000,
+      "name": "Canada",
+      "share": 0.1337966841935122,
+      "member": "cost:CanadaMember"
+     }
+    ],
+    "fiscalYearEnd": "2026-08-30"
+   },
+   "items": [
+    {
+     "id": "e1",
+     "type": "cost",
+     "side": "for",
+     "point": "Volume purchasing and efficient warehouses let it run at lower gross margins than most retailers",
+     "quote": "these volumes and turnover enable us to operate profitably at significantly lower gross margins",
+     "section": "filing",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e2",
+     "type": "cost",
+     "side": "for",
+     "point": "Membership format and controlled entrances keep inventory shrinkage below typical retail",
+     "quote": "we believe our inventory losses (shrinkage) are well below those of typical retail operations",
+     "section": "filing",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e3",
+     "type": "cost",
+     "side": "for",
+     "point": "Shorter hours and warehouse efficiencies lower labor costs relative to sales",
+     "quote": "we believe labor costs are lower relative to the volume of sales",
+     "section": "filing",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e4",
+     "type": "switching",
+     "side": "for",
+     "point": "Member renewal rate was 92.3% in U.S. and Canada, 89.8% worldwide",
+     "quote": "Our member renewal rate was 92.3% in the U.S. and Canada and 89.8% worldwide at the end of 2026.",
+     "section": "filing",
+     "segments": [
+      "United States",
+      "Canada"
+     ],
+     "specific": true,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e5",
+     "type": "switching",
+     "side": "for",
+     "point": "Executive members account for about 75.2% of worldwide net sales",
+     "quote": "The penetration of sales to Executive members represented approximately 75.2% of worldwide net sales in 2026.",
+     "section": "filing",
+     "segments": [
+      "United States"
+     ],
+     "specific": true,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e6",
+     "type": "intangible",
+     "side": "for",
+     "point": "Costco Wholesale trademarks and Kirkland Signature are named well-recognized brands",
+     "quote": "our well-recognized brands, including the Costco Wholesale trademarks and our private-label brand, Kirkland Signature",
+     "section": "filing",
+     "segments": [],
+     "specific": true,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e7",
+     "type": "intangible",
+     "side": "for",
+     "point": "Kirkland Signature is priced below national brands and earns higher margins",
+     "quote": "Kirkland Signature products are high quality, offered at prices that are generally lower than national brands",
+     "section": "filing",
+     "segments": [],
+     "specific": true,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e8",
+     "type": "scale",
+     "side": "against",
+     "point": "Competes with a wide range of retailers and other warehouse clubs",
+     "quote": "We compete for members, employees, sites, products and services, and in other important respects with a wide range of local, regional and national wholesalers and retailers",
+     "section": "filing",
+     "segments": [],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e9",
+     "type": "scale",
+     "side": "against",
+     "point": "Some competitors have greater technology capabilities and market penetration",
+     "quote": "Some competitors have greater technology capabilities, including the faster adoption of AI technologies, and greater market penetration than we do.",
+     "section": "filing",
+     "segments": [],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e10",
+     "type": "switching",
+     "side": "against",
+     "point": "International growth and online-sold memberships renew at slightly lower rates, lowering worldwide renewal rate",
+     "quote": "Our worldwide renewal rate is adversely impacted by membership growth in certain international markets",
+     "section": "filing",
+     "segments": [],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e11",
+     "type": "intangible",
+     "side": "against",
+     "point": "Brand damage could reduce sales, member trust and renewal rates",
+     "quote": "Damage to our brands, reputation, or culture may negatively impact comparable sales, diminish member trust, and reduce renewal rates",
+     "section": "filing",
+     "segments": [],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e12",
+     "type": "cost",
+     "side": "for",
+     "point": "Low prices on limited selection drive high volumes and rapid inventory turnover",
+     "quote": "offering members low prices on a limited selection of nationally-branded and private-label products in a wide range of merchandise categories will produce high sales volumes and rapid inventory turnover",
+     "section": "filing",
+     "segments": [],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e13",
+     "type": "switching",
+     "side": "for",
+     "point": "Executive members earn a 2% reward on qualified purchases, redeemable at Costco warehouses",
+     "quote": "Executive members qualify for an Executive reward, generally 2% on qualified purchases, subject to an annual maximum value",
+     "section": "filing",
+     "segments": [],
+     "specific": true,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e14",
+     "type": "scale",
+     "side": "against",
+     "point": "Many metropolitan areas and some international locations have multiple competing warehouse clubs",
+     "quote": "Many of the metropolitan areas in the U.S. and certain of our Other International locations have multiple competing clubs.",
+     "section": "filing",
+     "segments": [
+      "Other International",
+      "United States",
+      "Canada"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2025,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e15",
+     "type": "intangible",
+     "side": "for",
+     "point": "Costco Wholesale trademarks and Kirkland Signature are named recognized brands",
+     "quote": "We have invested significantly in the development and protection of our well-recognized brands, including the Costco Wholesale trademarks and our private-label brand, Kirkland Signature.",
+     "section": "filing",
+     "segments": [
+      "United States",
+      "Canada"
+     ],
+     "specific": true,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e16",
+     "type": "intangible",
+     "side": "for",
+     "point": "Kirkland Signature priced generally below national brands and earns higher margins",
+     "quote": "We believe that Kirkland Signature products are high quality, offered at prices that are generally lower than national brands",
+     "section": "filing",
+     "segments": [
+      "United States",
+      "Canada"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e17",
+     "type": "switching",
+     "side": "against",
+     "point": "Online channels let customers comparison shop, increasing competition",
+     "quote": "The evolution of retailing in online and mobile channels has improved the ability of customers to comparison shop, which has enhanced competition.",
+     "section": "filing",
+     "segments": [
+      "United States"
+     ],
+     "specific": false,
+     "change": "repeated",
+     "fiscalYear": 2026,
+     "sinceYear": 2024,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e18",
+     "type": "switching",
+     "side": "against",
+     "point": "Online and international memberships renew at slightly lower rates",
+     "quote": "Our worldwide renewal rate is adversely impacted by membership growth in certain international markets and a higher penetration of memberships sold online",
+     "section": "filing",
+     "segments": [
+      "United States"
+     ],
+     "specific": false,
+     "change": "new",
+     "fiscalYear": 2026,
+     "sinceYear": null,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "id": "e19",
+     "type": "switching",
+     "side": "for",
+     "point": "Renewal rates were 92.3% in U.S./Canada and 89.8% worldwide in 2025",
+     "quote": "At the end of 2025, our member renewal rates were 92.3% in the U.S. and Canada and 89.8% worldwide.",
+     "section": "filing",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-10-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
+    },
+    {
+     "id": "e20",
+     "type": "switching",
+     "side": "against",
+     "point": "Newer international and online-sold memberships renew at slightly lower rates, lowering the worldwide renewal rate",
+     "quote": "Our worldwide renewal rate is adversely impacted by membership growth in newer international markets and a higher penetration of memberships sold online",
+     "section": "filing",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2025,
+     "filed": "2025-10-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
+    },
+    {
+     "id": "e21",
+     "type": "switching",
+     "side": "for",
+     "point": "Renewal rates were 92.9% in U.S. and Canada, 90.5% worldwide",
+     "quote": "At the end of 2024, our member renewal rates were 92.9% in the U.S. and Canada and 90.5% worldwide.",
+     "section": "filing",
+     "specific": true,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-10-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm"
+    },
+    {
+     "id": "e22",
+     "type": "scale",
+     "side": "against",
+     "point": "Many major U.S. metro areas have multiple competing warehouse clubs",
+     "quote": "Many of the major metropolitan areas in the U.S. and certain of our Other International locations have multiple competing clubs.",
+     "section": "filing",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-10-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm"
+    },
+    {
+     "id": "e23",
+     "type": "intangible",
+     "side": "against",
+     "point": "Brand damage could reduce comparable sales and renewal rates",
+     "quote": "Damage to our brands or reputation may negatively impact comparable sales, diminish member trust, and reduce renewal rates",
+     "section": "filing",
+     "specific": false,
+     "change": "dropped",
+     "fiscalYear": 2024,
+     "filed": "2024-10-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm"
+    }
+   ],
+   "filings": [
+    {
+     "accession": "0000909832-26-000093",
+     "fiscalYear": 2026,
+     "filed": "2026-10-07",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    },
+    {
+     "accession": "0000909832-25-000101",
+     "fiscalYear": 2025,
+     "filed": "2025-10-08",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
+    },
+    {
+     "accession": "0000909832-24-000049",
+     "fiscalYear": 2024,
+     "filed": "2024-10-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm"
+    }
+   ]
+  }
+ },
+ "management": {
+  "tiles": [
+   {
+    "id": "score",
+    "label": "Track record score",
+    "value": "—",
+    "grade": null,
+    "detail": "Not enough promises with a result yet.",
+    "rule": "The track record score's own bands: Strong record 75 and above, Mixed record 50 to 74, Weak record below 50."
+   },
+   {
+    "id": "returns",
+    "label": "Return on capital, last 12 months",
+    "value": "33.4%",
+    "grade": "strong",
+    "detail": "Earns well above what its money costs: 33.4% vs 7.3% (last 12 months).",
+    "rule": "Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Last 12 months: profit over the last 12 months ÷ the money invested at the latest balance sheet."
+   },
+   {
+    "id": "fcf",
+    "label": "Free cash flow margin",
+    "value": "3.0%",
+    "grade": "average",
+    "detail": "Similar companies: 3.7%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (Consumer Staples, 121 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+   },
+   {
+    "id": "leverage",
+    "label": "Debt",
+    "value": "More cash than debt",
+    "grade": "strong",
+    "detail": "It could pay off all its debt with the cash it has.",
+    "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
+   },
+   {
+    "id": "shares",
+    "label": "Number of shares, 5 years",
+    "value": "+0.0%",
+    "grade": null,
+    "detail": "About the same number of shares as in 2021.",
+    "rule": "Shown for context, not graded. Buying back shares and issuing new ones are covered in Cash and insiders."
+   }
+  ],
+  "tracker": {
+   "ticker": "COST",
+   "asOf": "2026-11-22",
+   "ranAt": "2026-12-27T17:06:51.121Z",
+   "years": 5,
+   "firstFiled": "2022-01-20",
+   "lastFiled": "2026-12-16",
+   "filingsRead": 67,
+   "dataReason": null,
+   "record": {
+    "total": 19,
+    "counts": {
+     "kept": 1,
+     "partly": 2,
+     "missed": 1,
+     "too-early": 4,
+     "cant-verify": 11
+    },
+    "oneTime": {
+     "missed": 0,
+     "partly": 0
+    },
+    "gaps": [
+     {
+      "metric": "capex",
+      "label": "Capital spending",
+      "n": 4,
+      "avgGap": 0.061182051282051286,
+      "unit": "relative",
+      "above": 3,
+      "below": 1,
+      "text": "Capital spending came in 6.1% above guidance on average across 4 forecasts (3 above, 1 at or below)."
+     }
+    ],
+    "revisions": {
+     "figures": 12,
+     "revised": 7,
+     "total": 13,
+     "kinds": {
+      "raised": 1,
+      "lowered": 12,
+      "narrowed": 0,
+      "widened": 0,
+      "changed": 0
+     },
+     "avgMove": {
+      "relative": 0.3884643763461497,
+      "percent": null,
+      "perShare": null
+     },
+     "text": "They changed 7 of their 12 forecasts before the results came in. There were 13 changes: 1 raised, 12 lowered. From the first forecast to the last, the middle of the range moved 38.8% for amounts on average."
+    }
+   },
+   "name": "Costco Wholesale",
+   "promises": [
+    {
+     "id": "p1",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+       "date": "2026-12-16",
+       "label": "10-Q",
+       "quote": "we expect interest income to decrease by approximately $420 to $470 for the remainder of fiscal 2027",
+       "change": "original",
+       "target": {
+        "hi": 470000000,
+        "lo": 420000000,
+        "kind": "range",
+        "text": "$420 to $470",
+        "unit": "usd",
+        "approx": true,
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-26-000185",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "we expect interest income to decrease by approximately $420 to $470 for the remainder of fiscal 2027",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+      "form": "10-Q",
+      "filed": "2026-12-16",
+      "label": "10-Q",
+      "accession": "0000909832-26-000185"
+     },
+     "metric": "other",
+     "status": "too-early",
+     "target": {
+      "hi": 470000000,
+      "lo": 420000000,
+      "kind": "range",
+      "text": "$420 to $470",
+      "unit": "usd",
+      "approx": true,
+      "scaleStated": "millions"
+     },
+     "adjusted": false,
+     "dateMade": "2026-12-16",
+     "deadline": {
+      "date": "2027-08-31",
+      "ends": "2027-08",
+      "kind": "year"
+     },
+     "evidence": [],
+     "revisions": 0,
+     "measurable": true
+    },
+    {
+     "id": "p2",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+       "date": "2026-10-07",
+       "label": "10-K",
+       "quote": "plan to open up to 33 new warehouses, including five relocations, in 2027",
+       "change": "original",
+       "target": {
+        "hi": 33,
+        "lo": 33,
+        "kind": "max",
+        "text": "up to 33",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-26-000093",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+       "date": "2026-12-16",
+       "label": "10-Q",
+       "quote": "plan to open 21 additional new warehouses, including two relocations, in the remainder of fiscal 2027",
+       "change": "lowered",
+       "target": {
+        "hi": 21,
+        "lo": 21,
+        "kind": "point",
+        "text": "21",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-26-000185",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "plan to open 21 additional new warehouses, including two relocations, in the remainder of fiscal 2027",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+      "form": "10-Q",
+      "filed": "2026-12-16",
+      "label": "10-Q",
+      "accession": "0000909832-26-000185"
+     },
+     "metric": "store_count",
+     "status": "too-early",
+     "target": {
+      "hi": 21,
+      "lo": 21,
+      "kind": "point",
+      "text": "21",
+      "unit": "count"
+     },
+     "adjusted": false,
+     "dateMade": "2026-12-16",
+     "deadline": {
+      "date": "2027-08-31",
+      "ends": "2027-08",
+      "kind": "year"
+     },
+     "evidence": [],
+     "revisions": 1,
+     "measurable": true
+    },
+    {
+     "id": "p3",
+     "quote": "anticipate that our continued price investments will result in a net negative impact in the second quarter",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+      "form": "10-Q",
+      "filed": "2026-12-16",
+      "label": "10-Q",
+      "accession": "0000909832-26-000185"
+     },
+     "metric": "other",
+     "status": "too-early",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2026-12-16",
+     "deadline": {
+      "date": "2027-02-28",
+      "ends": "2027-02",
+      "kind": "quarter"
+     },
+     "evidence": [],
+     "measurable": false
+    },
+    {
+     "id": "p4",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+       "date": "2026-10-07",
+       "label": "10-K",
+       "quote": "it is our current intention to spend approximately $7,500 during fiscal 2027",
+       "change": "original",
+       "target": {
+        "hi": 7500000000,
+        "lo": 7500000000,
+        "kind": "point",
+        "text": "$7,500",
+        "unit": "usd",
+        "approx": true,
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-26-000093",
+       "reaffirmed": 1
+      }
+     ],
+     "quote": "it is our current intention to spend approximately $7,500 during fiscal 2027",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+      "form": "10-K",
+      "filed": "2026-10-07",
+      "label": "10-K",
+      "accession": "0000909832-26-000093"
+     },
+     "metric": "capex",
+     "status": "too-early",
+     "target": {
+      "hi": 7500000000,
+      "lo": 7500000000,
+      "kind": "point",
+      "text": "$7,500",
+      "unit": "usd",
+      "approx": true,
+      "scaleStated": "millions"
+     },
+     "adjusted": false,
+     "dateMade": "2026-10-07",
+     "deadline": {
+      "date": "2027-08-31",
+      "ends": "2027-08",
+      "kind": "year"
+     },
+     "evidence": [],
+     "revisions": 0,
+     "measurable": true
+    },
+    {
+     "id": "p5",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+       "date": "2025-10-08",
+       "label": "10-K",
+       "quote": "plan to open up to 35 new warehouses, including five relocations, in 2026",
+       "change": "original",
+       "target": {
+        "hi": 35,
+        "lo": 35,
+        "kind": "max",
+        "text": "up to 35",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-25-000101",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000169/cost-20251123.htm",
+       "date": "2025-12-17",
+       "label": "10-Q",
+       "quote": "plan to open 25 additional new warehouses, including four relocations, in the remainder of fiscal 2026",
+       "change": "lowered",
+       "target": {
+        "hi": 25,
+        "lo": 25,
+        "kind": "point",
+        "text": "25",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-25-000169",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000029/cost-20260215.htm",
+       "date": "2026-03-11",
+       "label": "10-Q",
+       "quote": "plan to open 21 additional new warehouses, including three relocations, in the remainder of fiscal 2026",
+       "change": "lowered",
+       "target": {
+        "hi": 21,
+        "lo": 21,
+        "kind": "point",
+        "text": "21",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-26-000029",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm",
+       "date": "2026-06-03",
+       "label": "10-Q",
+       "quote": "plan to open 13 additional new warehouses, including one relocation, in the remainder of fiscal 2026",
+       "change": "lowered",
+       "target": {
+        "hi": 13,
+        "lo": 13,
+        "kind": "point",
+        "text": "13",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-26-000051",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "plan to open 13 additional new warehouses, including one relocation, in the remainder of fiscal 2026",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm",
+      "form": "10-Q",
+      "filed": "2026-06-03",
+      "label": "10-Q",
+      "accession": "0000909832-26-000051"
+     },
+     "metric": "store_count",
+     "status": "cant-verify",
+     "target": {
+      "hi": 13,
+      "lo": 13,
+      "kind": "point",
+      "text": "13",
+      "unit": "count"
+     },
+     "adjusted": false,
+     "dateMade": "2026-06-03",
+     "deadline": {
+      "date": "2026-08-31",
+      "ends": "2026-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+       "form": "10-K",
+       "kind": "filing",
+       "filed": "2026-10-07",
+       "label": "10-K",
+       "quote": "We opened 28 new warehouses, including three relocations, in 2026",
+       "accession": "0000909832-26-000093"
+      }
+     ],
+     "revisions": 3,
+     "measurable": true,
+     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+    },
+    {
+     "id": "p6",
+     "gap": -0.01,
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+       "date": "2025-10-08",
+       "label": "10-K",
+       "quote": "it is our current intention to spend $6,000 to $6,500 during fiscal 2026",
+       "change": "original",
+       "target": {
+        "hi": 6500000000,
+        "lo": 6000000000,
+        "kind": "range",
+        "text": "$6,000 to $6,500",
+        "unit": "usd",
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-25-000101",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000169/cost-20251123.htm",
+       "date": "2025-12-17",
+       "label": "10-Q",
+       "quote": "it is our current intention to spend approximately $6,500 during fiscal 2026",
+       "change": "raised",
+       "target": {
+        "hi": 6500000000,
+        "lo": 6500000000,
+        "kind": "point",
+        "text": "$6,500",
+        "unit": "usd",
+        "approx": true,
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-25-000169",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "it is our current intention to spend approximately $6,500 during fiscal 2026",
+     "actual": {
+      "unit": "usd",
+      "value": 6435000000,
+      "source": "sec-data"
+     },
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000169/cost-20251123.htm",
+      "form": "10-Q",
+      "filed": "2025-12-17",
+      "label": "10-Q",
+      "accession": "0000909832-25-000169"
+     },
+     "metric": "capex",
+     "status": "kept",
+     "target": {
+      "hi": 6500000000,
+      "lo": 6500000000,
+      "kind": "point",
+      "text": "$6,500",
+      "unit": "usd",
+      "approx": true,
+      "scaleStated": "millions"
+     },
+     "adjusted": false,
+     "dateMade": "2025-12-17",
+     "deadline": {
+      "date": "2026-08-31",
+      "ends": "2026-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+       "kind": "sec-data",
+       "unit": "usd",
+       "filed": "2026-10-07",
+       "label": "Capital spending, fiscal year ended Aug 30, 2026",
+       "value": 6435000000
+      }
+     ],
+     "revisions": 1,
+     "measurable": true
+    },
+    {
+     "id": "p7",
+     "quote": "plan to open ten additional new warehouses, including one relocation, in the remainder of fiscal 2025",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm",
+      "form": "10-Q",
+      "filed": "2025-06-05",
+      "label": "10-Q",
+      "accession": "0000909832-25-000033"
+     },
+     "metric": "store_count",
+     "status": "cant-verify",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2025-06-05",
+     "deadline": {
+      "date": "2025-08-31",
+      "ends": "2025-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+       "form": "10-K",
+       "kind": "filing",
+       "filed": "2025-10-08",
+       "label": "10-K",
+       "quote": "We opened 27 new warehouses, including three relocations, in 2025",
+       "accession": "0000909832-25-000101"
+      }
+     ],
+     "measurable": false,
+     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+    },
+    {
+     "id": "p8",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
+       "date": "2024-10-09",
+       "label": "10-K",
+       "quote": "open up to 29 additional new warehouses, including three relocations, in 2025",
+       "change": "original",
+       "target": {
+        "hi": 29,
+        "lo": 29,
+        "kind": "max",
+        "text": "up to 29",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-24-000049",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/cost-20241124.htm",
+       "date": "2024-12-19",
+       "label": "10-Q",
+       "quote": "plan to open 22 additional new warehouses, including two",
+       "change": "lowered",
+       "target": {
+        "hi": 22,
+        "lo": 22,
+        "kind": "point",
+        "text": "22",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-24-000079",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000015/cost-20250216.htm",
+       "date": "2025-03-13",
+       "label": "10-Q",
+       "quote": "plan to open 20 additional new warehouses, including two relocations, in the remainder of fiscal 2025",
+       "change": "lowered",
+       "target": {
+        "hi": 20,
+        "lo": 20,
+        "kind": "point",
+        "text": "20",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-25-000015",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "plan to open 20 additional new warehouses, including two relocations, in the remainder of fiscal 2025",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000015/cost-20250216.htm",
+      "form": "10-Q",
+      "filed": "2025-03-13",
+      "label": "10-Q",
+      "accession": "0000909832-25-000015"
+     },
+     "metric": "store_count",
+     "status": "cant-verify",
+     "target": {
+      "hi": 20,
+      "lo": 20,
+      "kind": "point",
+      "text": "20",
+      "unit": "count"
+     },
+     "adjusted": false,
+     "dateMade": "2025-03-13",
+     "deadline": {
+      "date": "2025-08-31",
+      "ends": "2025-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm",
+       "form": "10-Q",
+       "kind": "filing",
+       "filed": "2025-06-05",
+       "label": "10-Q",
+       "quote": "We opened 17 new warehouses, including two relocations, in the first thirty-six weeks of 2025",
+       "accession": "0000909832-25-000033"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+       "form": "10-K",
+       "kind": "filing",
+       "filed": "2025-10-08",
+       "label": "10-K",
+       "quote": "We opened 27 new warehouses, including three relocations, in 2025",
+       "accession": "0000909832-25-000101"
+      }
+     ],
+     "revisions": 2,
+     "measurable": true,
+     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+    },
+    {
+     "id": "p9",
+     "gap": 0.0996,
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/cost-20241124.htm",
+       "date": "2024-12-19",
+       "label": "10-Q",
+       "quote": "it is our current intention to spend a total of approximately $5,000 during fiscal 2025",
+       "change": "original",
+       "target": {
+        "hi": 5000000000,
+        "lo": 5000000000,
+        "kind": "point",
+        "text": "$5,000",
+        "unit": "usd",
+        "approx": true,
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-24-000079",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "it is our current intention to spend a total of approximately $5,000 during fiscal 2025",
+     "actual": {
+      "unit": "usd",
+      "value": 5498000000,
+      "source": "sec-data"
+     },
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/cost-20241124.htm",
+      "form": "10-Q",
+      "filed": "2024-12-19",
+      "label": "10-Q",
+      "accession": "0000909832-24-000079"
+     },
+     "metric": "capex",
+     "status": "partly",
+     "target": {
+      "hi": 5000000000,
+      "lo": 5000000000,
+      "kind": "point",
+      "text": "$5,000",
+      "unit": "usd",
+      "approx": true,
+      "scaleStated": "millions"
+     },
+     "adjusted": false,
+     "dateMade": "2024-12-19",
+     "deadline": {
+      "date": "2025-08-31",
+      "ends": "2025-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+       "kind": "sec-data",
+       "unit": "usd",
+       "filed": "2026-10-07",
+       "label": "Capital spending, fiscal year ended Aug 31, 2025",
+       "value": 5498000000
+      }
+     ],
+     "revisions": 0,
+     "measurable": true
+    },
+    {
+     "id": "p10",
+     "quote": "$190 of which will benefit fiscal 2025, primarily in the latter half of the year",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
+      "form": "10-K",
+      "filed": "2024-10-09",
+      "label": "10-K",
+      "accession": "0000909832-24-000049"
+     },
+     "metric": "revenue",
+     "status": "cant-verify",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2024-10-09",
+     "deadline": {
+      "date": "2025-08-31",
+      "ends": "2025-08",
+      "kind": "year"
+     },
+     "evidence": [],
+     "measurable": false
+    },
+    {
+     "id": "p11",
+     "quote": "We expect these fee changes to increase revenues approximately $370 over the next two years",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
+      "form": "10-K",
+      "filed": "2024-10-09",
+      "label": "10-K",
+      "accession": "0000909832-24-000049"
+     },
+     "metric": "revenue",
+     "status": "cant-verify",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2024-10-09",
+     "deadline": {
+      "date": "2026-08-31",
+      "ends": "2026-08",
+      "kind": "multi_year"
+     },
+     "evidence": [],
+     "measurable": false
+    },
+    {
+     "id": "p12",
+     "quote": "it is our current intention to spend a similar amount during fiscal 2025",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
+      "form": "10-K",
+      "filed": "2024-10-09",
+      "label": "10-K",
+      "accession": "0000909832-24-000049"
+     },
+     "metric": "capex",
+     "status": "cant-verify",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2024-10-09",
+     "deadline": {
+      "date": "2025-08-31",
+      "ends": "2025-08",
+      "kind": "year"
+     },
+     "evidence": [],
+     "measurable": false
+    },
+    {
+     "id": "p13",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
+       "date": "2023-10-11",
+       "label": "10-K",
+       "quote": "plan to open up to 28 additional new warehouses, including one relocation, in 2024",
+       "change": "original",
+       "target": {
+        "hi": 28,
+        "lo": 28,
+        "kind": "max",
+        "text": "up to 28",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-23-000042",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000065/cost-20231126.htm",
+       "date": "2023-12-20",
+       "label": "10-Q",
+       "quote": "plan to open 23 additional new warehouses, including one relocation, in the remainder of fiscal 2024",
+       "change": "lowered",
+       "target": {
+        "hi": 23,
+        "lo": 23,
+        "kind": "point",
+        "text": "23",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-23-000065",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000017/cost-20240218.htm",
+       "date": "2024-03-13",
+       "label": "10-Q",
+       "quote": "plan to open 16 additional new warehouses, including one relocation, in the remainder of fiscal 2024",
+       "change": "lowered",
+       "target": {
+        "hi": 16,
+        "lo": 16,
+        "kind": "point",
+        "text": "16",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-24-000017",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000029/cost-20240512.htm",
+       "date": "2024-06-06",
+       "label": "10-Q",
+       "quote": "plan to open 14 additional new warehouses in the remainder of fiscal 2024",
+       "change": "lowered",
+       "target": {
+        "hi": 14,
+        "lo": 14,
+        "kind": "point",
+        "text": "14",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-24-000029",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "plan to open 14 additional new warehouses in the remainder of fiscal 2024",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000029/cost-20240512.htm",
+      "form": "10-Q",
+      "filed": "2024-06-06",
+      "label": "10-Q",
+      "accession": "0000909832-24-000029"
+     },
+     "metric": "store_count",
+     "status": "cant-verify",
+     "target": {
+      "hi": 14,
+      "lo": 14,
+      "kind": "point",
+      "text": "14",
+      "unit": "count"
+     },
+     "adjusted": false,
+     "dateMade": "2024-06-06",
+     "deadline": {
+      "date": "2024-08-31",
+      "ends": "2024-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
+       "form": "10-K",
+       "kind": "filing",
+       "filed": "2024-10-09",
+       "label": "10-K",
+       "quote": "We opened 30 new warehouses, including one relocation, in 2024",
+       "accession": "0000909832-24-000049"
+      }
+     ],
+     "revisions": 3,
+     "measurable": true,
+     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+    },
+    {
+     "id": "p14",
+     "gap": 0.04666666666666667,
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
+       "date": "2023-10-11",
+       "label": "10-K",
+       "quote": "it is our current intention to spend approximately $4,400 to $4,600 during fiscal 2024",
+       "change": "original",
+       "target": {
+        "hi": 4600000000,
+        "lo": 4400000000,
+        "kind": "range",
+        "text": "$4,400 to $4,600",
+        "unit": "usd",
+        "approx": true,
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-23-000042",
+       "reaffirmed": 1
+      }
+     ],
+     "quote": "it is our current intention to spend approximately $4,400 to $4,600 during fiscal 2024",
+     "actual": {
+      "unit": "usd",
+      "value": 4710000000,
+      "source": "sec-data"
+     },
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
+      "form": "10-K",
+      "filed": "2023-10-11",
+      "label": "10-K",
+      "accession": "0000909832-23-000042"
+     },
+     "metric": "capex",
+     "status": "partly",
+     "target": {
+      "hi": 4600000000,
+      "lo": 4400000000,
+      "kind": "range",
+      "text": "$4,400 to $4,600",
+      "unit": "usd",
+      "approx": true,
+      "scaleStated": "millions"
+     },
+     "adjusted": false,
+     "dateMade": "2023-10-11",
+     "deadline": {
+      "date": "2024-08-31",
+      "ends": "2024-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/",
+       "kind": "sec-data",
+       "unit": "usd",
+       "filed": "2026-10-07",
+       "label": "Capital spending, fiscal year ended Sep 1, 2024",
+       "value": 4710000000
+      }
+     ],
+     "revisions": 0,
+     "measurable": true,
+     "previousCeo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
+      "until": "2024-01-01"
+     }
+    },
+    {
+     "id": "p15",
+     "quote": "plan to open nine additional new warehouses in the remainder of fiscal 2023",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000028/cost-20230507.htm",
+      "form": "10-Q",
+      "filed": "2023-06-01",
+      "label": "10-Q",
+      "accession": "0000909832-23-000028"
+     },
+     "metric": "store_count",
+     "status": "cant-verify",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2023-06-01",
+     "deadline": {
+      "date": "2023-08-31",
+      "ends": "2023-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
+       "form": "10-K",
+       "kind": "filing",
+       "filed": "2023-10-11",
+       "label": "10-K",
+       "quote": "We opened 26 new warehouses, including three relocations, in 2023",
+       "accession": "0000909832-23-000042"
+      }
+     ],
+     "measurable": false,
+     "previousCeo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
+      "until": "2024-01-01"
+     }
+    },
+    {
+     "id": "p16",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
+       "date": "2022-10-05",
+       "label": "10-K",
+       "quote": "plan to open approximately up to 29 additional new warehouses, including four relocations, in 2023",
+       "change": "original",
+       "target": {
+        "hi": 29,
+        "lo": 29,
+        "kind": "max",
+        "text": "approximately up to 29",
+        "unit": "count",
+        "approx": true
+       },
+       "adjusted": false,
+       "accession": "0000909832-22-000021",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000035/cost-20221120.htm",
+       "date": "2022-12-29",
+       "label": "10-Q",
+       "quote": "plan to open 19 additional new warehouses, including two relocations, in the remainder of fiscal 2023",
+       "change": "lowered",
+       "target": {
+        "hi": 19,
+        "lo": 19,
+        "kind": "point",
+        "text": "19",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-22-000035",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000014/cost-20230212.htm",
+       "date": "2023-03-09",
+       "label": "10-Q",
+       "quote": "plan to open 15 additional new warehouses, including one relocation, in the remainder of fiscal 2023",
+       "change": "lowered",
+       "target": {
+        "hi": 15,
+        "lo": 15,
+        "kind": "point",
+        "text": "15",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-23-000014",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "plan to open 15 additional new warehouses, including one relocation, in the remainder of fiscal 2023",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000014/cost-20230212.htm",
+      "form": "10-Q",
+      "filed": "2023-03-09",
+      "label": "10-Q",
+      "accession": "0000909832-23-000014"
+     },
+     "metric": "store_count",
+     "status": "cant-verify",
+     "target": {
+      "hi": 15,
+      "lo": 15,
+      "kind": "point",
+      "text": "15",
+      "unit": "count"
+     },
+     "adjusted": false,
+     "dateMade": "2023-03-09",
+     "deadline": {
+      "date": "2023-08-31",
+      "ends": "2023-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
+       "form": "10-K",
+       "kind": "filing",
+       "filed": "2023-10-11",
+       "label": "10-K",
+       "quote": "We opened 26 new warehouses, including three relocations",
+       "accession": "0000909832-23-000042"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000028/cost-20230507.htm",
+       "form": "10-Q",
+       "kind": "filing",
+       "filed": "2023-06-01",
+       "label": "10-Q",
+       "quote": "We opened 17 new warehouses, including three relocations, in the first thirty-six weeks of 2023",
+       "accession": "0000909832-23-000028"
+      }
+     ],
+     "revisions": 2,
+     "measurable": true,
+     "previousCeo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
+      "until": "2024-01-01"
+     },
+     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+    },
+    {
+     "id": "p17",
+     "gap": 0.10846153846153846,
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
+       "date": "2022-10-05",
+       "label": "10-K",
+       "quote": "it is our current intention to spend approximately $3,800 to $4,000 during fiscal 2023",
+       "change": "original",
+       "target": {
+        "hi": 4000000000,
+        "lo": 3800000000,
+        "kind": "range",
+        "text": "$3,800 to $4,000",
+        "unit": "usd",
+        "approx": true,
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-22-000021",
+       "reaffirmed": 1
+      }
+     ],
+     "quote": "it is our current intention to spend approximately $3,800 to $4,000 during fiscal 2023",
+     "actual": {
+      "unit": "usd",
+      "value": 4323000000,
+      "source": "sec-data"
+     },
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
+      "form": "10-K",
+      "filed": "2022-10-05",
+      "label": "10-K",
+      "accession": "0000909832-22-000021"
+     },
+     "metric": "capex",
+     "status": "missed",
+     "target": {
+      "hi": 4000000000,
+      "lo": 3800000000,
+      "kind": "range",
+      "text": "$3,800 to $4,000",
+      "unit": "usd",
+      "approx": true,
+      "scaleStated": "millions"
+     },
+     "adjusted": false,
+     "dateMade": "2022-10-05",
+     "deadline": {
+      "date": "2023-08-31",
+      "ends": "2023-08",
+      "kind": "year"
+     },
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/",
+       "kind": "sec-data",
+       "unit": "usd",
+       "filed": "2025-10-08",
+       "label": "Capital spending, fiscal year ended Sep 3, 2023",
+       "value": 4323000000
+      }
+     ],
+     "revisions": 0,
+     "measurable": true,
+     "previousCeo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
+      "until": "2024-01-01"
+     }
+    },
+    {
+     "id": "p18",
+     "quote": "We expect the LIFO charge in our fourth quarter of fiscal 2022 to be substantially higher than the fourth quarter of fiscal 2021",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000014/cost-20220508.htm",
+      "form": "10-Q",
+      "filed": "2022-06-02",
+      "label": "10-Q",
+      "accession": "0000909832-22-000014"
+     },
+     "metric": "other",
+     "status": "cant-verify",
+     "target": null,
+     "adjusted": false,
+     "dateMade": "2022-06-02",
+     "deadline": {
+      "date": "2022-08-31",
+      "ends": "2022-08",
+      "kind": "quarter"
+     },
+     "evidence": [],
+     "measurable": false,
+     "previousCeo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
+      "until": "2024-01-01"
+     }
+    },
+    {
+     "id": "p19",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000005/cost-20220213.htm",
+       "date": "2022-03-10",
+       "label": "10-Q",
+       "quote": "plan to open 15 to 18 additional new warehouses, including up to three relocations, in the remainder of fiscal 2022",
+       "change": "original",
+       "target": {
+        "hi": 18,
+        "lo": 15,
+        "kind": "range",
+        "text": "15 to 18",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-22-000005",
+       "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000014/cost-20220508.htm",
+       "date": "2022-06-02",
+       "label": "10-Q",
+       "quote": "plan to open 10 additional new warehouses in the remainder of fiscal 2022",
+       "change": "lowered",
+       "target": {
+        "hi": 10,
+        "lo": 10,
+        "kind": "point",
+        "text": "10",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-22-000014",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "plan to open 10 additional new warehouses in the remainder of fiscal 2022",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000014/cost-20220508.htm",
+      "form": "10-Q",
+      "filed": "2022-06-02",
+      "label": "10-Q",
+      "accession": "0000909832-22-000014"
+     },
+     "metric": "store_count",
+     "status": "cant-verify",
+     "target": {
+      "hi": 10,
+      "lo": 10,
+      "kind": "point",
+      "text": "10",
+      "unit": "count"
+     },
+     "adjusted": false,
+     "dateMade": "2022-06-02",
+     "deadline": {
+      "date": "2022-08-31",
+      "ends": "2022-08",
+      "kind": "year"
+     },
+     "evidence": [],
+     "revisions": 1,
+     "measurable": true,
+     "previousCeo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
+      "until": "2024-01-01"
+     }
+    }
+   ]
+  },
+  "capital": {
+   "asOf": "2026-12-29",
+   "shares": {
+    "change": 0.00018229037731853914,
+    "from": 444346000,
+    "to": 444427000,
+    "fromLabel": "fiscal year ended Aug 2021",
+    "toLabel": "fiscal year ended Aug 2026",
+    "years": 5,
+    "buybackUsd": 3566000000,
+    "sbcUsd": 4100000000,
+    "buybackShares": 5042000,
+    "shrank": false,
+    "offset": true,
+    "text": "Over the last 5 fiscal years, the number of shares stayed about the same (+0.0%), from 444 million to 444 million. The company spent $3.6B buying back its own shares (5 million shares). It also paid employees $4.1B in shares (stock-based compensation). The buybacks mostly offset the shares issued to employees and others, so the count changed little."
+   },
+   "splits": [],
+   "insiders": {
+    "since": "2025-12-29",
+    "rows": [
+     {
+      "date": "2026-12-22",
+      "code": "S",
+      "kind": "sale",
+      "shares": 2473.087,
+      "price": 1043.2,
+      "value": 2579924.3584000003,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Rubanenko Yoram",
+      "role": "Executive Vice President",
+      "filed": "2026-12-23",
+      "accession": "0000909832-26-000197",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000197/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-12-15",
+      "code": "S",
+      "kind": "sale",
+      "shares": 865,
+      "price": 1021.28,
+      "value": 883407.2,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Polit Javier",
+      "role": "Executive Vice President",
+      "filed": "2026-12-17",
+      "accession": "0000909832-26-000195",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000195/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-12-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 3833,
+      "price": 1036.95,
+      "value": 3974629.35,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Riel Pierre",
+      "role": "Executive Vice President",
+      "filed": "2026-12-16",
+      "accession": "0000909832-26-000189",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000189/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-12-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1981.709,
+      "price": 1037.535,
+      "value": 2056092.4473150002,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Millerchip Gary",
+      "role": "Executive Vice President",
+      "filed": "2026-12-16",
+      "accession": "0000909832-26-000191",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000191/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-11-12",
+      "code": "S",
+      "kind": "sale",
+      "shares": 756.439,
+      "price": 1096.01,
+      "value": 829064.7083899999,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "George Sarah Catherine",
+      "role": "Executive Vice President",
+      "filed": "2026-11-13",
+      "accession": "0000909832-26-000138",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000138/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-11-11",
+      "code": "S",
+      "kind": "sale",
+      "shares": 900,
+      "price": 1083.953,
+      "value": 975557.7,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Jones Teresa A.",
+      "role": "Executive Vice President",
+      "filed": "2026-11-12",
+      "accession": "0000909832-26-000136",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000136/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1403.592,
+      "price": 1018.21,
+      "value": 1429151.4103200003,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Vachris Roland Michael",
+      "role": "President and CEO, Director",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000124",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000124/xslF345X06/primary_doc.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1131.478,
+      "price": 1018.21,
+      "value": 1152082.21438,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Vachris Roland Michael",
+      "role": "President and CEO, Director",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000124",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000124/xslF345X06/primary_doc.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1120.544,
+      "price": 1018.21,
+      "value": 1140949.10624,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Vachris Roland Michael",
+      "role": "President and CEO, Director",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000124",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000124/xslF345X06/primary_doc.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 975.02,
+      "price": 1018.21,
+      "value": 992775.1142000001,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Sullivan John Christopher",
+      "role": "Executive VP",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000131",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000131/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 835.794,
+      "price": 1018.21,
+      "value": 851013.80874,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Sullivan John Christopher",
+      "role": "Executive VP",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000131",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000131/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 816.968,
+      "price": 1018.21,
+      "value": 831844.98728,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Millerchip Gary",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000125",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000125/xslF345X06/primary_doc.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 732.304,
+      "price": 1018.21,
+      "value": 745639.25584,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Sullivan John Christopher",
+      "role": "Executive VP",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000131",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000131/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 647.297,
+      "price": 1018.21,
+      "value": 659084.2783700001,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Sullivan John Christopher",
+      "role": "Executive VP",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000131",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000131/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 572.834,
+      "price": 1018.21,
+      "value": 583265.3071399999,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Sullivan John Christopher",
+      "role": "Executive VP",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000131",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000131/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 549.437,
+      "price": 1018.21,
+      "value": 559442.24777,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Polit Javier",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000127",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000127/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 541.85,
+      "price": 1018.21,
+      "value": 551717.0885000001,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Klauer James C",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000119/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 529.972,
+      "price": 1018.21,
+      "value": 539622.79012,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Klauer James C",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000119/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 500.323,
+      "price": 1018.21,
+      "value": 509433.88182999997,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Millerchip Gary",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000125",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000125/xslF345X06/primary_doc.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 442.688,
+      "price": 1018.21,
+      "value": 450749.34848,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Klauer James C",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000119/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 396.177,
+      "price": 1018.21,
+      "value": 403391.38317000004,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Klauer James C",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000119/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 390.872,
+      "price": 1018.21,
+      "value": 397989.77912,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Polit Javier",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000127",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000127/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 337.01,
+      "price": 1018.21,
+      "value": 343146.9521,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Polit Javier",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000127",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000127/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 313.451,
+      "price": 1018.21,
+      "value": 319158.94271000003,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Millerchip Gary",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000125",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000125/xslF345X06/primary_doc.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 294.297,
+      "price": 1018.21,
+      "value": 299656.14837,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Polit Javier",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000127",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000127/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 198.289,
+      "price": 1018.21,
+      "value": 201899.84269,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Adamo Claudine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000103",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000103/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 190.678,
+      "price": 1018.21,
+      "value": 194150.24638,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Klauer James C",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000119",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000119/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 177.058,
+      "price": 1018.21,
+      "value": 180282.22618,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Adamo Claudine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000103",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000103/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 110.967,
+      "price": 1018.21,
+      "value": 112987.70907,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Adamo Claudine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000103",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000103/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 108.607,
+      "price": 1018.21,
+      "value": 110584.73347,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Adamo Claudine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000103",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000103/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 96.942,
+      "price": 1018.21,
+      "value": 98707.31382,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Adamo Claudine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000103",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000103/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 64.211,
+      "price": 1018.21,
+      "value": 65380.28231,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Self Adam Webb",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000129",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000129/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 62.467,
+      "price": 1018.21,
+      "value": 63604.52407,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "George Sarah Catherine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000113",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000113/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 61.663,
+      "price": 1018.21,
+      "value": 62785.88323,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Self Adam Webb",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000129",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000129/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 59.988,
+      "price": 1018.21,
+      "value": 61080.381480000004,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "George Sarah Catherine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000113",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000113/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 57.332,
+      "price": 1018.21,
+      "value": 58376.01572,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Self Adam Webb",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000129",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000129/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 55.774,
+      "price": 1018.21,
+      "value": 56789.64454,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "George Sarah Catherine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000113",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000113/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 46.711,
+      "price": 1018.21,
+      "value": 47561.60731,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "George Sarah Catherine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000113",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000113/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 40.517,
+      "price": 1018.21,
+      "value": 41254.81457,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Self Adam Webb",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000129",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000129/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 36.044,
+      "price": 1018.21,
+      "value": 36700.36124,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Self Adam Webb",
+      "role": "Executive Vice President",
+      "filed": "2026-10-27",
+      "accession": "0000909832-26-000129",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000129/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 34.821,
+      "price": 1018.21,
+      "value": 35455.09041,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "George Sarah Catherine",
+      "role": "Executive Vice President",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000113",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000113/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-13",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1100,
+      "price": 958.205,
+      "value": 1054025.5,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Wilcox William Richard",
+      "role": "Executive Vice President",
+      "filed": "2026-10-14",
+      "accession": "0000909832-26-000098",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000098/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-29",
+      "code": "S",
+      "kind": "sale",
+      "shares": 2200,
+      "price": 915.93,
+      "value": 2015046,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Adamo Claudine",
+      "role": "Executive Vice President",
+      "filed": "2026-09-30",
+      "accession": "0000909832-26-000088",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000088/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-29",
+      "code": "S",
+      "kind": "sale",
+      "shares": 800.638,
+      "price": 915.93,
+      "value": 733328.36334,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Frates Caton",
+      "role": "Sr. Executive Vice President",
+      "filed": "2026-09-30",
+      "accession": "0000909832-26-000090",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000090/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-10",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1934.609,
+      "price": 902.38,
+      "value": 1745752.46942,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Wilcox William Richard",
+      "role": "Executive Vice President",
+      "filed": "2026-09-14",
+      "accession": "0000909832-26-000080",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000080/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-10",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1695.952,
+      "price": 902.38,
+      "value": 1530393.16576,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Rubanenko Yoram",
+      "role": "Executive Vice President",
+      "filed": "2026-09-14",
+      "accession": "0000909832-26-000078",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000078/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-10",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1654.363,
+      "price": 902.38,
+      "value": 1492864.08394,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Frates Caton",
+      "role": "Executive Vice President",
+      "filed": "2026-09-14",
+      "accession": "0000909832-26-000070",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000070/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-10",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1561.66,
+      "price": 902.38,
+      "value": 1409210.7508,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Riel Pierre",
+      "role": "Executive Vice President",
+      "filed": "2026-09-14",
+      "accession": "0000909832-26-000076",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000076/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-10",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1458.535,
+      "price": 902.38,
+      "value": 1316152.8133,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Jones Teresa A.",
+      "role": "Executive Vice President",
+      "filed": "2026-09-14",
+      "accession": "0000909832-26-000072",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000072/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-10",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 936.115,
+      "price": 902.38,
+      "value": 844731.4537,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Klauer James C",
+      "role": "Executive Vice President",
+      "filed": "2026-09-14",
+      "accession": "0000909832-26-000074",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000074/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-09-10",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 916.685,
+      "price": 902.38,
+      "value": 827198.2102999999,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Adamo Claudine",
+      "role": "Executive Vice President",
+      "filed": "2026-09-14",
+      "accession": "0000909832-26-000068",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000068/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-06-23",
+      "code": "S",
+      "kind": "sale",
+      "shares": 885,
+      "price": 957.4525,
+      "value": 847345.4625,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Denman Kenneth D",
+      "role": "Director",
+      "filed": "2026-06-25",
+      "accession": "0000909832-26-000053",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000053/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-04-01",
+      "code": "S",
+      "kind": "sale",
+      "shares": 700,
+      "price": 993,
+      "value": 695100,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Frates Caton",
+      "role": "Executive Vice President",
+      "filed": "2026-04-01",
+      "accession": "0000909832-26-000039",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000039/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-03-11",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 1154.017,
+      "price": 992.23,
+      "value": 1145050.2879100002,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Millerchip Gary",
+      "role": "Executive Vice President",
+      "filed": "2026-03-13",
+      "accession": "0000909832-26-000033",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000033/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-03-09",
+      "code": "S",
+      "kind": "sale",
+      "shares": 730,
+      "price": 1003.021,
+      "value": 732205.33,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Adamo Claudine",
+      "role": "Executive Vice President",
+      "filed": "2026-03-11",
+      "accession": "0000909832-26-000028",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000028/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-01-21",
+      "code": "S",
+      "kind": "sale",
+      "shares": 850,
+      "price": 986.2567,
+      "value": 838318.1950000001,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Jones Teresa A.",
+      "role": "Executive Vice President",
+      "filed": "2026-01-23",
+      "accession": "0000909832-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000018/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-01-16",
+      "code": "S",
+      "kind": "sale",
+      "shares": 458,
+      "price": 955,
+      "value": 437390,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Decker Susan L",
+      "role": "Director",
+      "filed": "2026-01-20",
+      "accession": "0000909832-26-000012",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000012/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-01-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1500,
+      "price": 939,
+      "value": 1408500,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Klauer James C",
+      "role": "Executive Vice President",
+      "filed": "2026-01-15",
+      "accession": "0000909832-26-000006",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000006/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2026-01-09",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1500,
+      "price": 916.32,
+      "value": 1374480,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Miller Russell D",
+      "role": "Sr. Executive Vice President",
+      "filed": "2026-01-12",
+      "accession": "0000909832-26-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000004/xslF345X05/form4.xml"
+     },
+     {
+      "date": "2025-12-30",
+      "code": "S",
+      "kind": "sale",
+      "shares": 558.305,
+      "price": 862.895,
+      "value": 481758.5929749999,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Polit Javier",
+      "role": "Executive Vice President",
+      "filed": "2025-12-31",
+      "accession": "0000909832-25-000173",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000173/xslF345X05/form4.xml"
+     }
+    ],
+    "purchases": 0,
+    "sales": 21916173.20792,
+    "planned": 0,
+    "salesForTax": 0,
+    "withheld": 24499067.956299994,
+    "net": -21916173.20792,
+    "people": 13,
+    "text": "Net insider sales of $22M in the last 12 months. 13 officers and directors bought $0 and sold $22M. None of the sales were marked as planned in advance (10b5-1 plans). The company also kept back $24M of shares to pay the tax on stock it gave them. That isn't a sale on the market, so it isn't in the net figure."
+   },
+   "form4Read": 65,
+   "form4Capped": false,
+   "tenK": {
+    "accession": "0000909832-26-000093",
+    "filed": "2026-10-07",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+   },
+   "why": {
+    "shares": "Each share's slice of the company's profit depends on how many shares there are. Buybacks reduce the count; shares given to employees as pay add to it. Comparing the two shows how much of the money spent on buybacks went to shrinking the count.",
+    "insiders": "Officers and directors know the company well, so people watch their trades. Many sales are planned or routine. Some are made under 10b5-1 plans, schedules set up months in advance. Many others pay the tax on shares they were given as pay. Buying shares with their own money is less common."
+   },
+   "years": [
+    {
+     "end": "2026-08-30",
+     "label": "fiscal year ended Aug 2026",
+     "dilutedShares": 444427000,
+     "buybackUsd": 848000000,
+     "sbcUsd": 924000000,
+     "priceLine": "Bought back shares at an average of $950.62."
+    },
+    {
+     "end": "2025-08-31",
+     "label": "fiscal year ended Aug 2025",
+     "dilutedShares": 444803000,
+     "buybackUsd": 903000000,
+     "sbcUsd": 860000000,
+     "priceLine": "Bought back shares at an average of $957.58."
+    },
+    {
+     "end": "2024-09-01",
+     "label": "fiscal year ended Sep 2024",
+     "dilutedShares": 444759000,
+     "buybackUsd": 700000000,
+     "sbcUsd": 818000000,
+     "priceLine": "Bought back shares at an average of $695.22."
+    },
+    {
+     "end": "2023-09-03",
+     "label": "fiscal year ended Sep 2023",
+     "dilutedShares": 444452000,
+     "buybackUsd": 676000000,
+     "sbcUsd": 774000000,
+     "priceLine": "Bought back shares at an average of $504.85."
+    },
+    {
+     "end": "2022-08-28",
+     "label": "fiscal year ended Aug 2022",
+     "dilutedShares": 444757000,
+     "buybackUsd": 439000000,
+     "sbcUsd": 724000000,
+     "priceLine": "Bought back shares at an average of $512.17."
+    },
+    {
+     "end": "2021-08-29",
+     "label": "fiscal year ended Aug 2021",
+     "dilutedShares": 444346000,
+     "buybackUsd": 496000000,
+     "sbcUsd": 665000000,
+     "priceLine": "Bought back shares at an average of $364.51."
+    }
+   ]
+  }
+ }
 }
