@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { MOAT_TYPES, NO_EVIDENCE, FINANCIAL_NOTE, SECTIONS, moatType } from "../../../lib/valuation/moatContent";
 import { trendText, fmt, capPct, GOODWILL_EXPLAINED, NOT_MEANINGFUL, exMeaningless } from "../../../lib/valuation/moat";
-import { lastSaidNote, pageSummary } from "../../../lib/valuation/moatSummary";
+import { littleNote, pageSummary } from "../../../lib/valuation/moatSummary";
 import { byType, changeText, SHOWN_PER_SIDE } from "../../../lib/valuation/moatEvidence";
 import { TYPE_CHOICES } from "../../../lib/valuation/moatViews";
 import { SkeletonLines } from "../components/Skeleton";
@@ -83,21 +83,22 @@ export function Advantages({ evidence, loaded, reading, progress, readError, rea
               <li key={a.type}>
                 <strong>{moatType(a.type).name}</strong>
                 <ul className="moat-src-sub">
-                  {a.sentences.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} />{x.lastSaid && <span className="muted moat-last-said"> {lastSaidNote(x.lastSaid)}</span>}</li>)}
+                  {a.sentences.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} /></li>)}
                 </ul>
               </li>
             ))}
           </ul>
-        ) : <p className="muted">The annual reports don&apos;t point clearly to any of the five kinds of advantage.</p>}
+        ) : <p className="muted">{p.left ? "The latest annual report doesn't point clearly to any of the five kinds of advantage." : "The annual reports don't point clearly to any of the five kinds of advantage."}</p>}
       </div>
       <div className="moat-top-col">
         <h2 className="section-label">What could weaken it</h2>
         {p.threats.length ? (
           <ul className="moat-src-list">
-            {p.threats.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} />{x.lastSaid && <span className="muted moat-last-said"> {lastSaidNote(x.lastSaid)}</span>}</li>)}
+            {p.threats.map((x, i) => <li key={i}>{x.text} <QuoteLinks ids={x.quotes} items={evidence.items} /><Parts parts={x.parts} /></li>)}
           </ul>
-        ) : <p className="muted">The annual reports don&apos;t name a specific threat.</p>}
+        ) : <p className="muted">{p.left ? "The latest annual report doesn't name a specific threat." : "The annual reports don't name a specific threat."}</p>}
       </div>
+      {p.little && <p className="muted moat-top-note">{littleNote(p.latestYear)}</p>}
       {!p.written && pendingNote && <p className="muted moat-top-note">These lines are the short notes kept with each quote. A plain summary is written the next time the reports are read.</p>}
       {reading && <ProgressLine text={progress} />}
     </section>
@@ -107,8 +108,14 @@ export function Advantages({ evidence, loaded, reading, progress, readError, rea
 export function NoSign({ evidence }) {
   const ranked = useMemo(() => byType(evidence?.items), [evidence]);
   const p = pageSummary(evidence.summary, evidence.items, ranked);
-  if (!p.noSign.length) return null;
-  return <p className="muted moat-nosign">No clear sign of: {p.noSign.map((id) => moatType(id).name).join(", ")}.</p>;
+  // Some names hold commas themselves ("Intangible assets: brands, patents, licenses").
+  const names = (ids) => ids.map((id) => moatType(id).name).join("; ");
+  return (
+    <>
+      {p.olderOnly.length > 0 && <p className="muted moat-nosign">Specific lines only in older annual reports: {names(p.olderOnly)}. They are under &quot;All quotes&quot;, with their dates.</p>}
+      {p.noSign.length > 0 && <p className="muted moat-nosign">No clear sign of: {names(p.noSign)}.</p>}
+    </>
+  );
 }
 
 // ── Every quote, by kind of advantage ───────────────────────────

@@ -20,9 +20,12 @@ export function Cite({ cite }) {
   );
 }
 
+// "-0.0" would read as a mistake: a tiny negative shows as 0.0.
+const pctInput = (v) => (v * 100).toFixed(1).replace(/^-(?=0\.0$)/, "");
+
 export function PctField({ label, value, onChange, note, cite, track, step = 0.1, compact = false }) {
-  const [text, setText] = useState((value * 100).toFixed(1));
-  useEffect(() => { setText((value * 100).toFixed(1)); }, [value]);
+  const [text, setText] = useState(pctInput(value));
+  useEffect(() => { setText(pctInput(value)); }, [value]);
   return (
     <label className={`afield ${compact ? "afield--compact" : ""}`}>
       <span className="afield-text">
@@ -39,7 +42,7 @@ export function PctField({ label, value, onChange, note, cite, track, step = 0.1
             const n = parseFloat(e.target.value);
             if (Number.isFinite(n)) onChange(n / 100);
           }}
-          onBlur={() => setText((value * 100).toFixed(1))}
+          onBlur={() => setText(pctInput(value))}
         />
         <span className="afield-unit">%</span>
       </span>

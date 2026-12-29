@@ -65,3 +65,9 @@ Work decided against for now, kept so it isn't lost.
 - **Drug companies:** treat acquired research as a normal cost, using the 5-year average.
 - **UHS:** add a line about the Medicaid cuts expected by 2032.
 - **Moat, Apple:** its Moat page finds no clear advantage. Look into why the method misses it, and whether other well-known companies have the same problem.
+
+## Noted on the approved demo (2026-12-29), not started
+
+- **Moat, Costco:** the page shows no clear sign of a cost advantage, and its low gross margin is graded "Weak", although low markups are its strategy.
+- **Management, Mastercard:** its score of 80 leans on small promises like dividends and tax rates.
+- **DCF, Mastercard:** its comparison group includes poor matches like Dolby and Royal Gold.

@@ -230,7 +230,7 @@
      "label": "Debt",
      "value": "0.6 years of profit",
      "grade": "strong",
-     "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.6).",
+     "detail": "Debt equals less than 1 year of profit (net debt ÷ EBITDA: 0.6).",
      "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
     },
     {
@@ -1037,7 +1037,7 @@
     "label": "Debt",
     "value": "0.6 years of profit",
     "grade": "strong",
-    "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.6).",
+    "detail": "Debt equals less than 1 year of profit (net debt ÷ EBITDA: 0.6).",
     "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
    }
   ],
@@ -1795,7 +1795,7 @@
     "label": "Debt",
     "value": "0.6 years of profit",
     "grade": "strong",
-    "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.6).",
+    "detail": "Debt equals less than 1 year of profit (net debt ÷ EBITDA: 0.6).",
     "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
    },
    {

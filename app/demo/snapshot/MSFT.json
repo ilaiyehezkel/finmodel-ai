@@ -230,7 +230,7 @@
      "label": "Debt",
      "value": "0.2 years of profit",
      "grade": "strong",
-     "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
+     "detail": "Debt equals less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
      "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
     },
     {
@@ -1576,7 +1576,7 @@
     "label": "Operating margin",
     "value": "47.1%",
     "grade": "strong",
-    "detail": "Similar companies: -0.0%.",
+    "detail": "Similar companies: 0.0%.",
     "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (Software & IT Services, 292 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
@@ -1600,7 +1600,7 @@
     "label": "Debt",
     "value": "0.2 years of profit",
     "grade": "strong",
-    "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
+    "detail": "Debt equals less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
     "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
    }
   ],
@@ -1750,7 +1750,7 @@
         "share": 0.05148279738065749
        },
        {
-        "name": "Linked in corporation",
+        "name": "LinkedIn",
         "share": 0.0597187190173548
        }
       ],
@@ -1797,7 +1797,7 @@
      },
      {
       "usd": 101997000000,
-      "name": "Microsoft three six five commercial products and cloud services",
+      "name": "Microsoft 365 commercial products and cloud services",
       "share": 0.30736893493531503,
       "member": "msft:MicrosoftThreeSixFiveCommercialProductsAndCloudServicesMember"
      },
@@ -1815,7 +1815,7 @@
      },
      {
       "usd": 19817000000,
-      "name": "Linked in corporation",
+      "name": "LinkedIn",
       "share": 0.0597187190173548,
       "member": "msft:LinkedInCorporationMember"
      },
@@ -1833,7 +1833,7 @@
      },
      {
       "usd": 9175000000,
-      "name": "Microsoft three six five consumer products and cloud services",
+      "name": "Microsoft 365 consumer products and cloud services",
       "share": 0.0276489502439436,
       "member": "msft:MicrosoftThreeSixFiveConsumerProductsAndCloudServicesMember"
      },
@@ -2499,7 +2499,7 @@
     "label": "Debt",
     "value": "0.2 years of profit",
     "grade": "strong",
-    "detail": "Debt equals about less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
+    "detail": "Debt equals less than 1 year of profit (net debt ÷ EBITDA: 0.2).",
     "rule": "Net debt is debt minus cash. EBITDA is a year's profit before interest, tax and wear on equipment. Strong: debt under 1 year of that profit, or more cash than debt. Average: 1 to 3 years. Weak: over 3 years."
    },
    {
