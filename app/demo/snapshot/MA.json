@@ -14,8 +14,8 @@
  },
  "figures": {
   "debt": 23938000000,
-  "cash": 10464000000,
-  "dividendsOwed": null,
+  "cash": 9706000000,
+  "dividendsOwed": 758000000,
   "shares": 871176114,
   "freeCashFlow": 15430000000,
   "financeLeases": null
@@ -42,13 +42,13 @@
    "companyName": "Mastercard",
    "price": 685.49,
    "priceDate": "2026-12-24",
-   "low": 494.9037912646591,
-   "base": 607.7667383894493,
-   "high": 796.6928013379121,
-   "fullLow": 419.014105065167,
-   "fullHigh": 1187.7339318315258,
-   "summary": "At $685.49, Mastercard's share price is within the DCF estimate range of $494.90–$796.69.",
-   "position": "within",
+   "low": 408.8360038768279,
+   "base": 499.18890271959003,
+   "high": 650.1012589044883,
+   "fullLow": 347.9315314782811,
+   "fullHigh": 961.8928549333394,
+   "summary": "At $685.49, Mastercard's share price is above the DCF estimate range of $408.84–$650.10.",
+   "position": "above",
    "inputs": [
     {
      "label": "Starting sales (last 12 months)",
@@ -65,8 +65,8 @@
     },
     {
      "label": "Sales growth, years 1–10",
-     "value": "15.3%, 14.5%, 13.8%, 13.0%, 12.3%, 10.3%, 8.4%, 6.4%, 4.5%, 2.5%",
-     "note": "Year 1 starts at 15.3%, the company's own recent growth: sales over the 12 months to 2026-09-30 against the 12 months to 2025-09-30 (quarterly filings). Growth then moves in equal steps to 12.3%, the financial companies that aren't banks, lenders or insurers median (85 companies, latest fiscal year), by year 5, then to the 2.5% terminal growth by year 10. The projection runs 10 years because sales grew 16.5% a year over the last five years, faster than 8%."
+     "value": "15.3%, 13.2%, 11.0%, 8.9%, 6.7%, 5.9%, 5.0%, 4.2%, 3.3%, 2.5%",
+     "note": "Year 1 starts at 15.3%, the company's own recent growth: sales over the 12 months to 2026-09-30 against the 12 months to 2025-09-30 (quarterly filings). Growth then moves in equal steps to 6.75%, the payment companies median (16 companies, latest fiscal year), by year 5, then to the 2.5% terminal growth by year 10. The projection runs 10 years because sales grew 16.5% a year over the last five years, faster than 8%. The payment companies: ACI Worldwide, American Express, Block, Corpay, Euronet Worldwide, Evertec, Fidelity National Information Services, Fiserv, Global Payments, Jack Henry & Associates, Payoneer Global, PayPal Holdings, Shift4 Payments, Visa, Western Union, WEX."
     },
     {
      "label": "Profit margin before interest, tax and wear (EBITDA margin)",
@@ -86,12 +86,12 @@
     {
      "label": "Spending on equipment, capex (% of sales, years 1–5; eases toward D&A by year 10)",
      "value": "4.0%",
-     "note": "The average share of sales spent on capital over the last 3 years (fiscal 2024: 4.2%; fiscal 2025: 3.7%; the 12 months to 2026-09-30: 3.9%), for years 1–5. Years 6–10 ease from it toward D&A as growth slows, but never below what wears out plus what that year's growth needs (growth ÷ return on capital of after-tax operating profit)."
+     "note": "Spending on equipment and buildings as a share of sales: the average of fiscal 2024 (4.2%), fiscal 2025 (3.7%) and the 12 months to 30 September 2026 (3.9%), for years 1–5. Years 6–10 ease from it toward D&A as growth slows, but never below what wears out plus what that year's growth needs (growth ÷ return on capital of after-tax operating profit)."
     },
     {
      "label": "Extra cash tied up day to day, working capital (% of each year's extra sales)",
      "value": "−10.0%",
-     "note": "−10.0% of each year's extra sales (−39.0% before the limit of −10.0% to 40.0%): how this company's non-cash working capital changed against its sales over 5 years (2020–2025, 10-K balance sheets). Negative: this business collects cash before it pays for what it sells (customers or members pay first, suppliers are paid later), so growing frees up cash. A company that stops growing stops tying up more."
+     "note": "−10.0% of each year's extra sales (−38.1% before the limit of −10.0% to 40.0%): how this company's non-cash working capital changed against its sales over 5 years (2020–2025, 10-K balance sheets). Negative: what it owes and hasn't paid yet, or has been paid in advance, has grown more than what it is owed and holds in stock, so growing frees up cash. A company that stops growing stops tying up more."
     },
     {
      "label": "Discount rate: what the company's money costs each year (WACC)",
@@ -106,11 +106,11 @@
     {
      "label": "Return on new investment after the forecast years (terminal reinvestment = growth ÷ this)",
      "value": "25.0%",
-     "note": "25.0%: the company's return on capital over the last 12 months is 82.3%, capped at 25.0% because returns that high on all future investment rarely last. After the forecast years, growing 2.5% a year means reinvesting growth ÷ return on capital, 10.0% of after-tax operating profit."
+     "note": "25.0%: the company's return on capital over the last 12 months is 79.4%, capped at 25.0% because returns that high on all future investment rarely last. After the forecast years, growing 2.5% a year means reinvesting growth ÷ return on capital, 10.0% of after-tax operating profit."
     },
     {
      "label": "Net debt (debt minus cash and investments, less cash owed to shareholders)",
-     "value": "$13.47B"
+     "value": "$14.23B"
     },
     {
      "label": "Number of shares",
@@ -125,6 +125,11 @@
      "label": "Cash and investments on the balance sheet",
      "value": "$10.46B",
      "note": "cash $10.15B + short-term investments $317.0M"
+    },
+    {
+     "label": "Less: Dividends declared but not yet paid (balance sheet, 2026-09-30)",
+     "value": "−$758.0M",
+     "note": "Already owed to shareholders, so it doesn't add to the value of the shares."
     }
    ],
    "warnings": [],
@@ -158,15 +163,15 @@
      "baseRevenue": 36288000000,
      "revenueGrowth": [
       0.1529516426256592,
-      0.14540764503345088,
-      0.1378636474412426,
-      0.1303196498490343,
-      0.122775652256826,
-      0.1032205218054608,
-      0.0836653913540956,
-      0.0641102609027304,
-      0.04455513045136521,
-      0.02500000000000001
+      0.13158039855035447,
+      0.11020915447504975,
+      0.08883791039974502,
+      0.0674666663244403,
+      0.05897333305955224,
+      0.05047999979466418,
+      0.04198666652977612,
+      0.03349333326488806,
+      0.025
      ],
      "ebitdaMargin": 0.6199570105820107,
      "taxRate": 0.18919435811618457,
@@ -175,15 +180,19 @@
      "nwcPct": -0.1,
      "wacc": 0.08192816644996674,
      "terminalGrowth": 0.025,
-     "netDebt": 13474000000,
+     "netDebt": 14232000000,
      "sharesOutstanding": 871176114,
      "nwcBasis": "growth",
      "capexFade": true,
      "terminalRoic": 0.25
     },
     "ownedStock": null,
-    "terminalShare": 0.6082134264667127,
-    "rateSensitivity": null
+    "terminalShare": 0.5851764032027865,
+    "rateSensitivity": null,
+    "pageNotes": [
+     "This value depends heavily on which companies Mastercard is compared with. We compare its growth with 16 payment companies: ACI Worldwide, American Express, Block, Corpay, Euronet Worldwide, Evertec, Fidelity National Information Services, Fiserv, Global Payments, Jack Henry & Associates, Payoneer Global, PayPal Holdings, Shift4 Payments, Visa, Western Union, WEX. We're still reviewing this group of companies. Changing it would change this value. Compared with 85 financial companies of all kinds it would be about $606.90.",
+     "Growing frees up cash here largely because Mastercard owes its customers rebates that it has not paid yet."
+    ]
    }
   },
   "view": {
@@ -204,7 +213,7 @@
     {
      "id": "ev_ebitda",
      "label": "EV / EBITDA",
-     "value": "27.1×",
+     "value": "27.2×",
      "grade": null,
      "detail": "The whole company, debt included, costs 27 times a year's profit before interest, tax and wear on equipment.",
      "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
@@ -214,7 +223,7 @@
      "label": "Dividend yield",
      "value": "0.5%",
      "grade": null,
-     "detail": "Each $100 of shares paid about $0.50 in cash over the last year.",
+     "detail": "Its dividends for the last four quarters came to about $0.51 for each $100 of shares.",
      "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
     },
     {
@@ -247,7 +256,7 @@
      {
       "id": "dcf",
       "name": "DCF",
-      "base": 607.7667383894493,
+      "base": 499.18890271959003,
       "fit": {
        "label": "best",
        "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
@@ -260,7 +269,7 @@
       "base": 377.4028882281171,
       "fit": {
        "label": "caution",
-       "reason": "It keeps 59% of its revenue as operating profit, compared with an operating margin of 13% for the typical similar company, so a typical peer's P/E likely understates it."
+       "reason": "It keeps 59% of its revenue as operating profit, compared with an operating margin of 15% for the typical company its price is compared with, so a typical peer's P/E is a poor match for it."
       },
       "current": false
      },
@@ -270,24 +279,24 @@
       "base": 427.7774606462232,
       "fit": {
        "label": "caution",
-       "reason": "It keeps 59% of its revenue as operating profit, compared with an operating margin of 13% for the typical similar company, so a typical peer's P/E likely understates it."
+       "reason": "It keeps 59% of its revenue as operating profit, compared with an operating margin of 15% for the typical company its price is compared with, so a typical peer's P/E is a poor match for it."
       },
       "current": false
      },
      {
       "id": "ev-ebitda",
       "name": "EV/EBITDA",
-      "base": 282.28500944021755,
+      "base": 281.4149213055468,
       "fit": {
        "label": "caution",
-       "reason": "It keeps 59% of its revenue as operating profit, compared with an operating margin of 13% for the typical similar company, so a typical peer's EV/EBITDA likely understates it."
+       "reason": "It keeps 59% of its revenue as operating profit, compared with an operating margin of 15% for the typical company its price is compared with, so a typical peer's EV/EBITDA is a poor match for it."
       },
       "current": false
      },
      {
       "id": "ev-sales",
       "name": "EV/Sales",
-      "base": 84.95544164408929,
+      "base": 84.0853535094185,
       "fit": {
        "label": "caution",
        "reason": "It ignores profit margins, which matter for an established, profitable company like this one."
@@ -297,7 +306,7 @@
      {
       "id": "ddm",
       "name": "DDM",
-      "base": 65.14543150891863,
+      "base": 91.31063638585819,
       "fit": {
        "label": "no",
        "reason": "It pays out only 18% of its profit as dividends, so most of the value reaching shareholders comes through buybacks (the company repurchasing its own shares), which this method leaves out."
@@ -320,13 +329,13 @@
       "base": 343.05285561037925,
       "fit": {
        "label": "caution",
-       "reason": "Its profits are fairly steady, so this gives a similar answer to the trailing P/E and adds little."
+       "reason": "Its profits are fairly steady, so averaging many years matters less than for a company whose profits swing."
       },
       "current": false
      }
     ],
     "price": 685.49,
-    "spread": 9.329383877152521,
+    "spread": 5.936692680535324,
     "disagree": true,
     "sentence": "These methods answer different questions: a DCF asks what the cash the business may produce is worth today, peer multiples ask what similar companies cost, and dividend and payout models ask what the cash paid to shareholders is worth. So they can give very different numbers for the same company."
    }
@@ -356,26 +365,26 @@
       "taxWhy": null,
       "nopat": 4141675345.377258,
       "icStart": 3954340000,
-      "icEnd": 4568520000,
+      "icEnd": 2954520000,
       "icParts": {
        "equity": 5656000000,
        "debt": 5180000000,
        "leases": 0,
-       "cashAndInvestments": 6721000000,
+       "cashAndInvestments": 8335000000,
        "owed": 238000000,
        "operatingCash": 215520000,
-       "excessCash": 6267480000,
+       "excessCash": 7881480000,
        "cash": 6721000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 1614000000
       },
-      "investedCapital": 4261430000,
+      "investedCapital": 3454430000,
       "acquisitions": null,
-      "roic": 0.9718980120234892,
+      "roic": 1.1989460910706708,
       "acquiredCapital": 2586000000,
       "amortization": 221000000,
       "nopatExGoodwill": 4300555791.710945,
-      "investedCapitalExGoodwill": 1675430000,
-      "roicExGoodwill": 2.566837045839543
+      "investedCapitalExGoodwill": 868430000,
+      "roicExGoodwill": 4.952104132412451
      },
      {
       "end": "2017-12-31",
@@ -387,28 +396,28 @@
       "taxSource": "clamped",
       "taxWhy": null,
       "nopat": 4304300000,
-      "icStart": 4568520000,
-      "icEnd": 5471940000,
+      "icStart": 2954520000,
+      "icEnd": 3622940000,
       "icParts": {
        "equity": 5468000000,
        "debt": 5424000000,
        "leases": 0,
-       "cashAndInvestments": 5933000000,
+       "cashAndInvestments": 7782000000,
        "owed": 263000000,
        "operatingCash": 249940000,
-       "excessCash": 5420060000,
+       "excessCash": 7269060000,
        "cash": 5933000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 1849000000
       },
-      "investedCapital": 5020230000,
+      "investedCapital": 3288730000,
       "acquisitions": 1279000000,
-      "roic": 0.8573909960300624,
+      "roic": 1.3088030942035376,
       "acquiredCapital": 3316500000,
       "amortization": 252000000,
       "nopatExGoodwill": 4468100000,
-      "investedCapitalExGoodwill": 1703730000,
-      "roicExGoodwill": 2.6225399564484984,
-      "note": "includes about $1.3B of acquisitions that year (28% of starting invested capital), so capital jumped partway through the year"
+      "investedCapitalExGoodwill": -27770000,
+      "exUnreliable": "goodwill and acquired intangibles are larger than all the capital, so the business runs on almost nothing else",
+      "note": "goodwill rose by about $1.3B that year, from companies bought (43% of starting invested capital), so capital jumped partway through the year"
      },
      {
       "end": "2018-12-31",
@@ -420,27 +429,27 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 5922437257.0794,
-      "icStart": 5471940000,
-      "icEnd": 5686000000,
+      "icStart": 3622940000,
+      "icEnd": 3990000000,
       "icParts": {
        "equity": 5395000000,
        "debt": 6334000000,
        "leases": 0,
-       "cashAndInvestments": 6682000000,
+       "cashAndInvestments": 8378000000,
        "owed": 340000000,
        "operatingCash": 299000000,
-       "excessCash": 6043000000,
+       "excessCash": 7739000000,
        "cash": 6682000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 1696000000
       },
-      "investedCapital": 5578970000,
+      "investedCapital": 3806470000,
       "acquisitions": null,
-      "roic": 1.0615646359595767,
+      "roic": 1.5558870179140778,
       "acquiredCapital": 4025000000,
       "amortization": 250000000,
       "nopatExGoodwill": 6125761799.000555,
-      "investedCapitalExGoodwill": 1553970000,
-      "roicExGoodwill": 3.9420077601244263
+      "investedCapitalExGoodwill": -218530000,
+      "exUnreliable": "goodwill and acquired intangibles are larger than all the capital, so the business runs on almost nothing else"
      },
      {
       "end": "2019-12-31",
@@ -452,28 +461,28 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 8062105847.292159,
-      "icStart": 5686000000,
-      "icEnd": 8934660000,
+      "icStart": 3990000000,
+      "icEnd": 8246660000,
       "icParts": {
        "equity": 5893000000,
        "debt": 8527000000,
        "leases": 762000000,
-       "cashAndInvestments": 6988000000,
+       "cashAndInvestments": 7676000000,
        "owed": 403000000,
        "operatingCash": 337660000,
-       "excessCash": 6247340000,
+       "excessCash": 6935340000,
        "cash": 6988000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 688000000
       },
-      "investedCapital": 7310330000,
+      "investedCapital": 6118330000,
       "acquisitions": 1440000000,
-      "roic": 1.1028374707150237,
+      "roic": 1.3176971244264626,
       "acquiredCapital": 4666500000,
       "amortization": 285000000,
       "nopatExGoodwill": 8299864556.571781,
-      "investedCapitalExGoodwill": 2643830000,
-      "roicExGoodwill": 3.1393336774950664,
-      "note": "includes about $1.4B of acquisitions that year (25% of starting invested capital), so capital jumped partway through the year"
+      "investedCapitalExGoodwill": 1451830000,
+      "roicExGoodwill": 5.716829488694807,
+      "note": "includes about $1.4B of acquisitions that year (36% of starting invested capital), so capital jumped partway through the year"
      },
      {
       "end": "2020-12-31",
@@ -485,27 +494,27 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 6708097028.647422,
-      "icStart": 8934660000,
-      "icEnd": 10546020000,
+      "icStart": 8246660000,
+      "icEnd": 10063020000,
       "icParts": {
        "equity": 6391000000,
        "debt": 12672000000,
        "leases": 851000000,
-       "cashAndInvestments": 10113000000,
+       "cashAndInvestments": 10596000000,
        "owed": 439000000,
        "operatingCash": 306020000,
-       "excessCash": 9367980000,
+       "excessCash": 9850980000,
        "cash": 10113000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 483000000
       },
-      "investedCapital": 9740340000,
+      "investedCapital": 9154840000,
       "acquisitions": 989000000,
-      "roic": 0.6886922867833589,
+      "roic": 0.7327377680710336,
       "acquiredCapital": 6075500000,
       "amortization": 303000000,
       "nopatExGoodwill": 6958423446.173195,
-      "investedCapitalExGoodwill": 3664840000,
-      "roicExGoodwill": 1.8986977456514322
+      "investedCapitalExGoodwill": 3079340000,
+      "roicExGoodwill": 2.2597126157466194
      },
      {
       "end": "2021-12-31",
@@ -517,28 +526,28 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 8533708518.6828375,
-      "icStart": 10546020000,
-      "icEnd": 15420680000,
+      "icStart": 10063020000,
+      "icEnd": 14947680000,
       "icParts": {
        "equity": 7312000000,
        "debt": 13901000000,
        "leases": 772000000,
-       "cashAndInvestments": 7421000000,
+       "cashAndInvestments": 7894000000,
        "owed": 479000000,
        "operatingCash": 377680000,
-       "excessCash": 6564320000,
+       "excessCash": 7037320000,
        "cash": 7421000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 473000000
       },
-      "investedCapital": 12983350000,
+      "investedCapital": 12505350000,
       "acquisitions": 4436000000,
-      "roic": 0.6572809420282776,
+      "roic": 0.6824046123205538,
       "acquiredCapital": 9023000000,
       "amortization": 424000000,
       "nopatExGoodwill": 8891066430.781412,
-      "investedCapitalExGoodwill": 3960350000,
-      "roicExGoodwill": 2.2450203721341326,
-      "note": "includes about $4.4B of acquisitions that year (42% of starting invested capital), so capital jumped partway through the year"
+      "investedCapitalExGoodwill": 3482350000,
+      "roicExGoodwill": 2.5531800165926493,
+      "note": "includes about $4.4B of acquisitions that year (44% of starting invested capital), so capital jumped partway through the year"
      },
      {
       "end": "2022-12-31",
@@ -550,27 +559,27 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 10413396652.328674,
-      "icStart": 15420680000,
-      "icEnd": 15072740000,
+      "icStart": 14947680000,
+      "icEnd": 14672740000,
       "icParts": {
        "equity": 6298000000,
        "debt": 14023000000,
        "leases": 770000000,
-       "cashAndInvestments": 7008000000,
+       "cashAndInvestments": 7408000000,
        "owed": 545000000,
        "operatingCash": 444740000,
-       "excessCash": 6018260000,
+       "excessCash": 6418260000,
        "cash": 7008000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 400000000
       },
-      "investedCapital": 15246710000,
+      "investedCapital": 14810210000,
       "acquisitions": 313000000,
-      "roic": 0.6829930294685657,
+      "roic": 0.7031228221833906,
       "acquiredCapital": 11357000000,
       "amortization": 414000000,
       "nopatExGoodwill": 10763807494.469826,
-      "investedCapitalExGoodwill": 3889710000,
-      "roicExGoodwill": 2.767251927385287
+      "investedCapitalExGoodwill": 3453210000,
+      "roicExGoodwill": 3.1170439951435984
      },
      {
       "end": "2023-12-31",
@@ -582,27 +591,27 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 11529903969.557884,
-      "icStart": 15072740000,
-      "icEnd": 15914960000,
+      "icStart": 14672740000,
+      "icEnd": 15322960000,
       "icParts": {
        "equity": 6929000000,
        "debt": 15681000000,
        "leases": 775000000,
-       "cashAndInvestments": 8588000000,
+       "cashAndInvestments": 9180000000,
        "owed": 616000000,
        "operatingCash": 501960000,
-       "excessCash": 7470040000,
+       "excessCash": 8062040000,
        "cash": 8588000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 592000000
       },
-      "investedCapital": 15493850000,
+      "investedCapital": 14997850000,
       "acquisitions": 138000000,
-      "roic": 0.7441600357275877,
+      "roic": 0.7687704550690855,
       "acquiredCapital": 11563500000,
       "amortization": 457000000,
       "nopatExGoodwill": 11905013215.103745,
-      "investedCapitalExGoodwill": 3930350000,
-      "roicExGoodwill": 3.0289956912498237
+      "investedCapitalExGoodwill": 3434350000,
+      "roicExGoodwill": 3.4664531032375105
      },
      {
       "end": "2024-12-31",
@@ -614,27 +623,27 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 13183967502.242035,
-      "icStart": 15914960000,
-      "icEnd": 17592340000,
+      "icStart": 15322960000,
+      "icEnd": 17956340000,
       "icParts": {
        "equity": 6485000000,
        "debt": 18226000000,
        "leases": 760000000,
-       "cashAndInvestments": 8442000000,
-       "owed": 0,
+       "cashAndInvestments": 8772000000,
+       "owed": 694000000,
        "operatingCash": 563340000,
-       "excessCash": 7878660000,
+       "excessCash": 7514660000,
        "cash": 8442000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 330000000
       },
-      "investedCapital": 16753650000,
+      "investedCapital": 16639650000,
       "acquisitions": 2511000000,
-      "roic": 0.7869310569483089,
+      "roic": 0.792322404752626,
       "acquiredCapital": 13196000000,
       "amortization": 523000000,
       "nopatExGoodwill": 13625366610.672611,
-      "investedCapitalExGoodwill": 3557650000,
-      "roicExGoodwill": 3.829878321552882
+      "investedCapitalExGoodwill": 3443650000,
+      "roicExGoodwill": 3.9566641820953383
      },
      {
       "end": "2025-12-31",
@@ -646,54 +655,61 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 15256040717.889977,
-      "icStart": 17592340000,
-      "icEnd": 17659820000,
+      "icStart": 17956340000,
+      "icEnd": 18104820000,
       "icParts": {
        "equity": 7737000000,
        "debt": 19000000000,
        "leases": 833000000,
-       "cashAndInvestments": 10566000000,
-       "owed": 0,
+       "cashAndInvestments": 10898000000,
+       "owed": 777000000,
        "operatingCash": 655820000,
-       "excessCash": 9910180000,
+       "excessCash": 9465180000,
        "cash": 10566000000,
-       "shortTermInvestments": 0
+       "shortTermInvestments": 332000000
       },
-      "investedCapital": 17626080000,
+      "investedCapital": 18030580000,
       "acquisitions": 367000000,
-      "roic": 0.8655379254995993,
+      "roic": 0.8461203531938505,
       "acquiredCapital": 14880000000,
       "amortization": 760000000,
       "nopatExGoodwill": 15868360666.215954,
-      "investedCapitalExGoodwill": 2746080000,
-      "roicExGoodwill": 5.778550029939388
+      "investedCapitalExGoodwill": 3150580000,
+      "roicExGoodwill": 5.036647431969972
      }
     ],
     "summary": {
      "measure": "Return on invested capital",
      "key": "roic",
      "hurdle": 0.08192816644996674,
-     "overCap": 2,
+     "overCap": 4,
      "hurdleLabel": "cost of capital",
      "years": 10,
      "usable": 10,
      "beat": 10,
-     "avgSpread": 0.7600004726684182,
-     "avg": 0.8419286391183851,
+     "avgSpread": 0.9087530078705622,
+     "avg": 0.990681174320529,
      "skipped": []
     },
     "summaryExGoodwill": {
      "measure": "Return on invested capital",
      "key": "roicExGoodwill",
      "hurdle": 0.08192816644996674,
-     "overCap": 10,
+     "overCap": 8,
      "hurdleLabel": "cost of capital",
      "years": 10,
-     "usable": 10,
-     "beat": 10,
-     "avgSpread": 3.099983086332082,
-     "avg": 3.1819112527820486,
-     "skipped": []
+     "usable": 8,
+     "beat": 8,
+     "avgSpread": 3.800401204286651,
+     "avg": 3.882329370736618,
+     "skipped": [
+      {
+       "year": 2017
+      },
+      {
+       "year": 2018
+      }
+     ]
     }
    },
    "clearing": null,
@@ -751,7 +767,7 @@
       "gross": null,
       "operating": 0.5338911247617031,
       "net": 0.4600190637576785,
-      "capex": 0.02155263715314552
+      "capex": 0.04310527430629104
      },
      {
       "end": "2022-12-31",
@@ -858,7 +874,7 @@
      },
      {
       "fiscalYear": 2021,
-      "capex": 0.02155263715314552,
+      "capex": 0.04310527430629104,
       "rnd": null
      },
      {
@@ -882,7 +898,7 @@
       "rnd": null
      }
     ],
-    "capexAvg5": 0.03873555594662119,
+    "capexAvg5": 0.0430460833772503,
     "rndAvg5": null,
     "rndReported": false
    },
@@ -902,7 +918,7 @@
      "peers": [
       {
        "ticker": "ACIW",
-       "name": "Aci Worldwide",
+       "name": "ACI Worldwide",
        "value": 0.149235258415161
       },
       {
@@ -962,7 +978,7 @@
       },
       {
        "ticker": "WEX",
-       "name": "Wex",
+       "name": "WEX",
        "value": 0.266074156367171
       },
       {
@@ -987,9 +1003,9 @@
    {
     "id": "returns",
     "label": "Return on capital, with goodwill, fiscal 2025",
-    "value": "86.6%",
+    "value": "84.6%",
     "grade": "strong",
-    "detail": "Earns well above what its money costs: 86.6% vs 8.2% (fiscal 2025).",
+    "detail": "Earns well above what its money costs: 84.6% vs 8.2% (fiscal 2025).",
     "rule": "Counts what the company paid for the businesses it bought, to show whether those purchases paid off. Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Fiscal year: profit over that fiscal year ÷ the average money invested at its start and end, so it differs from the last-12-months figure on other pages."
    },
    {
@@ -997,40 +1013,40 @@
     "label": "Return on capital, without goodwill, fiscal 2025",
     "value": "Not meaningful",
     "grade": null,
-    "detail": "The business needs almost no physical capital, so this number isn't meaningful.",
-    "rule": "Not graded. Leaving out goodwill and other intangibles from buying companies leaves almost no money invested to measure against."
+    "detail": "Without goodwill, the return is over 100%, so this number isn't meaningful.",
+    "rule": "Not graded. Leaving out goodwill and other intangibles from buying companies leaves too little money invested to measure against."
    },
    {
     "id": "gross",
     "label": "Gross margin",
     "value": "—",
     "grade": null,
-    "detail": "Similar companies: 63.1%.",
-    "rule": "Gross margin is how much of each sale is left after the direct cost of making it. Compared with similar companies (financial companies that aren't banks, lenders or insurers, 19 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "detail": "Similar companies (payment companies): 47.0%.",
+    "rule": "Gross margin is how much of each sale is left after the direct cost of making it. Compared with similar companies (payment companies, 7 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "operating",
     "label": "Operating margin",
     "value": "58.6%",
     "grade": "strong",
-    "detail": "Similar companies: 21.4%.",
-    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (financial companies that aren't banks, lenders or insurers, 67 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "detail": "Similar companies (payment companies): 14.9%.",
+    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (payment companies, 15 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "growth",
-    "label": "Sales growth",
+    "label": "Sales growth, fiscal 2025",
     "value": "16.4%",
-    "grade": "average",
-    "detail": "Similar companies: 12.3%.",
-    "rule": "How much sales grew over the last year. Compared with similar companies (financial companies that aren't banks, lenders or insurers, 85 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "grade": "strong",
+    "detail": "Similar companies (payment companies): 6.7%.",
+    "rule": "How much sales grew over the last year. Compared with similar companies (payment companies, 16 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "fcf",
     "label": "Free cash flow margin",
     "value": "42.5%",
     "grade": "strong",
-    "detail": "Similar companies: 19.9%.",
-    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (financial companies that aren't banks, lenders or insurers, 70 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "detail": "Similar companies (payment companies): 14.4%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (payment companies, 16 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "leverage",
@@ -1052,16 +1068,15 @@
       "weight": 1,
       "sentences": [
        {
-        "text": "Mastercard owns the Mastercard, Maestro and Cirrus brand names, and its Priceless ad campaign has run in more than 50 languages and more than 120 countries, so people recognize the brand and prefer it.",
+        "text": "Mastercard owns the Mastercard, Maestro and Cirrus brand names, which it says are essential to its business, and says its brand plays an important role in building preference for its products and services.",
         "named": true,
         "parts": [],
         "reach": "all",
         "share": 1,
         "quotes": [
          "e7",
-         "e26",
-         "e27",
-         "e6"
+         "e6",
+         "e26"
         ],
         "weight": 1
        }
@@ -1108,6 +1123,21 @@
      }
     ],
     "threats": [
+     {
+      "text": "Five customers bring in about 21% of its sales ($6.9 billion a year), so losing one of them would hurt.",
+      "named": true,
+      "parts": [],
+      "reach": "most",
+      "share": 1,
+      "types": [
+       "switching"
+      ],
+      "quotes": [
+       "e23",
+       "e36"
+      ],
+      "weight": 1
+     },
      {
       "text": "Rules in the U.S. and EU cap the fees banks earn on card payments, and the U.S. has proposed forcing credit card payments to be routed over other networks, which could cut Mastercard's revenue and let rivals in.",
       "named": true,
@@ -1405,20 +1435,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
     },
     {
-     "id": "e14",
-     "type": "switching",
-     "side": "for",
-     "point": "About 40% of Mastercard transactions were tokenized in 2025",
-     "quote": "In 2025, approximately 40% of all Mastercard transactions are now tokenized",
-     "section": "business",
-     "specific": true,
-     "change": "new",
-     "fiscalYear": 2025,
-     "sinceYear": null,
-     "filed": "2026-02-11",
-     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
-    },
-    {
      "id": "e15",
      "type": "network",
      "side": "against",
@@ -1545,6 +1561,20 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
     },
     {
+     "id": "e36",
+     "type": "switching",
+     "side": "against",
+     "point": "Five customers bring about 21% of net revenue ($6.9 billion in 2025)",
+     "quote": "In 2025, the net revenue from these customers was approximately $6.9 billion, or 21%, of total net revenue.",
+     "section": "mdna",
+     "specific": true,
+     "change": "repeated",
+     "fiscalYear": 2025,
+     "sinceYear": 2023,
+     "filed": "2026-02-11",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+    },
+    {
      "id": "e24",
      "type": "intangible",
      "side": "against",
@@ -1577,19 +1607,6 @@
      "side": "for",
      "point": "Company owns well-known brands Mastercard, Maestro and Cirrus",
      "quote": "Our family of well-known brands includes Mastercard, Maestro and Cirrus.",
-     "section": "business",
-     "specific": true,
-     "change": "dropped",
-     "fiscalYear": 2024,
-     "filed": "2025-02-12",
-     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000011/ma-20241231.htm"
-    },
-    {
-     "id": "e27",
-     "type": "intangible",
-     "side": "for",
-     "point": "Priceless campaign runs in over 50 languages and 120 countries",
-     "quote": "which has run in more than 50 languages and in more than 120 countries worldwide",
      "section": "business",
      "specific": true,
      "change": "dropped",
@@ -1689,19 +1706,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000022/ma-20231231.htm"
     },
     {
-     "id": "e35",
-     "type": "intangible",
-     "side": "for",
-     "point": "Priceless campaign has run in 50+ languages and 120+ countries",
-     "quote": "has run in more than 50 languages and in more than 120 countries worldwide",
-     "section": "business",
-     "specific": true,
-     "change": "dropped",
-     "fiscalYear": 2023,
-     "filed": "2024-02-13",
-     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000022/ma-20231231.htm"
-    },
-    {
      "id": "e36",
      "type": "network",
      "side": "against",
@@ -1766,20 +1770,11 @@
  "management": {
   "tiles": [
    {
-    "id": "score",
-    "label": "Track record score",
-    "value": "80 / 100",
-    "grade": "strong",
-    "word": "Strong record",
-    "detail": "How many promises they kept. Big and recent ones count more.",
-    "rule": "The track record score's own bands: Strong record 75 and above, Mixed record 50 to 74, Weak record below 50."
-   },
-   {
     "id": "returns",
     "label": "Return on capital, last 12 months",
-    "value": "82.3%",
+    "value": "79.4%",
     "grade": "strong",
-    "detail": "Earns well above what its money costs: 82.3% vs 8.2% (last 12 months).",
+    "detail": "Earns well above what its money costs: 79.4% vs 8.2% (last 12 months).",
     "rule": "Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Last 12 months: profit over the last 12 months ÷ the money invested at the latest balance sheet."
    },
    {
@@ -1787,8 +1782,8 @@
     "label": "Free cash flow margin",
     "value": "42.5%",
     "grade": "strong",
-    "detail": "Similar companies: 19.9%.",
-    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (financial companies that aren't banks, lenders or insurers, 70 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "detail": "Similar companies (payment companies): 14.4%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (payment companies, 16 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "leverage",
@@ -1815,78 +1810,44 @@
    "firstFiled": "2017-01-31",
    "lastFiled": "2026-10-29",
    "filingsRead": 123,
-   "dataReason": null,
+   "dataReason": "Mastercard's reports from the last ten years have few specific promises to check.",
    "record": {
-    "gaps": [
-     {
-      "n": 4,
-      "text": "Dividends came in 3.1% above guidance on average across 4 forecasts (1 above, 3 at or below).",
-      "unit": "relative",
-      "above": 1,
-      "below": 0,
-      "label": "Dividends",
-      "avgGap": 0.030982905982905984,
-      "metric": "dividends"
-     }
-    ],
-    "total": 20,
+    "total": 13,
     "counts": {
-     "kept": 7,
+     "kept": 4,
+     "partly": 1,
      "missed": 0,
-     "partly": 2,
-     "too-early": 1,
-     "cant-verify": 10
+     "too-early": 4,
+     "cant-verify": 4
     },
     "oneTime": {
      "missed": 0,
      "partly": 0
     },
+    "gaps": [],
     "revisions": {
-     "text": "Guidance was not revised before the period ended for any of 5 guided figures.",
+     "figures": 3,
+     "revised": 0,
+     "total": 0,
      "kinds": {
       "raised": 0,
-      "changed": 0,
       "lowered": 0,
+      "narrowed": 0,
       "widened": 0,
-      "narrowed": 0
+      "changed": 0
      },
-     "total": 0,
      "avgMove": {
+      "relative": null,
       "percent": null,
-      "perShare": null,
-      "relative": null
+      "perShare": null
      },
-     "figures": 5,
-     "revised": 0
+     "text": "They didn't change any of their 3 forecasts before the results came in."
     }
    },
    "name": "Mastercard",
    "promises": [
     {
      "id": "p1",
-     "quote": "The conclusion of this process is expected to occur by November 2026.",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
-      "form": "10-K",
-      "filed": "2026-02-11",
-      "label": "10-K",
-      "accession": "0001141391-26-000013"
-     },
-     "metric": "other",
-     "status": "too-early",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2026-02-11",
-     "deadline": {
-      "date": "2026-11-30",
-      "ends": "2026-11",
-      "kind": "date"
-     },
-     "evidence": [],
-     "measurable": false
-    },
-    {
-     "id": "p2",
      "facts": {
       "happened": "unclear"
      },
@@ -1913,116 +1874,76 @@
      "measurable": false
     },
     {
-     "id": "p3",
-     "quote": "in 2025, we expect the Pillar 2 Rules will primarily offset the reduction to our effective income tax rate resulting from our incentive grant received from the Singapore Ministry of Finance.",
+     "quote": "Net revenue compound annual growth rate (\"CAGR\") % High-end of low-double-digits",
      "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000202/ma-20240930.htm",
-      "form": "10-Q",
-      "filed": "2024-10-31",
-      "label": "10-Q",
-      "accession": "0001141391-24-000202"
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000211/ma-20241113.htm",
+      "form": "8-K",
+      "filed": "2024-11-13",
+      "label": "Investor presentation or letter",
+      "accession": "0001141391-24-000211"
      },
-     "metric": "tax_rate",
-     "status": "partly",
+     "metric": "revenue_growth",
+     "status": "too-early",
      "target": null,
-     "adjusted": false,
-     "dateMade": "2024-10-31",
+     "adjusted": true,
+     "dateMade": "2024-11-13",
      "deadline": {
-      "date": "2025-12-31",
-      "ends": "2025-12",
-      "kind": "year"
-     },
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
-       "form": "10-K",
-       "kind": "filing",
-       "filed": "2026-02-11",
-       "label": "10-K",
-       "quote": "The effective income tax rate for 2025 was higher than the effective income tax rate for 2024, primarily due to a change in the net tax effect of the Company’s Singapore operations, which includes the 15% global minimum tax (Pillar 2 Rules) that took effect in 2025.",
-       "accession": "0001141391-26-000013"
-      },
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000191/ma09302025-exx991xearnings.htm",
-       "form": "8-K",
-       "kind": "filing",
-       "filed": "2025-10-30",
-       "label": "Earnings release",
-       "quote": "Both the as-reported and as-adjusted effective tax rates were higher in 2025 primarily due to the 15% global minimum tax (Pillar 2 Rules) that took effect in 2025 in Singapore and various other jurisdictions as well as a change in our geographic mix of earnings.",
-       "accession": "0001141391-25-000191"
-      }
-     ],
-     "measurable": false
-    },
-    {
-     "id": "p4",
-     "quote": "Based on current enacted legislation effective in 2024 and our structure, we do not expect a material impact in 2024.",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000087/ma-20240331.htm",
-      "form": "10-Q",
-      "filed": "2024-05-01",
-      "label": "10-Q",
-      "accession": "0001141391-24-000087"
-     },
-     "metric": "other",
-     "status": "cant-verify",
-     "target": null,
-     "repeats": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000161/ma-20240630.htm",
-       "date": "2024-07-31",
-       "label": "10-Q",
-       "quote": "Based on current enacted legislation effective in 2024 and our structure, we do not expect a material impact in 2024.",
-       "accession": "0001141391-24-000161"
-      },
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000202/ma-20240930.htm",
-       "date": "2024-10-31",
-       "label": "10-Q",
-       "quote": "Based on current enacted legislation, we do not expect a material impact in 2024.",
-       "accession": "0001141391-24-000202"
-      }
-     ],
-     "adjusted": false,
-     "dateMade": "2024-05-01",
-     "deadline": {
-      "date": "2024-12-31",
-      "ends": "2024-12",
-      "kind": "year"
+      "date": "2027-12-31",
+      "ends": "2027-12",
+      "kind": "multi_year"
      },
      "evidence": [],
-     "measurable": false
+     "measurable": true,
+     "id": "p2"
+    },
+    {
+     "quote": "Annual operating margin percentage Minimum 55%",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000211/ma-20241113.htm",
+      "form": "8-K",
+      "filed": "2024-11-13",
+      "label": "Investor presentation or letter",
+      "accession": "0001141391-24-000211"
+     },
+     "metric": "operating_margin",
+     "status": "too-early",
+     "target": null,
+     "adjusted": true,
+     "dateMade": "2024-11-13",
+     "deadline": {
+      "date": "2027-12-31",
+      "ends": "2027-12",
+      "kind": "multi_year"
+     },
+     "evidence": [],
+     "measurable": true,
+     "id": "p3"
+    },
+    {
+     "quote": "Earnings per share CAGR % 2,3 Mid-teens",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000211/ma-20241113.htm",
+      "form": "8-K",
+      "filed": "2024-11-13",
+      "label": "Investor presentation or letter",
+      "accession": "0001141391-24-000211"
+     },
+     "metric": "eps_growth",
+     "status": "too-early",
+     "target": null,
+     "adjusted": true,
+     "dateMade": "2024-11-13",
+     "deadline": {
+      "date": "2027-12-31",
+      "ends": "2027-12",
+      "kind": "multi_year"
+     },
+     "evidence": [],
+     "measurable": true,
+     "id": "p4"
     },
     {
      "id": "p5",
-     "quote": "The program approved in 2022 will become effective after completion of the share repurchase program approved in 2021.",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139123000059/ma-20230331.htm",
-      "form": "10-Q",
-      "filed": "2023-04-27",
-      "label": "10-Q",
-      "accession": "0001141391-23-000059"
-     },
-     "metric": "buybacks",
-     "status": "cant-verify",
-     "target": null,
-     "repeats": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000087/ma-20240331.htm",
-       "date": "2024-05-01",
-       "label": "10-Q",
-       "quote": "The program approved in 2023 will become effective after the completion of the share repurchase program approved in 2022.",
-       "accession": "0001141391-24-000087"
-      }
-     ],
-     "adjusted": false,
-     "dateMade": "2023-04-27",
-     "deadline": null,
-     "evidence": [],
-     "measurable": false
-    },
-    {
-     "id": "p6",
      "quote": "our commitment to achieve net-zero emissions by 2040",
      "filing": {
       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139123000020/ma-20221231.htm",
@@ -2032,7 +1953,7 @@
       "accession": "0001141391-23-000020"
      },
      "metric": "strategy",
-     "status": "cant-verify",
+     "status": "too-early",
      "target": null,
      "repeats": [
       {
@@ -2045,39 +1966,16 @@
      ],
      "adjusted": false,
      "dateMade": "2023-02-14",
-     "deadline": null,
-     "evidence": [],
-     "measurable": false
-    },
-    {
-     "id": "p7",
-     "facts": {
-      "happened": "unclear"
-     },
-     "quote": "The program is expected to launch in 2022.",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139122000023/ma-20211231.htm",
-      "form": "10-K",
-      "filed": "2022-02-11",
-      "label": "10-K",
-      "accession": "0001141391-22-000023"
-     },
-     "metric": "launch",
-     "status": "cant-verify",
-     "target": null,
-     "subject": [],
-     "adjusted": false,
-     "dateMade": "2022-02-11",
      "deadline": {
-      "date": "2022-12-31",
-      "ends": "2022-12",
-      "kind": "year"
+      "date": "2040-12-31",
+      "ends": "2040-12",
+      "kind": "multi_year"
      },
      "evidence": [],
      "measurable": false
     },
     {
-     "id": "p8",
+     "id": "p6",
      "facts": {
       "date": "2022-12-31",
       "scale": "pilot",
@@ -2147,99 +2045,147 @@
      "measurable": false
     },
     {
-     "id": "p9",
-     "quote": "We expect to provide additional updates in 2022 on our diversity, equity and inclusion efforts",
+     "quote": "Net revenue compound annual growth rate (\"CAGR\") % High-teens",
      "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139122000023/ma-20211231.htm",
-      "form": "10-K",
-      "filed": "2022-02-11",
-      "label": "10-K",
-      "accession": "0001141391-22-000023"
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000187/ma-20211110.htm",
+      "form": "8-K",
+      "filed": "2021-11-10",
+      "label": "Investor presentation or letter",
+      "accession": "0001141391-21-000187"
      },
-     "metric": "other",
-     "status": "cant-verify",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2022-02-11",
-     "deadline": {
-      "date": "2022-12-31",
-      "ends": "2022-12",
-      "kind": "year"
-     },
-     "evidence": [],
-     "measurable": false
-    },
-    {
-     "id": "p10",
-     "quote": "We have extended a variety of global COVID-related employee benefits through 2022",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139122000023/ma-20211231.htm",
-      "form": "10-K",
-      "filed": "2022-02-11",
-      "label": "10-K",
-      "accession": "0001141391-22-000023"
-     },
-     "metric": "strategy",
+     "metric": "revenue_growth",
      "status": "kept",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2022-02-11",
+     "target": {
+      "lo": 0.17,
+      "hi": 0.19,
+      "kind": "range",
+      "text": "High-teens",
+      "unit": "percent"
+     },
+     "adjusted": true,
+     "dateMade": "2021-11-10",
      "deadline": {
-      "date": "2022-12-31",
-      "ends": "2022-12",
-      "kind": "year"
+      "date": "2024-12-31",
+      "ends": "2024-12",
+      "kind": "multi_year"
      },
      "evidence": [
       {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139123000020/ma-20221231.htm",
-       "form": "10-K",
-       "kind": "filing",
-       "filed": "2023-02-14",
-       "label": "10-K",
-       "quote": "Continued expansion and prioritization of well-being offerings for employees, including access to mental, physical and financial health resources, additional paid time off due to COVID-related illness and dependent care, and expanded benefits for family planning",
-       "accession": "0001141391-23-000020"
+       "url": "https://s25.q4cdn.com/479285134/files/doc_events/2024-Mastercard-Investment-Community-Presentation.pdf",
+       "form": "Company presentation",
+       "filed": "2024-11-13",
+       "label": "Mastercard's investor presentation, slide 55 (company website)",
+       "quote": "All growth rates are on a currency-neutral basis using FX of 2021 base year and exclude acquisitions closed after October 2021; 2024 forecast based on three quarters of actuals and Q4 2024 guidance as of October 31, 2024",
+       "kind": "company"
       }
      ],
-     "measurable": false
+     "measurable": true,
+     "actual": {
+      "value": 0.17,
+      "unit": "percent",
+      "text": "17% a year (Mastercard's estimate)"
+     },
+     "how": "These are Mastercard's own figures, without currency swings and without companies bought later, as the goal was set. Mastercard estimated them in November 2024, before the year ended. 17% is at the low end of high-teens. Without Russia, where it stopped doing business in 2022, Mastercard put the figure at 19%.",
+     "id": "p7"
     },
     {
-     "id": "p11",
-     "older": true,
-     "quote": "The program approved in 2020 will become effective after completion of the share repurchase program authorized in 2019.",
+     "quote": "Annual operating margin percentage 2 Minimum 50%",
      "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000091/ma-20210331.htm",
-      "form": "10-Q",
-      "filed": "2021-04-29",
-      "label": "10-Q",
-      "accession": "0001141391-21-000091"
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000187/ma-20211110.htm",
+      "form": "8-K",
+      "filed": "2021-11-10",
+      "label": "Investor presentation or letter",
+      "accession": "0001141391-21-000187"
      },
-     "metric": "buybacks",
-     "status": "cant-verify",
-     "target": null,
-     "repeats": [
+     "metric": "operating_margin",
+     "status": "kept",
+     "target": {
+      "lo": 0.5,
+      "hi": 0.5,
+      "kind": "min",
+      "text": "Minimum 50%",
+      "unit": "percent"
+     },
+     "adjusted": true,
+     "dateMade": "2021-11-10",
+     "deadline": {
+      "date": "2024-12-31",
+      "ends": "2024-12",
+      "kind": "multi_year"
+     },
+     "evidence": [
       {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000156/ma-20210630.htm",
-       "date": "2021-07-29",
-       "label": "10-Q",
-       "quote": "The program approved in 2020 will become effective after completion of the share repurchase program authorized in 2019.",
-       "accession": "0001141391-21-000156"
+       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000011/ma-20241231.htm",
+       "form": "10-K",
+       "filed": "2025-02-12",
+       "label": "10-K",
+       "accession": "0001141391-25-000011",
+       "quote": "Adjusted operating margin 58.4 % 58.0 % 57.0 %",
+       "kind": "filing"
       },
       {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139122000088/ma-20220331.htm",
-       "date": "2022-04-28",
-       "label": "10-Q",
-       "quote": "The program approved in 2021 will become effective after completion of the share repurchase program authorized in 2020.",
-       "accession": "0001141391-22-000088"
+       "url": "https://s25.q4cdn.com/479285134/files/doc_events/2024-Mastercard-Investment-Community-Presentation.pdf",
+       "form": "Company presentation",
+       "filed": "2024-11-13",
+       "label": "Mastercard's investor presentation, slide 55 (company website)",
+       "quote": "2022-2024 Performance – on track to achieve/surpass objectives",
+       "kind": "company"
       }
      ],
-     "adjusted": false,
-     "dateMade": "2021-04-29",
-     "deadline": null,
-     "evidence": [],
-     "measurable": false
+     "measurable": true,
+     "actual": {
+      "text": "57.0% to 58.4%",
+      "unit": "percent"
+     },
+     "how": "57.0% in 2022, 58.0% in 2023 and 58.4% in 2024, leaving out one-off items, from the yearly reports. Mastercard's November 2024 presentation also showed this goal as on track.",
+     "id": "p8"
     },
     {
-     "id": "p12",
+     "quote": "Earnings per share CAGR % 2,3 Low-twenties",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000187/ma-20211110.htm",
+      "form": "8-K",
+      "filed": "2021-11-10",
+      "label": "Investor presentation or letter",
+      "accession": "0001141391-21-000187"
+     },
+     "metric": "eps_growth",
+     "status": "kept",
+     "target": {
+      "lo": 0.2,
+      "hi": 0.23,
+      "kind": "range",
+      "text": "Low-twenties",
+      "unit": "percent"
+     },
+     "adjusted": true,
+     "dateMade": "2021-11-10",
+     "deadline": {
+      "date": "2024-12-31",
+      "ends": "2024-12",
+      "kind": "multi_year"
+     },
+     "evidence": [
+      {
+       "url": "https://s25.q4cdn.com/479285134/files/doc_events/2024-Mastercard-Investment-Community-Presentation.pdf",
+       "form": "Company presentation",
+       "filed": "2024-11-13",
+       "label": "Mastercard's investor presentation, slide 55 (company website)",
+       "quote": "All growth rates are on a currency-neutral basis using FX of 2021 base year and exclude acquisitions closed after October 2021; 2024 forecast based on three quarters of actuals and Q4 2024 guidance as of October 31, 2024",
+       "kind": "company"
+      }
+     ],
+     "measurable": true,
+     "actual": {
+      "value": 0.25,
+      "unit": "percent",
+      "text": "25% a year (Mastercard's estimate)"
+     },
+     "how": "These are Mastercard's own figures, without currency swings and without companies bought later, as the goal was set. Mastercard estimated them in November 2024, before the year ended. Without Russia, it put the figure at 27%.",
+     "id": "p9"
+    },
+    {
+     "id": "p10",
      "chain": [
       {
        "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000018/ma-20201231.htm",
@@ -2289,7 +2235,7 @@
      "measurable": true
     },
     {
-     "id": "p13",
+     "id": "p11",
      "older": true,
      "quote": "our commitment to provide $250 million in financial, technology and product support to small businesses",
      "filing": {
@@ -2310,16 +2256,21 @@
      },
      "adjusted": false,
      "dateMade": "2020-04-29",
-     "deadline": null,
+     "deadline": {
+      "date": "2025-12-31",
+      "ends": "2025-12",
+      "kind": "multi_year"
+     },
      "evidence": [],
      "measurable": true,
      "previousCeo": {
       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000095010320003209/dp121846_8k.htm",
       "until": "2021-01-01"
-     }
+     },
+     "how": "Mastercard later said this was over five years, so to about 2025. We found no result."
     },
     {
-     "id": "p14",
+     "id": "p12",
      "older": true,
      "quote": "have expanded our pledge to bring a total of 1 billion people and 50 million micro and small businesses into the digital economy by 2025.",
      "filing": {
@@ -2366,7 +2317,7 @@
      }
     },
     {
-     "id": "p15",
+     "id": "p13",
      "older": true,
      "quote": "our previously announced $500 million commitment to support inclusive growth efforts",
      "filing": {
@@ -2397,340 +2348,23 @@
        "label": "Proxy statement",
        "quote": "in 2018, Mastercard announced its intent to dedicate $500 million of its savings generated by the U.S. and European tax reforms to advancing inclusive growth and created the Fund",
        "accession": "0001141391-22-000099"
-      }
-     ],
-     "measurable": true,
-     "previousCeo": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000095010320003209/dp121846_8k.htm",
-      "until": "2021-01-01"
-     }
-    },
-    {
-     "id": "p16",
-     "gap": 0,
-     "chain": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139119000128/ma06302019-10xq.htm",
-       "date": "2019-07-30",
-       "label": "10-Q",
-       "quote": "The aggregate amount of this dividend will be $335 million.",
-       "change": "original",
-       "target": {
-        "hi": 335000000,
-        "lo": 335000000,
-        "kind": "point",
-        "text": "$335 million",
-        "unit": "usd"
-       },
-       "adjusted": false,
-       "accession": "0001141391-19-000128",
-       "reaffirmed": 0
-      }
-     ],
-     "older": true,
-     "quote": "The aggregate amount of this dividend will be $335 million.",
-     "actual": {
-      "text": "$335 million",
-      "unit": "usd",
-      "value": 335000000,
-      "source": "filing"
-     },
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139119000128/ma06302019-10xq.htm",
-      "form": "10-Q",
-      "filed": "2019-07-30",
-      "label": "10-Q",
-      "accession": "0001141391-19-000128"
-     },
-     "metric": "dividends",
-     "status": "kept",
-     "target": {
-      "hi": 335000000,
-      "lo": 335000000,
-      "kind": "point",
-      "text": "$335 million",
-      "unit": "usd"
-     },
-     "adjusted": false,
-     "dateMade": "2019-07-30",
-     "deadline": {
-      "date": "2019-09-30",
-      "ends": "2019-09",
-      "kind": "quarter"
-     },
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139119000150/ma09302019-10xq.htm",
-       "form": "10-Q",
-       "kind": "filing",
-       "filed": "2019-10-29",
-       "label": "10-Q",
-       "quote": "The aggregate amount of this dividend was $335 million.",
-       "accession": "0001141391-19-000150"
-      }
-     ],
-     "revisions": 0,
-     "measurable": true,
-     "previousCeo": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000095010320003209/dp121846_8k.htm",
-      "until": "2021-01-01"
-     }
-    },
-    {
-     "id": "p17",
-     "older": true,
-     "quote": "it is expected to have a favorable impact on our effective tax rate in future periods.",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139118000009/ma12312017-10xk.htm",
-      "form": "10-K",
-      "filed": "2018-02-14",
-      "label": "10-K",
-      "accession": "0001141391-18-000009"
-     },
-     "metric": "tax_rate",
-     "status": "kept",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2018-02-14",
-     "deadline": null,
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139119000005/ma12312018-exx991xearnings.htm",
-       "form": "8-K",
-       "kind": "filing",
-       "filed": "2019-01-31",
-       "label": "Earnings release",
-       "quote": "The effective tax rate for the full-year 2018 was 18.7%, versus 40.0% for the comparable period in 2017, primarily due to the impact of the U.S. tax reform recorded in 2017 and a lower 2018 statutory tax rate in the U.S.",
-       "accession": "0001141391-19-000005"
       },
       {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139118000127/ma09302018-10xq.htm",
-       "form": "10-Q",
-       "kind": "filing",
-       "filed": "2018-10-30",
-       "label": "10-Q",
-       "quote": "The effective income tax rate was 16.1% and 17.2% for the three and nine months ended September 30, 2018, versus 26.0% and 26.8%, respectively, for the comparable periods in 2017.",
-       "accession": "0001141391-18-000127"
+       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139122000099/mastercard2022proxystateme.htm",
+       "form": "DEF 14A",
+       "filed": "2022-04-29",
+       "label": "Proxy statement",
+       "accession": "0001141391-22-000099",
+       "quote": "As of December 31, 2021, the Fund has made or committed to make more than $260 million in grants globally",
+       "kind": "filing"
       }
      ],
-     "measurable": false,
-     "previousCeo": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000095010320003209/dp121846_8k.htm",
-      "until": "2021-01-01"
-     }
-    },
-    {
-     "id": "p18",
-     "gap": 0.12393162393162394,
-     "chain": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139117000152/ma09302017-10xq.htm",
-       "date": "2017-10-31",
-       "label": "10-Q",
-       "quote": "The aggregate amount of this dividend will be $234 million.",
-       "change": "original",
-       "target": {
-        "hi": 234000000,
-        "lo": 234000000,
-        "kind": "point",
-        "text": "$234 million",
-        "unit": "usd"
-       },
-       "adjusted": false,
-       "accession": "0001141391-17-000152",
-       "reaffirmed": 0
-      }
-     ],
-     "older": true,
-     "quote": "The aggregate amount of this dividend will be $234 million.",
-     "actual": {
-      "text": "$263 million",
-      "unit": "usd",
-      "value": 263000000,
-      "source": "filing"
-     },
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139117000152/ma09302017-10xq.htm",
-      "form": "10-Q",
-      "filed": "2017-10-31",
-      "label": "10-Q",
-      "accession": "0001141391-17-000152"
-     },
-     "metric": "dividends",
-     "status": "kept",
-     "target": {
-      "hi": 234000000,
-      "lo": 234000000,
-      "kind": "point",
-      "text": "$234 million",
-      "unit": "usd"
-     },
-     "adjusted": false,
-     "dateMade": "2017-10-31",
-     "deadline": {
-      "date": "2017-12-31",
-      "ends": "2017-12",
-      "kind": "quarter"
-     },
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139118000009/ma12312017-10xk.htm",
-       "form": "10-K",
-       "kind": "filing",
-       "filed": "2018-02-14",
-       "label": "10-K",
-       "quote": "The aggregate amount of this dividend was $263 million.",
-       "accession": "0001141391-18-000009"
-      }
-     ],
-     "revisions": 0,
      "measurable": true,
      "previousCeo": {
       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000095010320003209/dp121846_8k.htm",
       "until": "2021-01-01"
-     }
-    },
-    {
-     "id": "p19",
-     "gap": 0,
-     "chain": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139117000125/ma06302017-10xq.htm",
-       "date": "2017-07-27",
-       "label": "10-Q",
-       "quote": "The aggregate amount of this dividend will be $235 million.",
-       "change": "original",
-       "target": {
-        "hi": 235000000,
-        "lo": 235000000,
-        "kind": "point",
-        "text": "$235 million",
-        "unit": "usd"
-       },
-       "adjusted": false,
-       "accession": "0001141391-17-000125",
-       "reaffirmed": 0
-      }
-     ],
-     "older": true,
-     "quote": "The aggregate amount of this dividend will be $235 million.",
-     "actual": {
-      "text": "$235 million",
-      "unit": "usd",
-      "value": 235000000,
-      "source": "filing"
      },
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139117000125/ma06302017-10xq.htm",
-      "form": "10-Q",
-      "filed": "2017-07-27",
-      "label": "10-Q",
-      "accession": "0001141391-17-000125"
-     },
-     "metric": "dividends",
-     "status": "kept",
-     "target": {
-      "hi": 235000000,
-      "lo": 235000000,
-      "kind": "point",
-      "text": "$235 million",
-      "unit": "usd"
-     },
-     "adjusted": false,
-     "dateMade": "2017-07-27",
-     "deadline": {
-      "date": "2017-09-30",
-      "ends": "2017-09",
-      "kind": "quarter"
-     },
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139117000152/ma09302017-10xq.htm",
-       "form": "10-Q",
-       "kind": "filing",
-       "filed": "2017-10-31",
-       "label": "10-Q",
-       "quote": "The aggregate amount of this dividend was $235 million.",
-       "accession": "0001141391-17-000152"
-      }
-     ],
-     "revisions": 0,
-     "measurable": true,
-     "previousCeo": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000095010320003209/dp121846_8k.htm",
-      "until": "2021-01-01"
-     }
-    },
-    {
-     "id": "p20",
-     "gap": 0,
-     "chain": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139117000063/ma03312017-10xq.htm",
-       "date": "2017-05-02",
-       "label": "10-Q",
-       "quote": "The aggregate amount of this dividend will be $236 million.",
-       "change": "original",
-       "target": {
-        "hi": 236000000,
-        "lo": 236000000,
-        "kind": "point",
-        "text": "$236 million",
-        "unit": "usd"
-       },
-       "adjusted": false,
-       "accession": "0001141391-17-000063",
-       "reaffirmed": 0
-      }
-     ],
-     "older": true,
-     "quote": "The aggregate amount of this dividend will be $236 million.",
-     "actual": {
-      "text": "$236 million",
-      "unit": "usd",
-      "value": 236000000,
-      "source": "filing"
-     },
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139117000063/ma03312017-10xq.htm",
-      "form": "10-Q",
-      "filed": "2017-05-02",
-      "label": "10-Q",
-      "accession": "0001141391-17-000063"
-     },
-     "metric": "dividends",
-     "status": "kept",
-     "target": {
-      "hi": 236000000,
-      "lo": 236000000,
-      "kind": "point",
-      "text": "$236 million",
-      "unit": "usd"
-     },
-     "adjusted": false,
-     "dateMade": "2017-05-02",
-     "deadline": {
-      "date": "2017-06-30",
-      "ends": "2017-06",
-      "kind": "quarter"
-     },
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139117000125/ma06302017-10xq.htm",
-       "form": "10-Q",
-       "kind": "filing",
-       "filed": "2017-07-27",
-       "label": "10-Q",
-       "quote": "The aggregate amount of this dividend was $236 million.",
-       "accession": "0001141391-17-000125"
-      }
-     ],
-     "revisions": 0,
-     "measurable": true,
-     "previousCeo": {
-      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000095010320003209/dp121846_8k.htm",
-      "until": "2021-01-01"
-     }
+     "note": "Mastercard reported more than $260 million made or committed by the end of 2021. We found no later total."
     }
    ]
   },
@@ -4462,7 +4096,7 @@
      "dilutedShares": 906000000,
      "buybackUsd": 11727000000,
      "sbcUsd": 597000000,
-     "priceLine": "The company's SEC data for this year gives the amount spent on buybacks but not the number of shares in a standard form, so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of $555.78."
     },
     {
      "end": "2024-12-31",
@@ -4470,7 +4104,7 @@
      "dilutedShares": 927000000,
      "buybackUsd": 10954000000,
      "sbcUsd": 526000000,
-     "priceLine": "The company's SEC data for this year gives the amount spent on buybacks but not the number of shares in a standard form, so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of $475.35."
     },
     {
      "end": "2023-12-31",
@@ -4478,7 +4112,7 @@
      "dilutedShares": 946000000,
      "buybackUsd": 9032000000,
      "sbcUsd": 460000000,
-     "priceLine": "The company's SEC data for this year gives the amount spent on buybacks but not the number of shares in a standard form, so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of $379.49."
     },
     {
      "end": "2022-12-31",
@@ -4486,7 +4120,7 @@
      "dilutedShares": 971000000,
      "buybackUsd": 8753000000,
      "sbcUsd": 295000000,
-     "priceLine": "The company's SEC data for this year gives the amount spent on buybacks but not the number of shares in a standard form, so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of $340.60."
     },
     {
      "end": "2021-12-31",
@@ -4494,7 +4128,7 @@
      "dilutedShares": 992000000,
      "buybackUsd": 5904000000,
      "sbcUsd": 273000000,
-     "priceLine": "The company's SEC data for this year gives the amount spent on buybacks but not the number of shares in a standard form, so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of $356.82."
     },
     {
      "end": "2020-12-31",
@@ -4502,7 +4136,7 @@
      "dilutedShares": 1006000000,
      "buybackUsd": 4473000000,
      "sbcUsd": 254000000,
-     "priceLine": "The company's SEC data for this year gives the amount spent on buybacks but not the number of shares in a standard form, so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of $312.68."
     }
    ]
   }

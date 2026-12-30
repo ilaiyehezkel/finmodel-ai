@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { MOAT_TYPES, NO_EVIDENCE, FINANCIAL_NOTE, SECTIONS, moatType } from "../../../lib/valuation/moatContent";
-import { trendText, fmt, capPct, GOODWILL_EXPLAINED, NOT_MEANINGFUL, exMeaningless } from "../../../lib/valuation/moat";
+import { trendText, fmt, capPct, GOODWILL_EXPLAINED, notMeaningful, exMeaningless, exMeaninglessMostYears } from "../../../lib/valuation/moat";
 import { littleNote, pageSummary } from "../../../lib/valuation/moatSummary";
 import { byType, changeText, SHOWN_PER_SIDE } from "../../../lib/valuation/moatEvidence";
 import { TYPE_CHOICES } from "../../../lib/valuation/moatViews";
@@ -113,6 +113,7 @@ export function NoSign({ evidence }) {
   return (
     <>
       {p.olderOnly.length > 0 && <p className="muted moat-nosign">Specific lines only in older annual reports: {names(p.olderOnly)}. They are under &quot;All quotes&quot;, with their dates.</p>}
+      {p.quotedOnly?.length > 0 && <p className="muted moat-nosign">Some quotes point toward these, but none made the summary: {names(p.quotedOnly)}. They are under &quot;All quotes&quot;.</p>}
       {p.noSign.length > 0 && <p className="muted moat-nosign">No clear sign of: {names(p.noSign)}.</p>}
     </>
   );
@@ -217,7 +218,7 @@ export function Numbers({ n }) {
   const margin = (label, st, peer) => st && (
     <li>
       <strong>{label}:</strong> {fmt.pct1(st.mean)} on average over {st.n} years. Lowest {fmt.pct1(st.min)}, highest {fmt.pct1(st.max)}. It was {trendText(st.slope)}. Latest: {fmt.pct1(st.latest)}.
-      {peer ? <> Similar companies ({groupName}): <span className="num">{fmt.pct1(peer.median)}</span>, the middle value of {peer.n} {peer.n === 1 ? "company" : "companies"} with over $1B of yearly sales. <details className="moat-peers"><summary className="text-btn">See the companies</summary>{peer.peers.map((p) => `${p.ticker} ${fmt.pct1(p.value)}`).join(" · ")}</details></> : " No comparison with similar companies yet."}
+      {peer ? <> Similar companies ({groupName}): <span className="num">{fmt.pct1(peer.median)}</span>, the middle value of {peer.n} {peer.n === 1 ? "company" : "companies"}{peer.allSizes ? "" : " with over $1B of yearly sales"}. <details className="moat-peers"><summary className="text-btn">See the companies</summary>{peer.peers.map((p) => `${p.ticker} ${fmt.pct1(p.value)}`).join(" · ")}</details></> : " No comparison with similar companies yet."}
     </li>
   );
   const r = n.reinvestment;
@@ -231,7 +232,7 @@ export function Numbers({ n }) {
       <h3 className="section-label">{fin ? "Return on equity" : "Return on capital"}</h3>
       <p className="muted">{fin ? "Return on equity is the profit a bank makes on its shareholders' money." : "Return on capital is the profit a company makes on all the money put into it, by shareholders and lenders."}</p>
       {n.hurdle ? <p className="muted">It is compared with what that money costs: {fmt.pct1(n.hurdle.value)} a year{/^[\d.]+%, /.test(n.hurdle.reason || "") ? `, ${n.hurdle.reason.replace(/^[\d.]+%, /, "")}` : `. ${n.hurdle.reason || ""}`} Today&apos;s estimate is used for every year.</p> : <p className="muted">There&apos;s no estimate of what the money costs for this company.</p>}
-      {s && s.usable > 0 && <p>With goodwill, it earned more than its money costs in {s.beat} of {s.usable} years{s.skipped.length ? ` (${s.skipped.length} year${s.skipped.length === 1 ? "" : "s"} left out, see below)` : ""}.{sx && sx.usable > 0 ? ` Without goodwill: ${sx.beat} of ${sx.usable} years.` : ""}</p>}
+      {s && s.usable > 0 && <p>With goodwill, it earned more than its money costs in {s.beat} of {s.usable} years{s.skipped.length ? ` (${s.skipped.length} year${s.skipped.length === 1 ? "" : "s"} left out, see below)` : ""}.{sx && sx.usable > 0 && !exMeaninglessMostYears(n) ? ` Without goodwill: ${sx.beat} of ${sx.usable} years.` : ""}</p>}
       {hasEx && <p className="muted">{GOODWILL_EXPLAINED.with} {GOODWILL_EXPLAINED.without}</p>}
       <div className="table-scroll">
         <table className="moat-table">
@@ -246,7 +247,7 @@ export function Numbers({ n }) {
                 <td>{y.fiscalYear}</td>
                 {fin ? <><td className="num">{fmt.money(y.netIncome)}</td><td className="num">{fmt.money(y.avgEquity)}</td></> : <><td className="num">{fmt.money(y.nopat)}</td><td className="num">{fmt.money(y.investedCapital)}</td></>}
                 <td className="num">{ok(y[key]) ? <>{fmt.pct1(y[key])}{y.note ? "†" : ""}</> : <span className="muted" title={y.unreliable}>not shown</span>}</td>
-                {hasEx && <td className="num">{exMeaningless(y, exKey) ? <span className="muted" title={NOT_MEANINGFUL}>not meaningful</span> : ok(y[exKey]) ? capPct(y[exKey]) : <span className="muted">not shown</span>}</td>}
+                {hasEx && <td className="num">{exMeaningless(y, exKey) ? <span className="muted" title={exMeaninglessMostYears(n) ? notMeaningful(n.returns.years, exKey) : undefined}>not meaningful</span> : ok(y[exKey]) ? capPct(y[exKey]) : <span className="muted">not shown</span>}</td>}
                 {!fin && <td className="num">{fmt.pct0(y.taxRate)}{y.taxSource === "fallback" ? "*" : ""}</td>}
               </tr>
             ))}
@@ -254,10 +255,10 @@ export function Numbers({ n }) {
         </table>
       </div>
       {s?.skipped.length > 0 && <ul className="muted">{s.skipped.map((x) => <li key={x.year}>{x.year} not shown: {x.why}.</li>)}</ul>}
-      {hasEx && n.returns.years.some((y) => ok(y[key]) && exMeaningless(y, exKey)) && <p className="muted">Without goodwill, &quot;not meaningful&quot;: {NOT_MEANINGFUL} Either the return is over 100%, or goodwill and other bought intangibles are larger than all the money invested.</p>}
+      {hasEx && n.returns.years.some((y) => ok(y[key]) && exMeaningless(y, exKey)) && <p className="muted">Without goodwill, &quot;not meaningful&quot;: {exMeaninglessMostYears(n) ? `${notMeaningful(n.returns.years, exKey)} In a year shown that way, either` : "either"} the return is over 100%, or goodwill and other bought intangibles are larger than all the money invested.</p>}
       {n.returns.years.some((y) => y.note) && <ul className="muted">{n.returns.years.filter((y) => y.note).map((y) => <li key={y.end}>† {y.fiscalYear} {y.note}.</li>)}</ul>}
       {!fin && n.returns.years.some((y) => y.taxSource === "fallback") && <p className="muted">* The tax rate that year was missing or looked wrong, so 21% is used.</p>}
-      {!fin && <p className="muted">NOPAT is operating profit after tax. The tax rate is what the company actually paid, kept between 0% and 35%. Money invested (invested capital) is shareholders&apos; money plus debt plus long-term rent owed on leases, minus the company&apos;s own cash and short-term investments. It is the average of the start and end of each year.{n.returns.years.some((y) => y.leaseInterest > 0) ? ` Because leases count as money invested, the interest part of rent (lease amounts at the start of the year × ${fmt.pct1(n.leaseDebtCost)}, the company's borrowing rate before tax) is added back to operating profit.` : ""}{hasEx ? " Without goodwill, goodwill and other bought intangibles (such as customer lists and brands that came with a purchase) are taken out of money invested, and the yearly write-down of those intangibles (amortization) is added back to profit." : ""}</p>}
+      {!fin && <p className="muted">NOPAT is operating profit after tax. The tax rate is the tax expense in the company's accounts, kept between 0% and 35%. Money invested (invested capital) is shareholders&apos; money plus debt plus long-term rent owed on leases, minus the company&apos;s own cash and short-term investments. It is the average of the start and end of each year.{n.returns.years.some((y) => y.leaseInterest > 0) ? ` Because leases count as money invested, the interest part of rent (lease amounts at the start of the year × ${fmt.pct1(n.leaseDebtCost)}, the company's borrowing rate before tax) is added back to operating profit.` : ""}{hasEx ? " Without goodwill, goodwill and other bought intangibles (such as customer lists and brands that came with a purchase) are taken out of money invested, and the yearly write-down of those intangibles (amortization) is added back to profit." : ""}</p>}
 
       <h3 className="section-label">Margins</h3>
       <p className="muted">A margin is the share of each dollar of sales left over. Gross margin: after the direct cost of making the product. Operating margin: after the costs of running the whole business.</p>

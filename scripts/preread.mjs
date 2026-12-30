@@ -23,6 +23,7 @@
 import { appendFileSync } from "node:fs";
 import { adminClient, secGetter, trackerFilingList, estimateTracker, runTracker } from "../lib/valuation/promiseStore.js";
 import { latestTenK, readMoatRow, estimateEvidence, runEvidence } from "../lib/valuation/moatStore.js";
+import { PROMISES_RECHECK } from "../lib/valuation/promisesRecheck.js";
 import { planNights, pickWithinBudget, trackerNeed, moatNeed, PREREAD_DEFAULTS } from "../lib/valuation/preread.js";
 
 const args = process.argv.slice(2);
@@ -68,6 +69,8 @@ async function needs(co) {
     latestTenK(db, co.cik), readMoatRow(db, co.cik),
   ]);
   // Only covered companies need the filing list (to spot a new 10-K or 10-Q).
+  // No tracker runs while its results are hidden to be rechecked.
+  if (PROMISES_RECHECK) return { tracker: null, moat: moatNeed(row, tenK) };
   const filings = saved ? await trackerFilingList(co.cik, { get: secGetter(process.env.SEC_USER_AGENT) }) : [];
   return { tracker: trackerNeed(saved, filings), moat: moatNeed(row, tenK) };
 }

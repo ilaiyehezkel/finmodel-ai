@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { GROUPS } from "../../../lib/valuation/promises";
 import { VIEW_LABELS, loadView, saveView, MAX_NOTES } from "../../../lib/valuation/managementViews";
 import { managementTiles } from "../../../lib/valuation/managementTiles";
+import { PROMISES_RECHECK, RECHECK_TEXT, shownResult, recheckTiles } from "../../../lib/valuation/promisesRecheck";
+import { clearCache } from "../../../lib/clientCache";
 import { getSupabaseBrowserClient } from "../../../lib/supabase/client";
 import { useAgreement } from "../../components/Agreement";
 import CompanySearch, { CommandPalette } from "../components/CompanySearch";
@@ -15,7 +17,7 @@ import useSignedIn from "../components/useSignedIn";
 import useCompany from "../components/useCompany";
 import useCachedJson from "../components/useCachedJson";
 import { SkeletonLines } from "../components/Skeleton";
-import { MetricStrip, Tabs, ProgressLine } from "../components/report";
+import { MetricStrip, Tabs, ProgressLine, SummaryCard } from "../components/report";
 import { readProgress } from "../../../lib/progressStream";
 import { ScoreCard, KeyLists, Overview, TrackerSources, Timeline, PromiseCard } from "./ManagementSections";
 
@@ -59,12 +61,19 @@ export default function ManagementClient() {
   const q = `?ticker=${encodeURIComponent(ticker)}`;
   // The stored result shows at once (fresh=0 skips the SEC check); whether a
   // newer filing is out is checked afterwards, without holding the page.
-  const { data, error: loadError, setData } = useCachedJson(ticker && user ? `/api/valuation/promises${q}&fresh=0` : null, { cacheKey: `promises.${ticker}`, errorText: "Couldn't load the tracker." });
+  const { data, error: loadError, setData } = useCachedJson(ticker && user ? `/api/valuation/promises${q}&fresh=0` : null, { cacheKey: `${PROMISES_RECHECK ? "recheck" : "promises"}.${ticker}`, errorText: "Couldn't load the tracker." });
   const [stale, setStale] = useState(false);
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState(null);
   const [runError, setRunError] = useState(null);
-  const hasResult = !!data?.result;
+  // Null while the results are being rechecked, whatever the browser saved.
+  const result = shownResult(data);
+  const hasResult = !!result;
+  const recheck = <p className="muted">{RECHECK_TEXT}</p>;
+  // Results this browser saved earlier are removed, not only left unshown.
+  useEffect(() => {
+    if (PROMISES_RECHECK) clearCache(window.localStorage, "promises.");
+  }, []);
   useEffect(() => {
     setStale(false);
     if (!ticker || !user || !hasResult) return;
@@ -93,7 +102,6 @@ export default function ManagementClient() {
     }
   };
 
-  const result = data?.result || null;
   const choose = (r) => router.push(`/valuation/management?ticker=${encodeURIComponent(r.ticker)}`);
   if (ready && !user) return <SignInPrompt what="see the management promise tracker" />;
   if (!ticker) {
@@ -126,9 +134,11 @@ export default function ManagementClient() {
 
       {!showAll && (
         <>
-          <ScoreCard result={result} loading={!data && !loadError} stale={stale} running={running} progress={progress} onRun={run} runError={runError} />
-          {company && <MetricStrip title="Management numbers" tiles={managementTiles(company, result)} />}
-          {data && !result && (
+          {PROMISES_RECHECK
+            ? <SummaryCard eyebrow="Track record" facts={[RECHECK_TEXT]} />
+            : <ScoreCard result={result} loading={!data && !loadError} stale={stale} running={running} progress={progress} onRun={run} runError={runError} />}
+          {company && <MetricStrip title="Management numbers" tiles={recheckTiles(managementTiles(company, result))} />}
+          {!PROMISES_RECHECK && data && !result && (
             <section className="plan-card">
               <p>The tracker reads what {name}&apos;s leaders wrote over the last five years: yearly and quarterly reports, results announcements, letters to shareholders and investor presentations. It lists each thing they said they would do. Then it checks what happened, using the figures the company reported later.</p>
               <p className="muted">It looks back ten years when there are few recent promises. Running it uses 1 of your daily AI messages and takes a minute or two. The result is saved for everyone until the company files something new.</p>
@@ -138,17 +148,24 @@ export default function ManagementClient() {
             </section>
           )}
           <Tabs label="Management details" tabs={[
-            { id: "promises", label: "Promises", content: result ? (
+            { id: "promises", label: "Promises", content: PROMISES_RECHECK ? recheck : result ? (
               <>
                 {Object.keys(GROUPS).map((g) => <KeyLists key={g} group={g} promises={result.promises} mine={mine} />)}
                 <p className="mt-see-all"><a className="text-link" href={`/valuation/management${q}&all=1`}>See all promises ({result.promises.length})</a></p>
               </>
             ) : data ? <p className="muted">No promises yet: the tracker hasn&apos;t run for this company.</p> : <SkeletonLines lines={4} label="Loading promises" /> },
-            { id: "details", label: "Score details", content: result ? <Overview result={result} /> : <p className="muted">The score shows up once the tracker has run.</p> },
+            { id: "details", label: "Score details", content: PROMISES_RECHECK ? recheck : result ? <Overview result={result} /> : <p className="muted">The score shows up once the tracker has run.</p> },
             { id: "capital", label: "Cash and insiders", content: <CapitalSection ticker={ticker} /> },
-            { id: "view", label: "Your view", content: result && company && mine.state !== "unavailable" ? <ViewPanel {...mine} promises={result.promises} /> : <p className="muted">You can add your view and notes once the tracker has run.</p> },
-            { id: "sources", label: "Sources", content: <TrackerSources result={result} ticker={ticker} /> },
+            { id: "view", label: "Your view", content: (result || PROMISES_RECHECK) && company && mine.state !== "unavailable" ? <ViewPanel {...mine} promises={result?.promises || []} /> : <p className="muted">You can add your view and notes once the tracker has run.</p> },
+            { id: "sources", label: "Sources", content: <TrackerSources result={result} ticker={ticker} note={PROMISES_RECHECK ? RECHECK_TEXT : null} /> },
           ]} />
+        </>
+      )}
+
+      {PROMISES_RECHECK && showAll && (
+        <>
+          <p><a className="text-link" href={`/valuation/management${q}`}>← Back to the summary</a></p>
+          {recheck}
         </>
       )}
 

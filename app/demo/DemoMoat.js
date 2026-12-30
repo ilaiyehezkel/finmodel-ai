@@ -25,6 +25,8 @@ export default function DemoMoat({ about, part }) {
         <MetricStrip title="Business numbers" tiles={tiles} />
       </section>
 
+      {part.pageNotes?.map((n) => <p key={n} className="note-block" role="note">{n}</p>)}
+
       {ev && <NoSign evidence={ev} />}
 
       <Tabs label="Moat details" tabs={[

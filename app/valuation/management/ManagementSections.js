@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { METRICS, STATUS, STATUS_ORDER, targetText, deadlineText, gapText, statusNote, formatValue, chainText, compactTarget, cantVerifyNote, originalJudgement,
-  trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE, GROUPS, promiseGroup, groupCounts, groupLine, dataReason, noScoreReason } from "../../../lib/valuation/promises";
+  trackScore, headline, accuracyLine, revisionLine, mainLists, oneLiner, SCORE, GROUPS, promiseGroup, groupCounts, groupLine, dataReason, noScoreReason, statusCounts, NO_SCORE_TEXT, overCeiling, underPreviousCeo, metricLabel, unitNote } from "../../../lib/valuation/promises";
 import { MAX_PROMISE_NOTE } from "../../../lib/valuation/managementViews";
 import { overdueUnconfirmed } from "../../../lib/valuation/dataset";
 import StatusBadge from "../components/StatusBadge";
@@ -17,6 +17,10 @@ import { scoreGrade, RULES } from "../../../lib/valuation/grades";
 
 const fmtDate = (iso) => (iso ? new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "—");
 const PAGE = 40;
+
+// True where no score is shown (the public demo): counts stand in its place,
+// and nothing says how a promise weighs in it.
+export const ScoreHidden = createContext(false);
 
 // Every promise, with filters. The signed-in page shows it with ?all=1.
 export function Timeline({ result, mine = null }) {
@@ -59,7 +63,7 @@ export function Timeline({ result, mine = null }) {
           <span className="sr-only">Filter by metric</span>
           <select value={metric} onChange={(e) => setMetric(e.target.value)}>
             <option value="all">All metrics</option>
-            {metricsPresent.map((m) => <option key={m} value={m}>{METRICS[m].label}</option>)}
+            {metricsPresent.map((m) => <option key={m} value={m}>{metricLabel(result.promises.find((p) => p.metric === m) || { metric: m })}</option>)}
           </select>
         </label>
       </div>
@@ -91,6 +95,7 @@ const noteProps = (mine, p) => (!mine ? { note: null } : {
 // The Score details tab: groups, overdue events, accuracy and revisions,
 // and how the score is calculated.
 export function Overview({ result, howTo = true }) {
+  const hidden = useContext(ScoreHidden);
   const score = trackScore(result.promises, { asOf: result.asOf });
   const acc = accuracyLine(result.promises, result.record);
   const rev = revisionLine(result.record);
@@ -100,25 +105,26 @@ export function Overview({ result, howTo = true }) {
   return (
     <section className="mt-overview">
       <div className="mt-head">
-        {!score.enough && reason && <p className="mt-line mt-reason">{reason}</p>}
+        {!hidden && !score.enough && reason && <p className="mt-line mt-reason">{reason}</p>}
+        {hidden && <p className="mt-line mt-reason">{NO_SCORE_TEXT}</p>}
         <dl className="mt-groups">
           {Object.entries(groups).map(([k, g]) => <div key={k}><dt>{g.label}</dt><dd>{groupLine(g)}</dd></div>)}
         </dl>
-        <p className="muted mt-line">One score covers both groups.{score.counts.older ? ` There were too few recent promises, so promises from up to ten years ago are included at half weight.` : ""}</p>
+        {!hidden && <p className="muted mt-line">One score covers both groups.{score.counts.older ? ` There were too few recent promises, so promises from up to ten years ago are included at half weight.` : ""}</p>}
         {overdue.n > 0 && (
           <p className="mt-line muted">
             {overdue.n - overdue.withUpdate > 0 ? `${overdue.n - overdue.withUpdate} overdue with no update in the filings` : ""}
             {overdue.withUpdate > 0 ? `${overdue.n - overdue.withUpdate > 0 ? "; " : ""}${overdue.withUpdate} overdue where a later filing mentions a delay but not the result` : ""}
-            . These don&apos;t count in the score: saying nothing is never counted as a miss.
+            {hidden ? ". These aren't counted as kept or missed: saying nothing is never counted as a miss." : ". These don't count in the score: saying nothing is never counted as a miss."}
           </p>
         )}
-        {acc && <p className="mt-line">{acc}</p>}
+        {!hidden && acc && <p className="mt-line">{acc}</p>}
         {rev && <p className="mt-line">{rev}</p>}
-        <details className="mt-breakdown">
+        {!hidden && <details className="mt-breakdown">
           <summary className="text-btn">How the score is calculated</summary>
           <ul>{score.lines.map((l) => <li key={l}>{l}</li>)}</ul>
           <p className="muted">Each promise with a result counts 1 if kept, 0.5 if partly kept and 0 if missed. A miss the company explains with a one-time event counts 0.5. Bigger and more recent promises count more. When a forecast changed, the result is judged 70% against the last forecast and 30% against the first. How close results came to the forecasts, and any forecast cuts, move the score by up to {SCORE.adjustmentCap} points. Landing far above a forecast counts the same as far below. Raising a forecast adds nothing. {SCORE.bands[0].min} and above is a {SCORE.bands[0].label.toLowerCase()}, {SCORE.bands[1].min} to {SCORE.bands[0].min - 1} a {SCORE.bands[1].label.toLowerCase()}, below {SCORE.bands[1].min} a {SCORE.bands[2].label.toLowerCase()}. The score only describes what the leaders said and what happened.{howTo && <> <a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(result.ticker)}#score`}>More on the score</a></>}</p>
-        </details>
+        </details>}
       </div>
     </section>
   );
@@ -127,13 +133,18 @@ export function Overview({ result, howTo = true }) {
 // Top of the page: the score with its band (word, icon, colour), the
 // headline and two plain lines. Technical detail is in the tabs.
 export function ScoreCard({ result, loading = false, stale = false, running, progress, onRun, runError }) {
+  const hidden = useContext(ScoreHidden);
   if (loading) return <SummaryCard eyebrow="Track record"><SkeletonLines lines={3} label="Loading the track record" /></SummaryCard>;
   if (!result) return null;
   const score = trackScore(result.promises, { asOf: result.asOf });
   const acc = accuracyLine(result.promises, result.record);
   const reason = result.dataReason ?? dataReason(result.name, result.promises);
-  const facts = (score.enough ? [headline(result.promises), acc, revisionLine(result.record)] : [noScoreReason(result.name || result.ticker, result.promises), reason, headline(result.promises)]).filter(Boolean).slice(0, 3);
-  const scoreBlock = score.enough ? (
+  const facts = (hidden ? [NO_SCORE_TEXT, headline(result.promises), revisionLine(result.record)] : score.enough ? [headline(result.promises), acc, revisionLine(result.record)] : [noScoreReason(result.name || result.ticker, result.promises), reason, headline(result.promises)]).filter(Boolean).slice(0, 3);
+  const scoreBlock = hidden ? (
+    <>
+      {statusCounts(result.promises).map((c) => <span key={c.status} className="muted"><span className="num">{c.n}</span> {c.label}</span>)}
+    </>
+  ) : score.enough ? (
     <>
       <span className="rpt-score-num">{score.score}</span>
       <span className="muted">out of 100</span>
@@ -156,11 +167,11 @@ export function ScoreCard({ result, loading = false, stale = false, running, pro
   );
 }
 
-export function TrackerSources({ result, ticker, howTo = true }) {
+export function TrackerSources({ result, ticker, howTo = true, note = null }) {
   return (
     <section>
-      {result ? <p>Read {result.filingsRead} reports filed with the SEC from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}: yearly and quarterly reports (10-K and 10-Q), results announcements, letters to shareholders (proxy statements) and investor presentations. The latest results cover the period that ended {fmtDate(result.asOf)}.</p> : <p className="muted">The tracker hasn&apos;t run for this company yet.</p>}
-      <p className="muted">Every promise links to the report it came from, in the Promises tab. How the company spent its cash comes from its financial statements. Trades by insiders (its leaders and board) come from Form 4, the report they must file when they trade the company&apos;s shares.</p>
+      {note ? <p>{note}</p> : result ? <p>Read {result.filingsRead} reports filed with the SEC from {fmtDate(result.firstFiled)} to {fmtDate(result.lastFiled)}: yearly and quarterly reports (10-K and 10-Q), results announcements, letters to shareholders (proxy statements) and investor presentations. The latest results cover the period that ended {fmtDate(result.asOf)}.</p> : <p className="muted">The tracker hasn&apos;t run for this company yet.</p>}
+      <p className="muted">{note ? "" : "Every promise links to the report it came from, in the Promises tab. "}How the company spent its cash comes from its financial statements. Trades by insiders (its leaders and board) come from Form 4, the report they must file when they trade the company&apos;s shares.</p>
       {howTo && <p><a className="text-link" href={`/valuation/management/how-it-works?ticker=${encodeURIComponent(ticker)}`}>How the tracker works</a></p>}
     </section>
   );
@@ -221,8 +232,10 @@ function Evidence({ p }) {
         </p>
       ) : (
         <blockquote key={i} className="mt-ev mt-ev-quote">
-          “{e.quote}”
-          <footer className="muted">{e.label}, filed {fmtDate(e.filed)} · <a className="text-link" href={e.url} target="_blank" rel="noopener noreferrer">SEC filing ↗</a></footer>
+          “{e.quote}”{unitNote(e.quote, p.target)}
+          {e.kind === "company"
+            ? <footer className="muted">{e.label}, {fmtDate(e.filed)} · <a className="text-link" href={e.url} target="_blank" rel="noopener noreferrer">Company presentation, not an SEC filing ↗</a></footer>
+            : <footer className="muted">{e.label}, filed {fmtDate(e.filed)} · <a className="text-link" href={e.url} target="_blank" rel="noopener noreferrer">SEC filing ↗</a></footer>}
         </blockquote>
       )))}
       {p.actual && p.actual.source === "filing" && <p className="muted">Reported figure: <span className="num">{formatValue(p.actual.value, p.actual.unit)}</span>, as quoted above.</p>}
@@ -233,7 +246,7 @@ function Evidence({ p }) {
           <p className="mt-onetime-label">Forecast changed to leave out a one-time event</p>
           <p className="muted">Before the period ended, the company changed this forecast to leave out the {p.rebased.item}. The result above leaves it out too. The figure that includes it is in the same report.</p>
           <blockquote className="mt-ev mt-ev-quote">
-            “{p.rebased.quote}”
+            “{p.rebased.quote}”{unitNote(p.rebased.quote, p.target)}
             <footer className="muted">{p.rebased.label}, filed {fmtDate(p.rebased.filed)} · <a className="text-link" href={p.rebased.url} target="_blank" rel="noopener noreferrer">SEC filing ↗</a></footer>
           </blockquote>
         </div>
@@ -242,7 +255,7 @@ function Evidence({ p }) {
         <div className="mt-onetime">
           <p className="mt-onetime-label">{p.oneTime.source === "reconciliation" ? "One-time event, from the table where the company adjusts its official figures" : "One-time event, as the company explains it"}</p>
           <blockquote className="mt-ev mt-ev-quote">
-            “{p.oneTime.quote}”
+            “{p.oneTime.quote}”{unitNote(p.oneTime.quote, p.target)}
             <footer className="muted">{p.oneTime.label}, filed {fmtDate(p.oneTime.filed)} · <a className="text-link" href={p.oneTime.url} target="_blank" rel="noopener noreferrer">SEC filing ↗</a></footer>
           </blockquote>
           {p.oneTime.note && <p className="muted">{p.oneTime.note}</p>}
@@ -276,6 +289,7 @@ function PromiseNote({ saved, onSave }) {
 
 // Every guidance step for this figure, oldest first, each linked to its filing.
 function GuidanceChain({ p }) {
+  const hidden = useContext(ScoreHidden);
   return (
     <div className="mt-chain">
       <p className="mt-chain-line">{chainText(p)}</p>
@@ -284,7 +298,7 @@ function GuidanceChain({ p }) {
           <li key={`${s.accession}-${i}`}>
             <span className="mt-chain-what">{i === 0 ? "Forecast" : s.change[0].toUpperCase() + s.change.slice(1)} <span className="num">{compactTarget(s.target)}</span></span>
             <span className="muted"> · {fmtDate(s.date)} · <a className="text-link" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>{s.reaffirmed ? ` · repeated ${s.reaffirmed === 1 ? "once" : `${s.reaffirmed} times`}` : ""}</span>
-            {i < p.chain.length - 1 && <span className="mt-chain-quote">“{s.quote}”</span>}
+            {i < p.chain.length - 1 && <span className="mt-chain-quote">“{s.quote}”{unitNote(s.quote, s.target)}</span>}
           </li>
         ))}
       </ol>
@@ -292,7 +306,7 @@ function GuidanceChain({ p }) {
         const o = originalJudgement(p);
         return o ? (
           <p className="mt-chain-line muted">
-            Against the first forecast ({compactTarget(o.target)}, {fmtDate(o.date)}): {STATUS[o.status]}. The score counts the last forecast 70% and the first 30%.
+            Against the first forecast ({compactTarget(o.target)}, {fmtDate(o.date)}): {STATUS[o.status]}.{overCeiling(p, o.target) ? ` ${overCeiling(p, o.target)}` : ""}{hidden ? "" : " The score counts the last forecast 70% and the first 30%."}
           </p>
         ) : null;
       })()}
@@ -305,7 +319,7 @@ export function PromiseCard({ p, note, onNote }) {
     <li className="mt-card">
       <div className="mt-card-head">
         <StatusBadge status={p.status} />
-        <span className="mt-metric">{METRICS[p.metric]?.label || "Other"}</span>
+        <span className="mt-metric">{metricLabel(p)}{p.about ? ` · ${p.about}` : ""}</span>
         <span className="muted">Said {fmtDate(p.dateMade)} in <a className="text-link" href={p.filing.url} target="_blank" rel="noopener noreferrer">{p.filing.label} ↗</a></span>
         <Flags p={p} />
       </div>
@@ -316,7 +330,8 @@ export function PromiseCard({ p, note, onNote }) {
 
 // Incentive pay goal, older than five years, made under the previous CEO.
 function Flags({ p }) {
-  const f = [p.source === "proxy" ? "bonus goal" : null, p.older ? "over five years old, counts half" : null, p.previousCeo ? "made under the previous CEO" : null].filter(Boolean);
+  const hidden = useContext(ScoreHidden);
+  const f = [p.source === "proxy" ? "bonus goal" : null, p.older ? (hidden ? "over five years old" : "over five years old, counts half") : null, underPreviousCeo(p) ? "made under the previous CEO" : null].filter(Boolean);
   return f.length ? <span className="mt-item-flag"> · {f.join(" · ")}</span> : null;
 }
 
@@ -325,7 +340,7 @@ function PromiseBody({ p, note, onNote }) {
   return (
     <div className="mt-body">
       <p className="muted mt-body-said">Said {fmtDate(p.dateMade)} in <a className="text-link" href={p.filing.url} target="_blank" rel="noopener noreferrer">{p.filing.label} ↗</a></p>
-      <blockquote className="mt-quote">“{p.quote}”</blockquote>
+      <blockquote className="mt-quote">“{p.quote}”{unitNote(p.quote, p.target)}</blockquote>
       {p.chain?.length > 1 && <GuidanceChain p={p} />}
       {p.repeats?.length > 0 && (
         <p className="muted mt-repeats">

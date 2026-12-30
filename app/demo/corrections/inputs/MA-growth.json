@@ -1,0 +1,24 @@
+{
+ "note": "The comparison group Mastercard's growth heads toward: who is in it, and its slower quarter, middle and faster quarter of latest yearly sales growth. The group is still being reviewed; single companies' figures are not kept in the repository. Change these and run npm run demo:correct.",
+ "p25": 0.03013202404008285,
+ "median": 0.0674666663244403,
+ "p75": 0.10253307239611276,
+ "companies": [
+  "ACIW",
+  "AXP",
+  "CPAY",
+  "EEFT",
+  "EVTC",
+  "FIS",
+  "FISV",
+  "FOUR",
+  "GPN",
+  "JKHY",
+  "PAYO",
+  "PYPL",
+  "V",
+  "WEX",
+  "WU",
+  "XYZ"
+ ]
+}

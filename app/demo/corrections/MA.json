@@ -1,0 +1,463 @@
+{
+ "ticker": "MA",
+ "checkedOn": "2026-12-30",
+ "peers": {
+  "label": "payment companies",
+  "finding": "MA-F01, MA-F09, MA-F10 (owner's decision, 30 December: the payment companies with over $1B of sales)",
+  "minRevenue": 1000000000,
+  "growthChoices": true
+ },
+ "figures": {
+  "dividendsPayable": {
+   "finding": "MA-F06",
+   "value": 758000000,
+   "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+   "sentence": "September 29, 2026 $ 0.87 October 9, 2026 November 9, 2026 $ 758"
+  },
+  "dividendsPayableByYear": {
+   "finding": "MA-F11",
+   "value": {
+    "2024": 694000000,
+    "2025": 777000000
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
+   "sentence": "December 9, 2025 $ 0.87 January 9, 2026 February 9, 2026 $ 777"
+  },
+  "investmentsByYear": {
+   "finding": "MA-F11",
+   "value": {
+    "2016": 1614000000,
+    "2017": 1849000000,
+    "2018": 1696000000,
+    "2019": 688000000,
+    "2020": 483000000,
+    "2021": 473000000,
+    "2022": 400000000,
+    "2023": 592000000,
+    "2024": 330000000,
+    "2025": 332000000
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
+   "sentence": "Investments 332 330"
+  },
+  "capexByYear": {
+   "finding": "MA-F05",
+   "value": {
+    "2021": 814000000
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139122000023/ma-20211231.htm",
+   "sentence": "Purchases of property and equipment (407) (339) (422) Capitalized software (407) (369) (306)"
+  },
+  "dividendsPerShareByYear": {
+   "finding": "MA-F07",
+   "value": {
+    "2020": 1.64,
+    "2021": 1.81
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139123000020/ma-20221231.htm",
+   "sentence": "Dividends declared per share $ 2.04 $ 1.81 $ 1.64"
+  },
+  "dividendPerShare": {
+   "finding": "MA-F18",
+   "value": 3.48,
+   "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+   "sentence": "September 29, 2026 $ 0.87 October 9, 2026 November 9, 2026 $ 758"
+  }
+ },
+ "notes": {
+  "dcf": [
+   "This value depends heavily on which companies Mastercard is compared with. We compare its growth with {growthCount} payment companies: {growthNames}. We're still reviewing this group of companies. Changing it would change this value. Compared with {sectorCount} financial companies of all kinds it would be about {wholeSector}.",
+   "Growing frees up cash here largely because Mastercard owes its customers rebates that it has not paid yet."
+  ],
+  "moat": [],
+  "management": []
+ },
+ "moat": {
+  "drop": [
+   {
+    "id": "e14",
+    "finding": "MA-F16",
+    "why": "tokens are a security feature, not a switching cost"
+   },
+   {
+    "id": "e27",
+    "finding": "MA-F27",
+    "why": "the latest 10-K no longer gives a number of languages"
+   },
+   {
+    "id": "e35",
+    "finding": "MA-F27",
+    "why": "the latest 10-K no longer gives a number of languages"
+   }
+  ],
+  "setItems": {},
+  "addItems": [
+   {
+    "id": "e36",
+    "like": "e23",
+    "type": "switching",
+    "side": "against",
+    "point": "Five customers bring about 21% of net revenue ($6.9 billion in 2025)",
+    "quote": "In 2025, the net revenue from these customers was approximately $6.9 billion, or 21%, of total net revenue.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
+    "finding": "MA-F15"
+   }
+  ],
+  "addSentences": [],
+  "dropSentencesQuoting": [],
+  "rewrite": {
+   "e7": {
+    "finding": "MA-F27",
+    "text": "Mastercard owns the Mastercard, Maestro and Cirrus brand names, which it says are essential to its business, and says its brand plays an important role in building preference for its products and services.",
+    "quotes": [
+     "e7",
+     "e6",
+     "e26"
+    ]
+   }
+  },
+  "addThreats": [
+   {
+    "first": true,
+    "text": "Five customers bring in about 21% of its sales ($6.9 billion a year), so losing one of them would hurt.",
+    "types": [
+     "switching"
+    ],
+    "quotes": [
+     "e23",
+     "e36"
+    ],
+    "finding": "MA-F15"
+   }
+  ]
+ },
+ "capital": {
+  "buybacks": {
+   "2025-12-31": {
+    "finding": "MA-F14",
+    "value": [
+     555.78,
+     21.1,
+     11727
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
+    "sentence": "Shares repurchased 21.1 23.0 23.8 Average price paid per share $ 555.78 $ 475.35 $ 379.49"
+   },
+   "2024-12-31": {
+    "finding": "MA-F14",
+    "value": [
+     475.35,
+     23.0,
+     10954
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
+    "sentence": "Average price paid per share $ 555.78 $ 475.35 $ 379.49"
+   },
+   "2023-12-31": {
+    "finding": "MA-F14",
+    "value": [
+     379.49,
+     23.8,
+     9032
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
+    "sentence": "Average price paid per share $ 555.78 $ 475.35 $ 379.49"
+   },
+   "2022-12-31": {
+    "finding": "MA-F14",
+    "value": [
+     340.6,
+     25.7,
+     8753
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139123000020/ma-20221231.htm",
+    "sentence": "Shares repurchased 25.7 16.5 14.3 Average price paid per share $ 340.60 $ 356.82 $ 312.68"
+   },
+   "2021-12-31": {
+    "finding": "MA-F14",
+    "value": [
+     356.82,
+     16.5,
+     5904
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139123000020/ma-20221231.htm",
+    "sentence": "Average price paid per share $ 340.60 $ 356.82 $ 312.68"
+   },
+   "2020-12-31": {
+    "finding": "MA-F14",
+    "value": [
+     312.68,
+     14.3,
+     4473
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1141391/000114139123000020/ma-20221231.htm",
+    "sentence": "Average price paid per share $ 340.60 $ 356.82 $ 312.68"
+   }
+  },
+  "shareText": null,
+  "insiderRows": []
+ },
+ "promises": {
+  "drop": {
+   "p1": "a dividend already declared",
+   "p3": "a declared dividend",
+   "p4": "a tax law's effect",
+   "p5": "already done",
+   "p7": "the same launch as p8",
+   "p9": "a tax law's effect",
+   "p10": "how a buyback program works, not a promise",
+   "p11": "how a buyback program works, not a promise",
+   "p16": "a declared dividend",
+   "p17": "a tax law's effect",
+   "p18": "a declared dividend",
+   "p19": "another organisation's timetable (p20 likewise)",
+   "p20": "a declared dividend"
+  },
+  "set": {
+   "p6": {
+    "status": "too-early",
+    "deadline": {
+     "date": "2040-12-31",
+     "ends": "2040-12",
+     "kind": "multi_year"
+    },
+    "finding": "MA-F24"
+   },
+   "p13": {
+    "deadline": {
+     "date": "2025-12-31",
+     "ends": "2025-12",
+     "kind": "multi_year"
+    },
+    "finding": "MA-F29",
+    "how": "Mastercard later said this was over five years, so to about 2025. We found no result."
+   },
+   "p15": {
+    "finding": "MA-F28",
+    "note": "Mastercard reported more than $260 million made or committed by the end of 2021. We found no later total.",
+    "addEvidence": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139122000099/mastercard2022proxystateme.htm",
+      "form": "DEF 14A",
+      "filed": "2022-04-29",
+      "label": "Proxy statement",
+      "accession": "0001141391-22-000099",
+      "quote": "As of December 31, 2021, the Fund has made or committed to make more than $260 million in grants globally",
+      "kind": "filing"
+     }
+    ]
+   }
+  },
+  "add": [
+   {
+    "quote": "Net revenue compound annual growth rate (\"CAGR\") % High-teens",
+    "filing": {
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000187/ma-20211110.htm",
+     "form": "8-K",
+     "filed": "2021-11-10",
+     "label": "Investor presentation or letter",
+     "accession": "0001141391-21-000187"
+    },
+    "metric": "revenue_growth",
+    "status": "kept",
+    "target": {
+     "lo": 0.17,
+     "hi": 0.19,
+     "kind": "range",
+     "text": "High-teens",
+     "unit": "percent"
+    },
+    "adjusted": true,
+    "dateMade": "2021-11-10",
+    "deadline": {
+     "date": "2024-12-31",
+     "ends": "2024-12",
+     "kind": "multi_year"
+    },
+    "evidence": [
+     {
+      "url": "https://s25.q4cdn.com/479285134/files/doc_events/2024-Mastercard-Investment-Community-Presentation.pdf",
+      "form": "Company presentation",
+      "filed": "2024-11-13",
+      "label": "Mastercard's investor presentation, slide 55 (company website)",
+      "quote": "All growth rates are on a currency-neutral basis using FX of 2021 base year and exclude acquisitions closed after October 2021; 2024 forecast based on three quarters of actuals and Q4 2024 guidance as of October 31, 2024",
+      "kind": "company"
+     }
+    ],
+    "measurable": true,
+    "actual": {
+     "value": 0.17,
+     "unit": "percent",
+     "text": "17% a year (Mastercard's estimate)"
+    },
+    "how": "These are Mastercard's own figures, without currency swings and without companies bought later, as the goal was set. Mastercard estimated them in November 2024, before the year ended. 17% is at the low end of high-teens. Without Russia, where it stopped doing business in 2022, Mastercard put the figure at 19%.",
+    "finding": "MA-F20"
+   },
+   {
+    "quote": "Annual operating margin percentage 2 Minimum 50%",
+    "filing": {
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000187/ma-20211110.htm",
+     "form": "8-K",
+     "filed": "2021-11-10",
+     "label": "Investor presentation or letter",
+     "accession": "0001141391-21-000187"
+    },
+    "metric": "operating_margin",
+    "status": "kept",
+    "target": {
+     "lo": 0.5,
+     "hi": 0.5,
+     "kind": "min",
+     "text": "Minimum 50%",
+     "unit": "percent"
+    },
+    "adjusted": true,
+    "dateMade": "2021-11-10",
+    "deadline": {
+     "date": "2024-12-31",
+     "ends": "2024-12",
+     "kind": "multi_year"
+    },
+    "evidence": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000011/ma-20241231.htm",
+      "form": "10-K",
+      "filed": "2025-02-12",
+      "label": "10-K",
+      "accession": "0001141391-25-000011",
+      "quote": "Adjusted operating margin 58.4 % 58.0 % 57.0 %",
+      "kind": "filing"
+     },
+     {
+      "url": "https://s25.q4cdn.com/479285134/files/doc_events/2024-Mastercard-Investment-Community-Presentation.pdf",
+      "form": "Company presentation",
+      "filed": "2024-11-13",
+      "label": "Mastercard's investor presentation, slide 55 (company website)",
+      "quote": "2022-2024 Performance – on track to achieve/surpass objectives",
+      "kind": "company"
+     }
+    ],
+    "measurable": true,
+    "actual": {
+     "text": "57.0% to 58.4%",
+     "unit": "percent"
+    },
+    "how": "57.0% in 2022, 58.0% in 2023 and 58.4% in 2024, leaving out one-off items, from the yearly reports. Mastercard's November 2024 presentation also showed this goal as on track.",
+    "finding": "MA-F20"
+   },
+   {
+    "quote": "Earnings per share CAGR % 2,3 Low-twenties",
+    "filing": {
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139121000187/ma-20211110.htm",
+     "form": "8-K",
+     "filed": "2021-11-10",
+     "label": "Investor presentation or letter",
+     "accession": "0001141391-21-000187"
+    },
+    "metric": "eps_growth",
+    "status": "kept",
+    "target": {
+     "lo": 0.2,
+     "hi": 0.23,
+     "kind": "range",
+     "text": "Low-twenties",
+     "unit": "percent"
+    },
+    "adjusted": true,
+    "dateMade": "2021-11-10",
+    "deadline": {
+     "date": "2024-12-31",
+     "ends": "2024-12",
+     "kind": "multi_year"
+    },
+    "evidence": [
+     {
+      "url": "https://s25.q4cdn.com/479285134/files/doc_events/2024-Mastercard-Investment-Community-Presentation.pdf",
+      "form": "Company presentation",
+      "filed": "2024-11-13",
+      "label": "Mastercard's investor presentation, slide 55 (company website)",
+      "quote": "All growth rates are on a currency-neutral basis using FX of 2021 base year and exclude acquisitions closed after October 2021; 2024 forecast based on three quarters of actuals and Q4 2024 guidance as of October 31, 2024",
+      "kind": "company"
+     }
+    ],
+    "measurable": true,
+    "actual": {
+     "value": 0.25,
+     "unit": "percent",
+     "text": "25% a year (Mastercard's estimate)"
+    },
+    "how": "These are Mastercard's own figures, without currency swings and without companies bought later, as the goal was set. Mastercard estimated them in November 2024, before the year ended. Without Russia, it put the figure at 27%.",
+    "finding": "MA-F20"
+   },
+   {
+    "quote": "Net revenue compound annual growth rate (\"CAGR\") % High-end of low-double-digits",
+    "filing": {
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000211/ma-20241113.htm",
+     "form": "8-K",
+     "filed": "2024-11-13",
+     "label": "Investor presentation or letter",
+     "accession": "0001141391-24-000211"
+    },
+    "metric": "revenue_growth",
+    "status": "too-early",
+    "target": null,
+    "adjusted": true,
+    "dateMade": "2024-11-13",
+    "deadline": {
+     "date": "2027-12-31",
+     "ends": "2027-12",
+     "kind": "multi_year"
+    },
+    "evidence": [],
+    "measurable": true,
+    "finding": "MA-F20"
+   },
+   {
+    "quote": "Annual operating margin percentage Minimum 55%",
+    "filing": {
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000211/ma-20241113.htm",
+     "form": "8-K",
+     "filed": "2024-11-13",
+     "label": "Investor presentation or letter",
+     "accession": "0001141391-24-000211"
+    },
+    "metric": "operating_margin",
+    "status": "too-early",
+    "target": null,
+    "adjusted": true,
+    "dateMade": "2024-11-13",
+    "deadline": {
+     "date": "2027-12-31",
+     "ends": "2027-12",
+     "kind": "multi_year"
+    },
+    "evidence": [],
+    "measurable": true,
+    "finding": "MA-F20"
+   },
+   {
+    "quote": "Earnings per share CAGR % 2,3 Mid-teens",
+    "filing": {
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139124000211/ma-20241113.htm",
+     "form": "8-K",
+     "filed": "2024-11-13",
+     "label": "Investor presentation or letter",
+     "accession": "0001141391-24-000211"
+    },
+    "metric": "eps_growth",
+    "status": "too-early",
+    "target": null,
+    "adjusted": true,
+    "dateMade": "2024-11-13",
+    "deadline": {
+     "date": "2027-12-31",
+     "ends": "2027-12",
+     "kind": "multi_year"
+    },
+    "evidence": [],
+    "measurable": true,
+    "finding": "MA-F20"
+   }
+  ]
+ }
+}

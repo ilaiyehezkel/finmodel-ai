@@ -106,6 +106,7 @@ export default function ResultView({ result, company, actions, editor, sourcesUs
       <FlagBlock flags={result.flags} />
       {isGrowth ? <GrowthHero result={result} /> : <RangeHero low={result.low} base={result.base} high={result.high} current={result.price} fullLow={result.fullLow} fullHigh={result.fullHigh} />}
       {result.extra?.reviewedNote && <p className="note-block" role="note">{result.extra.reviewedNote}</p>}
+      {result.extra?.pageNotes?.map((n) => <p key={n} className="note-block" role="note">{n}</p>)}
       {notCounted && <p className="rpt-implied">{notCounted}</p>}
       {far && <p className="rpt-implied rpt-far"><Glossed text={far} used={used} /></p>}
       {gap && <p className="rpt-implied rpt-gap"><Glossed text={gap} used={used} /></p>}

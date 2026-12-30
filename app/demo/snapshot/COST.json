@@ -45,12 +45,12 @@
    "companyName": "Costco Wholesale",
    "price": 1051.81,
    "priceDate": "2026-12-24",
-   "low": 374.6779795760453,
-   "base": 480.4185072269426,
-   "high": 628.2307618116427,
-   "fullLow": 313.6736541332985,
-   "fullHigh": 972.5731404875559,
-   "summary": "At $1,051.81, Costco Wholesale's share price is above the DCF estimate range of $374.68–$628.23.",
+   "low": 358.96014318855356,
+   "base": 460.63602589105415,
+   "high": 602.7993045686039,
+   "fullLow": 300.32873105917827,
+   "fullHigh": 934.1299143396934,
+   "summary": "At $1,051.81, Costco Wholesale's share price is above the DCF estimate range of $358.96–$602.80.",
    "position": "above",
    "inputs": [
     {
@@ -73,8 +73,8 @@
     },
     {
      "label": "Profit margin before interest, tax and wear (EBITDA margin)",
-     "value": "4.8%",
-     "note": "The company's EBITDA margin over the last twelve months."
+     "value": "4.6%",
+     "note": "The company's EBITDA margin over the last twelve months. Tariff refunds of $463 million are left out."
     },
     {
      "label": "Tax rate",
@@ -89,12 +89,12 @@
     {
      "label": "Spending on equipment, capex (% of sales, years 1–5; eases toward D&A by year 10)",
      "value": "2.1%",
-     "note": "The average share of sales spent on capital over the last 3 years (fiscal 2025: 2.0%; fiscal 2026: 2.1%; the 12 months to 2026-11-22: 2.3%), for years 1–5. Years 6–10 ease from it toward D&A as growth slows, but never below what wears out plus what that year's growth needs (growth ÷ return on capital of after-tax operating profit)."
+     "note": "Spending on equipment and buildings as a share of sales: the average of fiscal 2025 (2.0%), fiscal 2026 (2.1%) and the 12 months to 22 November 2026 (2.3%), for years 1–5. Years 6–10 ease from it toward D&A as growth slows, but never below what wears out plus what that year's growth needs (growth ÷ return on capital of after-tax operating profit)."
     },
     {
      "label": "Extra cash tied up day to day, working capital (% of each year's extra sales)",
      "value": "−4.8%",
-     "note": "−4.8% of each year's extra sales: how this company's non-cash working capital changed against its sales over 5 years (2021–2026, 10-K balance sheets). Negative: this business collects cash before it pays for what it sells (customers or members pay first, suppliers are paid later), so growing frees up cash. A company that stops growing stops tying up more."
+     "note": "−4.8% of each year's extra sales: how this company's non-cash working capital changed against its sales over 5 years (2021–2026, 10-K balance sheets). Negative: what it owes and hasn't paid yet, or has been paid in advance, has grown more than what it is owed and holds in stock, so growing frees up cash. A company that stops growing stops tying up more."
     },
     {
      "label": "Discount rate: what the company's money costs each year (WACC)",
@@ -177,12 +177,12 @@
       0.026920186239984902,
       0.025
      ],
-     "ebitdaMargin": 0.047751384725975086,
+     "ebitdaMargin": 0.04626557215016014,
      "taxRate": 0.23591715047858153,
      "daPct": 0.008786511517454286,
      "capexPct": 0.021317263727851827,
      "nwcPct": -0.048048496152949406,
-     "wacc": 0.07312641675245604,
+     "wacc": 0.07311854038458085,
      "terminalGrowth": 0.025,
      "netDebt": -2310000000,
      "sharesOutstanding": 443773236,
@@ -191,16 +191,19 @@
      "terminalRoic": 0.25
     },
     "ownedStock": null,
-    "terminalShare": 0.6814702826839172,
-    "rateSensitivity": null
+    "terminalShare": 0.6841187405789387,
+    "rateSensitivity": null,
+    "pageNotes": [
+     "Profit leaves out $463 million of tariff refunds, because they won't repeat. With them, this value would be about $480. Costco says it spent part of these refunds on lower prices."
+    ]
    }
   },
   "view": {
    "implied": {
-    "line": "The closing price assumes about 15.0% yearly growth for 10 years.",
+    "line": "The closing price assumes about 15.5% yearly growth for 10 years.",
     "tip": "A reverse discounted cash flow: instead of guessing growth to get a value, it starts from the closing price and finds the revenue growth rate, held for 10 years, that makes the company's future cash flows worth exactly that price. It uses the company's own margins and capital spending, a 7.3% discount rate, and 2.5% growth after year 10. Compare it with how fast the company has actually grown. It's what the price implies, not a forecast."
    },
-   "gap": "This DCF base is 46% of the closing price. The closing price assumes about 15.0% yearly sales growth for 10 years, with the margins, spending and discount rate shown here. Sales grew 9.1% a year over the last five years.",
+   "gap": "This DCF base is 44% of the closing price. The closing price assumes about 15.5% yearly sales growth for 10 years, with the margins, spending and discount rate shown here. Sales grew 9.1% a year over the last five years.",
    "stats": [
     {
      "id": "pe",
@@ -213,9 +216,9 @@
     {
      "id": "ev_ebitda",
      "label": "EV / EBITDA",
-     "value": "30.3×",
+     "value": "31.2×",
      "grade": null,
-     "detail": "The whole company, debt included, costs 30 times a year's profit before interest, tax and wear on equipment.",
+     "detail": "The whole company, debt included, costs 31 times a year's profit before interest, tax and wear on equipment.",
      "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
     },
     {
@@ -223,7 +226,7 @@
      "label": "Dividend yield",
      "value": "0.5%",
      "grade": null,
-     "detail": "Each $100 of shares paid about $0.54 in cash over the last year.",
+     "detail": "Each $100 of shares paid about $0.54 in regular dividends over the last year. With the one-time $30 a share paid on December 4, 2026, it was about $3.40.",
      "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
     },
     {
@@ -245,7 +248,7 @@
     {
      "id": "shares",
      "label": "Number of shares, 5 years",
-     "value": "+0.0%",
+     "value": "0.0%",
      "grade": null,
      "detail": "About the same number of shares as in 2021.",
      "rule": "Shown for context, not graded."
@@ -256,7 +259,7 @@
      {
       "id": "dcf",
       "name": "DCF",
-      "base": 480.4185072269426,
+      "base": 460.63602589105415,
       "fit": {
        "label": "best",
        "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
@@ -306,7 +309,7 @@
      {
       "id": "ddm",
       "name": "DDM",
-      "base": 127.39519610593294,
+      "base": 179.38027943982405,
       "fit": {
        "label": "caution",
        "reason": "It pays out only 26% of its profit as dividends, so dividends show only a small part of what the business earns."
@@ -329,13 +332,13 @@
       "base": 332.2151055213374,
       "fit": {
        "label": "caution",
-       "reason": "Its profits are fairly steady, so this gives a similar answer to the trailing P/E and adds little."
+       "reason": "Its profits are fairly steady, so averaging many years matters less than for a company whose profits swing."
       },
       "current": false
      }
     ],
     "price": 1051.81,
-    "spread": 4.5719639122431515,
+    "spread": 3.2469914809384353,
     "disagree": true,
     "sentence": "These methods answer different questions: a DCF asks what the cash the business may produce is worth today, peer multiples ask what similar companies cost, and dividend and payout models ask what the cash paid to shareholders is worth. So they can give very different numbers for the same company."
    }
@@ -510,10 +513,10 @@
       "taxWhy": null,
       "nopat": 5989031512.285714,
       "icStart": 20754580000,
-      "icEnd": 23498080000,
+      "icEnd": 25126080000,
       "icParts": {
        "equity": 20642000000,
-       "debt": 6645000000,
+       "debt": 8273000000,
        "leases": 2721000000,
        "cashAndInvestments": 11049000000,
        "owed": 0,
@@ -522,14 +525,14 @@
        "cash": 10203000000,
        "shortTermInvestments": 846000000
       },
-      "investedCapital": 22126330000,
+      "investedCapital": 22940330000,
       "acquisitions": null,
-      "roic": 0.2706744187710169,
+      "roic": 0.2610699807843093,
       "acquiredCapital": 994500000,
       "amortization": null,
       "nopatExGoodwill": 5989031512.285714,
-      "investedCapitalExGoodwill": 21131830000,
-      "roicExGoodwill": 0.2834128190642133
+      "investedCapitalExGoodwill": 21945830000,
+      "roicExGoodwill": 0.27290066095862925
      },
      {
       "end": "2023-09-03",
@@ -541,11 +544,11 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 6117688181.631201,
-      "icStart": 23498080000,
-      "icEnd": 24225800000,
+      "icStart": 25126080000,
+      "icEnd": 25657800000,
       "icParts": {
        "equity": 25058000000,
-       "debt": 6458000000,
+       "debt": 7890000000,
        "leases": 2646000000,
        "cashAndInvestments": 15234000000,
        "owed": 452000000,
@@ -554,14 +557,14 @@
        "cash": 13700000000,
        "shortTermInvestments": 1534000000
       },
-      "investedCapital": 23861940000,
+      "investedCapital": 25391940000,
       "acquisitions": 1000000,
-      "roic": 0.2563784915070275,
+      "roic": 0.24093031811004598,
       "acquiredCapital": 993500000,
       "amortization": null,
       "nopatExGoodwill": 6117688181.631201,
-      "investedCapitalExGoodwill": 22868440000,
-      "roicExGoodwill": 0.2675166378481086
+      "investedCapitalExGoodwill": 24398440000,
+      "roicExGoodwill": 0.2507409564558718
      },
      {
       "end": "2024-09-01",
@@ -573,7 +576,7 @@
       "taxSource": "effective",
       "taxWhy": null,
       "nopat": 7124265754.73347,
-      "icStart": 24225800000,
+      "icStart": 25657800000,
       "icEnd": 27516060000,
       "icParts": {
        "equity": 23622000000,
@@ -586,14 +589,14 @@
        "cash": 9906000000,
        "shortTermInvestments": 1238000000
       },
-      "investedCapital": 25870930000,
+      "investedCapital": 26586930000,
       "acquisitions": null,
-      "roic": 0.27537725759118326,
+      "roic": 0.2679612032955091,
       "acquiredCapital": 994000000,
       "amortization": null,
       "nopatExGoodwill": 7124265754.73347,
-      "investedCapitalExGoodwill": 24876930000,
-      "roicExGoodwill": 0.2863804237393227
+      "investedCapitalExGoodwill": 25592930000,
+      "roicExGoodwill": 0.27836850859723644
      },
      {
       "end": "2025-08-31",
@@ -669,8 +672,8 @@
      "years": 10,
      "usable": 10,
      "beat": 10,
-     "avgSpread": 0.1773951174149058,
-     "avg": 0.2505215341673618,
+     "avgSpread": 0.17414825084696947,
+     "avg": 0.2472746675994255,
      "skipped": []
     },
     "summaryExGoodwill": {
@@ -682,8 +685,8 @@
      "years": 10,
      "usable": 7,
      "beat": 7,
-     "avgSpread": 0.20403436567950087,
-     "avg": 0.2771607824319569,
+     "avgSpread": 0.19899154358808555,
+     "avg": 0.2721179603405416,
      "skipped": [
       {
        "year": 2017
@@ -1010,33 +1013,33 @@
     "id": "gross",
     "label": "Gross margin",
     "value": "12.8%",
-    "grade": "weak",
-    "detail": "Similar companies: 30.3%.",
-    "rule": "Gross margin is how much of each sale is left after the direct cost of making it. Compared with similar companies (Consumer Staples, 126 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "grade": null,
+    "detail": "Similar companies (warehouse clubs and discount stores): 27.6%. Not graded: Costco keeps markups low on purpose and sells its goods very fast.",
+    "rule": "Gross margin is how much of each sale is left after the direct cost of making it. Compared with similar companies (warehouse clubs and discount stores, 6 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "operating",
     "label": "Operating margin",
     "value": "3.9%",
-    "grade": "average",
-    "detail": "Similar companies: 3.4%.",
-    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (Consumer Staples, 132 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "grade": "weak",
+    "detail": "Similar companies (warehouse clubs and discount stores): 5.1%.",
+    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (warehouse clubs and discount stores, 6 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "growth",
-    "label": "Sales growth",
+    "label": "Sales growth, fiscal 2026",
     "value": "10.1%",
-    "grade": "average",
-    "detail": "Similar companies: 3.5%.",
-    "rule": "How much sales grew over the last year. Compared with similar companies (Consumer Staples, 131 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "grade": "strong",
+    "detail": "Similar companies (warehouse clubs and discount stores): 5.0%.",
+    "rule": "How much sales grew over the last year. Compared with similar companies (warehouse clubs and discount stores, 6 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "fcf",
     "label": "Free cash flow margin",
     "value": "3.0%",
     "grade": "average",
-    "detail": "Similar companies: 3.7%.",
-    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (Consumer Staples, 121 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "detail": "Similar companies (warehouse clubs and discount stores): 3.0%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (warehouse clubs and discount stores, 6 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "leverage",
@@ -1156,7 +1159,7 @@
       "weight": 0.43507194363260915
      },
      {
-      "text": "Members who join in newer international markets or online renew at slightly lower rates, which pulls down the worldwide renewal rate as those groups grow.",
+      "text": "Members who join in certain international markets or online renew at slightly lower rates, which pulls down the worldwide renewal rate as those groups grow.",
       "named": true,
       "parts": [
        {
@@ -1174,7 +1177,6 @@
        "switching"
       ],
       "quotes": [
-       "e20",
        "e18"
       ],
       "weight": 0.25986099474194635
@@ -1187,8 +1189,7 @@
     ],
     "generic": [
      "e8",
-     "e14",
-     "e22"
+     "e14"
     ],
     "small": 0,
     "ranked": true
@@ -1331,9 +1332,9 @@
       "United States"
      ],
      "specific": true,
-     "change": "new",
+     "change": "repeated",
      "fiscalYear": 2026,
-     "sinceYear": null,
+     "sinceYear": 2025,
      "filed": "2026-10-07",
      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
     },
@@ -1421,9 +1422,9 @@
      "section": "filing",
      "segments": [],
      "specific": false,
-     "change": "new",
+     "change": "repeated",
      "fiscalYear": 2026,
-     "sinceYear": null,
+     "sinceYear": 2024,
      "filed": "2026-10-07",
      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
     },
@@ -1451,9 +1452,9 @@
      "section": "filing",
      "segments": [],
      "specific": true,
-     "change": "new",
+     "change": "repeated",
      "fiscalYear": 2026,
-     "sinceYear": null,
+     "sinceYear": 2025,
      "filed": "2026-10-07",
      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
     },
@@ -1540,76 +1541,11 @@
       "United States"
      ],
      "specific": false,
-     "change": "new",
+     "change": "repeated",
      "fiscalYear": 2026,
-     "sinceYear": null,
+     "sinceYear": 2025,
      "filed": "2026-10-07",
      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
-    },
-    {
-     "id": "e19",
-     "type": "switching",
-     "side": "for",
-     "point": "Renewal rates were 92.3% in U.S./Canada and 89.8% worldwide in 2025",
-     "quote": "At the end of 2025, our member renewal rates were 92.3% in the U.S. and Canada and 89.8% worldwide.",
-     "section": "filing",
-     "specific": true,
-     "change": "dropped",
-     "fiscalYear": 2025,
-     "filed": "2025-10-08",
-     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
-    },
-    {
-     "id": "e20",
-     "type": "switching",
-     "side": "against",
-     "point": "Newer international and online-sold memberships renew at slightly lower rates, lowering the worldwide renewal rate",
-     "quote": "Our worldwide renewal rate is adversely impacted by membership growth in newer international markets and a higher penetration of memberships sold online",
-     "section": "filing",
-     "specific": false,
-     "change": "dropped",
-     "fiscalYear": 2025,
-     "filed": "2025-10-08",
-     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
-    },
-    {
-     "id": "e21",
-     "type": "switching",
-     "side": "for",
-     "point": "Renewal rates were 92.9% in U.S. and Canada, 90.5% worldwide",
-     "quote": "At the end of 2024, our member renewal rates were 92.9% in the U.S. and Canada and 90.5% worldwide.",
-     "section": "filing",
-     "specific": true,
-     "change": "dropped",
-     "fiscalYear": 2024,
-     "filed": "2024-10-09",
-     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm"
-    },
-    {
-     "id": "e22",
-     "type": "scale",
-     "side": "against",
-     "point": "Many major U.S. metro areas have multiple competing warehouse clubs",
-     "quote": "Many of the major metropolitan areas in the U.S. and certain of our Other International locations have multiple competing clubs.",
-     "section": "filing",
-     "specific": false,
-     "change": "dropped",
-     "fiscalYear": 2024,
-     "filed": "2024-10-09",
-     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm"
-    },
-    {
-     "id": "e23",
-     "type": "intangible",
-     "side": "against",
-     "point": "Brand damage could reduce comparable sales and renewal rates",
-     "quote": "Damage to our brands or reputation may negatively impact comparable sales, diminish member trust, and reduce renewal rates",
-     "section": "filing",
-     "specific": false,
-     "change": "dropped",
-     "fiscalYear": 2024,
-     "filed": "2024-10-09",
-     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm"
     }
    ],
    "filings": [
@@ -1637,14 +1573,6 @@
  "management": {
   "tiles": [
    {
-    "id": "score",
-    "label": "Track record score",
-    "value": "—",
-    "grade": null,
-    "detail": "Not enough promises with a result yet.",
-    "rule": "The track record score's own bands: Strong record 75 and above, Mixed record 50 to 74, Weak record below 50."
-   },
-   {
     "id": "returns",
     "label": "Return on capital, last 12 months",
     "value": "33.4%",
@@ -1657,8 +1585,8 @@
     "label": "Free cash flow margin",
     "value": "3.0%",
     "grade": "average",
-    "detail": "Similar companies: 3.7%.",
-    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (Consumer Staples, 121 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "detail": "Similar companies (warehouse clubs and discount stores): 3.0%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (warehouse clubs and discount stores, 6 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "leverage",
@@ -1671,7 +1599,7 @@
    {
     "id": "shares",
     "label": "Number of shares, 5 years",
-    "value": "+0.0%",
+    "value": "0.0%",
     "grade": null,
     "detail": "About the same number of shares as in 2021.",
     "rule": "Shown for context, not graded. Buying back shares and issuing new ones are covered in Cash and insiders."
@@ -1682,18 +1610,18 @@
    "asOf": "2026-11-22",
    "ranAt": "2026-12-27T17:06:51.121Z",
    "years": 5,
-   "firstFiled": "2022-01-20",
+   "firstFiled": "2021-10-06",
    "lastFiled": "2026-12-16",
-   "filingsRead": 67,
+   "filingsRead": 69,
    "dataReason": null,
    "record": {
-    "total": 19,
+    "total": 16,
     "counts": {
-     "kept": 1,
-     "partly": 2,
-     "missed": 1,
+     "kept": 7,
+     "partly": 5,
+     "missed": 0,
      "too-early": 4,
-     "cant-verify": 11
+     "cant-verify": 0
     },
     "oneTime": {
      "missed": 0,
@@ -1701,33 +1629,53 @@
     },
     "gaps": [
      {
+      "metric": "store_count",
+      "label": "Warehouse openings",
+      "n": 5,
+      "avgGap": -0.014303959131545339,
+      "unit": "relative",
+      "above": 0,
+      "below": 2,
+      "text": "Warehouse openings came in 1.4% below guidance on average across 5 forecasts (0 above, 5 at or below)."
+     },
+     {
       "metric": "capex",
       "label": "Capital spending",
-      "n": 4,
-      "avgGap": 0.061182051282051286,
+      "n": 5,
+      "avgGap": 0.04271090909090909,
       "unit": "relative",
       "above": 3,
-      "below": 1,
-      "text": "Capital spending came in 6.1% above guidance on average across 4 forecasts (3 above, 1 at or below)."
+      "below": 2,
+      "text": "Capital spending came in 4.3% above guidance on average across 5 forecasts (3 above, 2 at or below)."
+     },
+     {
+      "metric": "revenue",
+      "label": "Extra revenue from higher membership fees",
+      "n": 1,
+      "avgGap": 0.008108108108108109,
+      "unit": "relative",
+      "above": 1,
+      "below": 0,
+      "text": "Extra revenue from higher membership fees came in 0.8% above guidance on average across 1 forecast (1 above, 0 at or below)."
      }
     ],
     "revisions": {
-     "figures": 12,
-     "revised": 7,
-     "total": 13,
+     "figures": 11,
+     "revised": 10,
+     "total": 15,
      "kinds": {
-      "raised": 1,
-      "lowered": 12,
-      "narrowed": 0,
-      "widened": 0,
+      "raised": 3,
+      "lowered": 6,
+      "narrowed": 5,
+      "widened": 1,
       "changed": 0
      },
      "avgMove": {
-      "relative": 0.3884643763461497,
+      "relative": 0.07932767376606603,
       "percent": null,
       "perShare": null
      },
-     "text": "They changed 7 of their 12 forecasts before the results came in. There were 13 changes: 1 raised, 12 lowered. From the first forecast to the last, the middle of the range moved 38.8% for amounts on average."
+     "text": "They changed 10 of their 11 forecasts before the results came in. There were 15 changes: 3 raised, 6 lowered, 5 narrowed, 1 widened. From the first forecast to the last, the middle of the range moved 7.9% for amounts on average."
     }
    },
    "name": "Costco Wholesale",
@@ -1777,82 +1725,17 @@
      "adjusted": false,
      "dateMade": "2026-12-16",
      "deadline": {
-      "date": "2027-08-31",
+      "date": "2027-08-29",
       "ends": "2027-08",
       "kind": "year"
      },
      "evidence": [],
      "revisions": 0,
-     "measurable": true
+     "measurable": true,
+     "decrease": true
     },
     {
      "id": "p2",
-     "chain": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
-       "date": "2026-10-07",
-       "label": "10-K",
-       "quote": "plan to open up to 33 new warehouses, including five relocations, in 2027",
-       "change": "original",
-       "target": {
-        "hi": 33,
-        "lo": 33,
-        "kind": "max",
-        "text": "up to 33",
-        "unit": "count"
-       },
-       "adjusted": false,
-       "accession": "0000909832-26-000093",
-       "reaffirmed": 0
-      },
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
-       "date": "2026-12-16",
-       "label": "10-Q",
-       "quote": "plan to open 21 additional new warehouses, including two relocations, in the remainder of fiscal 2027",
-       "change": "lowered",
-       "target": {
-        "hi": 21,
-        "lo": 21,
-        "kind": "point",
-        "text": "21",
-        "unit": "count"
-       },
-       "adjusted": false,
-       "accession": "0000909832-26-000185",
-       "reaffirmed": 0
-      }
-     ],
-     "quote": "plan to open 21 additional new warehouses, including two relocations, in the remainder of fiscal 2027",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
-      "form": "10-Q",
-      "filed": "2026-12-16",
-      "label": "10-Q",
-      "accession": "0000909832-26-000185"
-     },
-     "metric": "store_count",
-     "status": "too-early",
-     "target": {
-      "hi": 21,
-      "lo": 21,
-      "kind": "point",
-      "text": "21",
-      "unit": "count"
-     },
-     "adjusted": false,
-     "dateMade": "2026-12-16",
-     "deadline": {
-      "date": "2027-08-31",
-      "ends": "2027-08",
-      "kind": "year"
-     },
-     "evidence": [],
-     "revisions": 1,
-     "measurable": true
-    },
-    {
-     "id": "p3",
      "quote": "anticipate that our continued price investments will result in a net negative impact in the second quarter",
      "filing": {
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
@@ -1873,6 +1756,56 @@
      },
      "evidence": [],
      "measurable": false
+    },
+    {
+     "id": "p3",
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+       "date": "2026-10-07",
+       "label": "10-K",
+       "quote": "plan to open up to 33 new warehouses, including five relocations, in 2027",
+       "change": "original",
+       "target": {
+        "hi": 33,
+        "lo": 33,
+        "kind": "max",
+        "text": "up to 33",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-26-000093",
+       "reaffirmed": 0
+      }
+     ],
+     "quote": "plan to open up to 33 new warehouses, including five relocations, in 2027",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+      "form": "10-K",
+      "filed": "2026-10-07",
+      "label": "10-K",
+      "accession": "0000909832-26-000093"
+     },
+     "metric": "store_count",
+     "status": "too-early",
+     "target": {
+      "hi": 33,
+      "lo": 33,
+      "kind": "max",
+      "text": "up to 33",
+      "unit": "count"
+     },
+     "adjusted": false,
+     "dateMade": "2026-10-07",
+     "deadline": {
+      "date": "2027-08-29",
+      "ends": "2027-08",
+      "kind": "year"
+     },
+     "evidence": [],
+     "revisions": 1,
+     "measurable": true,
+     "how": "Costco's openings are judged for the whole year: the number already opened plus the number still planned. 12 opened + 21 planned = 33, the same as at the start of the year."
     },
     {
      "id": "p4",
@@ -1919,7 +1852,7 @@
      "adjusted": false,
      "dateMade": "2026-10-07",
      "deadline": {
-      "date": "2027-08-31",
+      "date": "2027-08-29",
       "ends": "2027-08",
       "kind": "year"
      },
@@ -1952,34 +1885,17 @@
        "date": "2025-12-17",
        "label": "10-Q",
        "quote": "plan to open 25 additional new warehouses, including four relocations, in the remainder of fiscal 2026",
-       "change": "lowered",
+       "change": "narrowed",
        "target": {
-        "hi": 25,
-        "lo": 25,
+        "hi": 33,
+        "lo": 33,
         "kind": "point",
-        "text": "25",
+        "text": "33",
         "unit": "count"
        },
        "adjusted": false,
        "accession": "0000909832-25-000169",
-       "reaffirmed": 0
-      },
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000029/cost-20260215.htm",
-       "date": "2026-03-11",
-       "label": "10-Q",
-       "quote": "plan to open 21 additional new warehouses, including three relocations, in the remainder of fiscal 2026",
-       "change": "lowered",
-       "target": {
-        "hi": 21,
-        "lo": 21,
-        "kind": "point",
-        "text": "21",
-        "unit": "count"
-       },
-       "adjusted": false,
-       "accession": "0000909832-26-000029",
-       "reaffirmed": 0
+       "reaffirmed": 1
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm",
@@ -1988,10 +1904,10 @@
        "quote": "plan to open 13 additional new warehouses, including one relocation, in the remainder of fiscal 2026",
        "change": "lowered",
        "target": {
-        "hi": 13,
-        "lo": 13,
+        "hi": 29,
+        "lo": 29,
         "kind": "point",
-        "text": "13",
+        "text": "29",
         "unit": "count"
        },
        "adjusted": false,
@@ -2008,18 +1924,18 @@
       "accession": "0000909832-26-000051"
      },
      "metric": "store_count",
-     "status": "cant-verify",
+     "status": "partly",
      "target": {
-      "hi": 13,
-      "lo": 13,
+      "hi": 29,
+      "lo": 29,
       "kind": "point",
-      "text": "13",
+      "text": "29",
       "unit": "count"
      },
      "adjusted": false,
      "dateMade": "2026-06-03",
      "deadline": {
-      "date": "2026-08-31",
+      "date": "2026-08-30",
       "ends": "2026-08",
       "kind": "year"
      },
@@ -2036,7 +1952,13 @@
      ],
      "revisions": 3,
      "measurable": true,
-     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+     "actual": {
+      "unit": "count",
+      "value": 28,
+      "source": "filing"
+     },
+     "how": "Costco's openings are judged for the whole year: the number already opened plus the number still planned. 16 opened + 13 planned = 29. It opened 28.",
+     "gap": -0.034482758620689655
     },
     {
      "id": "p6",
@@ -2107,7 +2029,7 @@
      "adjusted": false,
      "dateMade": "2025-12-17",
      "deadline": {
-      "date": "2026-08-31",
+      "date": "2026-08-30",
       "ends": "2026-08",
       "kind": "year"
      },
@@ -2126,40 +2048,6 @@
     },
     {
      "id": "p7",
-     "quote": "plan to open ten additional new warehouses, including one relocation, in the remainder of fiscal 2025",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm",
-      "form": "10-Q",
-      "filed": "2025-06-05",
-      "label": "10-Q",
-      "accession": "0000909832-25-000033"
-     },
-     "metric": "store_count",
-     "status": "cant-verify",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2025-06-05",
-     "deadline": {
-      "date": "2025-08-31",
-      "ends": "2025-08",
-      "kind": "year"
-     },
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
-       "form": "10-K",
-       "kind": "filing",
-       "filed": "2025-10-08",
-       "label": "10-K",
-       "quote": "We opened 27 new warehouses, including three relocations, in 2025",
-       "accession": "0000909832-25-000101"
-      }
-     ],
-     "measurable": false,
-     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
-    },
-    {
-     "id": "p8",
      "chain": [
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
@@ -2176,62 +2064,62 @@
        },
        "adjusted": false,
        "accession": "0000909832-24-000049",
-       "reaffirmed": 0
-      },
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/cost-20241124.htm",
-       "date": "2024-12-19",
-       "label": "10-Q",
-       "quote": "plan to open 22 additional new warehouses, including two",
-       "change": "lowered",
-       "target": {
-        "hi": 22,
-        "lo": 22,
-        "kind": "point",
-        "text": "22",
-        "unit": "count"
-       },
-       "adjusted": false,
-       "accession": "0000909832-24-000079",
-       "reaffirmed": 0
+       "reaffirmed": 1
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000015/cost-20250216.htm",
        "date": "2025-03-13",
        "label": "10-Q",
        "quote": "plan to open 20 additional new warehouses, including two relocations, in the remainder of fiscal 2025",
-       "change": "lowered",
+       "change": "narrowed",
        "target": {
-        "hi": 20,
-        "lo": 20,
+        "hi": 28,
+        "lo": 28,
         "kind": "point",
-        "text": "20",
+        "text": "28",
         "unit": "count"
        },
        "adjusted": false,
        "accession": "0000909832-25-000015",
        "reaffirmed": 0
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm",
+       "date": "2025-06-05",
+       "label": "10-Q",
+       "quote": "plan to open ten additional new warehouses, including one relocation, in the remainder of fiscal 2025",
+       "target": {
+        "lo": 27,
+        "hi": 27,
+        "kind": "point",
+        "unit": "count",
+        "text": "27"
+       },
+       "adjusted": false,
+       "accession": "0000909832-25-000033",
+       "reaffirmed": 0,
+       "change": "lowered"
       }
      ],
-     "quote": "plan to open 20 additional new warehouses, including two relocations, in the remainder of fiscal 2025",
+     "quote": "plan to open ten additional new warehouses, including one relocation, in the remainder of fiscal 2025",
      "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000015/cost-20250216.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm",
       "form": "10-Q",
-      "filed": "2025-03-13",
+      "filed": "2025-06-05",
       "label": "10-Q",
-      "accession": "0000909832-25-000015"
+      "accession": "0000909832-25-000033"
      },
      "metric": "store_count",
-     "status": "cant-verify",
+     "status": "kept",
      "target": {
-      "hi": 20,
-      "lo": 20,
+      "lo": 27,
+      "hi": 27,
       "kind": "point",
-      "text": "20",
-      "unit": "count"
+      "unit": "count",
+      "text": "27"
      },
      "adjusted": false,
-     "dateMade": "2025-03-13",
+     "dateMade": "2025-06-05",
      "deadline": {
       "date": "2025-08-31",
       "ends": "2025-08",
@@ -2259,58 +2147,80 @@
      ],
      "revisions": 2,
      "measurable": true,
-     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+     "actual": {
+      "unit": "count",
+      "value": 27,
+      "source": "filing"
+     },
+     "how": "Costco's openings are judged for the whole year: the number already opened plus the number still planned. The last plan was 17 opened + 10 to come = 27. It opened 27.",
+     "gap": 0
     },
     {
-     "id": "p9",
+     "id": "p8",
      "gap": 0.0996,
      "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
+       "date": "2024-10-09",
+       "label": "10-K",
+       "quote": "it is our current intention to spend a similar amount during fiscal 2025",
+       "target": {
+        "lo": 4710000000,
+        "hi": 4710000000,
+        "kind": "point",
+        "unit": "usd",
+        "text": "a similar amount",
+        "approx": true
+       },
+       "adjusted": false,
+       "accession": "0000909832-24-000049",
+       "reaffirmed": 0,
+       "change": "original"
+      },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/cost-20241124.htm",
        "date": "2024-12-19",
        "label": "10-Q",
        "quote": "it is our current intention to spend a total of approximately $5,000 during fiscal 2025",
-       "change": "original",
        "target": {
-        "hi": 5000000000,
         "lo": 5000000000,
+        "hi": 5000000000,
         "kind": "point",
-        "text": "$5,000",
         "unit": "usd",
-        "approx": true,
-        "scaleStated": "millions"
+        "text": "5000000000",
+        "approx": true
        },
        "adjusted": false,
        "accession": "0000909832-24-000079",
-       "reaffirmed": 0
+       "reaffirmed": 1,
+       "change": "raised"
       }
      ],
-     "quote": "it is our current intention to spend a total of approximately $5,000 during fiscal 2025",
+     "quote": "it is our current intention to spend slightly over $5,000 during fiscal 2025",
      "actual": {
       "unit": "usd",
       "value": 5498000000,
       "source": "sec-data"
      },
      "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/cost-20241124.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm",
       "form": "10-Q",
-      "filed": "2024-12-19",
+      "filed": "2025-06-05",
       "label": "10-Q",
-      "accession": "0000909832-24-000079"
+      "accession": "0000909832-25-000033"
      },
      "metric": "capex",
      "status": "partly",
      "target": {
-      "hi": 5000000000,
       "lo": 5000000000,
+      "hi": 5000000000,
       "kind": "point",
-      "text": "$5,000",
       "unit": "usd",
-      "approx": true,
-      "scaleStated": "millions"
+      "text": "slightly over $5,000",
+      "approx": true
      },
      "adjusted": false,
-     "dateMade": "2024-12-19",
+     "dateMade": "2025-06-05",
      "deadline": {
       "date": "2025-08-31",
       "ends": "2025-08",
@@ -2330,30 +2240,7 @@
      "measurable": true
     },
     {
-     "id": "p10",
-     "quote": "$190 of which will benefit fiscal 2025, primarily in the latter half of the year",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
-      "form": "10-K",
-      "filed": "2024-10-09",
-      "label": "10-K",
-      "accession": "0000909832-24-000049"
-     },
-     "metric": "revenue",
-     "status": "cant-verify",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2024-10-09",
-     "deadline": {
-      "date": "2025-08-31",
-      "ends": "2025-08",
-      "kind": "year"
-     },
-     "evidence": [],
-     "measurable": false
-    },
-    {
-     "id": "p11",
+     "id": "p9",
      "quote": "We expect these fee changes to increase revenues approximately $370 over the next two years",
      "filing": {
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
@@ -2363,43 +2250,45 @@
       "accession": "0000909832-24-000049"
      },
      "metric": "revenue",
-     "status": "cant-verify",
-     "target": null,
+     "status": "kept",
+     "target": {
+      "lo": 370000000,
+      "hi": 370000000,
+      "kind": "point",
+      "unit": "usd",
+      "text": "approximately $370",
+      "approx": true
+     },
      "adjusted": false,
      "dateMade": "2024-10-09",
      "deadline": {
-      "date": "2026-08-31",
+      "date": "2026-08-30",
       "ends": "2026-08",
       "kind": "multi_year"
      },
-     "evidence": [],
-     "measurable": false
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+       "form": "10-K",
+       "filed": "2026-10-07",
+       "label": "10-K",
+       "accession": "0000909832-26-000093",
+       "quote": "The fee income increase accounted for approximately 30% and 40% of membership income growth during 2026 and 2025.",
+       "kind": "filing"
+      }
+     ],
+     "measurable": true,
+     "actual": {
+      "unit": "usd",
+      "value": 373000000,
+      "source": "computed"
+     },
+     "how": "Worked out from the yearly report: fee income went up $495 million in 2025 and $584 million in 2026, and Costco says the higher fees caused about 40% and 30% of that. Together about $373 million. Approximate, because the shares are rounded.",
+     "label": "Extra revenue from higher membership fees",
+     "gap": 0.008108108108108109
     },
     {
-     "id": "p12",
-     "quote": "it is our current intention to spend a similar amount during fiscal 2025",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
-      "form": "10-K",
-      "filed": "2024-10-09",
-      "label": "10-K",
-      "accession": "0000909832-24-000049"
-     },
-     "metric": "capex",
-     "status": "cant-verify",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2024-10-09",
-     "deadline": {
-      "date": "2025-08-31",
-      "ends": "2025-08",
-      "kind": "year"
-     },
-     "evidence": [],
-     "measurable": false
-    },
-    {
-     "id": "p13",
+     "id": "p10",
      "chain": [
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
@@ -2423,12 +2312,12 @@
        "date": "2023-12-20",
        "label": "10-Q",
        "quote": "plan to open 23 additional new warehouses, including one relocation, in the remainder of fiscal 2024",
-       "change": "lowered",
+       "change": "raised",
        "target": {
-        "hi": 23,
-        "lo": 23,
+        "hi": 33,
+        "lo": 33,
         "kind": "point",
-        "text": "23",
+        "text": "33",
         "unit": "count"
        },
        "adjusted": false,
@@ -2442,32 +2331,15 @@
        "quote": "plan to open 16 additional new warehouses, including one relocation, in the remainder of fiscal 2024",
        "change": "lowered",
        "target": {
-        "hi": 16,
-        "lo": 16,
+        "hi": 30,
+        "lo": 30,
         "kind": "point",
-        "text": "16",
+        "text": "30",
         "unit": "count"
        },
        "adjusted": false,
        "accession": "0000909832-24-000017",
-       "reaffirmed": 0
-      },
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000029/cost-20240512.htm",
-       "date": "2024-06-06",
-       "label": "10-Q",
-       "quote": "plan to open 14 additional new warehouses in the remainder of fiscal 2024",
-       "change": "lowered",
-       "target": {
-        "hi": 14,
-        "lo": 14,
-        "kind": "point",
-        "text": "14",
-        "unit": "count"
-       },
-       "adjusted": false,
-       "accession": "0000909832-24-000029",
-       "reaffirmed": 0
+       "reaffirmed": 1
       }
      ],
      "quote": "plan to open 14 additional new warehouses in the remainder of fiscal 2024",
@@ -2479,19 +2351,19 @@
       "accession": "0000909832-24-000029"
      },
      "metric": "store_count",
-     "status": "cant-verify",
+     "status": "kept",
      "target": {
-      "hi": 14,
-      "lo": 14,
+      "hi": 30,
+      "lo": 30,
       "kind": "point",
-      "text": "14",
+      "text": "30",
       "unit": "count"
      },
      "adjusted": false,
      "dateMade": "2024-06-06",
      "deadline": {
-      "date": "2024-08-31",
-      "ends": "2024-08",
+      "date": "2024-09-01",
+      "ends": "2024-09",
       "kind": "year"
      },
      "evidence": [
@@ -2507,11 +2379,17 @@
      ],
      "revisions": 3,
      "measurable": true,
-     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+     "actual": {
+      "unit": "count",
+      "value": 30,
+      "source": "filing"
+     },
+     "how": "Costco's openings are judged for the whole year: the number already opened plus the number still planned. 16 opened + 14 planned = 30. It opened 30.",
+     "gap": 0
     },
     {
-     "id": "p14",
-     "gap": 0.04666666666666667,
+     "id": "p11",
+     "gap": 0.07045454545454545,
      "chain": [
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
@@ -2531,37 +2409,54 @@
        "adjusted": false,
        "accession": "0000909832-23-000042",
        "reaffirmed": 1
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000029/cost-20240512.htm",
+       "date": "2024-06-06",
+       "label": "10-Q",
+       "quote": "it is our current intention to spend a total of approximately $4,300 to $4,500 during fiscal 2024",
+       "target": {
+        "lo": 4300000000,
+        "hi": 4500000000,
+        "kind": "range",
+        "unit": "usd",
+        "text": "4300000000",
+        "approx": true
+       },
+       "adjusted": false,
+       "accession": "0000909832-24-000029",
+       "reaffirmed": 0,
+       "change": "lowered"
       }
      ],
-     "quote": "it is our current intention to spend approximately $4,400 to $4,600 during fiscal 2024",
+     "quote": "it is our current intention to spend a total of approximately $4,300 to $4,500 during fiscal 2024",
      "actual": {
       "unit": "usd",
       "value": 4710000000,
       "source": "sec-data"
      },
      "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
-      "form": "10-K",
-      "filed": "2023-10-11",
-      "label": "10-K",
-      "accession": "0000909832-23-000042"
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000029/cost-20240512.htm",
+      "form": "10-Q",
+      "filed": "2024-06-06",
+      "label": "10-Q",
+      "accession": "0000909832-24-000029"
      },
      "metric": "capex",
      "status": "partly",
      "target": {
-      "hi": 4600000000,
-      "lo": 4400000000,
+      "lo": 4300000000,
+      "hi": 4500000000,
       "kind": "range",
-      "text": "$4,400 to $4,600",
       "unit": "usd",
-      "approx": true,
-      "scaleStated": "millions"
+      "text": "4300000000",
+      "approx": true
      },
      "adjusted": false,
-     "dateMade": "2023-10-11",
+     "dateMade": "2024-06-06",
      "deadline": {
-      "date": "2024-08-31",
-      "ends": "2024-08",
+      "date": "2024-09-01",
+      "ends": "2024-09",
       "kind": "year"
      },
      "evidence": [
@@ -2582,44 +2477,7 @@
      }
     },
     {
-     "id": "p15",
-     "quote": "plan to open nine additional new warehouses in the remainder of fiscal 2023",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000028/cost-20230507.htm",
-      "form": "10-Q",
-      "filed": "2023-06-01",
-      "label": "10-Q",
-      "accession": "0000909832-23-000028"
-     },
-     "metric": "store_count",
-     "status": "cant-verify",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2023-06-01",
-     "deadline": {
-      "date": "2023-08-31",
-      "ends": "2023-08",
-      "kind": "year"
-     },
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
-       "form": "10-K",
-       "kind": "filing",
-       "filed": "2023-10-11",
-       "label": "10-K",
-       "quote": "We opened 26 new warehouses, including three relocations, in 2023",
-       "accession": "0000909832-23-000042"
-      }
-     ],
-     "measurable": false,
-     "previousCeo": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
-      "until": "2024-01-01"
-     }
-    },
-    {
-     "id": "p16",
+     "id": "p12",
      "chain": [
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
@@ -2631,7 +2489,7 @@
         "hi": 29,
         "lo": 29,
         "kind": "max",
-        "text": "approximately up to 29",
+        "text": "up to 29",
         "unit": "count",
         "approx": true
        },
@@ -2644,58 +2502,58 @@
        "date": "2022-12-29",
        "label": "10-Q",
        "quote": "plan to open 19 additional new warehouses, including two relocations, in the remainder of fiscal 2023",
-       "change": "lowered",
+       "change": "narrowed",
        "target": {
-        "hi": 19,
-        "lo": 19,
+        "hi": 27,
+        "lo": 27,
         "kind": "point",
-        "text": "19",
+        "text": "27",
         "unit": "count"
        },
        "adjusted": false,
        "accession": "0000909832-22-000035",
-       "reaffirmed": 0
+       "reaffirmed": 1
       },
       {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000014/cost-20230212.htm",
-       "date": "2023-03-09",
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000028/cost-20230507.htm",
+       "date": "2023-06-01",
        "label": "10-Q",
-       "quote": "plan to open 15 additional new warehouses, including one relocation, in the remainder of fiscal 2023",
-       "change": "lowered",
+       "quote": "plan to open nine additional new warehouses in the remainder of fiscal 2023",
        "target": {
-        "hi": 15,
-        "lo": 15,
+        "lo": 26,
+        "hi": 26,
         "kind": "point",
-        "text": "15",
-        "unit": "count"
+        "unit": "count",
+        "text": "26"
        },
        "adjusted": false,
-       "accession": "0000909832-23-000014",
-       "reaffirmed": 0
+       "accession": "0000909832-23-000028",
+       "reaffirmed": 0,
+       "change": "lowered"
       }
      ],
-     "quote": "plan to open 15 additional new warehouses, including one relocation, in the remainder of fiscal 2023",
+     "quote": "plan to open nine additional new warehouses in the remainder of fiscal 2023",
      "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000014/cost-20230212.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000028/cost-20230507.htm",
       "form": "10-Q",
-      "filed": "2023-03-09",
+      "filed": "2023-06-01",
       "label": "10-Q",
-      "accession": "0000909832-23-000014"
+      "accession": "0000909832-23-000028"
      },
      "metric": "store_count",
-     "status": "cant-verify",
+     "status": "kept",
      "target": {
-      "hi": 15,
-      "lo": 15,
+      "lo": 26,
+      "hi": 26,
       "kind": "point",
-      "text": "15",
-      "unit": "count"
+      "unit": "count",
+      "text": "26"
      },
      "adjusted": false,
-     "dateMade": "2023-03-09",
+     "dateMade": "2023-06-01",
      "deadline": {
-      "date": "2023-08-31",
-      "ends": "2023-08",
+      "date": "2023-09-03",
+      "ends": "2023-09",
       "kind": "year"
      },
      "evidence": [
@@ -2724,11 +2582,17 @@
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
       "until": "2024-01-01"
      },
-     "note": "The goal covers only the rest of that year, and the filings count openings over a different period, so the two can't be compared."
+     "actual": {
+      "unit": "count",
+      "value": 26,
+      "source": "filing"
+     },
+     "how": "Costco's openings are judged for the whole year: the number already opened plus the number still planned. The last plan was 17 opened + 9 to come = 26. It opened 26.",
+     "gap": 0
     },
     {
-     "id": "p17",
-     "gap": 0.10846153846153846,
+     "id": "p13",
+     "gap": 0.08075,
      "chain": [
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
@@ -2748,37 +2612,54 @@
        "adjusted": false,
        "accession": "0000909832-22-000021",
        "reaffirmed": 1
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000014/cost-20230212.htm",
+       "date": "2023-03-09",
+       "label": "10-Q",
+       "quote": "it is our current intention to spend approximately $3,800 to $4,200 during fiscal 2023",
+       "target": {
+        "lo": 3800000000,
+        "hi": 4200000000,
+        "kind": "range",
+        "unit": "usd",
+        "text": "3800000000",
+        "approx": true
+       },
+       "adjusted": false,
+       "accession": "0000909832-23-000014",
+       "reaffirmed": 0,
+       "change": "widened"
       }
      ],
-     "quote": "it is our current intention to spend approximately $3,800 to $4,000 during fiscal 2023",
+     "quote": "it is our current intention to spend approximately $3,800 to $4,200 during fiscal 2023",
      "actual": {
       "unit": "usd",
       "value": 4323000000,
       "source": "sec-data"
      },
      "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
-      "form": "10-K",
-      "filed": "2022-10-05",
-      "label": "10-K",
-      "accession": "0000909832-22-000021"
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000014/cost-20230212.htm",
+      "form": "10-Q",
+      "filed": "2023-03-09",
+      "label": "10-Q",
+      "accession": "0000909832-23-000014"
      },
      "metric": "capex",
-     "status": "missed",
+     "status": "partly",
      "target": {
-      "hi": 4000000000,
       "lo": 3800000000,
+      "hi": 4200000000,
       "kind": "range",
-      "text": "$3,800 to $4,000",
       "unit": "usd",
-      "approx": true,
-      "scaleStated": "millions"
+      "text": "3800000000",
+      "approx": true
      },
      "adjusted": false,
-     "dateMade": "2022-10-05",
+     "dateMade": "2023-03-09",
      "deadline": {
-      "date": "2023-08-31",
-      "ends": "2023-08",
+      "date": "2023-09-03",
+      "ends": "2023-09",
       "kind": "year"
      },
      "evidence": [
@@ -2799,7 +2680,7 @@
      }
     },
     {
-     "id": "p18",
+     "id": "p14",
      "quote": "We expect the LIFO charge in our fourth quarter of fiscal 2022 to be substantially higher than the fourth quarter of fiscal 2021",
      "filing": {
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000014/cost-20220508.htm",
@@ -2809,58 +2690,104 @@
       "accession": "0000909832-22-000014"
      },
      "metric": "other",
-     "status": "cant-verify",
+     "status": "kept",
      "target": null,
      "adjusted": false,
      "dateMade": "2022-06-02",
      "deadline": {
-      "date": "2022-08-31",
+      "date": "2022-08-28",
       "ends": "2022-08",
       "kind": "quarter"
      },
-     "evidence": [],
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
+       "form": "10-K",
+       "filed": "2022-10-05",
+       "label": "10-K",
+       "accession": "0000909832-22-000021",
+       "quote": "a $438 charge was recorded during 2022 to merchandise costs",
+       "kind": "filing"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
+       "form": "10-K",
+       "filed": "2022-10-05",
+       "label": "10-K",
+       "accession": "0000909832-22-000021",
+       "quote": "An immaterial LIFO charge was recorded in 2021.",
+       "kind": "filing"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000014/cost-20220508.htm",
+       "form": "10-Q",
+       "filed": "2022-06-02",
+       "label": "10-Q",
+       "accession": "0000909832-22-000014",
+       "quote": "15 basis points due to a LIFO charge for higher merchandise costs",
+       "kind": "filing"
+      }
+     ],
      "measurable": false,
      "previousCeo": {
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
       "until": "2024-01-01"
-     }
+     },
+     "how": "The year's charge was $438 million. Costco's report for the first 36 weeks puts the charge by then at about 0.15% of sales, so about half of it came in the last quarter. The charge for all of 2021 was too small to report."
     },
     {
-     "id": "p19",
+     "id": "p15",
      "chain": [
       {
-       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000005/cost-20220213.htm",
-       "date": "2022-03-10",
-       "label": "10-Q",
-       "quote": "plan to open 15 to 18 additional new warehouses, including up to three relocations, in the remainder of fiscal 2022",
-       "change": "original",
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983221000014/cost-20210829.htm",
+       "date": "2021-10-06",
+       "label": "10-K",
+       "quote": "plan to open approximately up to 35 additional new warehouses, including five relocations, in 2022",
        "target": {
-        "hi": 18,
-        "lo": 15,
-        "kind": "range",
-        "text": "15 to 18",
+        "hi": 35,
+        "lo": 35,
+        "kind": "max",
+        "text": "up to 35",
         "unit": "count"
        },
        "adjusted": false,
-       "accession": "0000909832-22-000005",
-       "reaffirmed": 0
+       "accession": "0000909832-21-000014",
+       "reaffirmed": 0,
+       "change": "original"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983221000021/cost-20211121.htm",
+       "date": "2021-12-22",
+       "label": "10-Q",
+       "quote": "plan to open 20 to 23 additional new warehouses, including up to four relocations, in the remainder of fiscal 2022",
+       "target": {
+        "hi": 32,
+        "lo": 29,
+        "kind": "range",
+        "text": "29 to 32",
+        "unit": "count"
+       },
+       "adjusted": false,
+       "accession": "0000909832-21-000021",
+       "reaffirmed": 1,
+       "change": "narrowed"
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000014/cost-20220508.htm",
        "date": "2022-06-02",
        "label": "10-Q",
        "quote": "plan to open 10 additional new warehouses in the remainder of fiscal 2022",
-       "change": "lowered",
        "target": {
-        "hi": 10,
-        "lo": 10,
+        "hi": 27,
+        "lo": 27,
         "kind": "point",
-        "text": "10",
+        "text": "27",
         "unit": "count"
        },
        "adjusted": false,
        "accession": "0000909832-22-000014",
-       "reaffirmed": 0
+       "reaffirmed": 0,
+       "change": "lowered"
       }
      ],
      "quote": "plan to open 10 additional new warehouses in the remainder of fiscal 2022",
@@ -2872,28 +2799,135 @@
       "accession": "0000909832-22-000014"
      },
      "metric": "store_count",
-     "status": "cant-verify",
+     "status": "partly",
      "target": {
-      "hi": 10,
-      "lo": 10,
+      "hi": 27,
+      "lo": 27,
       "kind": "point",
-      "text": "10",
+      "text": "27",
       "unit": "count"
      },
      "adjusted": false,
      "dateMade": "2022-06-02",
      "deadline": {
-      "date": "2022-08-31",
+      "date": "2022-08-28",
       "ends": "2022-08",
       "kind": "year"
      },
-     "evidence": [],
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
+       "form": "10-K",
+       "filed": "2022-10-05",
+       "label": "10-K",
+       "accession": "0000909832-22-000021",
+       "quote": "We opened 26 new warehouses, including three relocations, in 2022",
+       "kind": "filing"
+      }
+     ],
      "revisions": 1,
      "measurable": true,
      "previousCeo": {
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
       "until": "2024-01-01"
-     }
+     },
+     "actual": {
+      "unit": "count",
+      "value": 26,
+      "source": "filing"
+     },
+     "how": "Costco's openings are judged for the whole year: the number already opened plus the number still planned. 17 opened + 10 planned = 27. It opened 26.",
+     "gap": -0.037037037037037035
+    },
+    {
+     "quote": "it is our current intention to spend approximately $4,000 during fiscal year 2022",
+     "filing": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000014/cost-20220508.htm",
+      "form": "10-Q",
+      "filed": "2022-06-02",
+      "label": "10-Q",
+      "accession": "0000909832-22-000014"
+     },
+     "metric": "capex",
+     "status": "kept",
+     "target": {
+      "lo": 4000000000,
+      "hi": 4000000000,
+      "kind": "point",
+      "unit": "usd",
+      "text": "approximately $4,000",
+      "approx": true
+     },
+     "adjusted": false,
+     "dateMade": "2022-06-02",
+     "deadline": {
+      "date": "2022-08-28",
+      "ends": "2022-08",
+      "kind": "year"
+     },
+     "actual": {
+      "unit": "usd",
+      "value": 3891000000,
+      "source": "sec-data"
+     },
+     "measurable": true,
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000021/cost-20220828.htm",
+       "kind": "sec-data",
+       "label": "Capital spending, fiscal year ended Aug 28, 2022",
+       "unit": "usd",
+       "value": 3891000000,
+       "filed": "2022-10-05",
+       "accession": "0000909832-22-000021"
+      }
+     ],
+     "chain": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983221000014/cost-20210829.htm",
+       "date": "2021-10-06",
+       "label": "10-K",
+       "quote": "it is our current intention to spend approximately $3,800 to $4,200 during fiscal 2022",
+       "target": {
+        "lo": 3800000000,
+        "hi": 4200000000,
+        "kind": "range",
+        "unit": "usd",
+        "text": "$3,800 to $4,200",
+        "approx": true,
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-21-000014",
+       "reaffirmed": 0,
+       "change": "original"
+      },
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983221000021/cost-20211121.htm",
+       "date": "2021-12-22",
+       "label": "10-Q",
+       "quote": "it is our current intention to spend approximately $4,000 during fiscal year 2022",
+       "target": {
+        "lo": 4000000000,
+        "hi": 4000000000,
+        "kind": "point",
+        "unit": "usd",
+        "text": "approximately $4,000",
+        "approx": true,
+        "scaleStated": "millions"
+       },
+       "adjusted": false,
+       "accession": "0000909832-21-000021",
+       "reaffirmed": 2,
+       "change": "narrowed"
+      }
+     ],
+     "gap": -0.02725,
+     "previousCeo": {
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
+      "until": "2024-01-01"
+     },
+     "id": "p16"
     }
    ]
   },
@@ -2911,7 +2945,7 @@
     "buybackShares": 5042000,
     "shrank": false,
     "offset": true,
-    "text": "Over the last 5 fiscal years, the number of shares stayed about the same (+0.0%), from 444 million to 444 million. The company spent $3.6B buying back its own shares (5 million shares). It also paid employees $4.1B in shares (stock-based compensation). The buybacks mostly offset the shares issued to employees and others, so the count changed little."
+    "text": "Over the last 5 fiscal years, the number of shares stayed about the same (0.0%), from 444 million to 444 million. The company spent $3.6B buying back its own shares (5 million shares). It also paid employees $4.1B in shares (stock-based compensation). The buybacks mostly offset the shares issued to employees and others, so the count changed little."
    },
    "splits": [],
    "insiders": {
@@ -2980,6 +3014,22 @@
       "filed": "2026-12-16",
       "accession": "0000909832-26-000191",
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000191/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-12-14",
+      "code": "S",
+      "kind": "sale",
+      "shares": 1201.69,
+      "price": 1034.58,
+      "value": 1243244.4402,
+      "plan": false,
+      "tax": false,
+      "security": "Common Stock",
+      "name": "Barbre Tiffany Marie",
+      "role": "Principal Accounting Officer",
+      "filed": "2026-12-16",
+      "accession": "0000909832-26-000193",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000193/xslF345X06/form4.xml"
      },
      {
       "date": "2026-11-12",
@@ -3369,6 +3419,22 @@
       "date": "2026-10-22",
       "code": "F",
       "kind": "withheld",
+      "shares": 166.451,
+      "price": 1018.21,
+      "value": 169482.07271,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Barbre Tiffany Marie",
+      "role": "Principal Accounting Officer",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000105",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000105/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
       "shares": 110.967,
       "price": 1018.21,
       "value": 112987.70907,
@@ -3401,6 +3467,22 @@
       "date": "2026-10-22",
       "code": "F",
       "kind": "withheld",
+      "shares": 101.536,
+      "price": 1018.21,
+      "value": 103384.97056,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Barbre Tiffany Marie",
+      "role": "Principal Accounting Officer",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000105",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000105/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
       "shares": 96.942,
       "price": 1018.21,
       "value": 98707.31382,
@@ -3412,6 +3494,54 @@
       "filed": "2026-10-26",
       "accession": "0000909832-26-000103",
       "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000103/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 93.948,
+      "price": 1018.21,
+      "value": 95658.79308,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Barbre Tiffany Marie",
+      "role": "Principal Accounting Officer",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000105",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000105/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 90.23,
+      "price": 1018.21,
+      "value": 91873.0883,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Barbre Tiffany Marie",
+      "role": "Principal Accounting Officer",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000105",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000105/xslF345X06/form4.xml"
+     },
+     {
+      "date": "2026-10-22",
+      "code": "F",
+      "kind": "withheld",
+      "shares": 84.603,
+      "price": 1018.21,
+      "value": 86143.62062999999,
+      "plan": false,
+      "tax": true,
+      "security": "Common Stock",
+      "name": "Barbre Tiffany Marie",
+      "role": "Principal Accounting Officer",
+      "filed": "2026-10-26",
+      "accession": "0000909832-26-000105",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000105/xslF345X06/form4.xml"
      },
      {
       "date": "2026-10-22",
@@ -3879,13 +4009,13 @@
      }
     ],
     "purchases": 0,
-    "sales": 21916173.20792,
+    "sales": 23159417.648119994,
     "planned": 0,
     "salesForTax": 0,
-    "withheld": 24499067.956299994,
-    "net": -21916173.20792,
-    "people": 13,
-    "text": "Net insider sales of $22M in the last 12 months. 13 officers and directors bought $0 and sold $22M. None of the sales were marked as planned in advance (10b5-1 plans). The company also kept back $24M of shares to pay the tax on stock it gave them. That isn't a sale on the market, so it isn't in the net figure."
+    "withheld": 25045610.501579996,
+    "net": -23159417.648119994,
+    "people": 14,
+    "text": "Net insider sales of $23M in the last 12 months. 14 officers and directors bought $0 and sold $23M. None of the sales were marked as planned in advance (10b5-1 plans). The company also kept back $25M of shares to pay the tax on stock it gave them. That isn't a sale on the market, so it isn't in the net figure."
    },
    "form4Read": 65,
    "form4Capped": false,
@@ -3905,7 +4035,7 @@
      "dilutedShares": 444427000,
      "buybackUsd": 848000000,
      "sbcUsd": 924000000,
-     "priceLine": "Bought back shares at an average of $950.62."
+     "priceLine": "Bought back shares at an average of $950.90."
     },
     {
      "end": "2025-08-31",
@@ -3913,7 +4043,7 @@
      "dilutedShares": 444803000,
      "buybackUsd": 903000000,
      "sbcUsd": 860000000,
-     "priceLine": "Bought back shares at an average of $957.58."
+     "priceLine": "Bought back shares at an average of $957.66."
     },
     {
      "end": "2024-09-01",
@@ -3921,7 +4051,7 @@
      "dilutedShares": 444759000,
      "buybackUsd": 700000000,
      "sbcUsd": 818000000,
-     "priceLine": "Bought back shares at an average of $695.22."
+     "priceLine": "Bought back shares at an average of $695.29."
     },
     {
      "end": "2023-09-03",
@@ -3929,7 +4059,7 @@
      "dilutedShares": 444452000,
      "buybackUsd": 676000000,
      "sbcUsd": 774000000,
-     "priceLine": "Bought back shares at an average of $504.85."
+     "priceLine": "Bought back shares at an average of $504.68."
     },
     {
      "end": "2022-08-28",
@@ -3937,7 +4067,7 @@
      "dilutedShares": 444757000,
      "buybackUsd": 439000000,
      "sbcUsd": 724000000,
-     "priceLine": "Bought back shares at an average of $512.17."
+     "priceLine": "Bought back shares at an average of $511.46."
     },
     {
      "end": "2021-08-29",
@@ -3945,7 +4075,7 @@
      "dilutedShares": 444346000,
      "buybackUsd": 496000000,
      "sbcUsd": 665000000,
-     "priceLine": "Bought back shares at an average of $364.51."
+     "priceLine": "Bought back shares at an average of $364.39."
     }
    ]
   }

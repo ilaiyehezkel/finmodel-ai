@@ -8,6 +8,7 @@ import { marketReader } from "../../../../lib/valuation/marketReader";
 import { readCachedResult, latestTrackerAccession, runTracker, adminClient } from "../../../../lib/valuation/promiseStore";
 import { progressResponse } from "../../../../lib/progressStream";
 import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../lib/ai";
+import { recheckReply } from "../../../../lib/valuation/promisesRecheck";
 
 // Management promise tracker for one company.
 //   GET  ?ticker=X            the cached result, if any, and whether a newer
@@ -57,6 +58,8 @@ export async function GET(req) {
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
     const notThisOne = companyBlocked(access, company);
     if (notThisOne) return notThisOne;
+    const hidden = recheckReply("GET");
+    if (hidden) return NextResponse.json(hidden.body, { status: hidden.status });
     const result = await readCachedResult(company.cik);
     const latest = result && params.get("fresh") !== "0" ? await latestTrackerAccession(company.cik) : null;
     return NextResponse.json(forClient(result, latest));
@@ -87,6 +90,9 @@ export async function POST(req) {
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
     const notThisOne = companyBlocked(access, company);
     if (notThisOne) return notThisOne;
+    // Before anything that reads the saved result, uses a message or spends.
+    const hidden = recheckReply("POST");
+    if (hidden) return NextResponse.json(hidden.body, { status: hidden.status });
     if (!process.env.ANTHROPIC_API_KEY || !process.env.SEC_USER_AGENT || !adminClient()) {
       return NextResponse.json({ error: "The tracker isn't available right now." }, { status: 503 });
     }

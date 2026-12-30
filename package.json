@@ -18,6 +18,7 @@
     "showcase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/build-showcase.mjs",
     "reviewed:save": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/save-reviewed.mjs",
     "demo:snapshot": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/build-demo.mjs",
+    "demo:correct": "node scripts/correct-demo.mjs",
     "pipeline:weekly": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local pipeline/run.mjs weekly"
   },
   "dependencies": {

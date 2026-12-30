@@ -1,6 +1,7 @@
 import ValuationShell from "../../components/ValuationShell";
 import Disclaimer from "../../components/Disclaimer";
 import { TRACKER_EXPLAINER } from "../../../../lib/valuation/promiseContent";
+import { PROMISES_RECHECK, RECHECK_TEXT } from "../../../../lib/valuation/promisesRecheck";
 
 export const metadata = { title: "How the management promise tracker works · FinModel AI" };
 export const dynamic = "force-dynamic";
@@ -19,6 +20,7 @@ export default function HowItWorksPage({ searchParams }) {
             <h1 className="display display--md" style={{ marginTop: 16 }}>How the promise tracker works</h1>
           </div>
           <p className="lead">{TRACKER_EXPLAINER.lead}</p>
+          {PROMISES_RECHECK && <p>{RECHECK_TEXT} Until then the scores and promises aren't shown, and the tracker can't be run.</p>}
         </div>
       </header>
       <div className="learn-body">

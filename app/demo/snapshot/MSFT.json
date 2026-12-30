@@ -14,8 +14,8 @@
  },
  "figures": {
   "debt": 106454000000,
-  "cash": 64509000000,
-  "dividendsOwed": null,
+  "cash": 57230000000,
+  "dividendsOwed": 7279000000,
   "shares": 7426194552,
   "freeCashFlow": 59957000000,
   "financeLeases": null
@@ -42,12 +42,12 @@
    "companyName": "Microsoft",
    "price": 466.63,
    "priceDate": "2026-12-24",
-   "low": 306.1303529141315,
-   "base": 372.73789977789113,
-   "high": 475.036005522648,
-   "fullLow": 259.0930106180695,
-   "fullHigh": 653.9754387434236,
-   "summary": "At $466.63, Microsoft's share price is within the DCF estimate range of $306.13–$475.04.",
+   "low": 305.0313112044464,
+   "base": 371.5840490070984,
+   "high": 473.79054586332245,
+   "fullLow": 258.0292017648927,
+   "fullHigh": 652.5575668922241,
+   "summary": "At $466.63, Microsoft's share price is within the DCF estimate range of $305.03–$473.79.",
    "position": "within",
    "inputs": [
     {
@@ -86,12 +86,12 @@
     {
      "label": "Spending on equipment, capex (% of sales, years 1–5; eases toward D&A by year 10)",
      "value": "32.4%",
-     "note": "The average share of sales spent on capital over the last 3 years (fiscal 2025: 22.9%; fiscal 2026: 34.9%; the 12 months to 2026-09-30: 39.2%), for years 1–5. Years 6–10 ease from it toward D&A as growth slows, but never below what wears out plus what that year's growth needs (growth ÷ return on capital of after-tax operating profit)."
+     "note": "Spending on equipment and buildings as a share of sales: the average of fiscal 2025 (22.9%), fiscal 2026 (34.9%) and the 12 months to 30 September 2026 (39.2%), for years 1–5. Years 6–10 ease from it toward D&A as growth slows, but never below what wears out plus what that year's growth needs (growth ÷ return on capital of after-tax operating profit)."
     },
     {
      "label": "Extra cash tied up day to day, working capital (% of each year's extra sales)",
      "value": "−1.4%",
-     "note": "−1.4% of each year's extra sales: how this company's non-cash working capital changed against its sales over 5 years (2021–2026, 10-K balance sheets). Negative: this business collects cash before it pays for what it sells (customers or members pay first, suppliers are paid later), so growing frees up cash. A company that stops growing stops tying up more."
+     "note": "−1.4% of each year's extra sales: how this company's non-cash working capital changed against its sales over 5 years (2021–2026, 10-K balance sheets). Negative: what it owes and hasn't paid yet, or has been paid in advance, has grown more than what it is owed and holds in stock, so growing frees up cash. A company that stops growing stops tying up more."
     },
     {
      "label": "Discount rate: what the company's money costs each year (WACC)",
@@ -105,12 +105,12 @@
     },
     {
      "label": "Return on new investment after the forecast years (terminal reinvestment = growth ÷ this)",
-     "value": "25.0%",
-     "note": "25.0%: the company's return on capital over the last 12 months is 25.2%, capped at 25.0% because returns that high on all future investment rarely last. After the forecast years, growing 2.5% a year means reinvesting growth ÷ return on capital, 10.0% of after-tax operating profit."
+     "value": "24.9%",
+     "note": "24.9%: the company's return on capital over the last 12 months (after-tax operating profit ÷ debt plus equity minus cash beyond what it needs to operate). After the forecast years, growing 2.5% a year means reinvesting growth ÷ return on capital, 10.0% of after-tax operating profit."
     },
     {
      "label": "Net debt (debt minus cash and investments, less cash owed to shareholders)",
-     "value": "$41.95B"
+     "value": "$49.22B"
     },
     {
      "label": "Number of shares",
@@ -125,6 +125,11 @@
      "label": "Cash and investments on the balance sheet",
      "value": "$64.51B",
      "note": "cash $20.28B + short-term investments $44.23B"
+    },
+    {
+     "label": "Less: Dividends declared but not yet paid (balance sheet, 2026-09-30)",
+     "value": "−$7.28B",
+     "note": "Already owed to shareholders, so it doesn't add to the value of the shares."
     }
    ],
    "warnings": [],
@@ -175,15 +180,25 @@
      "nwcPct": -0.013544955450653736,
      "wacc": 0.09387117008376861,
      "terminalGrowth": 0.025,
-     "netDebt": 41945000000,
+     "netDebt": 49224000000,
      "sharesOutstanding": 7426194552,
      "nwcBasis": "growth",
      "capexFade": true,
-     "terminalRoic": 0.25
+     "terminalRoic": 0.24886825580427807
     },
-    "ownedStock": null,
-    "terminalShare": 0.6651957840565274,
-    "rateSensitivity": null
+    "ownedStock": {
+     "value": 27580000000,
+     "perShare": 3.7138806163612075,
+     "date": "2026-09-30"
+    },
+    "terminalShare": 0.665164968289825,
+    "rateSensitivity": null,
+    "pageNotes": [
+     "Two thirds of the debt is long-term rent on equipment and buildings that counts as borrowing ($70.97 billion). Loans and bonds are $35.48 billion.",
+     "New leases of this kind ($20.65 billion in the last 12 months) are not counted in spending on equipment.",
+     "Microsoft has also signed leases worth $364.6 billion that have not started yet. They are not in the debt, and this value does not include them.",
+     "On November 4, 2026, after the date of this balance sheet, Microsoft borrowed another $25 billion."
+    ]
    }
   },
   "view": {
@@ -198,7 +213,7 @@
      "label": "P/E",
      "value": "24.4×",
      "grade": null,
-     "detail": "The price is 24 times a year's profit per share. Similar companies: 25.6×.",
+     "detail": "The price is 24 times a year's profit per share. The 20 largest software and IT companies: 25.6×. Without its gains on OpenAI, this would be about 25.9×.",
      "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
     },
     {
@@ -206,7 +221,7 @@
      "label": "EV / EBITDA",
      "value": "17.1×",
      "grade": null,
-     "detail": "The whole company, debt included, costs 17 times a year's profit before interest, tax and wear on equipment. Similar companies: 15.6×.",
+     "detail": "The whole company, debt included, costs 17 times a year's profit before interest, tax and wear on equipment. The 20 largest software and IT companies: 15.6×.",
      "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
     },
     {
@@ -214,7 +229,7 @@
      "label": "Dividend yield",
      "value": "0.8%",
      "grade": null,
-     "detail": "Each $100 of shares paid about $0.78 in cash over the last year.",
+     "detail": "Its dividends for the last four quarters came to about $0.80 for each $100 of shares.",
      "rule": "Not graded: this number depends on the share price, and a colour here could read as a signal to trade."
     },
     {
@@ -247,7 +262,7 @@
      {
       "id": "dcf",
       "name": "DCF",
-      "base": 372.73789977789113,
+      "base": 371.5840490070984,
       "fit": {
        "label": "best",
        "reason": "It has steady profits, so projecting its cash flow forward is more dependable than for most companies."
@@ -260,7 +275,7 @@
       "base": 490.8350213846631,
       "fit": {
        "label": "caution",
-       "reason": "It keeps 47% of its revenue as operating profit, compared with an operating margin of 11% for the typical similar company, so a typical peer's P/E likely understates it."
+       "reason": "It keeps 47% of its revenue as operating profit, compared with an operating margin of 11% for the typical company its price is compared with, so a typical peer's P/E is a poor match for it."
       },
       "current": false
      },
@@ -270,14 +285,14 @@
       "base": 522.9401751348722,
       "fit": {
        "label": "caution",
-       "reason": "It keeps 47% of its revenue as operating profit, compared with an operating margin of 11% for the typical similar company, so a typical peer's P/E likely understates it."
+       "reason": "It keeps 47% of its revenue as operating profit, compared with an operating margin of 11% for the typical company its price is compared with, so a typical peer's P/E is a poor match for it."
       },
       "current": false
      },
      {
       "id": "ev-ebitda",
       "name": "EV/EBITDA",
-      "base": 425.29022538399204,
+      "base": 424.3100463772301,
       "fit": {
        "label": "caution",
        "reason": "It spends about 25% of its revenue on equipment and facilities, a real cost that EBITDA leaves out."
@@ -287,7 +302,7 @@
      {
       "id": "ev-sales",
       "name": "EV/Sales",
-      "base": 155.0624047055754,
+      "base": 154.08222569881352,
       "fit": {
        "label": "caution",
        "reason": "It ignores profit margins, which matter for an established, profitable company like this one."
@@ -310,7 +325,7 @@
       "base": 102.88184315301633,
       "fit": {
        "label": "caution",
-       "reason": "Something about this result needs checking (see \"Check this result\"), so rely on it less."
+       "reason": "This estimate is under a quarter of the closing price (22% of it). A gap this large usually means an input or an assumption doesn't fit this company, for example a one-off year, an unusual business, or a figure that is wrong. Check the inputs before relying on it."
       },
       "current": false
      },
@@ -320,7 +335,7 @@
       "base": 385.37913007715986,
       "fit": {
        "label": "caution",
-       "reason": "Its profits are fairly steady, so this gives a similar answer to the trailing P/E and adds little."
+       "reason": "Its profits are fairly steady, so averaging many years matters less than for a company whose profits swing."
       },
       "current": false
      }
@@ -334,569 +349,569 @@
  },
  "moat": {
   "numbers": {
-   "notes": [],
+   "version": 7,
+   "ticker": "MSFT",
+   "isFinancial": false,
    "hurdle": {
-    "label": "cost of capital",
     "value": 0.09387117008376861,
+    "label": "cost of capital",
     "reason": "9.4%, based on the Software (System & Application) industry average cost of capital (Damodaran, January 2026, the industry he places MSFT in), adjusted for MSFT's debt: about 2% of its estimated value, against 5% for the industry.",
     "source": "Damodaran, January 2026"
-   },
-   "ticker": "MSFT",
-   "margins": {
-    "net": {
-     "n": 10,
-     "sd": 0.06846902086210417,
-     "max": 0.4030538905915218,
-     "min": 0.1501540413193186,
-     "mean": 0.32324534468212707,
-     "first": 0.26394052044609667,
-     "slope": 0.018592331786443702,
-     "latest": 0.4030538905915218
-    },
-    "gross": {
-     "n": 10,
-     "sd": 0.01684058520206953,
-     "max": 0.6976444382797138,
-     "min": 0.6452247569146017,
-     "mean": 0.6762326478447361,
-     "first": 0.6452247569146017,
-     "slope": 0.004729376283819462,
-     "latest": 0.6794409337058032
-    },
-    "years": [
-     {
-      "end": "2017-06-30",
-      "net": 0.26394052044609667,
-      "capex": 0.08417640906690414,
-      "gross": 0.6452247569146017,
-      "revenue": 96571000000,
-      "operating": 0.3005560675565128,
-      "fiscalYear": 2017
-     },
-     {
-      "end": "2018-06-30",
-      "net": 0.1501540413193186,
-      "capex": 0.10540050743022834,
-      "gross": 0.652473722363175,
-      "revenue": 110360000000,
-      "operating": 0.3176694454512505,
-      "fiscalYear": 2018
-     },
-     {
-      "end": "2019-06-30",
-      "net": 0.3118171054409065,
-      "capex": 0.11065375110256431,
-      "gross": 0.6590195720063889,
-      "revenue": 125843000000,
-      "operating": 0.3413698020549415,
-      "fiscalYear": 2019
-     },
-     {
-      "end": "2020-06-30",
-      "net": 0.3096248645247002,
-      "capex": 0.10796769569625564,
-      "gross": 0.6778100199279796,
-      "revenue": 143015000000,
-      "operating": 0.37030381428521486,
-      "fiscalYear": 2020
-     },
-     {
-      "end": "2021-06-30",
-      "net": 0.36451739564989766,
-      "capex": 0.12268573604302509,
-      "gross": 0.689258007710247,
-      "revenue": 168088000000,
-      "operating": 0.415948788729713,
-      "fiscalYear": 2021
-     },
-     {
-      "end": "2022-06-30",
-      "net": 0.3668633681343622,
-      "capex": 0.12047208352246935,
-      "gross": 0.684016744842891,
-      "revenue": 198270000000,
-      "operating": 0.4205527815604983,
-      "fiscalYear": 2022
-     },
-     {
-      "end": "2023-06-30",
-      "net": 0.3414623787839464,
-      "capex": 0.13263336715192411,
-      "gross": 0.6892008588349102,
-      "revenue": 211915000000,
-      "operating": 0.417728806361041,
-      "fiscalYear": 2023
-     },
-     {
-      "end": "2024-06-30",
-      "net": 0.35955972944084985,
-      "capex": 0.18144842160230415,
-      "gross": 0.6976444382797138,
-      "revenue": 245122000000,
-      "operating": 0.44644299573273716,
-      "fiscalYear": 2024
-     },
-     {
-      "end": "2025-06-30",
-      "net": 0.3614601524896707,
-      "capex": 0.22912850875324786,
-      "gross": 0.6882374238616519,
-      "revenue": 281724000000,
-      "operating": 0.4562195624085985,
-      "fiscalYear": 2025
-     },
-     {
-      "end": "2026-06-30",
-      "net": 0.4030538905915218,
-      "capex": 0.34941040685392616,
-      "gross": 0.6794409337058032,
-      "revenue": 331839000000,
-      "operating": 0.4678081840892722,
-      "fiscalYear": 2026
-     }
-    ],
-    "grossTag": "CostOfGoodsAndServicesSold",
-    "operating": {
-     "n": 10,
-     "sd": 0.05629147170706172,
-     "max": 0.4678081840892722,
-     "min": 0.3005560675565128,
-     "mean": 0.39546002482297793,
-     "first": 0.3005560675565128,
-     "slope": 0.019074938211778865,
-     "latest": 0.4678081840892722
-    },
-    "grossFixes": []
-   },
-   "pricing": {
-    "text": "Gross margin was 68.9% in fiscal 2021, 68.4% in 2022 and 68.9% in 2023, while cost of sales rose 26%.",
-    "change": -0.005241262867356045,
-    "result": "held",
-    "margins": {
-     "2021": 0.689258007710247,
-     "2022": 0.684016744842891,
-     "2023": 0.6892008588349102
-    },
-    "measure": "Gross margin",
-    "available": true,
-    "costGrowth": 0.2609702864144585,
-    "usedOperating": false
    },
    "returns": {
     "years": [
      {
       "end": "2017-06-30",
-      "note": "includes about $17.3B of acquisitions that year (69% of starting invested capital), so capital jumped partway through the year",
-      "roic": 0.6398018436695563,
       "year": 2017,
-      "icEnd": 52166420000,
-      "nopat": 24742256947.92816,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 7663000000,
-       "debt": 88710000000,
-       "owed": 0,
-       "equity": 87711000000,
-       "leases": 6795000000,
-       "excessCash": 131049580000,
-       "operatingCash": 1931420000,
-       "cashAndInvestments": 132981000000,
-       "shortTermInvestments": 125318000000
-      },
-      "icStart": 25177080000,
+      "fiscalYear": 2017,
+      "operatingIncome": 29025000000,
+      "leaseInterest": 0,
       "taxRate": 0.14755359352530015,
       "taxSource": "effective",
-      "fiscalYear": 2017,
-      "acquisitions": 17250000000,
-      "amortization": 1700000000,
-      "leaseInterest": 0,
-      "roicExGoodwill": 4.9838572549232,
-      "acquiredCapital": 33416500000,
+      "taxWhy": null,
+      "nopat": 24742256947.92816,
+      "icStart": 25177080000,
+      "icEnd": 52166420000,
+      "icParts": {
+       "equity": 87711000000,
+       "debt": 88710000000,
+       "leases": 6795000000,
+       "cashAndInvestments": 132981000000,
+       "owed": 0,
+       "operatingCash": 1931420000,
+       "excessCash": 131049580000,
+       "cash": 7663000000,
+       "shortTermInvestments": 125318000000
+      },
       "investedCapital": 38671750000,
+      "acquisitions": 17250000000,
+      "roic": 0.6398018436695563,
+      "acquiredCapital": 33416500000,
+      "amortization": 1700000000,
       "nopatExGoodwill": 26191415838.93515,
-      "operatingIncome": 29025000000,
-      "investedCapitalExGoodwill": 5255250000
+      "investedCapitalExGoodwill": 5255250000,
+      "roicExGoodwill": 4.9838572549232,
+      "note": "goodwill rose by about $17.3B that year, from companies bought (69% of starting invested capital), so capital jumped partway through the year"
      },
      {
       "end": "2018-06-30",
-      "roic": 0.5071261751414944,
       "year": 2018,
-      "icEnd": 38625200000,
-      "nopat": 23021403492.75,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 11946000000,
-       "debt": 80501000000,
-       "owed": 0,
-       "equity": 82718000000,
-       "leases": 6967000000,
-       "excessCash": 131560800000,
-       "operatingCash": 2207200000,
-       "cashAndInvestments": 133768000000,
-       "shortTermInvestments": 121822000000
-      },
-      "icStart": 52166420000,
+      "fiscalYear": 2018,
+      "operatingIncome": 35058000000,
+      "leaseInterest": 359543835,
       "taxRate": 0.35,
       "taxSource": "clamped",
-      "fiscalYear": 2018,
-      "acquisitions": 561000000,
-      "amortization": 2200000000,
-      "leaseInterest": 359543835,
-      "roicExGoodwill": 26.757644907311146,
-      "acquiredCapital": 44482000000,
+      "taxWhy": null,
+      "nopat": 23021403492.75,
+      "icStart": 52166420000,
+      "icEnd": 38625200000,
+      "icParts": {
+       "equity": 82718000000,
+       "debt": 80501000000,
+       "leases": 6967000000,
+       "cashAndInvestments": 133768000000,
+       "owed": 0,
+       "operatingCash": 2207200000,
+       "excessCash": 131560800000,
+       "cash": 11946000000,
+       "shortTermInvestments": 121822000000
+      },
       "investedCapital": 45395810000,
+      "acquisitions": 561000000,
+      "roic": 0.5071261751414944,
+      "acquiredCapital": 44482000000,
+      "amortization": 2200000000,
       "nopatExGoodwill": 24451403492.75,
-      "operatingIncome": 35058000000,
-      "investedCapitalExGoodwill": 913810000
+      "investedCapitalExGoodwill": 913810000,
+      "roicExGoodwill": 26.757644907311146
      },
      {
       "end": "2019-06-30",
-      "roic": 0.8098453689611709,
       "year": 2019,
-      "icEnd": 57482860000,
-      "nopat": 38916333655.42117,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 11356000000,
-       "debt": 78752000000,
-       "owed": 0,
-       "equity": 102330000000,
-       "leases": 7703000000,
-       "excessCash": 131302140000,
-       "operatingCash": 2516860000,
-       "cashAndInvestments": 133819000000,
-       "shortTermInvestments": 122463000000
-      },
-      "icStart": 38625200000,
+      "fiscalYear": 2019,
+      "operatingIncome": 42959000000,
+      "leaseInterest": 368644871,
       "taxRate": 0.10181285478850027,
       "taxSource": "effective",
-      "fiscalYear": 2019,
-      "acquisitions": 6343000000,
-      "amortization": 1900000000,
-      "leaseInterest": 368644871,
-      "roicExGoodwill": 31.29580150791817,
-      "acquiredCapital": 46756000000,
+      "taxWhy": null,
+      "nopat": 38916333655.42117,
+      "icStart": 38625200000,
+      "icEnd": 57482860000,
+      "icParts": {
+       "equity": 102330000000,
+       "debt": 78752000000,
+       "leases": 7703000000,
+       "cashAndInvestments": 133819000000,
+       "owed": 0,
+       "operatingCash": 2516860000,
+       "excessCash": 131302140000,
+       "cash": 11356000000,
+       "shortTermInvestments": 122463000000
+      },
       "investedCapital": 48054030000,
+      "acquisitions": 6343000000,
+      "roic": 0.8098453689611709,
+      "acquiredCapital": 46756000000,
+      "amortization": 1900000000,
       "nopatExGoodwill": 40622889231.32302,
-      "operatingIncome": 42959000000,
-      "investedCapitalExGoodwill": 1298030000
+      "investedCapitalExGoodwill": 1298030000,
+      "roicExGoodwill": 31.29580150791817
      },
      {
       "end": "2020-06-30",
-      "roic": 0.7173300971906049,
       "year": 2020,
-      "icEnd": 66747300000,
-      "nopat": 44557016373.4022,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 13576000000,
-       "debt": 72823000000,
-       "owed": 0,
-       "equity": 118304000000,
-       "leases": 9287000000,
-       "excessCash": 133666700000,
-       "operatingCash": 2860300000,
-       "cashAndInvestments": 136527000000,
-       "shortTermInvestments": 122951000000
-      },
-      "icStart": 57482860000,
+      "fiscalYear": 2020,
+      "operatingIncome": 52959000000,
+      "leaseInterest": 407588839,
       "taxRate": 0.16507655177615205,
       "taxSource": "effective",
-      "fiscalYear": 2020,
-      "acquisitions": 1325000000,
-      "amortization": 1600000000,
-      "leaseInterest": 407588839,
-      "roicExGoodwill": 3.814052671211025,
-      "acquiredCapital": 50082500000,
+      "taxWhy": null,
+      "nopat": 44557016373.4022,
+      "icStart": 57482860000,
+      "icEnd": 66747300000,
+      "icParts": {
+       "equity": 118304000000,
+       "debt": 72823000000,
+       "leases": 9287000000,
+       "cashAndInvestments": 136527000000,
+       "owed": 0,
+       "operatingCash": 2860300000,
+       "excessCash": 133666700000,
+       "cash": 13576000000,
+       "shortTermInvestments": 122951000000
+      },
       "investedCapital": 62115080000,
+      "acquisitions": 1325000000,
+      "roic": 0.7173300971906049,
+      "acquiredCapital": 50082500000,
+      "amortization": 1600000000,
       "nopatExGoodwill": 45892893890.560356,
-      "operatingIncome": 52959000000,
-      "investedCapitalExGoodwill": 12032580000
+      "investedCapitalExGoodwill": 12032580000,
+      "roicExGoodwill": 3.814052671211025
      },
      {
       "end": "2021-06-30",
-      "roic": 0.7397226314153966,
       "year": 2021,
-      "icEnd": 97293760000,
-      "nopat": 60672442281.68548,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 14224000000,
-       "debt": 70687000000,
-       "owed": 0,
-       "equity": 141988000000,
-       "leases": 11591000000,
-       "excessCash": 126972240000,
-       "operatingCash": 3361760000,
-       "cashAndInvestments": 130334000000,
-       "shortTermInvestments": 116110000000
-      },
-      "icStart": 66747300000,
+      "fiscalYear": 2021,
+      "operatingIncome": 69916000000,
+      "leaseInterest": 491403031,
       "taxRate": 0.13826615285083402,
       "taxSource": "effective",
-      "fiscalYear": 2021,
-      "acquisitions": 6360000000,
-      "amortization": 1600000000,
-      "leaseInterest": 491403031,
-      "roicExGoodwill": 2.210546663605003,
-      "acquiredCapital": 53950000000,
+      "taxWhy": null,
+      "nopat": 60672442281.68548,
+      "icStart": 66747300000,
+      "icEnd": 97293760000,
+      "icParts": {
+       "equity": 141988000000,
+       "debt": 70687000000,
+       "leases": 11591000000,
+       "cashAndInvestments": 130334000000,
+       "owed": 0,
+       "operatingCash": 3361760000,
+       "excessCash": 126972240000,
+       "cash": 14224000000,
+       "shortTermInvestments": 116110000000
+      },
       "investedCapital": 82020530000,
+      "acquisitions": 6360000000,
+      "roic": 0.7397226314153966,
+      "acquiredCapital": 53950000000,
+      "amortization": 1600000000,
       "nopatExGoodwill": 62051216437.124146,
-      "operatingIncome": 69916000000,
-      "investedCapitalExGoodwill": 28070530000
+      "investedCapitalExGoodwill": 28070530000,
+      "roicExGoodwill": 2.210546663605003
      },
      {
       "end": "2022-06-30",
-      "roic": 0.6045419020046952,
       "year": 2022,
-      "icEnd": 144150400000,
-      "nopat": 72981555857.16296,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 13931000000,
-       "debt": 64683000000,
-       "owed": 0,
-       "equity": 166542000000,
-       "leases": 13717000000,
-       "excessCash": 100791600000,
-       "operatingCash": 3965400000,
-       "cashAndInvestments": 104757000000,
-       "shortTermInvestments": 90826000000
-      },
-      "icStart": 97293760000,
+      "fiscalYear": 2022,
+      "operatingIncome": 83383000000,
+      "leaseInterest": 613314583,
       "taxRate": 0.13113383343685794,
       "taxSource": "effective",
-      "fiscalYear": 2022,
-      "acquisitions": 17813000000,
-      "amortization": 2000000000,
-      "leaseInterest": 613314583,
-      "roicExGoodwill": 1.4217194100091608,
-      "acquiredCapital": 68166500000,
+      "taxWhy": null,
+      "nopat": 72981555857.16296,
+      "icStart": 97293760000,
+      "icEnd": 144150400000,
+      "icParts": {
+       "equity": 166542000000,
+       "debt": 64683000000,
+       "leases": 13717000000,
+       "cashAndInvestments": 104757000000,
+       "owed": 0,
+       "operatingCash": 3965400000,
+       "excessCash": 100791600000,
+       "cash": 13931000000,
+       "shortTermInvestments": 90826000000
+      },
       "investedCapital": 120722080000,
+      "acquisitions": 17813000000,
+      "roic": 0.6045419020046952,
+      "acquiredCapital": 68166500000,
+      "amortization": 2000000000,
       "nopatExGoodwill": 74719288190.28925,
-      "operatingIncome": 83383000000,
-      "investedCapitalExGoodwill": 52555580000
+      "investedCapitalExGoodwill": 52555580000,
+      "roicExGoodwill": 1.4217194100091608
      },
      {
       "end": "2023-06-30",
-      "roic": 0.4480340411266281,
       "year": 2023,
-      "icEnd": 178640300000,
-      "nopat": 72310610879.54654,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 34704000000,
-       "debt": 64304000000,
-       "owed": 0,
-       "equity": 206223000000,
-       "leases": 15137000000,
-       "excessCash": 107023700000,
-       "operatingCash": 4238300000,
-       "cashAndInvestments": 111262000000,
-       "shortTermInvestments": 76558000000
-      },
-      "icStart": 144150400000,
+      "fiscalYear": 2023,
+      "operatingIncome": 88523000000,
+      "leaseInterest": 725807621,
       "taxRate": 0.18978625253328257,
       "taxSource": "effective",
-      "fiscalYear": 2023,
-      "acquisitions": 362000000,
-      "amortization": 2500000000,
-      "leaseInterest": 725807621,
-      "roicExGoodwill": 0.8917660348149086,
-      "acquiredCapital": 78037000000,
+      "taxWhy": null,
+      "nopat": 72310610879.54654,
+      "icStart": 144150400000,
+      "icEnd": 178640300000,
+      "icParts": {
+       "equity": 206223000000,
+       "debt": 64304000000,
+       "leases": 15137000000,
+       "cashAndInvestments": 111262000000,
+       "owed": 0,
+       "operatingCash": 4238300000,
+       "excessCash": 107023700000,
+       "cash": 34704000000,
+       "shortTermInvestments": 76558000000
+      },
       "investedCapital": 161395350000,
+      "acquisitions": 362000000,
+      "roic": 0.4480340411266281,
+      "acquiredCapital": 78037000000,
+      "amortization": 2500000000,
       "nopatExGoodwill": 74336145248.21333,
-      "operatingIncome": 88523000000,
-      "investedCapitalExGoodwill": 83358350000
+      "investedCapitalExGoodwill": 83358350000,
+      "roicExGoodwill": 0.8917660348149086
      },
      {
       "end": "2024-06-30",
-      "note": "includes about $51.3B of acquisitions that year (29% of starting invested capital), so capital jumped partway through the year",
-      "roic": 0.3800606040187516,
       "year": 2024,
-      "icEnd": 295688440000,
-      "nopat": 90136833713.92668,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 18315000000,
-       "debt": 78775000000,
-       "owed": 0,
-       "equity": 268477000000,
-       "leases": 19077000000,
-       "excessCash": 70640560000,
-       "operatingCash": 4902440000,
-       "cashAndInvestments": 75543000000,
-       "shortTermInvestments": 57228000000
-      },
-      "icStart": 178640300000,
+      "fiscalYear": 2024,
+      "operatingIncome": 109433000000,
+      "leaseInterest": 800944081,
       "taxRate": 0.18231326597827197,
       "taxSource": "effective",
-      "fiscalYear": 2024,
-      "acquisitions": 51334000000,
-      "amortization": 4800000000,
-      "leaseInterest": 800944081,
-      "roicExGoodwill": 0.7517128407248483,
-      "acquiredCapital": 112034500000,
+      "taxWhy": null,
+      "nopat": 90136833713.92668,
+      "icStart": 178640300000,
+      "icEnd": 295688440000,
+      "icParts": {
+       "equity": 268477000000,
+       "debt": 78775000000,
+       "leases": 19077000000,
+       "cashAndInvestments": 75543000000,
+       "owed": 0,
+       "operatingCash": 4902440000,
+       "excessCash": 70640560000,
+       "cash": 18315000000,
+       "shortTermInvestments": 57228000000
+      },
       "investedCapital": 237164370000,
+      "acquisitions": 51334000000,
+      "roic": 0.3800606040187516,
+      "acquiredCapital": 112034500000,
+      "amortization": 4800000000,
       "nopatExGoodwill": 94061730037.23097,
-      "operatingIncome": 109433000000,
-      "investedCapitalExGoodwill": 125129870000
+      "investedCapitalExGoodwill": 125129870000,
+      "roicExGoodwill": 0.7517128407248483,
+      "note": "goodwill rose by about $51.3B that year, from companies bought (29% of starting invested capital), so capital jumped partway through the year"
      },
      {
       "end": "2025-06-30",
-      "roic": 0.3221529750786074,
       "year": 2025,
-      "icEnd": 366732480000,
-      "nopat": 106700435066.1541,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 30242000000,
-       "debt": 89323000000,
-       "owed": 0,
-       "equity": 343479000000,
-       "leases": 22861000000,
-       "excessCash": 88930520000,
-       "operatingCash": 5634480000,
-       "cashAndInvestments": 94565000000,
-       "shortTermInvestments": 64323000000
-      },
-      "icStart": 295688440000,
+      "fiscalYear": 2025,
+      "operatingIncome": 128528000000,
+      "leaseInterest": 1009421301,
       "taxRate": 0.17629644009803683,
       "taxSource": "effective",
-      "fiscalYear": 2025,
-      "acquisitions": 289000000,
-      "amortization": 6000000000,
-      "leaseInterest": 1009421301,
-      "roicExGoodwill": 0.5978333097124068,
-      "acquiredCapital": 144465000000,
+      "taxWhy": null,
+      "nopat": 106700435066.1541,
+      "icStart": 295688440000,
+      "icEnd": 366732480000,
+      "icParts": {
+       "equity": 343479000000,
+       "debt": 89323000000,
+       "leases": 22861000000,
+       "cashAndInvestments": 94565000000,
+       "owed": 0,
+       "operatingCash": 5634480000,
+       "excessCash": 88930520000,
+       "cash": 30242000000,
+       "shortTermInvestments": 64323000000
+      },
       "investedCapital": 331210460000,
+      "acquisitions": 289000000,
+      "roic": 0.3221529750786074,
+      "acquiredCapital": 144465000000,
+      "amortization": 6000000000,
       "nopatExGoodwill": 111642656425.56587,
-      "operatingIncome": 128528000000,
-      "investedCapitalExGoodwill": 186745460000
+      "investedCapitalExGoodwill": 186745460000,
+      "roicExGoodwill": 0.5978333097124068
      },
      {
       "end": "2026-06-30",
-      "roic": 0.29064888938521016,
       "year": 2026,
-      "icEnd": 500993780000,
-      "nopat": 126101836879.69106,
-      "taxWhy": null,
-      "icParts": {
-       "cash": 20935000000,
-       "debt": 106888000000,
-       "owed": 0,
-       "equity": 442387000000,
-       "leases": 21925000000,
-       "excessCash": 70206220000,
-       "operatingCash": 6636780000,
-       "cashAndInvestments": 76843000000,
-       "shortTermInvestments": 55908000000
-      },
-      "icStart": 366732480000,
+      "fiscalYear": 2026,
+      "operatingIncome": 155237000000,
+      "leaseInterest": 1209644093,
       "taxRate": 0.19396265985271252,
       "taxSource": "effective",
-      "fiscalYear": 2026,
-      "acquisitions": 142000000,
-      "amortization": 4700000000,
-      "leaseInterest": 1209644093,
-      "roicExGoodwill": 0.4422899172412299,
-      "acquiredCapital": 140186500000,
+      "taxWhy": null,
+      "nopat": 126101836879.69106,
+      "icStart": 366732480000,
+      "icEnd": 500993780000,
+      "icParts": {
+       "equity": 442387000000,
+       "debt": 106888000000,
+       "leases": 21925000000,
+       "cashAndInvestments": 76843000000,
+       "owed": 0,
+       "operatingCash": 6636780000,
+       "excessCash": 70206220000,
+       "cash": 20935000000,
+       "shortTermInvestments": 55908000000
+      },
       "investedCapital": 433863130000,
+      "acquisitions": 142000000,
+      "roic": 0.29064888938521016,
+      "acquiredCapital": 140186500000,
+      "amortization": 4700000000,
       "nopatExGoodwill": 129890212378.3833,
-      "operatingIncome": 155237000000,
-      "investedCapitalExGoodwill": 293676630000
+      "investedCapitalExGoodwill": 293676630000,
+      "roicExGoodwill": 0.4422899172412299
      }
     ],
     "summary": {
-     "avg": 0.5459264527992115,
-     "key": "roic",
-     "beat": 10,
-     "years": 10,
-     "hurdle": 0.09387117008376861,
-     "usable": 10,
      "measure": "Return on invested capital",
+     "key": "roic",
+     "hurdle": 0.09387117008376861,
      "overCap": 0,
-     "skipped": [],
+     "hurdleLabel": "cost of capital",
+     "years": 10,
+     "usable": 10,
+     "beat": 10,
      "avgSpread": 0.452055282715443,
-     "hurdleLabel": "cost of capital"
+     "avg": 0.5459264527992115,
+     "skipped": []
     },
     "summaryExGoodwill": {
-     "avg": 7.3167224517471094,
-     "key": "roicExGoodwill",
-     "beat": 10,
-     "years": 10,
-     "hurdle": 0.09387117008376861,
-     "usable": 10,
      "measure": "Return on invested capital",
+     "key": "roicExGoodwill",
+     "hurdle": 0.09387117008376861,
      "overCap": 6,
-     "skipped": [],
+     "hurdleLabel": "cost of capital",
+     "years": 10,
+     "usable": 10,
+     "beat": 10,
      "avgSpread": 7.22285128166334,
-     "hurdleLabel": "cost of capital"
+     "avg": 7.3167224517471094,
+     "skipped": []
     }
    },
-   "version": 7,
    "clearing": null,
-   "lastYear": 2026,
-   "firstYear": 2017,
-   "isFinancial": false,
+   "margins": {
+    "years": [
+     {
+      "end": "2017-06-30",
+      "fiscalYear": 2017,
+      "revenue": 96571000000,
+      "gross": 0.6452247569146017,
+      "operating": 0.3005560675565128,
+      "net": 0.26394052044609667,
+      "capex": 0.08417640906690414
+     },
+     {
+      "end": "2018-06-30",
+      "fiscalYear": 2018,
+      "revenue": 110360000000,
+      "gross": 0.652473722363175,
+      "operating": 0.3176694454512505,
+      "net": 0.1501540413193186,
+      "capex": 0.10540050743022834
+     },
+     {
+      "end": "2019-06-30",
+      "fiscalYear": 2019,
+      "revenue": 125843000000,
+      "gross": 0.6590195720063889,
+      "operating": 0.3413698020549415,
+      "net": 0.3118171054409065,
+      "capex": 0.11065375110256431
+     },
+     {
+      "end": "2020-06-30",
+      "fiscalYear": 2020,
+      "revenue": 143015000000,
+      "gross": 0.6778100199279796,
+      "operating": 0.37030381428521486,
+      "net": 0.3096248645247002,
+      "capex": 0.10796769569625564
+     },
+     {
+      "end": "2021-06-30",
+      "fiscalYear": 2021,
+      "revenue": 168088000000,
+      "gross": 0.689258007710247,
+      "operating": 0.415948788729713,
+      "net": 0.36451739564989766,
+      "capex": 0.12268573604302509
+     },
+     {
+      "end": "2022-06-30",
+      "fiscalYear": 2022,
+      "revenue": 198270000000,
+      "gross": 0.684016744842891,
+      "operating": 0.4205527815604983,
+      "net": 0.3668633681343622,
+      "capex": 0.12047208352246935
+     },
+     {
+      "end": "2023-06-30",
+      "fiscalYear": 2023,
+      "revenue": 211915000000,
+      "gross": 0.6892008588349102,
+      "operating": 0.417728806361041,
+      "net": 0.3414623787839464,
+      "capex": 0.13263336715192411
+     },
+     {
+      "end": "2024-06-30",
+      "fiscalYear": 2024,
+      "revenue": 245122000000,
+      "gross": 0.6976444382797138,
+      "operating": 0.44644299573273716,
+      "net": 0.35955972944084985,
+      "capex": 0.18144842160230415
+     },
+     {
+      "end": "2025-06-30",
+      "fiscalYear": 2025,
+      "revenue": 281724000000,
+      "gross": 0.6882374238616519,
+      "operating": 0.4562195624085985,
+      "net": 0.3614601524896707,
+      "capex": 0.22912850875324786
+     },
+     {
+      "end": "2026-06-30",
+      "fiscalYear": 2026,
+      "revenue": 331839000000,
+      "gross": 0.6794409337058032,
+      "operating": 0.4678081840892722,
+      "net": 0.4030538905915218,
+      "capex": 0.34941040685392616
+     }
+    ],
+    "gross": {
+     "n": 10,
+     "mean": 0.6762326478447361,
+     "sd": 0.01684058520206953,
+     "min": 0.6452247569146017,
+     "max": 0.6976444382797138,
+     "slope": 0.004729376283819462,
+     "latest": 0.6794409337058032,
+     "first": 0.6452247569146017
+    },
+    "operating": {
+     "n": 10,
+     "mean": 0.39546002482297793,
+     "sd": 0.05629147170706172,
+     "min": 0.3005560675565128,
+     "max": 0.4678081840892722,
+     "slope": 0.019074938211778865,
+     "latest": 0.4678081840892722,
+     "first": 0.3005560675565128
+    },
+    "net": {
+     "n": 10,
+     "mean": 0.32324534468212707,
+     "sd": 0.06846902086210417,
+     "min": 0.1501540413193186,
+     "max": 0.4030538905915218,
+     "slope": 0.018592331786443702,
+     "latest": 0.4030538905915218,
+     "first": 0.26394052044609667
+    },
+    "grossTag": "CostOfGoodsAndServicesSold",
+    "grossFixes": []
+   },
+   "leaseDebtCost": 0.052913,
+   "pricing": {
+    "available": true,
+    "measure": "Gross margin",
+    "usedOperating": false,
+    "margins": {
+     "2021": 0.689258007710247,
+     "2022": 0.684016744842891,
+     "2023": 0.6892008588349102
+    },
+    "change": -0.005241262867356045,
+    "costGrowth": 0.2609702864144585,
+    "result": "held",
+    "text": "Gross margin was 68.9% in fiscal 2021, 68.4% in 2022 and 68.9% in 2023, while cost of sales rose 26%."
+   },
    "reinvestment": {
     "years": [
      {
-      "rnd": 0.13499911981857907,
+      "fiscalYear": 2017,
       "capex": 0.08417640906690414,
-      "fiscalYear": 2017
+      "rnd": 0.13499911981857907
      },
      {
-      "rnd": 0.1334360275462124,
+      "fiscalYear": 2018,
       "capex": 0.10540050743022834,
-      "fiscalYear": 2018
+      "rnd": 0.1334360275462124
      },
      {
-      "rnd": 0.13410360528595155,
+      "fiscalYear": 2019,
       "capex": 0.11065375110256431,
-      "fiscalYear": 2019
+      "rnd": 0.13410360528595155
      },
      {
-      "rnd": 0.1347341187987274,
+      "fiscalYear": 2020,
       "capex": 0.10796769569625564,
-      "fiscalYear": 2020
+      "rnd": 0.1347341187987274
      },
      {
-      "rnd": 0.12324496692208843,
+      "fiscalYear": 2021,
       "capex": 0.12268573604302509,
-      "fiscalYear": 2021
+      "rnd": 0.12324496692208843
      },
      {
-      "rnd": 0.12362939426035205,
+      "fiscalYear": 2022,
       "capex": 0.12047208352246935,
-      "fiscalYear": 2022
+      "rnd": 0.12362939426035205
      },
      {
-      "rnd": 0.12832975485454073,
+      "fiscalYear": 2023,
       "capex": 0.13263336715192411,
-      "fiscalYear": 2023
+      "rnd": 0.12832975485454073
      },
      {
-      "rnd": 0.12038903076835208,
+      "fiscalYear": 2024,
       "capex": 0.18144842160230415,
-      "fiscalYear": 2024
+      "rnd": 0.12038903076835208
      },
      {
-      "rnd": 0.11531853871164686,
+      "fiscalYear": 2025,
       "capex": 0.22912850875324786,
-      "fiscalYear": 2025
+      "rnd": 0.11531853871164686
      },
      {
-      "rnd": 0.10716642709265638,
+      "fiscalYear": 2026,
       "capex": 0.34941040685392616,
-      "fiscalYear": 2026
+      "rnd": 0.10716642709265638
      }
     ],
-    "rndAvg5": 0.11896662913750962,
     "capexAvg5": 0.20261855757677433,
+    "rndAvg5": 0.11896662913750962,
     "rndReported": true
    },
-   "leaseDebtCost": 0.052913,
+   "notes": [],
+   "firstYear": 2017,
+   "lastYear": 2026,
    "peers": {
     "gross": {
      "median": 0.762423619840752,
@@ -1567,33 +1582,33 @@
     "id": "gross",
     "label": "Gross margin",
     "value": "67.7%",
-    "grade": "average",
-    "detail": "Similar companies: 68.9%.",
-    "rule": "Gross margin is how much of each sale is left after the direct cost of making it. Compared with similar companies (Software & IT Services, 244 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "grade": "weak",
+    "detail": "Similar companies (software companies): 76.2%.",
+    "rule": "Gross margin is how much of each sale is left after the direct cost of making it. Compared with similar companies (software companies, 60 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "operating",
     "label": "Operating margin",
     "value": "47.1%",
     "grade": "strong",
-    "detail": "Similar companies: 0.0%.",
-    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (Software & IT Services, 292 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "detail": "Similar companies (software companies): 10.0%.",
+    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (software companies, 66 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "growth",
-    "label": "Sales growth",
+    "label": "Sales growth, fiscal 2026",
     "value": "17.8%",
     "grade": "average",
-    "detail": "Similar companies: 11.0%.",
-    "rule": "How much sales grew over the last year. Compared with similar companies (Software & IT Services, 292 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "detail": "Similar companies (software companies): 16.4%.",
+    "rule": "How much sales grew over the last year. Compared with similar companies (software companies, 66 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "fcf",
     "label": "Free cash flow margin",
     "value": "17.3%",
-    "grade": "average",
-    "detail": "Similar companies: 13.4%.",
-    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (Software & IT Services, 262 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "grade": "weak",
+    "detail": "Similar companies (software companies): 24.6%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (software companies, 66 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "leverage",
@@ -1615,6 +1630,17 @@
       "weight": 0.3,
       "sentences": [
        {
+        "text": "Microsoft says people may have to pay to move data and buy apps again when they switch platforms, which can keep them with Microsoft, and can also keep them with rivals.",
+        "named": true,
+        "parts": [],
+        "reach": "all",
+        "share": 1,
+        "quotes": [
+         "e4"
+        ],
+        "weight": 0.3
+       },
+       {
         "text": "Enterprise Agreements license Microsoft products across a whole organization for three years, so customers are tied in for that period.",
         "named": true,
         "parts": [],
@@ -1625,22 +1651,6 @@
          "e32"
         ],
         "weight": 0.3
-       },
-       {
-        "text": "Office cloud services and desktop apps rely on a significant level of integration and interdependency between them.",
-        "named": true,
-        "parts": [
-         {
-          "name": "Productivity and business processes",
-          "share": 0.4218792848339104
-         }
-        ],
-        "reach": "most",
-        "share": 0.4218792848339104,
-        "quotes": [
-         "e12"
-        ],
-        "weight": 0.2531275709003462
        }
       ]
      },
@@ -1659,22 +1669,6 @@
          "e28"
         ],
         "weight": 0.3
-       },
-       {
-        "text": "The OpenAI API is exclusive to Azure and runs on it, so customers who want it must use Azure.",
-        "named": true,
-        "parts": [
-         {
-          "name": "Intelligent cloud",
-          "share": 0.41523449624667386
-         }
-        ],
-        "reach": "some",
-        "share": 0.41523449624667386,
-        "quotes": [
-         "e25"
-        ],
-        "weight": 0.12457034887400215
        }
       ]
      },
@@ -1683,6 +1677,17 @@
       "named": true,
       "weight": 0.09773173135164943,
       "sentences": [
+       {
+        "text": "Microsoft says a platform with many users and app developers gets more useful to both, which can speed up growth.",
+        "named": true,
+        "parts": [],
+        "reach": "all",
+        "share": 1,
+        "quotes": [
+         "e2"
+        ],
+        "weight": 0.3
+       },
        {
         "text": "Microsoft has distribution agreements with virtually all big PC makers, including Dell, Hewlett-Packard and Lenovo, so its software reaches buyers on their new machines.",
         "named": true,
@@ -1698,6 +1703,24 @@
          "e20"
         ],
         "weight": 0.09773173135164943
+       }
+      ]
+     },
+     {
+      "type": "cost",
+      "named": true,
+      "weight": 0.3,
+      "sentences": [
+       {
+        "text": "Its datacenters are very large, which Microsoft says lets them provide computing at much lower cost per unit than smaller ones.",
+        "named": true,
+        "parts": [],
+        "reach": "all",
+        "share": 1,
+        "quotes": [
+         "e40"
+        ],
+        "weight": 0.3
        }
       ]
      }
@@ -1874,16 +1897,16 @@
    },
    "items": [
     {
-     "id": "e1",
+     "id": "e40",
      "type": "cost",
      "side": "for",
-     "point": "Large datacenters deploy computing at significantly lower unit cost than smaller ones",
+     "point": "Very large datacenters deploy computing at much lower cost per unit",
      "quote": "datacenters that deploy computational resources at significantly lower cost per unit than smaller ones",
      "section": "business",
      "segments": [
       "Intelligent cloud"
      ],
-     "specific": false,
+     "specific": true,
      "change": "repeated",
      "fiscalYear": 2026,
      "sinceYear": 2024,
@@ -2044,21 +2067,6 @@
      "section": "mdna",
      "segments": [],
      "specific": false,
-     "change": "repeated",
-     "fiscalYear": 2026,
-     "sinceYear": 2024,
-     "filed": "2026-07-29",
-     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
-    },
-    {
-     "id": "e12",
-     "type": "switching",
-     "side": "for",
-     "point": "Office 365 cloud services are tightly integrated with desktop applications",
-     "quote": "depend on a significant level of integration, interdependency, and interrelation between the desktop applications and cloud services",
-     "section": "mdna",
-     "segments": [],
-     "specific": true,
      "change": "repeated",
      "fiscalYear": 2026,
      "sinceYear": 2024,
@@ -2254,7 +2262,7 @@
      "id": "e25",
      "type": "intangible",
      "side": "for",
-     "point": "OpenAI API is exclusive to Azure and runs on Azure",
+     "point": "In fiscal 2025 the OpenAI API was exclusive to Azure",
      "quote": "The OpenAI API is exclusive to Azure, runs on Azure, and is available through the Azure OpenAI Service.",
      "section": "mdna",
      "specific": true,
@@ -2280,7 +2288,7 @@
      "id": "e27",
      "type": "switching",
      "side": "for",
-     "point": "Azure is OpenAI's exclusive cloud provider and runs all its workloads",
+     "point": "In fiscal 2024 Azure was OpenAI's exclusive cloud provider",
      "quote": "As OpenAI’s exclusive cloud provider, Azure powers all of OpenAI's workloads.",
      "section": "business",
      "specific": true,
@@ -2466,33 +2474,29 @@
      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
     }
    ]
-  }
+  },
+  "pageNotes": [
+   "Since July 2026 Microsoft reports two main parts, Agents and Infra, and Devices and Consumer. The three parts here are from the yearly report before that change.",
+   "In fiscal 2018 the tax bill was 54.6% of profit before tax, far above other years, so the return shown for that year uses the 35% limit."
+  ]
  },
  "management": {
   "tiles": [
    {
-    "id": "score",
-    "label": "Track record score",
-    "value": "—",
-    "grade": null,
-    "detail": "Not enough promises with a result yet.",
-    "rule": "The track record score's own bands: Strong record 75 and above, Mixed record 50 to 74, Weak record below 50."
-   },
-   {
     "id": "returns",
     "label": "Return on capital, last 12 months",
-    "value": "25.2%",
+    "value": "24.9%",
     "grade": "strong",
-    "detail": "Earns well above what its money costs: 25.2% vs 9.4% (last 12 months).",
+    "detail": "Earns well above what its money costs: 24.9% vs 9.4% (last 12 months).",
     "rule": "Return on capital is the profit a company makes on the money put into it. The cost of capital is what that money costs (what lenders and shareholders expect back). Strong: 5 or more points above that cost. Average: 0 to 5 points above. Weak: below it. Last 12 months: profit over the last 12 months ÷ the money invested at the latest balance sheet."
    },
    {
     "id": "fcf",
     "label": "Free cash flow margin",
     "value": "17.3%",
-    "grade": "average",
-    "detail": "Similar companies: 13.4%.",
-    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (Software & IT Services, 262 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "grade": "weak",
+    "detail": "Similar companies (software companies): 24.6%.",
+    "rule": "Free cash flow is the cash left after paying for running and investing in the business. This is that cash as a share of sales. Compared with similar companies (software companies, 66 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
    },
    {
     "id": "leverage",
@@ -2519,15 +2523,15 @@
    "firstFiled": "2017-01-26",
    "lastFiled": "2026-11-04",
    "filingsRead": 121,
-   "dataReason": null,
+   "dataReason": "Microsoft's reports from the last ten years have few specific promises to check.",
    "record": {
-    "total": 10,
+    "total": 7,
     "counts": {
      "kept": 3,
      "partly": 1,
      "missed": 1,
-     "too-early": 0,
-     "cant-verify": 5
+     "too-early": 2,
+     "cant-verify": 0
     },
     "oneTime": {
      "missed": 0,
@@ -2616,96 +2620,21 @@
        "accession": "0000950170-23-054855"
       }
      ],
-     "measurable": false
+     "measurable": false,
+     "about": "Activision Blizzard"
     },
     {
      "id": "p2",
      "facts": {
-      "date": "2022-03-31",
+      "date": "2022-03-04",
       "scale": "full",
-      "dateText": null,
-      "fullDate": "2022-03-31",
-      "happened": "yes",
-      "scaleRule": null,
-      "scaleText": null,
-      "dateSource": "filing period",
-      "fullDateText": null
-     },
-     "older": true,
-     "quote": "we expect it to close by the end of the second quarter or early in the third quarter of fiscal year 2022",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021051992/msft-10q_20210930.htm",
-      "form": "10-Q",
-      "filed": "2021-10-26",
-      "label": "10-Q",
-      "accession": "0001564590-21-051992"
-     },
-     "metric": "deal",
-     "status": "kept",
-     "target": null,
-     "grouped": 1,
-     "repeats": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022002324/msft-10q_20211231.htm",
-       "date": "2022-01-25",
-       "label": "10-Q",
-       "quote": "The acquisition has been approved by Nuance’s shareholders, and we expect it to close in the third quarter of fiscal year 2022, subject to the satisfaction of certain regulatory approvals and other customary closing conditions.",
-       "accession": "0001564590-22-002324"
-      }
-     ],
-     "subject": [],
-     "adjusted": false,
-     "dateMade": "2021-10-26",
-     "deadline": {
-      "date": "2022-06-30",
-      "ends": "2022-06",
-      "kind": "year"
-     },
-     "evidence": [
-      {
-       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm",
-       "form": "10-Q",
-       "kind": "filing",
-       "filed": "2022-04-26",
-       "label": "10-Q",
-       "quote": "In the third quarter of fiscal year 2022, we completed our acquisition of Nuance.",
-       "accession": "0001564590-22-015675"
-      }
-     ],
-     "measurable": false
-    },
-    {
-     "id": "p3",
-     "older": true,
-     "quote": "to remove from the environment by 2050 all the carbon we have emitted since our founding in 1975",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459021039151/msft-10k_20210630.htm",
-      "form": "10-K",
-      "filed": "2021-07-29",
-      "label": "10-K",
-      "accession": "0001564590-21-039151"
-     },
-     "metric": "strategy",
-     "status": "cant-verify",
-     "target": null,
-     "adjusted": false,
-     "dateMade": "2021-07-29",
-     "deadline": null,
-     "evidence": [],
-     "measurable": false
-    },
-    {
-     "id": "p4",
-     "facts": {
-      "date": "2022-03-31",
-      "scale": "full",
-      "dateText": "in March 2022",
-      "fullDate": "2022-03-31",
+      "dateText": "March 4, 2022",
+      "fullDate": "2022-03-04",
       "happened": "yes",
       "scaleRule": null,
       "scaleText": "we completed our acquisition of Nuance Communications, Inc.",
       "dateSource": "quote",
-      "fullDateText": "in March 2022"
+      "fullDateText": "March 4, 2022"
      },
      "older": true,
      "quote": "We expect this acquisition to close by the end of calendar year 2021",
@@ -2740,17 +2669,19 @@
       {
        "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm",
        "form": "10-Q",
-       "kind": "filing",
        "filed": "2022-04-26",
        "label": "10-Q",
-       "quote": "and in March 2022 we completed our acquisition of Nuance Communications, Inc. for $18.8 billion.",
-       "accession": "0001564590-22-015675"
+       "accession": "0001564590-22-015675",
+       "quote": "On March 4, 2022, we completed our acquisition of Nuance Communications, Inc.",
+       "kind": "filing"
       }
      ],
-     "measurable": false
+     "measurable": false,
+     "about": "Nuance",
+     "how": "Microsoft later said it expected to close early in the quarter ending March 2022. It closed on March 4, 2022, 63 days after the first date."
     },
     {
-     "id": "p5",
+     "id": "p3",
      "facts": {
       "date": "2021-03-09",
       "scale": "full",
@@ -2802,10 +2733,11 @@
        "accession": "0001564590-21-020891"
       }
      ],
-     "measurable": false
+     "measurable": false,
+     "about": "ZeniMax"
     },
     {
-     "id": "p6",
+     "id": "p4",
      "older": true,
      "quote": "by 2050 Microsoft will remove from the environment all the carbon the company has emitted directly or by electrical consumption since it was founded in 1975",
      "filing": {
@@ -2816,16 +2748,20 @@
       "accession": "0001564590-20-034944"
      },
      "metric": "strategy",
-     "status": "cant-verify",
+     "status": "too-early",
      "target": null,
      "adjusted": false,
      "dateMade": "2020-07-30",
-     "deadline": null,
+     "deadline": {
+      "date": "2050-12-31",
+      "ends": "2050-12",
+      "kind": "multi_year"
+     },
      "evidence": [],
      "measurable": false
     },
     {
-     "id": "p7",
+     "id": "p5",
      "older": true,
      "quote": "By 2030 Microsoft will be carbon negative",
      "filing": {
@@ -2836,7 +2772,7 @@
       "accession": "0001564590-20-034944"
      },
      "metric": "strategy",
-     "status": "cant-verify",
+     "status": "too-early",
      "target": null,
      "repeats": [
       {
@@ -2849,12 +2785,16 @@
      ],
      "adjusted": false,
      "dateMade": "2020-07-30",
-     "deadline": null,
+     "deadline": {
+      "date": "2030-12-31",
+      "ends": "2030-12",
+      "kind": "multi_year"
+     },
      "evidence": [],
      "measurable": false
     },
     {
-     "id": "p8",
+     "id": "p6",
      "facts": {
       "date": "2018-10-25",
       "scale": "full",
@@ -2897,10 +2837,12 @@
        "accession": "0001564590-19-027952"
       }
      ],
-     "measurable": false
+     "measurable": false,
+     "about": "GitHub",
+     "how": "In June 2018, Microsoft first said it would close by the end of 2018."
     },
     {
-     "id": "p9",
+     "id": "p7",
      "older": true,
      "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings.",
      "filing": {
@@ -2911,7 +2853,7 @@
       "accession": "0001564590-18-024893"
      },
      "metric": "capex",
-     "status": "cant-verify",
+     "status": "kept",
      "target": null,
      "repeats": [
       {
@@ -3086,36 +3028,23 @@
      "adjusted": false,
      "dateMade": "2018-10-24",
      "deadline": null,
-     "evidence": [],
-     "measurable": false
-    },
-    {
-     "id": "p10",
-     "facts": {
-      "happened": "unclear"
-     },
-     "older": true,
-     "quote": "for $7.5 billion in an all-stock transaction, which is expected to close by the end of the calendar year.",
-     "filing": {
-      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459018019062/msft-10k_20180630.htm",
-      "form": "10-K",
-      "filed": "2018-08-03",
-      "label": "10-K",
-      "accession": "0001564590-18-019062"
-     },
-     "metric": "deal",
-     "status": "cant-verify",
-     "target": null,
-     "subject": [],
-     "adjusted": false,
-     "dateMade": "2018-08-03",
-     "deadline": {
-      "date": "2018-12-31",
-      "ends": "2018-12",
-      "kind": "date"
-     },
-     "evidence": [],
-     "measurable": false
+     "evidence": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+       "kind": "sec-data",
+       "label": "Spending on equipment and buildings, fiscal year ended Jun 2026",
+       "unit": "usd",
+       "value": 115948000000,
+       "filed": "2026-07-29",
+       "accession": "0001193125-26-323660"
+      }
+     ],
+     "measurable": false,
+     "how": "The forecast only said spending would go up, and it did: from $11.6 billion in fiscal 2018 to $115.9 billion in fiscal 2026, higher every year. Only the direction can be checked.",
+     "actual": {
+      "unit": "usd",
+      "text": "$115.9B in fiscal 2026"
+     }
     }
    ]
   },
@@ -3133,7 +3062,7 @@
     "buybackShares": 263000000,
     "shrank": true,
     "offset": false,
-    "text": "Over the last 5 fiscal years, the number of shares fell 2.0%, from 7.61 billion to 7.45 billion. The company spent $112.9B buying back its own shares (263 million shares). It also paid employees $52.2B in shares (stock-based compensation). It bought back more shares than it handed out, so the count shrank."
+    "text": "Over the last 5 fiscal years, the number of shares fell 2.0%, from 7.61 billion to 7.45 billion. The company spent $112.9B buying back its own shares: $88.1B for 263 million shares in its buyback programs, and $24.8B outside them, largely shares held back to pay employees' taxes. It also paid employees $52.2B in shares (stock-based compensation). It bought back more shares than it handed out, so the count shrank."
    },
    "splits": [],
    "insiders": {
@@ -4127,7 +4056,7 @@
      "dilutedShares": 7453000000,
      "buybackUsd": 22271000000,
      "sbcUsd": 12405000000,
-     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of about $464 (36 million shares for $16.72 billion in its buyback programs)."
     },
     {
      "end": "2025-06-30",
@@ -4135,7 +4064,7 @@
      "dilutedShares": 7465000000,
      "buybackUsd": 18420000000,
      "sbcUsd": 11974000000,
-     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of about $419 (31 million shares for $13 billion in its buyback programs)."
     },
     {
      "end": "2024-06-30",
@@ -4143,7 +4072,7 @@
      "dilutedShares": 7469000000,
      "buybackUsd": 17254000000,
      "sbcUsd": 10734000000,
-     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of about $374 (32 million shares for $11.96 billion in its buyback programs)."
     },
     {
      "end": "2023-06-30",
@@ -4151,7 +4080,7 @@
      "dilutedShares": 7472000000,
      "buybackUsd": 22245000000,
      "sbcUsd": 9611000000,
-     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of about $267 (69 million shares for $18.4 billion in its buyback programs)."
     },
     {
      "end": "2022-06-30",
@@ -4159,7 +4088,7 @@
      "dilutedShares": 7540000000,
      "buybackUsd": 32696000000,
      "sbcUsd": 7502000000,
-     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of about $295 (95 million shares for $28.03 billion in its buyback programs)."
     },
     {
      "end": "2021-06-30",
@@ -4167,7 +4096,7 @@
      "dilutedShares": 7608000000,
      "buybackUsd": 27385000000,
      "sbcUsd": 6118000000,
-     "priceLine": "The company's SEC data for this year gives the number of shares repurchased but not the amount paid for those same shares (the cash paid for buybacks can include other items), so the average price can't be calculated."
+     "priceLine": "Bought back shares at an average of about $227 (101 million shares for $22.97 billion in its buyback programs)."
     }
    ]
   }

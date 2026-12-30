@@ -1,0 +1,307 @@
+{
+ "ticker": "MSFT",
+ "checkedOn": "2026-12-30",
+ "peers": {
+  "label": "software companies",
+  "finding": "MSFT-02, MSFT-03",
+  "allSizes": false,
+  "minRevenue": 1000000000
+ },
+ "figures": {
+  "dividendsPayable": {
+   "finding": "MSFT-10",
+   "value": 7279000000,
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+   "sentence": "September 15, 2026 November 19, 2026 December 10, 2026 $ 0.98 $ 7,279"
+  },
+  "ownedStock": {
+   "finding": "MSFT-14",
+   "value": {
+    "value": 27580000000,
+    "date": "2026-09-30"
+   },
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+   "sentence": "Total equity investments $ 29,178 $ 1,598 $ 0 $ 27,580"
+  },
+  "openAiGains": {
+   "finding": "MSFT-15",
+   "value": 8256000000,
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+   "sentence": "Net (gains) losses from investments in OpenAI, net of tax of $65 and $(975) (207 ) 3,086",
+   "note": "4,963 for fiscal 2026 (10-K) + 207 + 3,086 for the two September quarters (10-Q)"
+  },
+  "newFinanceLeases": {
+   "finding": "MSFT-12",
+   "value": 20653000000,
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+   "sentence": "Finance leases 5,192 9,147",
+   "note": "24,608 (fiscal 2026) - 9,147 + 5,192"
+  },
+  "leasesNotStarted": {
+   "finding": "MSFT-13",
+   "value": 364600000000,
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+   "sentence": "had not yet commenced of $364.6 billion"
+  },
+  "notesAfterDate": {
+   "finding": "MSFT-16",
+   "value": 25000000000,
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm",
+   "sentence": "On October 29, 2026, Microsoft Corporation (the \"Company\") entered into an Underwriting Agreement"
+  },
+  "financeLeaseDebt": {
+   "finding": "MSFT-17",
+   "value": 70973000000,
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+   "sentence": "Total $ 27,477 $ 70,973"
+  },
+  "dividendPerShare": {
+   "finding": "MSFT-F26",
+   "value": 3.71,
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+   "sentence": "September 15, 2026 November 19, 2026 December 10, 2026 $ 0.98 $ 7,279",
+   "note": "The four payments in the year to 24 December 2026: 0.91 three times and 0.98."
+  }
+ },
+ "notes": {
+  "dcf": [
+   "Two thirds of the debt is long-term rent on equipment and buildings that counts as borrowing ({financeLeaseDebt}). Loans and bonds are {borrowings}.",
+   "New leases of this kind ({newFinanceLeases} in the last 12 months) are not counted in spending on equipment.",
+   "Microsoft has also signed leases worth {leasesNotStarted} that have not started yet. They are not in the debt, and this value does not include them.",
+   "On November 4, 2026, after the date of this balance sheet, Microsoft borrowed another {notesAfterDate}."
+  ],
+  "moat": [
+   "Since July 2026 Microsoft reports two main parts, Agents and Infra, and Devices and Consumer. The three parts here are from the yearly report before that change.",
+   "In fiscal 2018 the tax bill was 54.6% of profit before tax, far above other years, so the return shown for that year uses the 35% limit."
+  ],
+  "management": []
+ },
+ "moat": {
+  "drop": [
+   {
+    "id": "e12",
+    "finding": "MSFT-04",
+    "why": "explains how Office revenue is booked, not why customers stay"
+   }
+  ],
+  "setItems": {
+   "e25": {
+    "point": "In fiscal 2025 the OpenAI API was exclusive to Azure",
+    "finding": "MSFT-06"
+   },
+   "e27": {
+    "point": "In fiscal 2024 Azure was OpenAI's exclusive cloud provider",
+    "finding": "MSFT-06"
+   }
+  },
+  "addItems": [
+   {
+    "id": "e40",
+    "like": "e1",
+    "type": "cost",
+    "side": "for",
+    "point": "Very large datacenters deploy computing at much lower cost per unit",
+    "quote": "datacenters that deploy computational resources at significantly lower cost per unit than smaller ones",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "finding": "MSFT-05",
+    "replaces": "e1"
+   }
+  ],
+  "addSentences": [
+   {
+    "type": "switching",
+    "text": "Microsoft says people may have to pay to move data and buy apps again when they switch platforms, which can keep them with Microsoft, and can also keep them with rivals.",
+    "quotes": [
+     "e4"
+    ],
+    "finding": "MSFT-04"
+   },
+   {
+    "type": "network",
+    "text": "Microsoft says a platform with many users and app developers gets more useful to both, which can speed up growth.",
+    "quotes": [
+     "e2"
+    ],
+    "finding": "MSFT-05"
+   },
+   {
+    "type": "cost",
+    "text": "Its datacenters are very large, which Microsoft says lets them provide computing at much lower cost per unit than smaller ones.",
+    "quotes": [
+     "e1"
+    ],
+    "finding": "MSFT-05"
+   }
+  ],
+  "dropSentencesQuoting": [
+   "e12",
+   "e25"
+  ],
+  "rewrite": {},
+  "addThreats": []
+ },
+ "capital": {
+  "buybacks": {
+   "2026-06-30": {
+    "finding": "MSFT-29",
+    "value": [
+     null,
+     36,
+     16719
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "sentence": "Total 36 $ 16,719 31 $ 13,000 32 $ 11,960"
+   },
+   "2025-06-30": {
+    "finding": "MSFT-29",
+    "value": [
+     null,
+     31,
+     13000
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "sentence": "Total 36 $ 16,719 31 $ 13,000 32 $ 11,960"
+   },
+   "2024-06-30": {
+    "finding": "MSFT-29",
+    "value": [
+     null,
+     32,
+     11960
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "sentence": "Total 36 $ 16,719 31 $ 13,000 32 $ 11,960"
+   },
+   "2023-06-30": {
+    "finding": "MSFT-29",
+    "value": [
+     null,
+     69,
+     18400
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+    "sentence": "Total 69 $ 18,400 95 $ 28,033"
+   },
+   "2022-06-30": {
+    "finding": "MSFT-29",
+    "value": [
+     null,
+     95,
+     28033
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+    "sentence": "Total 69 $ 18,400 95 $ 28,033"
+   },
+   "2021-06-30": {
+    "finding": "MSFT-29",
+    "value": [
+     null,
+     101,
+     22970
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+    "sentence": "Total 69 $ 18,400 95 $ 28,033 101 $ 22,970"
+   }
+  },
+  "shareText": {
+   "finding": "MSFT-30",
+   "from": "The company spent $112.9B buying back its own shares (263 million shares).",
+   "to": "The company spent $112.9B buying back its own shares: $88.1B for 263 million shares in its buyback programs, and $24.8B outside them, largely shares held back to pay employees' taxes."
+  },
+  "insiderRows": []
+ },
+ "promises": {
+  "drop": {
+   "p2": "the same Nuance deal as p4",
+   "p10": "the same GitHub deal as p8",
+   "p3": "the same climate goal as p6"
+  },
+  "set": {
+   "p1": {
+    "about": "Activision Blizzard",
+    "finding": "MSFT-27"
+   },
+   "p4": {
+    "about": "Nuance",
+    "finding": "MSFT-24",
+    "status": "partly",
+    "deadline": {
+     "date": "2021-12-31",
+     "ends": "2021-12",
+     "kind": "date"
+    },
+    "how": "Microsoft later said it expected to close early in the quarter ending March 2022. It closed on March 4, 2022, 63 days after the first date.",
+    "evidence": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm",
+      "form": "10-Q",
+      "filed": "2022-04-26",
+      "label": "10-Q",
+      "accession": "0001564590-22-015675",
+      "quote": "On March 4, 2022, we completed our acquisition of Nuance Communications, Inc.",
+      "kind": "filing"
+     }
+    ],
+    "facts": {
+     "date": "2022-03-04",
+     "scale": "full",
+     "dateText": "March 4, 2022",
+     "fullDate": "2022-03-04",
+     "happened": "yes",
+     "scaleRule": null,
+     "scaleText": "we completed our acquisition of Nuance Communications, Inc.",
+     "dateSource": "quote",
+     "fullDateText": "March 4, 2022"
+    }
+   },
+   "p5": {
+    "about": "ZeniMax",
+    "finding": "MSFT-27"
+   },
+   "p6": {
+    "status": "too-early",
+    "deadline": {
+     "date": "2050-12-31",
+     "ends": "2050-12",
+     "kind": "multi_year"
+    },
+    "finding": "MSFT-26"
+   },
+   "p7": {
+    "status": "too-early",
+    "deadline": {
+     "date": "2030-12-31",
+     "ends": "2030-12",
+     "kind": "multi_year"
+    },
+    "finding": "MSFT-26"
+   },
+   "p8": {
+    "about": "GitHub",
+    "finding": "MSFT-23",
+    "how": "In June 2018, Microsoft first said it would close by the end of 2018."
+   },
+   "p9": {
+    "status": "kept",
+    "finding": "MSFT-25",
+    "how": "The forecast only said spending would go up, and it did: from $11.6 billion in fiscal 2018 to $115.9 billion in fiscal 2026, higher every year. Only the direction can be checked.",
+    "evidence": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "kind": "sec-data",
+      "label": "Spending on equipment and buildings, fiscal year ended Jun 2026",
+      "unit": "usd",
+      "value": 115948000000,
+      "filed": "2026-07-29",
+      "accession": "0001193125-26-323660"
+     }
+    ],
+    "actual": {
+     "unit": "usd",
+     "text": "$115.9B in fiscal 2026"
+    }
+   }
+  },
+  "add": []
+ }
+}
