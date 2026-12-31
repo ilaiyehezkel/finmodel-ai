@@ -1,6 +1,7 @@
 {
  "ticker": "MA",
  "checkedOn": "2026-12-30",
+ "correctedOn": "2026-12-31",
  "peers": {
   "label": "payment companies",
   "finding": "MA-F01, MA-F09, MA-F10 (owner's decision, 30 December: the payment companies with over $1B of sales)",
@@ -198,6 +199,10 @@
   "insiderRows": []
  },
  "promises": {
+  "revisionsText": {
+   "finding": "MA-30",
+   "text": "We found no change to their 3 forecasts in Mastercard's SEC filings."
+  },
   "drop": {
    "p1": "a dividend already declared",
    "p3": "a declared dividend",

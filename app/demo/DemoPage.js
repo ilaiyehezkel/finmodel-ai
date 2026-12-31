@@ -87,7 +87,7 @@ function DemoFacts({ about }) {
       <dl className="demo-figs">
         {facts.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd className="num">{value}</dd>{note && <dd className="demo-fig-note">{note}</dd>}</div>)}
       </dl>
-      <p className="muted demo-dates"><strong>Snapshot saved on {closeDate(dates.snapshotDate)}.</strong> It doesn&apos;t update by itself. Debt and cash are from the balance sheet of {closeDate(dates.balanceSheetDate)}. Yearly figures cover the 12 months to {closeDate(dates.financialsThrough)}.</p>
+      <p className="muted demo-dates"><strong>Snapshot saved on {closeDate(dates.snapshotDate)}.</strong> Corrected on {closeDate(dates.correctedDate)}. It doesn&apos;t update by itself. Debt and cash are from the balance sheet of {closeDate(dates.balanceSheetDate)}. Yearly figures cover the 12 months to {closeDate(dates.financialsThrough)}.</p>
     </section>
   );
 }

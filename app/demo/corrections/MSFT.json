@@ -1,6 +1,7 @@
 {
  "ticker": "MSFT",
  "checkedOn": "2026-12-30",
+ "correctedOn": "2026-12-31",
  "peers": {
   "label": "software companies",
   "finding": "MSFT-02, MSFT-03",
@@ -219,6 +220,7 @@
   "set": {
    "p1": {
     "about": "Activision Blizzard",
+    "how": "Judged against the first date Microsoft gave: fiscal 2023, which ended on June 30, 2023. It closed on October 13, 2023, 105 days later. A deal that closes more than 92 days (about one quarter) after the first date is missed.",
     "finding": "MSFT-27"
    },
    "p4": {
@@ -230,7 +232,7 @@
      "ends": "2021-12",
      "kind": "date"
     },
-    "how": "Microsoft later said it expected to close early in the quarter ending March 2022. It closed on March 4, 2022, 63 days after the first date.",
+    "how": "Judged against the first date Microsoft gave: the end of calendar 2021. It closed on March 4, 2022, 63 days later. A deal that closes after the first date but no more than 92 days (about one quarter) later is partly kept. Microsoft later moved the date to the quarter ending March 2022, and closed within it.",
     "evidence": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459022015675/msft-10q_20220331.htm",

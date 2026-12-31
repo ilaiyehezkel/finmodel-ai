@@ -296,8 +296,8 @@ function GuidanceChain({ p }) {
       <ol className="mt-chain-steps">
         {p.chain.map((s, i) => (
           <li key={`${s.accession}-${i}`}>
-            <span className="mt-chain-what">{i === 0 ? "Forecast" : s.change[0].toUpperCase() + s.change.slice(1)} <span className="num">{compactTarget(s.target)}</span></span>
-            <span className="muted"> · {fmtDate(s.date)} · <a className="text-link" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>{s.reaffirmed ? ` · repeated ${s.reaffirmed === 1 ? "once" : `${s.reaffirmed} times`}` : ""}</span>
+            <span className="mt-chain-what">{i === 0 ? "Forecast " : !s.said ? `${s.change[0].toUpperCase()}${s.change.slice(1)} ` : /^\d/.test(s.said) ? "" : "Then "}<span className={s.said ? undefined : "num"}>{s.said || compactTarget(s.target)}</span></span>
+            <span className="muted"> · {fmtDate(s.date)} · <a className="text-link" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>{s.reaffirmed && !s.noRepeat ? ` · repeated ${s.reaffirmed === 1 ? "once" : `${s.reaffirmed} times`}` : ""}</span>
             {i < p.chain.length - 1 && <span className="mt-chain-quote">“{s.quote}”{unitNote(s.quote, s.target)}</span>}
           </li>
         ))}
@@ -306,7 +306,7 @@ function GuidanceChain({ p }) {
         const o = originalJudgement(p);
         return o ? (
           <p className="mt-chain-line muted">
-            Against the first forecast ({compactTarget(o.target)}, {fmtDate(o.date)}): {STATUS[o.status]}.{overCeiling(p, o.target) ? ` ${overCeiling(p, o.target)}` : ""}{hidden ? "" : " The score counts the last forecast 70% and the first 30%."}
+            Against the first forecast ({p.chain[0].against || compactTarget(o.target)}, {fmtDate(o.date)}): {STATUS[o.status]}.{overCeiling(p, o.target) ? ` ${overCeiling(p, o.target)}` : ""}{hidden ? "" : " The score counts the last forecast 70% and the first 30%."}
           </p>
         ) : null;
       })()}

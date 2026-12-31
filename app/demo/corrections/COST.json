@@ -1,6 +1,7 @@
 {
  "ticker": "COST",
  "checkedOn": "2026-12-30",
+ "correctedOn": "2026-12-31",
  "peers": {
   "label": "warehouse clubs and discount stores",
   "finding": "COST-17",
@@ -60,6 +61,14 @@
   "management": []
  },
  "moat": {
+  "notGraded": {
+   "operating": {
+    "finding": "COST-19",
+    "why": "a company that sells very fast is judged by its return on capital, not by its margin (the Wave 1 rule)",
+    "reason": "Each $1 invested brings in about $9.7 of sales a year, so keeping less of each sale than similar companies still pays off: it earned 29.6% on that money in fiscal 2026.",
+    "rule": "Not graded on its own. This company sells a lot for each dollar invested, so what it keeps of each sale says little by itself. Its return on capital shows the two together."
+   }
+  },
   "drop": [
    {
     "id": "e19",
@@ -293,6 +302,25 @@
   ]
  },
  "promises": {
+  "stepWords": {
+   "store_count|0000909832-24-000049": {"noRepeat": true},
+   "store_count|0000909832-25-000169": {"said": "25 more to open (8 already open, 33 in all)", "noRepeat": true},
+   "store_count|0000909832-26-000051": {"said": "13 more to open (16 already open, 29 in all)", "noRepeat": true},
+   "store_count|0000909832-25-000015": {"said": "20 more to open (8 already open, 28 in all)", "noRepeat": true},
+   "store_count|0000909832-25-000033": {"said": "10 more to open (17 already open, 27 in all)", "noRepeat": true},
+   "store_count|0000909832-23-000065": {"said": "23 more to open (10 already open, 33 in all)", "noRepeat": true},
+   "store_count|0000909832-24-000017": {"said": "16 more to open (14 already open, 30 in all)", "noRepeat": true},
+   "store_count|0000909832-22-000035": {"said": "19 more to open (8 already open, 27 in all)", "noRepeat": true},
+   "store_count|0000909832-23-000028": {"said": "9 more to open (17 already open, 26 in all)", "noRepeat": true},
+   "store_count|0000909832-21-000021": {"said": "20 to 23 more to open (9 already open, 29 to 32 in all)", "noRepeat": true},
+   "store_count|0000909832-22-000014": {"said": "10 more to open (17 already open, 27 in all)", "noRepeat": true},
+   "capex|0000909832-24-000049": {"said": "“a similar amount” (it had spent $4.71B in fiscal 2024)", "against": "“a similar amount”, counted as the $4.71B it had spent in fiscal 2024"},
+   "capex|0000909832-24-000079": {"said": "about $5B"}
+  },
+  "dropRevisions": {
+   "finding": "COST-20",
+   "why": "the count of changed forecasts rests on full-year figures worked out here: warehouse openings so far plus those still planned, and last year's spending for \"a similar amount\""
+  },
   "drop": {
    "p7": "the same FY2025 openings plan as p8",
    "p15": "the same FY2023 openings plan as p16",

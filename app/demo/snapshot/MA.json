@@ -10,7 +10,8 @@
   "snapshotDate": "2026-12-29",
   "priceDate": "2026-12-24",
   "balanceSheetDate": "2026-09-30",
-  "financialsThrough": "2026-09-30"
+  "financialsThrough": "2026-09-30",
+  "correctedDate": "2026-12-31"
  },
  "figures": {
   "debt": 23938000000,
@@ -1841,7 +1842,7 @@
       "percent": null,
       "perShare": null
      },
-     "text": "They didn't change any of their 3 forecasts before the results came in."
+     "text": "We found no change to their 3 forecasts in Mastercard's SEC filings."
     }
    },
    "name": "Mastercard",

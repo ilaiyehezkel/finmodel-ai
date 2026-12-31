@@ -10,7 +10,8 @@
   "snapshotDate": "2026-12-29",
   "priceDate": "2026-12-24",
   "balanceSheetDate": "2026-11-22",
-  "financialsThrough": "2026-11-22"
+  "financialsThrough": "2026-11-22",
+  "correctedDate": "2026-12-31"
  },
  "figures": {
   "debt": 7574000000,
@@ -1021,9 +1022,9 @@
     "id": "operating",
     "label": "Operating margin",
     "value": "3.9%",
-    "grade": "weak",
-    "detail": "Similar companies (warehouse clubs and discount stores): 5.1%.",
-    "rule": "Operating margin is how much of each sale is left as profit after running the business. Compared with similar companies (warehouse clubs and discount stores, 6 companies). Strong: in the top quarter. Average: in the middle half. Weak: in the bottom quarter."
+    "grade": null,
+    "detail": "Similar companies (warehouse clubs and discount stores): 5.1%. Each $1 invested brings in about $9.7 of sales a year, so keeping less of each sale than similar companies still pays off: it earned 29.6% on that money in fiscal 2026.",
+    "rule": "Not graded on its own. This company sells a lot for each dollar invested, so what it keeps of each sale says little by itself. Its return on capital shows the two together."
    },
    {
     "id": "growth",
@@ -1659,24 +1660,7 @@
       "text": "Extra revenue from higher membership fees came in 0.8% above guidance on average across 1 forecast (1 above, 0 at or below)."
      }
     ],
-    "revisions": {
-     "figures": 11,
-     "revised": 10,
-     "total": 15,
-     "kinds": {
-      "raised": 3,
-      "lowered": 6,
-      "narrowed": 5,
-      "widened": 1,
-      "changed": 0
-     },
-     "avgMove": {
-      "relative": 0.07932767376606603,
-      "percent": null,
-      "perShare": null
-     },
-     "text": "They changed 10 of their 11 forecasts before the results came in. There were 15 changes: 3 raised, 6 lowered, 5 narrowed, 1 widened. From the first forecast to the last, the middle of the range moved 7.9% for amounts on average."
-    }
+    "revisions": null
    },
    "name": "Costco Wholesale",
    "promises": [
@@ -1895,7 +1879,9 @@
        },
        "adjusted": false,
        "accession": "0000909832-25-000169",
-       "reaffirmed": 1
+       "reaffirmed": 1,
+       "said": "25 more to open (8 already open, 33 in all)",
+       "noRepeat": true
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm",
@@ -1912,7 +1898,9 @@
        },
        "adjusted": false,
        "accession": "0000909832-26-000051",
-       "reaffirmed": 0
+       "reaffirmed": 0,
+       "said": "13 more to open (16 already open, 29 in all)",
+       "noRepeat": true
       }
      ],
      "quote": "plan to open 13 additional new warehouses, including one relocation, in the remainder of fiscal 2026",
@@ -2064,7 +2052,8 @@
        },
        "adjusted": false,
        "accession": "0000909832-24-000049",
-       "reaffirmed": 1
+       "reaffirmed": 1,
+       "noRepeat": true
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000015/cost-20250216.htm",
@@ -2081,7 +2070,9 @@
        },
        "adjusted": false,
        "accession": "0000909832-25-000015",
-       "reaffirmed": 0
+       "reaffirmed": 0,
+       "said": "20 more to open (8 already open, 28 in all)",
+       "noRepeat": true
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm",
@@ -2098,7 +2089,9 @@
        "adjusted": false,
        "accession": "0000909832-25-000033",
        "reaffirmed": 0,
-       "change": "lowered"
+       "change": "lowered",
+       "said": "10 more to open (17 already open, 27 in all)",
+       "noRepeat": true
       }
      ],
      "quote": "plan to open ten additional new warehouses, including one relocation, in the remainder of fiscal 2025",
@@ -2175,7 +2168,9 @@
        "adjusted": false,
        "accession": "0000909832-24-000049",
        "reaffirmed": 0,
-       "change": "original"
+       "change": "original",
+       "said": "“a similar amount” (it had spent $4.71B in fiscal 2024)",
+       "against": "“a similar amount”, counted as the $4.71B it had spent in fiscal 2024"
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/cost-20241124.htm",
@@ -2193,7 +2188,8 @@
        "adjusted": false,
        "accession": "0000909832-24-000079",
        "reaffirmed": 1,
-       "change": "raised"
+       "change": "raised",
+       "said": "about $5B"
       }
      ],
      "quote": "it is our current intention to spend slightly over $5,000 during fiscal 2025",
@@ -2322,7 +2318,9 @@
        },
        "adjusted": false,
        "accession": "0000909832-23-000065",
-       "reaffirmed": 0
+       "reaffirmed": 0,
+       "said": "23 more to open (10 already open, 33 in all)",
+       "noRepeat": true
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000017/cost-20240218.htm",
@@ -2339,7 +2337,9 @@
        },
        "adjusted": false,
        "accession": "0000909832-24-000017",
-       "reaffirmed": 1
+       "reaffirmed": 1,
+       "said": "16 more to open (14 already open, 30 in all)",
+       "noRepeat": true
       }
      ],
      "quote": "plan to open 14 additional new warehouses in the remainder of fiscal 2024",
@@ -2512,7 +2512,9 @@
        },
        "adjusted": false,
        "accession": "0000909832-22-000035",
-       "reaffirmed": 1
+       "reaffirmed": 1,
+       "said": "19 more to open (8 already open, 27 in all)",
+       "noRepeat": true
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000028/cost-20230507.htm",
@@ -2529,7 +2531,9 @@
        "adjusted": false,
        "accession": "0000909832-23-000028",
        "reaffirmed": 0,
-       "change": "lowered"
+       "change": "lowered",
+       "said": "9 more to open (17 already open, 26 in all)",
+       "noRepeat": true
       }
      ],
      "quote": "plan to open nine additional new warehouses in the remainder of fiscal 2023",
@@ -2770,7 +2774,9 @@
        "adjusted": false,
        "accession": "0000909832-21-000021",
        "reaffirmed": 1,
-       "change": "narrowed"
+       "change": "narrowed",
+       "said": "20 to 23 more to open (9 already open, 29 to 32 in all)",
+       "noRepeat": true
       },
       {
        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983222000014/cost-20220508.htm",
@@ -2787,7 +2793,9 @@
        "adjusted": false,
        "accession": "0000909832-22-000014",
        "reaffirmed": 0,
-       "change": "lowered"
+       "change": "lowered",
+       "said": "10 more to open (17 already open, 27 in all)",
+       "noRepeat": true
       }
      ],
      "quote": "plan to open 10 additional new warehouses in the remainder of fiscal 2022",

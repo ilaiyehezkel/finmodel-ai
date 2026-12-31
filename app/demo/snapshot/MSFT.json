@@ -10,7 +10,8 @@
   "snapshotDate": "2026-12-29",
   "priceDate": "2026-12-24",
   "balanceSheetDate": "2026-09-30",
-  "financialsThrough": "2026-09-30"
+  "financialsThrough": "2026-09-30",
+  "correctedDate": "2026-12-31"
  },
  "figures": {
   "debt": 106454000000,
@@ -2621,7 +2622,8 @@
       }
      ],
      "measurable": false,
-     "about": "Activision Blizzard"
+     "about": "Activision Blizzard",
+     "how": "Judged against the first date Microsoft gave: fiscal 2023, which ended on June 30, 2023. It closed on October 13, 2023, 105 days later. A deal that closes more than 92 days (about one quarter) after the first date is missed."
     },
     {
      "id": "p2",
@@ -2678,7 +2680,7 @@
      ],
      "measurable": false,
      "about": "Nuance",
-     "how": "Microsoft later said it expected to close early in the quarter ending March 2022. It closed on March 4, 2022, 63 days after the first date."
+     "how": "Judged against the first date Microsoft gave: the end of calendar 2021. It closed on March 4, 2022, 63 days later. A deal that closes after the first date but no more than 92 days (about one quarter) later is partly kept. Microsoft later moved the date to the quarter ending March 2022, and closed within it."
     },
     {
      "id": "p3",
