@@ -35,6 +35,13 @@ A company is included when all of these hold:
 - It has **XBRL financial statements**. Royalty trusts and bond-only listings
   file 10-Ks without them and can't be valued, so they're excluded.
 
+**A company that leaves the universe is kept and hidden, never deleted**
+(`lib/market/held.js`). The weekly run marks it in `filings` (form `UNLISTED`).
+Search, peer groups, medians, pricing and filing reads leave it out, and its
+page says it is no longer listed or covered. When a weekly run includes it
+again, the mark becomes `RELISTED`. If more than 100 would leave at once, none
+is hidden and the run fails.
+
 `is_financial` = SIC 6000–6199 (banks and other lenders) or 6300–6411
 (insurers), except 6324 (health plans such as UnitedHealth, which are Health
 Care companies), or a business development company.

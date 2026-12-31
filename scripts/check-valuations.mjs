@@ -18,6 +18,7 @@
 import { parseArgs } from "node:util";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { adminClient } from "../lib/valuation/promiseStore.js";
+import { loadUnlessHeld } from "../lib/market/held.js";
 import { loadCompany, attachChecks } from "../lib/valuation/data.js";
 import { createPriceService, createNarwhalClient } from "../lib/market/narwhal.js";
 import { createNarwhalDbStore } from "../lib/market/narwhalStore.js";
@@ -76,7 +77,8 @@ const fmt = (v) => (Number.isFinite(v) ? `$${v.toFixed(2)}` : "—");
 const report = [];
 console.log(`Second source store: ${tableReady ? "second_source_snapshots" : ".cache/second-source.json (migration not applied)"}`);
 for (const t of tickers) {
-  const c = await loadCompany(db, t, { prices });
+  const { company: c, held } = await loadUnlessHeld(() => loadCompany(db, t, { prices }));
+  if (held) { console.log(`\n${t}: skipped, hidden. ${held}`); report.push({ ticker: t, held: true }); continue; }
   if (!c) { console.log(`\n${t}: not in the database`); report.push({ ticker: t, missing: true }); continue; }
   const filled = [];
   if (sec && (!("dividends_payable" in c.m) || !c.shares10k)) {

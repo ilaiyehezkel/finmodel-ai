@@ -20,6 +20,7 @@
 // cost of a sample of them from their filings, and prints the total and how
 // many nights it takes at --max-spend a night.
 
+import { withoutHeld } from "../lib/market/held.js";
 import { appendFileSync } from "node:fs";
 import { adminClient, secGetter, trackerFilingList, estimateTracker, runTracker } from "../lib/valuation/promiseStore.js";
 import { latestTenK, readMoatRow, estimateEvidence, runEvidence } from "../lib/valuation/moatStore.js";
@@ -54,7 +55,7 @@ async function topCompanies(n) {
   for (let i = 0; i < ciks.length; i += 200) {
     const { data, error: e } = await db.from("companies").select("cik, ticker, name, industry, sector, is_financial, fiscal_year_end").in("cik", ciks.slice(i, i + 200));
     if (e) throw e;
-    out.push(...data);
+    out.push(...await withoutHeld(db, data));
   }
   const rank = new Map(ciks.map((c, i) => [c, i]));
   return out.sort((a, b) => rank.get(a.cik) - rank.get(b.cik));

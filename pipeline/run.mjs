@@ -86,6 +86,7 @@ import { owners } from "../lib/market/partnerships.js";
 import { readDeal } from "../lib/market/deals.js";
 import { shareChange } from "../lib/market/shareChange.js";
 import { universeChanges, saveEach } from "../lib/market/removals.js";
+import { readHeld, releaseTickers, applyLeaving, TooManyLeaving } from "../lib/market/held.js";
 import { isMemoryMaker } from "../lib/valuation/memoryMakers.js";
 
 const { positionals, values: opts } = parseArgs({
@@ -847,13 +848,14 @@ async function refreshPrices({ finnhub, store, sec }, companies, { fetchQuotes =
   }
 }
 
-async function companiesForPricing(store) {
+// Hidden companies (lib/market/held.js) aren't priced or counted.
+async function companiesForPricing(store, held) {
   const [companies, metrics] = await Promise.all([
     store.readAll("companies", "cik, ticker, is_financial, shares_outstanding, share_classes, ads_ratio, public_float, industry, sector, fiscal_year_end, last_period_end, filing_overdue"),
     store.readAll("company_metrics", "*"),
   ]);
   const byCik = new Map(metrics.map((m) => [m.cik, m]));
-  return companies.map((c) => ({ ...c, fund: byCik.get(c.cik) || {} }));
+  return companies.filter((c) => !held.has(c.cik)).map((c) => ({ ...c, fund: byCik.get(c.cik) || {} }));
 }
 
 function statsRows(companies) {
@@ -947,9 +949,10 @@ async function runRefresh() {
   if (!opts.tickers) throw new Error("refresh needs --tickers A,B");
   const { sec, store } = clients({ needFinnhub: false });
   const wanted = opts.tickers.split(",").map((t) => t.trim().toUpperCase());
-  const known = await store.readAll("companies", "cik, ticker, name, exchange, share_classes", (q) => q.in("ticker", wanted));
+  const held = await readHeld(store.sb);
+  const known = (await store.readAll("companies", "cik, ticker, name, exchange, share_classes", (q) => q.in("ticker", wanted))).filter((c) => !held.has(c.cik));
   const missing = wanted.filter((t) => !known.some((c) => c.ticker === t));
-  if (missing.length) log(`Not in the database (skipped): ${missing.join(", ")}`);
+  if (missing.length) log(`Not in the database, or hidden (skipped): ${missing.join(", ")}`);
   const runId = await store.startRun("refresh", { tickers: wanted });
   await loadStoredSplits(store);
   const { included } = await refreshCompanies({ sec, store }, known, (cik) => sec.companyFacts(cik), "refresh");
@@ -965,7 +968,9 @@ async function runNightly() {
   const dates = indexDatesToCheck(prevThrough, today);
   log(`Nightly run: SEC daily index for ${dates.join(", ") || "(none due)"}`);
 
-  const universe = await store.readAll("companies", "cik, ticker, name, exchange, share_classes");
+  // Hidden companies aren't read; the weekly run looks whether they're back.
+  const held = await readHeld(store.sb);
+  const universe = (await store.readAll("companies", "cik, ticker, name, exchange, share_classes")).filter((c) => !held.has(c.cik));
   const byCik = new Map(universe.map((c) => [c.cik, c]));
   const changed = new Map();
   const newFilings = [];
@@ -999,7 +1004,7 @@ async function runNightly() {
   const { included } = await refreshCompanies({ sec, store }, [...changed.values()], (cik) => sec.companyFacts(cik), "refresh");
 
   log("Refreshing prices for every company…");
-  const all = await companiesForPricing(store);
+  const all = await companiesForPricing(store, held);
   await refreshPrices({ finnhub, store, sec }, all);
   await syncSectorOverrides(store, all);
   await store.replaceSectorStats(statsRows(all));
@@ -1028,6 +1033,9 @@ async function runWeekly() {
     log("Download complete.");
 
     const existing = store ? await store.readAll("companies", "cik, ticker") : [];
+    let held = store ? await readHeld(store.sb) : new Set();
+    const full = store && !opts.limit && listings.length > 1000;
+    if (full) await releaseTickers(store.sb, { existing, listed: listings, held, onError: (error) => recordError("free ticker", null, error) });
     if (store) await loadStoredSplits(store);
     const started = Date.now();
     const { included, excluded, failed } = await refreshCompanies({ sec, store }, limited, async (cik) => readCompanyFactsFromZip(zip, cik), "weekly");
@@ -1038,28 +1046,37 @@ async function runWeekly() {
     }
     let changes = null;
 
-    // Remove companies that left the universe (delisted, now foreign, etc.),
-    // but only after a healthy full run.
+    // Hide companies that left the universe (delisted, now foreign, etc.) and
+    // show again those that are back, but only after a healthy full run.
+    // Nothing is deleted (lib/market/held.js).
     if (!opts.limit && included.length > 1000) {
-      changes = universeChanges({ existing, included, excluded, failed, listed: listings });
-      const gone = changes.removed.map((c) => c.cik);
-      for (let i = 0; i < gone.length; i += 200) {
-        const { error } = await store.sb.from("companies").delete().in("cik", gone.slice(i, i + 200));
-        if (error) recordError("remove companies", null, error);
+      changes = universeChanges({ existing, included, excluded, failed, listed: listings, heldBefore: held });
+      let applied;
+      try {
+        applied = await applyLeaving(store.sb, { changes, included, failed, held, today: isoDay(new Date()), onError: (error) => recordError("hide companies", null, error) });
+      } catch (err) {
+        if (err instanceof TooManyLeaving) {
+          recordError("hide companies", null, err);
+          await store.finishRun(runId, { ...finalStatus(included.length), status: "failed" });
+        }
+        throw err;
       }
-      log(`Removed ${gone.length} companies no longer in the universe.`);
-      for (const c of changes.removed) log(`  removed ${c.ticker}: ${c.reason}`);
+      held = applied.held;
+      log(`Hid ${applied.left.length} companies no longer in the universe.`);
+      for (const c of applied.left) log(`  hidden ${c.ticker}: ${c.reason}`);
+      if (applied.returned.length) log(`Back: ${applied.returned.map((c) => c.ticker).join(", ")}`);
+      changes = { ...changes, removed: applied.left, returned: applied.returned };
       log(`Added ${changes.added.length}: ${changes.added.map((c) => c.ticker).join(", ") || "none"}`);
       if (changes.kept.length) log(`Kept with older figures (failed this time): ${changes.kept.map((c) => c.ticker).join(", ")}`);
     }
 
-    const all = await companiesForPricing(store);
+    const all = await companiesForPricing(store, held);
     // Stored prices; only other share classes are quoted.
     await refreshPrices({ finnhub, store, sec }, all, { fetchQuotes: false });
     await syncSectorOverrides(store, all);
     await store.replaceSectorStats(statsRows(all));
     const flagged = await updateOverdueFlags(store, all);
-    await store.finishRun(runId, { ...finalStatus(included.length - new Set(failed.map((c) => c.cik)).size), details: { listings: limited.length, overdueFlagsChanged: flagged, splitSkipped, added: changes?.added ?? [], removed: changes?.removed ?? [], failed: failed.map((c) => c.ticker) } });
+    await store.finishRun(runId, { ...finalStatus(included.length - new Set(failed.map((c) => c.cik)).size), details: { listings: limited.length, overdueFlagsChanged: flagged, splitSkipped, added: changes?.added ?? [], removed: changes?.removed ?? [], returned: changes?.returned ?? [], failed: failed.map((c) => c.ticker) } });
   } finally {
     rmSync(zip, { force: true });
   }

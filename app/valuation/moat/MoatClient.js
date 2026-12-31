@@ -1,5 +1,6 @@
 "use client";
 
+import NotCovered from "../components/NotCovered";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { MOAT_NOTE } from "../../../lib/valuation/moatContent";
@@ -53,7 +54,7 @@ export default function MoatClient() {
   const router = useRouter();
   const ticker = (useSearchParams().get("ticker") || "").toUpperCase();
   const { ready, user } = useSignedIn();
-  const { company } = useCompany(ticker, !!user);
+  const { company, notice } = useCompany(ticker, !!user);
   const { requireAgreement, markNeeded } = useAgreement();
   const mine = useMoatView(company?.cik, ticker);
   const q = `?ticker=${encodeURIComponent(ticker)}`;
@@ -105,6 +106,8 @@ export default function MoatClient() {
       </>
     );
   }
+
+  if (notice) return <><CommandPalette onSelect={choose} /><NotCovered text={notice} /></>;
 
   const name = company?.name || ticker;
   const n = data?.numbers;

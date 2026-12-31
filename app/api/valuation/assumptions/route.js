@@ -58,7 +58,9 @@ export async function POST(req) {
       sources,
     });
     return NextResponse.json(out);
-  } catch {
+  } catch (err) {
+    // No longer listed or covered (lib/market/held.js).
+    if (err?.name === "HeldCompany") return NextResponse.json(err.answer, { status: 404 });
     return NextResponse.json({ error: "Couldn't prepare assumptions. Please try again." }, { status: 500 });
   }
 }

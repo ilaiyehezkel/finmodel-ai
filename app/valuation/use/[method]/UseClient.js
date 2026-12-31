@@ -1,5 +1,6 @@
 "use client";
 
+import NotCovered from "../../components/NotCovered";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { METHOD_BY_ID } from "../../../../lib/valuation/content";
@@ -55,7 +56,7 @@ export default function UseClient({ method }) {
   const ticker = (useSearchParams().get("ticker") || "").toUpperCase();
   const meta = METHOD_BY_ID[method];
   const { ready, user } = useSignedIn();
-  const { company, error, loading } = useCompany(ticker, !!user);
+  const { company, error, notice, loading } = useCompany(ticker, !!user);
   const [plan, setPlan] = useState(null);         // { assumptions, reasons, source, notice }
   const [planBusy, setPlanBusy] = useState(false);
   const [planError, setPlanError] = useState(null);
@@ -236,6 +237,7 @@ export default function UseClient({ method }) {
       )}
       {loading && <CompanySkeleton />}
       {error && <p className="val-error">{error}</p>}
+      {notice && <NotCovered text={notice} />}
 
       {company && (
         <div className="co-line">

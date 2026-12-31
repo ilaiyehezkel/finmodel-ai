@@ -1,5 +1,6 @@
 "use client";
 
+import NotCovered from "./components/NotCovered";
 import { useSurface } from "../components/Surface";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -32,7 +33,7 @@ export default function MethodsClient() {
   const router = useRouter();
   const ticker = useSearchParams().get("ticker") || "";
   const { ready, user } = useSignedIn();
-  const { company, error, loading } = useCompany(ticker, !!user);
+  const { company, error, notice, loading } = useCompany(ticker, !!user);
   const q = ticker ? `?ticker=${encodeURIComponent(ticker)}` : "";
   const choose = (r) => router.push(`/valuation?ticker=${encodeURIComponent(r.ticker)}`);
   const number = (id) => LIST_ORDER.indexOf(id) + 1;
@@ -61,6 +62,7 @@ export default function MethodsClient() {
             {ready && !user ? <SignInPrompt /> : <CompanySearch size="hero" onSelect={choose} autoFocus={!ticker} />}
           </div>
           {error && <p className="val-error">{error}</p>}
+          {notice && <NotCovered text={notice} />}
         </section>
       )}
 

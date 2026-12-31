@@ -3,6 +3,7 @@ import { valuationGate, companyBlocked } from "../../../../lib/valuationGate";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { cleanQuery } from "../../../../lib/valuation/data";
 import { marketReader } from "../../../../lib/valuation/marketReader";
+import { heldAnswer, heldNow } from "../../../../lib/market/held";
 import { loadCapital } from "../../../../lib/valuation/capitalStore";
 
 // Capital allocation and insider trades for one company (Management page).
@@ -18,8 +19,9 @@ export const maxDuration = 300;
 async function findCompany(supabase, ticker) {
   const t = cleanQuery(ticker).toUpperCase().replace(/\./g, "-");
   if (!t) return null;
-  const { data, error } = await marketReader(supabase).from("companies").select("cik, ticker, name").eq("ticker", t).maybeSingle();
+  const { data, error } = await marketReader(supabase).from("companies").select("cik, ticker, name, last_period_end").eq("ticker", t).maybeSingle();
   if (error) throw error;
+  if (data && (await heldNow(marketReader(supabase))).has(data.cik)) return { held: heldAnswer(data) };
   return data;
 }
 
@@ -35,6 +37,7 @@ export async function GET(req) {
     if (notInBeta) return notInBeta;
     const company = await findCompany(supabase, ticker);
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    if (company.held) return NextResponse.json(company.held, { status: 404 });
     const notThisOne = companyBlocked(access, company);
     if (notThisOne) return notThisOne;
     if (!process.env.SEC_USER_AGENT) return NextResponse.json({ error: "Company reports aren't available right now." }, { status: 503 });

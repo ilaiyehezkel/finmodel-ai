@@ -39,7 +39,9 @@ export async function GET(req) {
     // /admin/status. The page gets the data flags in company.checks.
     await logFlags(adminClient(), company, checkCompany(company).flags).catch(() => {});
     return NextResponse.json({ company });
-  } catch {
+  } catch (err) {
+    // No longer listed or covered (lib/market/held.js).
+    if (err?.name === "HeldCompany") return NextResponse.json(err.answer, { status: 404 });
     return NextResponse.json({ error: "Couldn't load company data. Please try again." }, { status: 500 });
   }
 }

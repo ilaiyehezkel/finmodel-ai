@@ -1,5 +1,6 @@
 "use client";
 
+import NotCovered from "../components/NotCovered";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { agreement } from "../../../lib/valuation/compute";
@@ -21,7 +22,7 @@ export default function SummaryClient() {
   const router = useRouter();
   const ticker = (useSearchParams().get("ticker") || "").toUpperCase();
   const { ready, user } = useSignedIn();
-  const { company } = useCompany(ticker, !!user);
+  const { company, notice } = useCompany(ticker, !!user);
   const [runs, setRuns] = useState([]);
   const [saveState, setSaveState] = useState(null);
 
@@ -71,6 +72,7 @@ export default function SummaryClient() {
         <div className="eyebrow">Summary of methods run</div>
         <h1 className="display display--md">{name} <span className="mono co-ticker">{ticker}</span></h1>
       </header>
+      {notice && <NotCovered text={notice} />}
       {!runs.length ? (
         <section className="plan-card">
           <p>You haven&apos;t run any methods on {name} in this browser yet.</p>

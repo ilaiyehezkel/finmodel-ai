@@ -1,5 +1,6 @@
 "use client";
 
+import NotCovered from "../components/NotCovered";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GROUPS } from "../../../lib/valuation/promises";
@@ -55,7 +56,7 @@ export default function ManagementClient() {
   const ticker = (params.get("ticker") || "").toUpperCase();
   const showAll = params.get("all") === "1";
   const { ready, user } = useSignedIn();
-  const { company } = useCompany(ticker, !!user);
+  const { company, notice } = useCompany(ticker, !!user);
   const { requireAgreement, markNeeded } = useAgreement();
   const mine = useManagementView(company?.cik, ticker);
   const q = `?ticker=${encodeURIComponent(ticker)}`;
@@ -118,6 +119,8 @@ export default function ManagementClient() {
       </>
     );
   }
+
+  if (notice) return <><CommandPalette onSelect={choose} /><NotCovered text={notice} /></>;
 
   const name = company?.name || result?.name || ticker;
   return (

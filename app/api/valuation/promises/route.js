@@ -5,6 +5,7 @@ import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 import { consumeDailyMessage, DAILY_MESSAGE_LIMIT } from "../../../../lib/usage";
 import { cleanQuery } from "../../../../lib/valuation/data";
 import { marketReader } from "../../../../lib/valuation/marketReader";
+import { heldAnswer, heldNow } from "../../../../lib/market/held";
 import { readCachedResult, latestTrackerAccession, runTracker, adminClient } from "../../../../lib/valuation/promiseStore";
 import { progressResponse } from "../../../../lib/progressStream";
 import { aiGate, refundMessage, isAIUnavailable, isAIPaused } from "../../../../lib/ai";
@@ -29,8 +30,9 @@ const LIMIT_TEXT = `You've used all ${DAILY_MESSAGE_LIMIT} of today's AI message
 async function findCompany(supabase, ticker) {
   const t = cleanQuery(ticker).toUpperCase().replace(/\./g, "-");
   if (!t) return null;
-  const { data, error } = await marketReader(supabase).from("companies").select("cik, ticker, name, fiscal_year_end").eq("ticker", t).maybeSingle();
+  const { data, error } = await marketReader(supabase).from("companies").select("cik, ticker, name, fiscal_year_end, last_period_end").eq("ticker", t).maybeSingle();
   if (error) throw error;
+  if (data && (await heldNow(marketReader(supabase))).has(data.cik)) return { held: heldAnswer(data) };
   return data;
 }
 
@@ -56,6 +58,7 @@ export async function GET(req) {
     if (notInBeta) return notInBeta;
     const company = await findCompany(supabase, ticker);
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    if (company.held) return NextResponse.json(company.held, { status: 404 });
     const notThisOne = companyBlocked(access, company);
     if (notThisOne) return notThisOne;
     const hidden = recheckReply("GET");
@@ -88,6 +91,7 @@ export async function POST(req) {
     if (notInBeta) return notInBeta;
     const company = await findCompany(supabase, ticker);
     if (!company) return NextResponse.json({ error: "Company not found." }, { status: 404 });
+    if (company.held) return NextResponse.json(company.held, { status: 404 });
     const notThisOne = companyBlocked(access, company);
     if (notThisOne) return notThisOne;
     // Before anything that reads the saved result, uses a message or spends.

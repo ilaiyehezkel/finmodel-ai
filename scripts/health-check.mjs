@@ -11,6 +11,7 @@
 // fraction of a cent) to see deprecation warnings, errors and billing limits.
 // It counts toward the monthly AI cap and is skipped once that is reached.
 
+import { withoutHeld } from "../lib/market/held.js";
 import { appendFileSync, writeFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { MODELS } from "../lib/ai/config.js";
@@ -62,7 +63,8 @@ const run = async (id, fn) => {
 };
 
 const { data: runs } = await db.from("pipeline_runs").select("kind, started_at, status").in("kind", ["nightly", "weekly"]).order("started_at", { ascending: false }).limit(60);
-const companies = await all("companies", "cik, ticker, industry, sector, sic, filing_overdue");
+// Hidden companies (lib/market/held.js) get no new prices or filings.
+const companies = await withoutHeld(db, await all("companies", "cik, ticker, industry, sector, sic, filing_overdue"));
 const byCik = new Map(companies.map((c) => [c.cik, c.ticker]));
 
 await run("pipeline", () => checkPipeline(runs || [], now));
