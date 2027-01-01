@@ -41,6 +41,7 @@ import { methodFit } from "../lib/valuation/fit.js";
 import { moatExtras, fyRowsFromPeriods } from "../lib/valuation/moat.js";
 import { EXTRAS_KEY, computeNumbers, saveNumbers } from "../lib/valuation/moatStore.js";
 import { writeExcerpts } from "../lib/valuation/promiseStore.js";
+import { ownPeriodFacts, guardedOut, guardLines, futureDates } from "../lib/market/dateGuard.js";
 import { lateFilingFacts } from "../lib/market/lateFilings.js";
 import { readStatedSpending, withStatedSpending } from "../lib/market/statedSpending.js";
 import { legalEntityFacts, mergeLegalEntity } from "../lib/market/legalEntity.js";
@@ -461,11 +462,18 @@ async function processCompany(sec, listing, getFacts) {
     return r.cf;
   };
   if (cf) cf = await checkSplitYears(cf, [listing.cik]);
+  // Nothing dated after its filing's own period is read (lib/market/dateGuard.js).
+  // The facts as filed are kept beside them, to say what was left out.
+  let asFiled = cf;
+  cf = ownPeriodFacts(cf);
   // A split since the latest 10-K or 10-Q (lib/market/recentSplits.js):
   // every share count and per-share figure goes on the new basis first.
   const since = cf ? await splitSinceFiling(sec, listing, cls, latestSharesOutstanding(cf), sub) : null;
   const split = since?.pending ?? null;
-  if (split?.confirmed) cf = factsAfterSplit(cf, split);
+  if (split?.confirmed) {
+    cf = factsAfterSplit(cf, split);
+    asFiled = factsAfterSplit(asFiled, split);
+  }
   let extracted = cf ? extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled, ...spending }) : { periods: [], sharesOutstanding: null, balanceSheet: null };
 
   // Combine with predecessor companies' history (e.g. a new holding company).
@@ -493,9 +501,20 @@ async function processCompany(sec, listing, getFacts) {
     preds.ciks = predFacts.map((p) => p.cik);
     if (!preds.ciks.length) preds.source = null;
     if (predFacts.length) {
-      cf = await checkSplitYears(mergeCompanyFacts(cf || { cik: listing.cik, facts: {} }, predFacts), [listing.cik, ...preds.ciks]);
+      asFiled = await checkSplitYears(mergeCompanyFacts(asFiled || { cik: listing.cik, facts: {} }, predFacts), [listing.cik, ...preds.ciks]);
+      cf = ownPeriodFacts(asFiled);
       extracted = extractFinancials(cf, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled, ...spending });
     }
+  }
+
+  // Every figure the date rules left out or changed, in the run's log.
+  if (cf !== asFiled) {
+    const read = (facts, dateGuard) => ({
+      extracted: extractFinancials(facts, { fiscalYearEnd: cls.fiscalYearEnd, isFinancial: cls.isFinancial, latest10kFiled: cls.last10kFiled, ...spending, dateGuard }),
+      publicFloat: latestPublicFloat(facts),
+      moat: moatExtras(facts),
+    });
+    for (const line of guardLines(listing.ticker, guardedOut(read(asFiled, false), read(cf, true)))) log(line);
   }
 
   await debtFromLatestFiling(sec, listing, sub, extracted);
@@ -697,6 +716,14 @@ async function refreshCompanies({ sec, store }, listings, getFacts, label) {
     try {
       const r = await processCompany(sec, listing, getFacts);
       if (r.excluded) { excluded.push(r.excluded); continue; }
+      // A date still ahead of today is wrong: nothing of this company is
+      // written, so its old rows stay, and the run says why.
+      const ahead = futureDates(r.company, isoDay(new Date()));
+      if (ahead.length) {
+        recordError("future date", listing.ticker, `not saved, the old row is kept: ${ahead.join("; ")}`);
+        failed.push(r.company);
+        continue;
+      }
       included.push(r.company);
       batch.push(r.company);
       if (batch.length >= 25) await flush();
