@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getSupabaseBrowserClient } from "../../lib/supabase/client";
-import { clearCache } from "../../lib/clientCache";
+import { clearCache, DRAFT_KEY } from "../../lib/clientCache";
 import { signInWithGoogle, displayName, avatarUrl } from "../../lib/supabase/auth";
 
 // Main sections. `match` decides which one is highlighted for a path.
@@ -20,13 +20,45 @@ export function currentSection(path) {
 // The logo files in /public. CSS shows one of the four (globals.css,
 // .site-logo): light or dark by the page's surface, and on narrow screens the
 // icon alone.
-const LOGOS = [["logo", 116, 28], ["icon", 32, 32]];
+const LOGOS = [["logo", 165.5, 40], ["icon", 40, 40]];
+
+// The logo is a link home. A click draws its two lines again (globals.css,
+// .site-logo.is-drawing) while the browser is already loading the page: the
+// animation never holds the click back. On the landing page it scrolls to the
+// top instead.
+function LogoLink({ path }) {
+  const ref = useRef(null);
+  const onClick = (e) => {
+    const el = ref.current;
+    el.classList.remove("is-drawing");
+    void el.offsetWidth; // start again on every click
+    el.classList.add("is-drawing");
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // opens elsewhere: this page stays
+    if (path !== "/") return;
+    e.preventDefault();
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+  };
+  // Not removed when it ends: the hover animation would then play after it.
+  const onPointerLeave = () => ref.current.classList.remove("is-drawing");
+  return (
+    <a ref={ref} className="site-logo" href="/" aria-label="FinModel, home" onClick={onClick} onPointerLeave={onPointerLeave}>
+      {LOGOS.map(([kind, width, height]) => (
+        <span key={kind} className={`site-logo-${kind}`}>
+          <img className="on-light" src={`/finmodel-${kind}-light.svg`} alt="" width={width} height={height} draggable={false} />
+          <img className="on-dark" src={`/finmodel-${kind}-dark.svg`} alt="" width={width} height={height} draggable={false} />
+        </span>
+      ))}
+    </a>
+  );
+}
 
 // Global header: logo (home), the three sections, then History, account
 // and sign out. On narrow screens everything after the logo collapses
 // into a menu. Pages that already track the signed-in user (the workspace)
-// pass it in; every other page lets the header load it.
-export default function SiteHeader({ user: userProp, authReady: readyProp, onSignOut, onHistory }) {
+// pass it in; every other page lets the header load it. `onLeave` runs on any
+// click in the header, before the page changes: the workspace saves then.
+export default function SiteHeader({ user: userProp, authReady: readyProp, onSignOut, onHistory, onLeave }) {
   const controlled = userProp !== undefined;
   const [own, setOwn] = useState({ user: null, ready: false });
   const [open, setOpen] = useState(false);
@@ -54,6 +86,7 @@ export default function SiteHeader({ user: userProp, authReady: readyProp, onSig
 
   const signOut = async () => {
     clearCache(window.localStorage);
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch {}
     if (onSignOut) return onSignOut();
     await getSupabaseBrowserClient().auth.signOut();
     window.location.href = "/";
@@ -66,15 +99,8 @@ export default function SiteHeader({ user: userProp, authReady: readyProp, onSig
   };
 
   return (
-    <header className={`site-header ${open ? "is-open" : ""}`}>
-      <a className="site-logo" href="/">
-        {LOGOS.map(([kind, width, height]) => (
-          <span key={kind} className={`site-logo-${kind}`}>
-            <img className="on-light" src={`/finmodel-${kind}-light.svg`} alt="FinModel" width={width} height={height} />
-            <img className="on-dark" src={`/finmodel-${kind}-dark.svg`} alt="FinModel" width={width} height={height} />
-          </span>
-        ))}
-      </a>
+    <header className={`site-header ${open ? "is-open" : ""}`} onClickCapture={onLeave}>
+      <LogoLink path={path} />
       <button
         className="site-menu-btn"
         aria-expanded={open}

@@ -1874,17 +1874,46 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 
 /* Header and footer: sit on the surface, sentence case. */
 .site-header { background: transparent; border-bottom: 1px solid var(--border); padding: 16px var(--gutter); gap: 36px; }
-/* The logo's clear space is as tall as its two lines together (17% of its
-   height): the header's own padding and gap leave more than that. */
-.site-logo { flex: none; display: block; line-height: 0; }
-.site-logo img { display: block; }
+/* The logo files as they are, at a size where each blue line is at least two
+   full pixels on any screen. Negative margins keep the header's height. The
+   clear space (as tall as both lines together, 17% of the height) is less
+   than the room around it. */
+.site-logo { flex: none; display: block; line-height: 0; margin: -6px 0; }
+.site-logo img { display: block; max-width: none; }
 .site-logo .on-dark, .surface--product .site-logo .on-light, .site-logo-icon { display: none; }
 .surface--product .site-logo .on-dark { display: block; }
+.site-logo-logo { display: block; } /* a block: an inline box can't be clipped */
+.site-logo-logo, .site-logo-icon { --above: 80%; --between: 91%; } /* above the first line, between the two */
+.site-logo-icon { --above: 72%; --between: 83%; }
 @media (max-width: 760px) {
   .site-logo-logo { display: none; }
-  /* The icon file has empty space around it: its lines start at the page's
-     edge, and the header keeps its height. */
-  .site-logo-icon { display: block; margin: -1.5px 0 -1.5px -5px; }
+  /* The icon file has empty space around it: its lines start at the page's edge. */
+  .site-logo-icon { display: block; margin-left: -7px; }
+}
+/* On a click the two lines draw themselves from left to right, the second just
+   after the first. The letters never move, and it ends on the untouched file.
+   The image hides and shows the first line, the span around it the second. */
+@keyframes logo-line-1 {
+  from { clip-path: polygon(0 0, 100% 0, 100% var(--above), 0 var(--above), 0 var(--between), 100% var(--between), 100% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% var(--above), 100% var(--above), 100% var(--between), 100% var(--between), 100% 100%, 0 100%); }
+}
+@keyframes logo-line-2 {
+  from { clip-path: polygon(0 0, 100% 0, 100% var(--between), 0 var(--between), 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% var(--between), 100% var(--between), 100% 100%, 0 100%); }
+}
+.site-logo { --logo-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+/* Pointing at it on a laptop: only the lower line, once. */
+@media (hover: hover) and (pointer: fine) {
+  .site-logo:hover > span { animation: logo-line-2-hover 220ms var(--logo-ease); }
+}
+@keyframes logo-line-2-hover {
+  from { clip-path: polygon(0 0, 100% 0, 100% var(--between), 0 var(--between), 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% var(--between), 100% var(--between), 100% 100%, 0 100%); }
+}
+.site-logo.is-drawing img { animation: logo-line-1 220ms var(--logo-ease); }
+.site-logo.is-drawing > span { animation: logo-line-2 220ms var(--logo-ease) 90ms backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .site-logo.is-drawing img, .site-logo.is-drawing > span, .site-logo:hover > span { animation: none; }
 }
 .site-section, .site-link { font-size: 14.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-2); }
 .site-section:hover, .site-link:hover, .site-link--strong { color: var(--text); }

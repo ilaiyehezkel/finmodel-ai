@@ -17,7 +17,7 @@ import SiteHeader from "../components/SiteHeader";
 import { useAgreement } from "../components/Agreement";
 import { revealState, rowVisibility, changeNote, renderStep as renderLessonStep, isTemplateLesson } from "../../lib/lessons";
 import { annotateGlossary } from "../../lib/glossary";
-import { clearCache } from "../../lib/clientCache";
+import { clearCache, DRAFT_KEY } from "../../lib/clientCache";
 import { resolveFields, sameFields } from "../../lib/fields";
 
 // ── Templates ───────────────────────────────────────────────────
@@ -743,7 +743,16 @@ const stepCounter = (n, total) => `${two(n)} / ${two(total)}`;
 export default function Workspace() {
   const { requireAgreement, markNeeded } = useAgreement();
   const [messages, setMessages] = useState([]);
-  const [input, setInput] = useState("");
+  const [input, setInputState] = useState("");
+  // A message being typed is kept for this tab, so leaving the page (the logo
+  // goes home) doesn't lose it. Sending it or signing out clears it.
+  const setInput = (text) => {
+    setInputState(text);
+    try { text ? sessionStorage.setItem(DRAFT_KEY, text) : sessionStorage.removeItem(DRAFT_KEY); } catch {}
+  };
+  useEffect(() => {
+    try { const draft = sessionStorage.getItem(DRAFT_KEY); if (draft) setInputState((now) => now || draft); } catch {}
+  }, []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -991,6 +1000,7 @@ export default function Workspace() {
 
   const signOut = async () => {
     clearCache(window.localStorage);
+    setInput("");
     await getSupabaseBrowserClient().auth.signOut();
     newChat();
     setUser(null);
@@ -1433,7 +1443,7 @@ export default function Workspace() {
 
       {/* Main app */}
       <div className="app-shell surface surface--product">
-        <SiteHeader user={user} authReady={authReady} onSignOut={signOut} onHistory={() => setSidebarOpen((o) => !o)} />
+        <SiteHeader user={user} authReady={authReady} onSignOut={signOut} onHistory={() => setSidebarOpen((o) => !o)} onLeave={flushPanelSave} />
 
         {/* Mode bar: Build or Learn */}
         <nav className="mode-bar" aria-label="Mode">
