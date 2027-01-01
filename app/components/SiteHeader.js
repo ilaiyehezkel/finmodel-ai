@@ -17,8 +17,13 @@ export function currentSection(path) {
   return SECTIONS.find((s) => s.match(path || ""))?.label || null;
 }
 
-// Global header: wordmark (home), the three sections, then History, account
-// and sign out. On narrow screens everything after the wordmark collapses
+// The logo files in /public. CSS shows one of the four (globals.css,
+// .site-logo): light or dark by the page's surface, and on narrow screens the
+// icon alone.
+const LOGOS = [["logo", 116, 28], ["icon", 32, 32]];
+
+// Global header: logo (home), the three sections, then History, account
+// and sign out. On narrow screens everything after the logo collapses
 // into a menu. Pages that already track the signed-in user (the workspace)
 // pass it in; every other page lets the header load it.
 export default function SiteHeader({ user: userProp, authReady: readyProp, onSignOut, onHistory }) {
@@ -62,7 +67,14 @@ export default function SiteHeader({ user: userProp, authReady: readyProp, onSig
 
   return (
     <header className={`site-header ${open ? "is-open" : ""}`}>
-      <a className="site-wordmark" href="/" aria-label="FinModel home">FinModel</a>
+      <a className="site-logo" href="/">
+        {LOGOS.map(([kind, width, height]) => (
+          <span key={kind} className={`site-logo-${kind}`}>
+            <img className="on-light" src={`/finmodel-${kind}-light.svg`} alt="FinModel" width={width} height={height} />
+            <img className="on-dark" src={`/finmodel-${kind}-dark.svg`} alt="FinModel" width={width} height={height} />
+          </span>
+        ))}
+      </a>
       <button
         className="site-menu-btn"
         aria-expanded={open}

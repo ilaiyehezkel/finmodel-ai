@@ -5,6 +5,10 @@ import { SURFACE_SCRIPT } from "./components/Surface";
 export const metadata = {
   title: "FinModel AI",
   description: "Value public companies and build financial models, with the reasoning shown.",
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "32x32" }, { url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {

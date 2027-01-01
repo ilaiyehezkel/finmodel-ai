@@ -1539,7 +1539,6 @@ a.history-btn { text-decoration: none; }
 
 /* Header */
 .site-header { position: relative; display: flex; align-items: center; gap: 28px; padding: 14px 28px; border-bottom: 1px solid var(--border); background: var(--bg); }
-.site-wordmark { font-family: var(--serif); font-size: 24px; line-height: 1; color: var(--text); text-decoration: none; }
 .site-menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--border-2); border-radius: 4px; padding: 5px 12px; font-size: 13px; color: var(--text); cursor: pointer; }
 .site-menu { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 0; }
 .site-sections { display: flex; align-items: center; gap: 24px; }
@@ -1875,8 +1874,18 @@ html[data-prev-surface="product"] .surface--editorial { animation: surface-out .
 
 /* Header and footer: sit on the surface, sentence case. */
 .site-header { background: transparent; border-bottom: 1px solid var(--border); padding: 16px var(--gutter); gap: 36px; }
-.site-wordmark { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: normal; }
-.surface--product .site-wordmark { font-family: var(--sans); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+/* The logo's clear space is as tall as its two lines together (17% of its
+   height): the header's own padding and gap leave more than that. */
+.site-logo { flex: none; display: block; line-height: 0; }
+.site-logo img { display: block; }
+.site-logo .on-dark, .surface--product .site-logo .on-light, .site-logo-icon { display: none; }
+.surface--product .site-logo .on-dark { display: block; }
+@media (max-width: 760px) {
+  .site-logo-logo { display: none; }
+  /* The icon file has empty space around it: its lines start at the page's
+     edge, and the header keeps its height. */
+  .site-logo-icon { display: block; margin: -1.5px 0 -1.5px -5px; }
+}
 .site-section, .site-link { font-size: 14.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-2); }
 .site-section:hover, .site-link:hover, .site-link--strong { color: var(--text); }
 .site-section.is-on { color: var(--text); font-weight: 500; }
